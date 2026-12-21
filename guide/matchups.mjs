@@ -1,7 +1,9 @@
+import {manaExchange,handExchange,forcedChoice} from './effect-guidance.mjs';
 import {escapeHTML as e,cardPath} from './assets/shared.js';
 
-// Read individual faces. Only link peers with a shared role (or tribe), never merely the same price.
+// Read individual faces. Only link peers with a shared role and matching timing.
 const plans={
+  'dm26rp4-022':'相手のシールドを同じターンに2つ以上割るなら、手札に残したい札があるか確認しましょう。先にその札を使っておけば、ブラシの追加効果で捨てる心配がなくなります。',
   'dmr22-l03':'手札に光のコスト5以下の呪文を用意してから革命チェンジ。ファイナル革命で止まるのはコスト7以下の召喚です。相手側は防御呪文や召喚を伴わない出し方を残しましょう。',
   'dmx11-012':'ドラゴンが2枚めくれてもマナにタップして置くので、増えた分は次のターンに使います。2ターン目に唱えて次のターンも1枚置けば、両方当たると5マナ、1枚なら4マナ。両方の動きを用意しましょう。',
   'dmbd10-010':'上の3枚を見たら、まず次のターンに使う文明をマナに確保し、すぐに使う除去や後続を手札へ。相手側は墓地に落ちた再利用先を確認してから墓地対策を使います。',
@@ -31,12 +33,12 @@ const plans={
   'dm01-027':'相手の最後の攻撃役を破壊しても、すでに済んだブレイクは戻りません。攻める側は決着に必要な1体を除去されても攻撃を続けられる順番を選びます。'
 };
 const roles=[
-  [/相手の[^。\n]{0,38}(?:破壊する|持ち主の墓地に置く)/,'相手の場を減らす','破壊された時の能力がある味方を先に出し、除去されても後続を残します。'],
-  [/相手の[^。\n]{0,40}持ち主の手札に戻/,'相手を手札に戻す','出た時の能力がある味方を戻されても、出し直せるマナを残します。'],
+  [/相手の[^。\n]{0,20}(?:クリーチャー|エレメント)[^。\n]{0,32}(?:破壊する|持ち主の墓地に置く)/,'相手の場を減らす','破壊された時の能力がある味方を先に出し、除去されても後続を残します。'],
+  [/相手の[^。\n]{0,20}(?:クリーチャー|エレメント)[^。\n]{0,32}持ち主の手札に戻/,'相手を手札に戻す','出た時の能力がある味方を戻されても、出し直せるマナを残します。'],
   [/相手の手札[^。\n]{0,40}(?:捨て|墓地に置)/,'相手の手札を減らす','必要なカードを抱えすぎず、手札補充は相手が手札を減らした後に回します。'],
   [/自分の墓地から[^。\n]{0,45}(?:手札に|出す|戻す)/,'墓地を使う','墓地から移動する前に再利用候補を山札へ戻すと、狙いを外せます。'],
   [/自分の山札の上[^。\n]{0,35}マナゾーンに置/,'マナを伸ばす','増えたマナで大型を出される前に、攻撃役を並べるか手札を減らすかを選びます。'],
-  [/カードを[0-9]+枚(?:まで)?引/,'手札を引き直す・増やす','相手がドローにマナを使った直後は、次のターンに向けて場の主導権を取りやすいタイミングです。'],
+  [/(?:^|[、。]|自分は)カードを[0-9]+枚(?:まで)?引(?:く。|いてもよい|き、)/m,'手札を引き直す・増やす','相手がドローにマナを使った直後は、次のターンに向けて場の主導権を取りやすいタイミングです。'],
   [/^.{0,4}侵略[ :［\[-]/m,'侵略','侵略できる攻撃役をメインステップで取り除きます。攻撃が始まってからでは入れ替わる可能性があります。'],
   [/^革命チェンジ/m,'革命チェンジ','チェンジ元の文明・種族・コストを見て、条件を満たす攻撃役を優先して止めます。'],
   [/^ブロッカー/m,'ブロック','本命の攻撃の前にタップさせるか、小型の攻撃を先に通してブロックの判断を迫ります。'],
@@ -46,26 +48,46 @@ const roles=[
 ];
 function classify(face){
   const text=face.abilityText.normalize('NFKC').replace(/\([^()]*\)/g,'').replace(/^[■\s]+/gm,'');
-  const role=roles.find(([pattern])=>pattern.test(text));
-  const races=(face.race||'').split('/').filter(Boolean);
-  return {role,races,text};
+  const move=manaExchange(text);
+  if(move){
+    const label=move.delta?'マナを増やして一部を'+move.dest+'に移す':move.optional?'マナを増やすか回収するかを選ぶ':'マナから'+move.dest+'へ移す';
+    const counter=move.dest==='手札'?'相手がマナから手札に戻した札に注目。残ったマナで今使えるか、次のターンまでかかるかを見ます。':
+      move.dest==='墓地'?'マナから墓地に置いた札が次の展開に使われるかを見て、墓地対策のタイミングを決めます。':
+      move.delta?'相手がマナを増やした後に残る文明と、起きているマナを確認します。':'入れ替え後に相手がそろえた文明から、次に使える札を絞ります。';
+    return {role:[null,label,counter],text};
+  }
+  if(forcedChoice(text))return {role:[null,'相手が選ぶ破壊','こちらが破壊する1体を選ぶときは、次のターンに必要な味方を残し、役目を終えた1体を選びます。'],text};
+  if(handExchange(text))return {role:[null,'手札の入れ替え','捨てたカードにも注目します。墓地から使える札なら、手札が減っても次の攻めに備えましょう。'],text};
+  const role=roles.find(([pattern,label])=>pattern.test(text)&&!(label==='手札を引き直す・増やす'&&/相手[はが]、?カードを/.test(text)));
+  return {role,text};
 }
 function response(f,tags){
   if(tags.includes('S・トリガー'))return 'シールドから使われた後も動けるよう、重要な攻撃役を出す前に攻撃順を決めます。';
   if(/進化/.test(f.typeText)&&!f.typeText.includes('S-MAX'))return '相手が進化元をそろえる前に、条件に合うカードの数を減らしましょう。';
   if(f.typeText==='呪文'&&f.cost>0)return 'コスト'+f.cost+'を払えるマナが相手にそろう前に、使われた後の立て直しに必要な札を1枚確保します。';
-  if(f.typeText==='クリーチャー'&&Number(f.powerText)>0)return 'パワー補正がなければ、バトルで一方的に倒すには'+f.powerText+'を超えるパワーが必要です。登場時の効果は倒しても取り消せません。';
+  if(f.typeText==='クリーチャー'&&Number(f.powerText)>0){
+    const t=f.abilityText.replaceAll('とき','時');
+    if(/このクリーチャーが攻撃する時/.test(t))return '攻撃時の能力を止めたいなら、攻撃を宣言される前に動きます。ブロックしても、すでに発動した能力は止まりません。';
+    if(/このクリーチャーが破壊された時/.test(t))return '相打ちでも破壊時の能力を使われます。手札へ戻せるなら、相手がもう一度出すのに必要なマナと比べて選びます。';
+    if(/このクリーチャー(?:が(?:バトルゾーンに)?出た|をバトルゾーンに出した)時/.test(t))return '登場時の効果は倒しても取り消せません。手札に戻すと出し直されるので、次の相手ターンのマナも確認します。';
+    return '';
+  }
   return '';
 }
-export function buildMatchups(cards,details,tagsFor){
+export function buildMatchups(cards,details,tagsFor,eligible){
   const pool=new Map(),index=new Map();
   for(const c of cards){
     const faces=details.get(c.id).faces;
     const items=faces.map(f=>{
-      const {role,races}=classify(f),tags=tagsFor(f);
-      const keys=[role?.[1],...tags,...races].filter(Boolean).map(k=>[f.typeText,f.civilizationText,k].join('|'));
-      const item={f,c,role,tags,races,keys};
-      if(faces.length===1&&Number.isInteger(f.cost)&&f.cost<30)for(const k of keys){
+      const {role,text}=classify(f),tags=tagsFor(f);
+      const timing=[/このクリーチャーが(?:バトルゾーンに)?出た時/,/このクリーチャーが攻撃する時/,/このクリーチャーが破壊された時/,/ターンの終わり/,/ターンのはじめ/].findIndex(r=>r.test(text));
+      const trigger=tags.includes('S・トリガー');
+      const simple=faces.length===1&&!/S・トリガー・プラス|ステイ・バースト/.test(text)&&['クリーチャー','呪文'].includes(f.typeText)&&(!eligible||eligible.has(c.id));
+      const guard=/攻撃(?:することが)?できない/.test(text);
+      const cost=/手札[^。\n]{0,14}捨て/.test(text);
+      const keys=simple&&role?.[0]&&f.cost>0&&f.cost<20?[[f.typeText,f.civilizationText,timing,trigger,guard,cost,role[1]].join('|')]:[];
+      const item={f,c,role,tags,keys};
+      for(const k of keys){
         if(!pool.has(k))pool.set(k,[]);
         pool.get(k).push(item);
       }
@@ -74,7 +96,7 @@ export function buildMatchups(cards,details,tagsFor){
     index.set(c.id,items);
   }
   return (id,i,excluded)=>{
-    const {c,f,role,tags,races,keys}=index.get(id)[i];
+    const {c,f,role,tags,keys}=index.get(id)[i];
     const plan=plans[id];
     const counter=(Array.isArray(plan)?plan[i]:plan)||role?.[2]||response(f,tags);
     let trade='';
@@ -82,11 +104,11 @@ export function buildMatchups(cards,details,tagsFor){
       const candidate=pool.get(k)?.find(x=>x.c!==c&&!excluded.includes(x.c.id)&&Math.abs(x.f.cost-f.cost)<=1&&
         (x.f.cost!==f.cost||x.f.powerText&&f.powerText&&x.f.powerText!==f.powerText||x.tags.some(t=>!tags.includes(t))));
       if(!candidate)continue;
-      const label=k.split('|').pop(),diff=candidate.f.cost-f.cost;
-      const why=role?.[1]===label?'「'+label+'」という役割':races.includes(label)?'種族「'+label+'」':'能力「'+label+'」';
+      const diff=candidate.f.cost-f.cost;
+      const why='「'+role[1]+'」という役割';
       const compare=diff?'候補のコストは'+candidate.f.cost+'で、1'+(diff>0?'重く':'軽く')+'なります。':
         candidate.f.powerText!==f.powerText&&f.powerText&&candidate.f.powerText?'同じコストでパワー表記は'+f.powerText+'から'+candidate.f.powerText+'に変わります。':'候補は同じコストで、'+candidate.tags.filter(t=>!tags.includes(t)).join('・')+'も持っています。';
-      trade='<h4>入れ替え候補</h4><p><a href="'+cardPath(candidate.c.id)+'">'+e(candidate.c.name)+'</a>'+e(why+'が共通です。'+compare+(races.includes(label)?'種族を参照する枚数を保ちたい場合の候補です。能力の違いも確認してください。':'使える条件と対象の違いを比べましょう。'))+'</p>';
+      trade='<h4>入れ替え候補</h4><p><a href="'+cardPath(candidate.c.id)+'">'+e(candidate.c.name)+'</a>'+e(why+'が共通です。'+compare+'使える条件と対象の違いを比べましょう。')+'</p>';
       break;
     }
     return (counter?'<h4>攻防のポイント</h4><p>'+e(counter)+'</p>':'')+trade;

@@ -1,16 +1,16 @@
 import {escapeHTML as e,cardPath,photoSlot} from './assets/shared.js';
 import {showcaseCard} from './showcase.mjs';
 
-function galleryItem(p,card){
+export function galleryItem(p,card){
   const id=p.alternate?p.id:card.id;
   if(![card.id,...card.prints].includes(id))throw Error('収録番号を確認 '+p.id);
-  const group=!p.canonicalId.startsWith('dm26rp4-')?'reprint':p.alternate?'variant':'new';
+  const group=p.group||(!p.canonicalId.startsWith('dm26rp4-')?'reprint':p.alternate?'variant':'new');
   const color=card.civ.split('/')[0];
   const civs=[...new Set((card.faces||[card]).flatMap(f=>f.civ.split('/')))];
   return `<div class="set-item" data-group="${group}" data-civ="${e(civs.join(' '))}" data-color="${e(color)}">
-    <div class="set-art">${photoSlot(card,id)}</div>
+    <div class="set-art" data-stock-id="${e(id)}">${photoSlot(card,id)}</div>
     <a data-set-print="${e(p.id)}" href="${cardPath(card.id)}${id===card.id?'':'?print='+encodeURIComponent(id)}"><small>${e(p.id.toUpperCase())}</small><b>${e(p.name)}</b>
-    <span>${e(card.civ)} ・ ${e(card.cost)}マナ</span></a>
+    <span>${e(card.civ)}${card.cost==='—'?'':' ・ '+e(card.cost)+'マナ'}${p.count?'　<strong>'+p.count+'枚</strong>':''}</span></a>
   </div>`;
 }
 
@@ -26,9 +26,10 @@ export function newSet(byID,prints,geld){
   }).join('');
   const items=prints.map(p=>galleryItem(p,byID.get(p.canonicalId))).join('');
   return `<article class="showcase new-set">
-    <div class="set-banner">
+    <div class="set-banner booster-banner">
       <div class="set-caption">
         <div class="set-date"><b>DM26-RP4</b> 新弾特集　｜　2026年12月19日 発売</div>
+        <img class="lab-dragon" src="/dragon-booster.png" width="144" height="144" alt="">
         <h1><small>逆札篇 第4弾</small>邪神<span>vs</span>邪神Ⅲ</h1>
         <div class="set-subtitle">ピース・オブ・ジ・アビス</div>
       </div>
@@ -51,24 +52,33 @@ export function newSet(byID,prints,geld){
         <p>マナに必要な1枚があるときは、<a href="/cards/dm26rp4-SPR5/">久遠の本質の霊脈</a>で墓地へ。手札を入れ替えたいときは<a href="/cards/dm26rp4-SPR3/">久遠の本質の湧水</a>で2枚引いて1枚捨てられます。</p>
       </details>
     </section>
-    <section id="lineup">
-      <div class="heading"><div><small>CARD LIST</small><h2>収録カード</h2></div><a href="/cards/?q=DM26RP4">コストなどで絞る →</a></div>
-      <p>全${total}種類。絵柄・加工違いを含めて${prints.length}件掲載。</p>
+    ${lineup(items,`全${total}種類。絵柄・加工違いを含めて${prints.length}件掲載。`,{
+      label:'新弾',extra:'<a href="/cards/?q=DM26RP4">コストなどで絞る →</a>'})}
+    <details class="box"><summary>再録${reprints}種類を別の収録番号と見比べる</summary>
+      <p>カード名から一覧に記載した収録番号を開きます。新弾の絵柄は上の一覧から選べます。</p><ul>${originals}</ul></details>
+    <a class="hall-link" href="/cards/sets/">歴代パック・デッキ特集へ →</a>
+  </article>`;
+}
+
+export function lineup(items,summary,{label='収録',extra='',sections='',variant=true}={}){
+  return `<section id="lineup">
+      <div class="heading"><div><small>CARD LIST</small><h2>収録カード</h2></div>${extra}</div>
+      <p>${summary}</p>
       <div id="set-tools" hidden>
         <div class="set-fields">
-          <input type="search" aria-label="新弾のカード名・収録番号" placeholder="カード名・収録番号で検索">
+          <input type="search" aria-label="${label}のカード名・収録番号" placeholder="カード名・収録番号で検索">
           <select aria-label="文明"><option value="">全文明</option>${['光','水','闇','火','自然','無色','ゼロ'].map(c=>'<option>'+c+'</option>').join('')}</select>
         </div>
+        ${sections}
+        <div class="stock-edit"><button type="button" class="sub" data-stock-start aria-pressed="false">所持枚数を入力</button><a href="/decks/#collection">所持一覧 →</a></div>
+        <small aria-live="polite" data-stock-message></small>
         <div class="set-tabs" role="group" aria-label="収録区分">
-          <button data-kind="">すべて</button><button data-kind="new">新規</button><button data-kind="reprint">再録</button><button data-kind="variant">新規の別仕様</button>
+          <button data-kind="">すべて</button><button data-kind="new">新規</button><button data-kind="reprint">再録</button>${variant?'<button data-kind="variant">新規の別仕様</button>':''}
         </div>
         <div class="set-status"><span role="status"></span><button type="button">条件をクリア</button></div>
       </div>
       <div class="set-grid">${items}</div>
       <button class="set-more sub" hidden></button>
       ${items.includes('data-photo=')?'<small>商品画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。</small>':''}
-    </section>
-    <details class="box"><summary>再録${reprints}種類を別の収録番号と見比べる</summary>
-      <p>カード名から一覧に記載した収録番号を開きます。新弾の絵柄は上の一覧から選べます。</p><ul>${originals}</ul></details>
-  </article>`;
+    </section>`;
 }

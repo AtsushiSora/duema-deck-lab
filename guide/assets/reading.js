@@ -22,7 +22,15 @@ export function initReading(picker){
   const panels=[info,usage,decks,buy];
   const links=[...tabs.querySelectorAll('a')];
   const recent=get('detail-recent');
-  initRecent(recent);
+  // Avoid fetching the full catalogue on short visits to a single card.
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(r=>r.isIntersecting))return;
+      observer.disconnect();
+      initRecent(recent);
+    },{rootMargin:'320px'});
+    observer.observe(recent.parentElement.querySelector('a.more[href="/cards/"]')||recent.parentElement);
+  }else initRecent(recent);
   const head=picker.closest('label');
   const shared=get('edition-summary');
   media.append(shared);
@@ -85,6 +93,14 @@ export function initReading(picker){
   const add=document.createElement('a');
   add.className='sub';add.href='/#add='+encodeURIComponent(id);
   add.textContent='デッキに追加';tools.append(add);
+  const list=document.createElement('a');
+  list.className='more';list.textContent='この1枚の不足・購入先を確認 →';
+  buy.append(list);
+  function selected(){
+    list.hidden=!picker.value;
+    if(picker.value)list.href='/decks/list/?collection=1#'+encodeURIComponent(picker.value)+':1';
+  }
+  picker.addEventListener('change',selected);selected();
   if('BroadcastChannel' in window&&globalThis.crypto?.randomUUID)add.onclick=event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     let channel;

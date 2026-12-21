@@ -1,7 +1,8 @@
 import {newSet} from './new-set.mjs';
 import {escapeHTML as e,cardPath,photoSlot} from './assets/shared.js';
 
-export const featureLinks=`<nav class="guide-tools" aria-label="カード特集">
+export const featureLinks=(catalog=false)=>`<nav class="guide-tools${catalog?' catalog-tools':''}" aria-label="カード特集">
+  ${catalog?'<a id="all-cards" href="/cards/" aria-current="page">全て</a>':''}
   <a href="/cards/dm26rp4/">新弾特集</a><a href="/cards/ranking/">大会採用順</a><a href="/cards/compare/">カード比較</a>
 </nav>`;
 
@@ -30,17 +31,18 @@ export function renderFeatures(render,byID,prints,records,evidence,geld){
         <small>${count}デッキ・計${copies}枚</small></div>`);
     }
     return `<li><b>${rank}位</b><a href="${cardPath(id)}">${e(byID.get(id).name)}</a>
-      <span>${count} / ${decks.length}件<small>計${copies}枚</small></span></li>`;
+      <span>${count} / ${decks.length}件<small>${(100*count/decks.length).toFixed(1)}% ・ 計${copies}枚</small></span></li>`;
   }).join('');
   render('/cards/ranking/','大会採用ランキング｜'+year+'年度','収録した大会デッキの採用件数と合計枚数を比較できます。',
     `<h1>大会採用ランキング</h1><p class="rank-period">${year}年度　${decks.length}デッキ・${rows.length}種類</p>
     <div class="podium" data-product-photos>${leaders.join('')}</div>
     ${leaders.some(s=>s.includes('data-photo='))?'<small>商品画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。</small>':''}
     <div class="feature-summary">
-    <p>当サイト掲載分のメインデッキを集計。絵柄違いはまとめ、採用件数が同じなら合計枚数順に並べています。大会全体の採用率や勝率は示していません。</p>
+    <p>当サイト掲載分のメインデッキを集計。絵柄違いはまとめ、採用件数が同じなら合計枚数順に並べています。割合は掲載デッキに占める採用率です。大会全体の採用率や勝率は示していません。</p>
     <details><summary>集計したデッキと出典</summary><ul>${decks.map(d=>'<li><a href="'+e(d.source)+'">'+e(d.event)+'　'+e(d.result)+' ↗</a></li>').join('')}</ul></details></div>
     <h2>採用数の一覧</h2><ol class="rank-list">${ranking}</ol>
-    <button type="button" class="sub set-more" id="more-ranks" hidden>続きを表示</button><a class="more" href="/cards/events/">全年度の採用カードを見る →</a>`);
+    <button type="button" class="sub set-more" id="more-ranks" hidden>続きを表示</button><a class="more" href="/cards/events/">全年度の採用カードを見る →</a>
+    <section id="recent" hidden><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>`);
   render('/cards/dm26rp4/','DM26-RP4 新弾特集｜邪神vs邪神Ⅲ','逆札篇 第4弾の収録カードを名前・番号・文明で検索。ゲルドの合体に使う4種類と再録カードを紹介します。',
     newSet(byID,prints,geld));
   render('/cards/compare/','カード比較','収録番号を選び、最大3枚のコストや能力などを比べます。',

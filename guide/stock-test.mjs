@@ -14,3 +14,12 @@ test('stock review distinguishes unavailable, mismatched, restocked and missing 
   assert.throws(()=>reconcile([row,row],ids,paused));
   assert.throws(()=>reconcile([{...row,id:'c'}],ids,paused));
 });
+
+test('期限切れ・時刻欠損・未来の在庫記録では掲載を判断しない',()=>{
+  const now=Date.parse('2026-12-21T00:00:00Z');
+  const row={id:'a',status:200,avail:['OutOfStock']};
+  const check=checked=>reconcile([{...row,checked}],new Set(['a']),new Set(),now)[0][1];
+  for(const checked of [undefined,'invalid','2026-12-19T23:59:59Z','2026-12-21T00:00:01Z'])
+    assert.equal(check(checked),'確認日時を更新');
+  assert.equal(check('2026-12-20T20:00:00Z'),'掲載停止候補');
+});

@@ -65,7 +65,7 @@ export function watchQuotes(view){
 export const quoteFor=(id,url)=>checkedQuote(quotes[id],url);
 export function quoteNote(q){
   if(!q)return '';
-  const text=q.soldOut?'この店舗では売り切れ':yen(q.price)+(q.drop?'　前回より '+yen(q.drop)+' 値下がり':'');
+  const text=q.soldOut?'この店舗では売り切れ':'在庫あり　'+yen(q.price)+(q.drop?'　前回より '+yen(q.drop)+' 値下がり':'');
   const stamp=new Date(q.time+9*3600000).toISOString().slice(5,16).replace('T',' ');
   return `<div class="quote"><b>${text}</b><small>楽天市場 ／ ${stamp} 時点（日本時間・送料別）</small><small><a href="https://developers.rakuten.com/" target="_blank" rel="noopener">Supported by Rakuten Developers</a></small></div>`;
 }

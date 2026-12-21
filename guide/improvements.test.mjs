@@ -219,3 +219,58 @@ test('evolution examples require the exact base and exclude forced discards and 
   assert.equal(result.get('evolution').other.id,'safe');
   assert.match(result.get('evolution').body,/計6マナ/);
 });
+
+import {openingChance,createPlaybook} from './playbook.mjs';
+import {buildMatchups} from './matchups.mjs';
+test('trial counts use the exact probability of at least one copy in five draws',()=>{
+  assert.deepEqual([1,2,3,4].map(openingChance),['12.5','23.7','33.8','42.7']);
+});
+test('different timings, breaker alone and excluded cards are not interchangeable',()=>{
+  const cards=['a','b','c','d'].map(id=>({id,name:id}));
+  const details=new Map(cards.map(({id},i)=>[id,{faces:[{cost:i?3:2,typeText:'クリーチャー',civilizationText:'火',race:'ドラゴン',
+    abilityText:['このクリーチャーが出た時、カードを1枚引く。','','このクリーチャーが攻撃する時、カードを1枚引く。','このクリーチャーが出た時、カードを1枚引く。'][i]}]}]));
+  const build=ids=>buildMatchups(cards,details,()=>['W・ブレイカー'],new Set(ids))('a',0,[]);
+  assert.doesNotMatch(build('abc'),/入れ替え候補/);
+  assert.match(build('abcd'),/入れ替え候補.*>d<\/a>/);
+});
+test('an unknown effect does not earn a trial count or a winning matchup',()=>{
+  const card={id:'sample'},face={typeText:'呪文',cost:3,abilityText:''};
+  const html=createPlaybook(new Map([[card.id,{limit:4}]]),new Map(),{},()=>[])(card,[face],[],[]);
+  assert.match(html,/data-mode="unknown".*枚数は保留/);
+  assert.doesNotMatch(html,/対戦例|試すなら/);
+});
+
+import {manaExchange,handExchange,forcedChoice,brandResponse,blockResponse} from './effect-guidance.mjs';
+test('マナの入れ替えと純増、任意の回収を区別する',()=>{
+  const put='自分の山札の上から4枚を、タップして自分のマナゾーンに置いてもよい。そうした場合、自分のマナゾーンから4枚、好きな順序で自分の山札の一番下に置く。';
+  const balance=manaExchange(put);
+  assert.equal(balance.delta,0);
+  assert.equal(balance.optional,false);
+  assert.match(balance.plan[2],/マナの枚数は元に戻る/);
+  assert.equal(manaExchange(put.replace('から4枚を','から4枚目を')),null);
+  const recover='自分の山札の上から1枚目をマナゾーンに置く。その後、カードを1枚、自分のマナゾーンから手札に戻してもよい。';
+  assert.equal(manaExchange(recover).optional,true);
+  assert.equal(manaExchange(recover.replace('1枚目','2枚')).delta,1);
+});
+test('手札収支と相手が選ぶ破壊の条件を読む',()=>{
+  const line='カードを1枚引き、その後、自分の手札を1枚捨てる。';
+  assert.match(handExchange(line)[2],/枚数は変わらない/);
+  assert.match(handExchange(line.replace('1枚引き','2枚引き'))[2],/1枚増える/);
+  assert.equal(handExchange('相手は、'+line),null);
+  assert.match(forcedChoice('相手は自身のアンタップしているクリーチャーを1体選び、破壊する。')[0],/アンタップ中/);
+  assert.equal(forcedChoice('相手のクリーチャーを1体選び、破壊する。'),null);
+});
+test('登場時・攻撃時と味方に与えるパワー強化を混同しない',()=>{
+  const f={powerText:'6000'};
+  assert.match(brandResponse(f,'このクリーチャーが出た時、',[]),/登場時に得た分/);
+  assert.match(brandResponse(f,'このクリーチャーが攻撃する時、',[]),/攻撃前/);
+  assert.equal(brandResponse({powerText:'6001'},'',[]),'');
+  assert.match(blockResponse(f,'味方に「パワーアタッカー+3000」を与える。',[],8000),/届きません/);
+  assert.match(blockResponse(f,'パワーアタッカー+3000',[],8000),/9000/);
+});
+
+import {reviewQueue} from './metrics.mjs';
+test('検索の見直し候補は個別カードで取得済みの表示とクリックを使う',()=>{
+  const row={path:'/cards/a/',impressions:100,clicks:20};
+  assert.deepEqual(reviewQueue([row,{...row,path:'/cards/ranking/'},{...row,path:'/cards/b/',clicks:null}]),[row]);
+});

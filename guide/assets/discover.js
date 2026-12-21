@@ -1,5 +1,5 @@
 import {normalize,escapeHTML as e} from './shared.js';
-import {catalogData,searchKeys} from './catalog.js';
+import {catalogData,searchKeys,defaultOrder} from './catalog.js';
 import {notify} from './navigation.js';
 
 const historyKey='guide.searchHistory.v1',presetsKey='guide.searchFilters.v1',viewKey='guide.resultsView.v1';
@@ -103,10 +103,20 @@ export function initSuggestions(form){
 // Legacy bookmarks and saved conditions must not apply invisible filters.
 export function catalogParams(query,form){
   const params=new URLSearchParams(query);
-  if(params.get('order')==='guide')params.delete('order');
+  const order=params.get('order');
+  if(!order||![...form.elements.order.options].some(o=>o.value===order))params.delete('order');
   if(params.get('photos')==='1'&&!params.get('order')&&form.querySelector('option[value="photos"]'))params.set('order','photos');
   params.delete('photos');
   params.delete('guide');
+  return params;
+}
+
+// The plain /cards/ URL already means all cards, newest debut first.
+export function catalogSelection(form){
+  const params=new URLSearchParams();
+  for(const [k,v] of new FormData(form)){
+    if(v&&!(k==='order'&&v===defaultOrder))params.set(k,v);
+  }
   return params;
 }
 
@@ -139,8 +149,8 @@ export function initResults(form,root){
     };
   }
   save.onclick=()=>{
-    const params=new URLSearchParams();
-    for(const [key,value] of new FormData(form))if(value.trim())params.set(key,value.trim());
+    const params=catalogSelection(form);
+    for(const [key,value] of [...params])value.trim()?params.set(key,value.trim()):params.delete(key);
     const query=params.toString();
     const presets=read(presetsKey);
     if(!query)return notify('検索語か条件を指定してください。');
@@ -189,33 +199,41 @@ export function initResults(form,root){
 
 // All print links remain in the HTML even when scripting is unavailable.
 export function initSet(root){
+  const toggle=root.querySelector('[data-stock-start]');
+  toggle.onclick=async()=>{
+    try{(await import('./collection.js')).toggleSetCounts(root)}
+    catch{root.querySelector('[data-stock-message]').textContent='所持枚数を読み込めませんでした。'}
+  };
   const tools=root.querySelector('#set-tools');
-  const field=tools.querySelector('input'),civ=tools.querySelector('select');
+  const field=tools.querySelector('input'),civ=tools.querySelector('select'),section=tools.querySelector('[data-section]');
   const buttons=[...tools.querySelectorAll('[data-kind]')];
   const more=root.querySelector('.set-more'),clear=tools.querySelector('.set-status button');
   const rows=[...root.querySelectorAll('.set-item')].map(el=>({
-    el,group:el.dataset.group,colors:el.dataset.civ.split(' '),
+    el,number:el.querySelector('[data-set-print]').dataset.setPrint,group:el.dataset.group,colors:el.dataset.civ.split(' '),
     text:normalize(el.querySelector('b').textContent+' '+el.querySelector('[data-set-print]').dataset.setPrint)
   }));
   const batch=12;
   const saved=history.state?.setFilter;
-  field.value=saved?.query||'';
+  const requested=new URLSearchParams(location.search).get('number');
+  field.value=saved?.query??(rows.find(r=>r.number===requested)?.number||'');
   civ.value=saved?.civ||'';
+  if(section)section.value=saved?.section||'';
   let kind=saved?.kind||'',limit=saved?.limit||batch;
   function update(){
     const words=field.value.trim().split(/\s+/).map(normalize);
-    const matches=rows.filter(row=>(!kind||kind===row.group)&&(!civ.value||row.colors.includes(civ.value))&&words.every(w=>row.text.includes(w)));
+    if(section)for(const block of tools.querySelectorAll('[data-for-section]'))block.hidden=block.dataset.forSection!==section.value;
+    const matches=rows.filter(row=>(!section?.value||row.number.startsWith(section.value))&&(!kind||kind===row.group)&&(!civ.value||row.colors.includes(civ.value))&&words.every(w=>row.text.includes(w)));
     const visible=new Set(matches.slice(0,limit));
     for(const row of rows)row.el.hidden=!visible.has(row);
     for(const btn of buttons)btn.setAttribute('aria-pressed',String(kind===btn.dataset.kind));
-    clear.hidden=!kind&&!field.value&&!civ.value;
+    clear.hidden=!section?.value&&!kind&&!field.value&&!civ.value;
     tools.querySelector('[role=status]').textContent=matches.length?visible.size+' / '+matches.length+'件を表示':'該当するカードはありません';
     more.hidden=visible.size===matches.length;
     more.textContent='次の'+Math.min(batch,matches.length-visible.size)+'件を表示';
     return matches;
   }
   function save(){
-    history.replaceState({...history.state,setFilter:{kind,query:field.value,civ:civ.value,limit}},'');
+    history.replaceState({...history.state,setFilter:{kind,query:field.value,civ:civ.value,section:section?.value,limit}},'');
   }
   function filter(){
     limit=batch;
@@ -223,8 +241,9 @@ export function initSet(root){
   }
   field.oninput=filter;
   civ.onchange=filter;
+  if(section)section.onchange=filter;
   for(const button of buttons)button.onclick=()=>{kind=button.dataset.kind;filter()};
-  clear.onclick=()=>{field.value=civ.value=kind='';filter();field.focus()};
+  clear.onclick=()=>{if(section)section.value='';field.value=civ.value=kind='';filter();field.focus()};
   more.onclick=()=>{
     limit+=batch;
     const next=update()[limit-batch];
@@ -233,4 +252,62 @@ export function initSet(root){
   root.addEventListener('click',event=>{if(event.target.closest('a'))save()});
   update();
   tools.hidden=false;
+}
+
+export function initArchive(root){
+  const filters=root.querySelector('#archive-filters');
+  const tabs=[...filters.querySelectorAll('[data-filter]')];
+  const query=filters.querySelector('input'),year=filters.querySelector('select');
+  const status=filters.querySelector('[role=status]'),more=root.querySelector('.set-more');
+  const items=[...root.querySelectorAll('.set-link')].map(el=>({el,key:normalize(el.textContent)}));
+  const batch=12;
+  let kind='all',limit=batch;
+  function update(){
+    const terms=query.value.trim().split(/\s+/).map(normalize);
+    let count=0;
+    for(const {el,key} of items){
+      const match=(kind==='all'||el.dataset.kind===kind)&&(!year.value||el.dataset.year===year.value)&&terms.every(t=>key.includes(t));
+      el.hidden=!match||++count>limit;
+    }
+    for(const tab of tabs)tab.setAttribute('aria-pressed',String(tab.dataset.filter===kind));
+    status.textContent=count?Math.min(limit,count)+' / '+count+'件を表示':'該当する商品がありません';
+    more.hidden=count<=limit;
+    more.textContent='さらに'+Math.max(0,Math.min(batch,count-limit))+'件を見る';
+    const url=new URL(location.href);
+    for(const [k,v] of Object.entries({kind:kind==='all'?'':kind,q:query.value.trim(),year:year.value})){
+      if(v)url.searchParams.set(k,v);else url.searchParams.delete(k);
+    }
+    history.replaceState({...history.state,archiveLimit:limit},'',url);
+  }
+  function restore(){
+    const params=new URLSearchParams(location.search);
+    kind=tabs.find(t=>t.dataset.filter===params.get('kind'))?.dataset.filter||'all';
+    query.value=params.get('q')||'';
+    year.value=params.get('year')||'';
+    if(!year.value)year.value='';
+    limit=history.state?.archiveLimit||batch;
+    update();
+  }
+  function resetLimit(){limit=batch;update()}
+  for(const tab of tabs)tab.onclick=()=>{kind=tab.dataset.filter;resetLimit()};
+  filters.querySelector('.set-status button').onclick=()=>{kind='all';query.value=year.value='';resetLimit()};
+  for(const a of document.querySelectorAll('.yearbook [data-jump]'))a.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey)return;
+    event.preventDefault();
+    kind='all';query.value='';year.value=a.dataset.jump;
+    resetLimit();
+    a.closest('details').open=false;
+    year.focus({preventScroll:true});root.scrollIntoView({block:'start'});
+  };
+  query.oninput=resetLimit;
+  year.onchange=resetLimit;
+  more.onclick=()=>{
+    const start=limit;
+    limit+=batch;
+    update();
+    root.querySelectorAll('.set-link:not([hidden])')[start]?.focus({preventScroll:true});
+  };
+  filters.hidden=false;
+  restore();
+  window.addEventListener('popstate',restore);
 }

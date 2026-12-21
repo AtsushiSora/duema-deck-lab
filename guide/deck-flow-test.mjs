@@ -201,7 +201,8 @@ try{
     await page.locator('#lab-count').selectOption('2');
     assert.match(await page.innerText('#lab-go'),/合計4戦/);
     await page.locator('#lab-go').tap();
-    await page.locator('#lab-result').filter({hasText:/勝|未決着/}).waitFor({timeout:120000});
+    await page.locator('#lab-result').filter({hasText:/勝|未決着|完了できませんでした/}).waitFor({timeout:120000});
+    assert.match(await page.innerText('#lab-result'),/勝|未決着/);
     assert.match(await page.innerText('#lab-result'),/→/);
     console.log('Paired CPU games OK',await page.innerText('#lab-result'));
   }

@@ -64,7 +64,9 @@ export function allocate(rows,items,allowOther){
 }
 export function initCollection(panel){
   const output=panel.querySelector('[data-shelf]'),note=panel.querySelector('[role=status]');
-  let items,index,limit=24;
+  const shelf=panel.querySelector('#collection'),fit=panel.querySelector('#deck-fit');
+  let items,index,limit=24,watching=false;
+  const failure=text=>{note.textContent=text;fit.querySelector('[data-fit-status]').textContent=text};
   const search=panel.querySelector('[type=search]');
   function redraw(){
     items=inventory();
@@ -77,7 +79,7 @@ export function initCollection(panel){
       <button data-edit="${e(id)}" value="-1" aria-label="${e(card?.name)}を1枚減らす">−</button><b>${n}枚</b><button data-edit="${e(id)}" value="1" aria-label="${e(card?.name)}を1枚増やす" ${n>=999?'disabled':''}>＋</button></div>`;
     }).join('')||'<p>カードの詳細で絵柄を選んで枚数を保存できます。<a href="/cards/">カードを探す →</a></p>';
     panel.querySelector('[data-more]').hidden=matches.length<=limit;
-    renderMatches(panel,index,items);
+    if(fit.open)renderMatches(panel,index,items);
   }
   search.oninput=()=>{limit=24;if(index)redraw()};
   output.onclick=ev=>{
@@ -110,19 +112,28 @@ export function initCollection(panel){
     }catch{note.textContent='復元できませんでした。所持一覧のファイルと保存設定をご確認ください。'}
     finally{ev.target.value=''}
   };
-  function sync(){try{redraw()}catch{note.textContent=message}}
+  function sync(){try{redraw()}catch{failure(message)}}
   async function load(){
-    if(!panel.open||index||panel.hasAttribute('aria-busy'))return;
+    if(!shelf.open&&!fit.open||panel.hasAttribute('aria-busy'))return;
+    if(index){sync();startQuotes();return}
+    failure('');
     panel.setAttribute('aria-busy','true');
     try{
       const cards=await catalogData();
       index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
       sync();
-      watchQuotes(()=>{if(items)renderMatches(panel,index,items)});
-    }catch{note.textContent='読み込めませんでした。もう一度開いてください。'}finally{panel.removeAttribute('aria-busy')}
+      startQuotes();
+    }catch{failure('読み込めませんでした。もう一度開いてください。')}finally{panel.removeAttribute('aria-busy')}
   }
-  panel.ontoggle=load;
-  const open=()=>{if(location.hash==='#collection'){panel.open=true;load()}};
+  function startQuotes(){
+    if(!fit.open||watching)return;
+    watching=true;
+    watchQuotes(()=>{if(fit.open&&items)renderMatches(panel,index,items)});
+  }
+  shelf.ontoggle=fit.ontoggle=load;
+  function open(){
+    for(const section of [shelf,fit])if(location.hash==='#'+section.id)section.open=true;
+  }
   window.addEventListener('hashchange',open);open();
   const unit=panel.querySelector('[data-unit]'),budget=panel.querySelector('[data-budget]'),exact=panel.querySelector('[data-exact]');
   function restore(){
@@ -169,4 +180,49 @@ function renderMatches(panel,index,items){
     ${budget!==null?`<small class="budget-note">${budgetNote(r.cost,budget)}</small>`:''}
     <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
     <a href="/decks/list/?collection=1#${e(r.hash)}">不足分と内訳を見る →</a></div>`).join('');
+}
+
+export function toggleSetCounts(root){
+  const start=root.querySelector('[data-stock-start]'),status=root.querySelector('[data-stock-message]');
+  const on=start.getAttribute('aria-pressed')!=='true';
+  start.setAttribute('aria-pressed',String(on));
+  start.textContent=on?'入力を終える':'所持枚数を入力';
+  status.textContent=on?'この端末に収録番号ごとの枚数を保存します。':'';
+  if(!root.querySelector('.stock-step')){
+    const controls=new Map();
+    function refresh(){
+      try{
+        const items=inventory();
+        for(const [id,bar] of controls){
+          const n=items[id]||0;
+          bar.querySelector('output').textContent=n+'枚';
+          bar.firstElementChild.disabled=!n;
+          bar.lastElementChild.disabled=n>=999;
+        }
+      }catch{status.textContent=message}
+    }
+    for(const art of root.querySelectorAll('[data-stock-id]')){
+      const id=art.dataset.stockId;
+      const bar=document.createElement('div');
+      bar.className='stock-step';
+      const title=e(art.nextElementSibling.querySelector('b').textContent)+' '+e(id.toUpperCase());
+      bar.innerHTML='<button type="button" class="sub" value="-1" aria-label="'+title+'を1枚減らす">−</button><output></output><button type="button" class="sub" value="1" aria-label="'+title+'を1枚増やす">＋</button>';
+      art.parentElement.append(bar);
+      controls.set(id,bar);
+      bar.onclick=event=>{
+        const btn=event.target.closest('button');
+        if(!btn)return;
+        try{
+          const n=(inventory()[id]||0)+Number(btn.value);
+          if(!n&&!confirm('この収録番号を所持一覧から外しますか？'))return;
+          save(id,n);refresh();
+          status.textContent=id.toUpperCase()+' を'+n+'枚で保存しました。';
+        }catch{status.textContent=message}
+      };
+    }
+    window.addEventListener('storage',event=>{if(!event.key||event.key===storageKey)refresh()});
+    window.addEventListener('pageshow',refresh);
+    refresh();
+  }
+  for(const el of root.querySelectorAll('.stock-step'))el.hidden=!on;
 }

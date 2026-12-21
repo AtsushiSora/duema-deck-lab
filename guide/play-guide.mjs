@@ -1,3 +1,4 @@
+import {manaExchange} from './effect-guidance.mjs';
 // Build-time reading aids. Work from a single printed face, never from
 // artwork, app effect flags, or keywords on a different face.
 function linesFor(face){
@@ -238,6 +239,8 @@ export function playAdvice(face,tags){
   const text=linesFor(face).join('\n');
   const custom=special(face,text);
   if(custom)return custom;
+  const move=manaExchange(text);
+  if(move)return move.plan[2].replace('増える。','増えます。').replace('戻る。','戻ります。');
   const has=k=>tags.includes(k)||text.split('\n').some(l=>l===k||l===k+k);
   const theme=technique(text,face.typeText);
   const action=effect(text);

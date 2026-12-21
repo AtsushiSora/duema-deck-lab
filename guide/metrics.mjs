@@ -17,8 +17,13 @@ export function guidePaths(map){
   return paths;
 }
 const ratio=(n,d,unit)=>n===null||d===null?'未集計':d?(n/d*100).toFixed(2)+unit:'—';
+export function reviewQueue(pages){
+  return pages.filter(p=>/^\/cards\/[^/]+\/$/.test(p.path)&&!Object.values(paths).includes(p.path)&&
+    !['/cards/events/','/cards/ranking/','/cards/sets/'].includes(p.path)&&p.clicks!=null&&p.impressions>p.clicks)
+    .toSorted((a,b)=>(b.impressions-b.clicks)-(a.impressions-a.clicks)||a.path.localeCompare(b.path)).slice(0,10);
+}
 export function leaders(pages){
-  const groups=[['カード',p=>/^\/cards\/[^/]+\/$/.test(p)&&!Object.values(paths).includes(p)&&!['/cards/events/','/cards/ranking/'].includes(p)],
+  const groups=[['カード',p=>/^\/cards\/[^/]+\/$/.test(p)&&!Object.values(paths).includes(p)&&!['/cards/events/','/cards/ranking/','/cards/sets/'].includes(p)],
     ['デッキ',p=>p.startsWith('/decks/')&&p!=='/decks/'&&!['/decks/list/','/decks/pairs/'].includes(p)]];
   return groups.flatMap(([title,match])=>[['views','閲覧数'],['clicks','検索クリック数']].map(([key,label])=>{
     const sorted=pages.filter(p=>match(p.path)&&p[key]>0).sort((a,b)=>b[key]-a[key]||a.path.localeCompare(b.path));
@@ -44,6 +49,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   const items=rakuten.products??[];
   if(!Array.isArray(items)||items.some(r=>!r||!/^[-a-z0-9_]{1,80}$/i.test(r.id)||typeof r.id!=='string'||!count(r.clicks))||
     new Set(items.map(r=>r.id)).size!==items.length)throw Error('商品番号とクリック数を確認してください');
+  const queue=reviewQueue(pages);
   const popular=pages.toSorted((a,b)=>descending(a.views,b.views)||descending(a.clicks,b.clicks));
   const total=field=>pages.length&&pages.every(p=>p[field]!==null)?pages.reduce((s,p)=>s+p[field],0):null;
   const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&p.clicks===0);
@@ -58,6 +64,8 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
     '商品別クリック（楽天の集計資料がある商品だけを表示）',
     ...(items.length?items.toSorted((a,b)=>descending(a.clicks,b.clicks)).map(r=>'- '+r.id+'　'+display(r.clicks,'件')):['未集計']),'',
     ...leaders(pages),'',
+    '解説の見直し候補（検索表示回数とクリック数の差が大きいカードから最大10件）',
+    ...(queue.length?queue.map(p=>'- '+p.path+'　表示 '+p.impressions+'件、クリック '+p.clicks+'件、CTR '+ratio(p.clicks,p.impressions,'%')+'、平均 '+display(p.position??null,'位')):['対象データなし']),'',
     '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|平均掲載順位|','|---|---:|---:|---:|---:|---:|',
     ...popular.map(p=>'|'+p.path+'|'+display(p.views)+'|'+display(p.impressions)+'|'+display(p.clicks)+'|'+ratio(p.clicks,p.impressions,'%')+'|'+display(p.position??null,'位')+'|')
   ].join('\n');

@@ -1,13 +1,16 @@
+import {renderArchive,setHistory} from './set-archive.mjs';
+import {addSetPrints,collectSets,archivePath} from './set-index.mjs';
+import {createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
 import {STARTER25_DATA} from '../dist/starter25-data.js';
-import {coverage,references,history} from './events.mjs';
+import {coverage,references,history,records,recordDate} from './events.mjs';
 import {readFileSync,readdirSync,mkdirSync,writeFileSync,copyFileSync,existsSync,unlinkSync} from 'node:fs';
 import {assets,checkFiles,photoPages} from './output.mjs';
 import {gzipSync} from 'node:zlib';
-import {pageSize} from './assets/catalog.js';
+import {pageSize,defaultOrder,defaultCatalog} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks,debutKey} from './assets/shared.js';
+import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks,debutKey,photoSlot} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {playAdvice} from './play-guide.mjs';
 import {strategyGuide,buildComparisons} from './strategy.mjs';
@@ -35,7 +38,6 @@ for(const section of content[13].body.split('\n### ').slice(1)){
   const [name,,...tipsBody]=text.trim().split('\n\n');
   tips.set(name,{text:tipsBody.join('\n\n'),print:ref.match(/\?id=([\w-]+)/)[1]});
 }
-const {records,checkedAt:recordDate}=read('../dist/champion-decks.json');
 const details=new Map(read('../dist/details.json').cards.map(c=>[c.id,c]));
 // Linked cards split one reverse face's printed fields across multiple entries.
 // Complete the guide's copy only, keeping the app data and printing IDs intact.
@@ -70,7 +72,12 @@ const attackStarter=new Map(['dmrp18-km2','dmrp06-m01','dmrp02-m02','dm22rp1-006
 const attackCounts=[4,1,2,4,4,2,4,4,4,3,4,4];
 const setPrints=read('../tools/dm26rp4-editions-2821.json');
 const standardNumbers=new Map(setPrints.filter(p=>!p.alternate).map(p=>[p.canonicalId,p.id]));
-const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.id!=='dm23bd4-010').map(c=>{
+const rawById=new Map(read('../dist/cards.json').cards.map(card=>[card.id,card]));
+const strategyDetails=new Map([...details].map(([id,d])=>{
+  const abilityText=rawById.get(id)?.abilityErrata?.abilityText;
+  return [id,abilityText&&d.faces.length===1?{...d,faces:[{...d.faces[0],abilityText}]}:d];
+}));
+const cards=[...rawById.values()].filter(c=>!c.deckSelectionError&&c.id!=='dm23bd4-010').map(c=>{
   if(!/^[a-z0-9+$-]+$/i.test(c.id))throw Error(c.id);
   // 61/77 uses ヒョウサン on the printed card. Keep the existing game ID.
   if(c.id==='dm26rp4-061')c={...c,name:setPrints.find(p=>p.id===c.id).name};
@@ -91,7 +98,9 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
     race:faces.map(f=>f.race).join(' '),prints:prints.slice(1)};
 });
 const byName=new Map(cards.map(c=>[c.name,c])), byID=new Map(cards.map(c=>[c.id,c]));
-const comparisons=buildComparisons(cards,details);
+const eligible=cards.filter(c=>rawById.get(c.id).limit!==0);
+const comparisons=buildComparisons(eligible,strategyDetails);
+const playbook=createPlaybook(rawById,byID,metaDecks,tagsFor);
 // Keep shop-only reprints on the existing page, even when a listing is paused.
 // The battle app's selectable art and saved deck identifiers stay unchanged.
 const reserved=new Set(cards.flatMap(c=>[c.id,...c.prints,c.number].filter(Boolean).map(id=>id.toLowerCase())));
@@ -101,6 +110,8 @@ for(const [id,cardId] of Object.entries(read('product-printings.json'))){
   card.prints.push(id);
   reserved.add(id.toLowerCase());
 }
+addSetPrints(byID,reserved,read('../tools/target10000-hidden-print-discovery-2715.json').rows,
+  read('../tools/virtual-product-pools-2761.json').products);
 const editions=new Set(cards.flatMap(c=>[c.id,...c.prints]));
 const {sets,exceptions,earlierPromos}=read('release-dates.json');
 function releaseDate(print){
@@ -171,7 +182,7 @@ const copies=c=>evidence.get(c.id)?.reduce((n,x)=>n+x.count,0)||0;
 cards.sort((a,b)=>score(b)-score(a)||copies(b)-copies(a));
 const featured=cards.filter(score);
 import {combos,swaps} from './pairs.mjs';
-const matchups=buildMatchups(cards,details,tagsFor);
+const matchups=buildMatchups(cards,strategyDetails,tagsFor,new Set(eligible.map(c=>c.id)));
 const pairBlocks=new Map();
 const pairSections=[[combos,'相性のよい組み合わせ'],[swaps,'役割が近い代替候補']].map(([pairs,title])=>{
   const sections=pairs.map(([a,b,label,why])=>{
@@ -206,7 +217,8 @@ render('/cards/events/','大会デッキの採用カード一覧',
   `大会デッキ${records.length}件に入った${featured.length}種類を採用件数順に紹介。各カードから採用枚数や組み合わせを確認できます。`,
   `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。記録の確認日　<time datetime="${recordDate}">${recordDate}</time>。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}${coverageList}`);
 // Keep ad markup out of the search index and the shopping list.
-for(const [index,card] of cards.entries()){
+const catalogRows=defaultCatalog(cards);
+for(const [index,card] of catalogRows.entries()){
   const ids=[card.id,...card.prints];
   const photos=ids.filter(id=>cardImages.has(id));
   if(photos.length){
@@ -228,7 +240,7 @@ write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 renderFeatures(render,byID,setPrints,records,evidence,geld);
-render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks+showcase(geld,byName)+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));
@@ -237,16 +249,17 @@ function select(label,key,items){
 }
 render('/cards/','デュエマのカード一覧・収録番号検索',`デュエル・マスターズのカード${count}種類をカード名や収録番号で検索。文明・種族・コスト・能力で絞り込み、絵柄違いや大会での採用例を確認できます。`,
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
-  ${featureLinks}
+  ${featureLinks(true)}
+  <a class="archive-entry" href="${archivePath}">歴代パック・デッキ特集 <span>発売年で探す →</span></a>
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
   <form id="filters" class="box"><div>${search}</div><div class="order-row">
   <label>並べ替え<select name="order">
-    <optgroup label="おすすめ">
-      <option value="">大会採用順</option>
-      ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
-    </optgroup>
     <optgroup label="登場順">
-      <option value="debut-desc">初登場が新しい順</option><option value="debut">初登場が古い順</option>
+      <option value="${defaultOrder}" selected>初登場が新しい順</option><option value="debut">初登場が古い順</option>
+    </optgroup>
+    <optgroup label="おすすめ">
+      <option value="tournament">大会採用順</option>
+      ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
     </optgroup>
     <optgroup label="名前・収録番号">
       <option value="name">名前 昇順</option><option value="name-desc">名前 降順</option>
@@ -299,12 +312,13 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
     </button>
   </div></div>
   <details><summary>検索のヒント</summary>
+  <p class="lab-tip"><b>ラボドラのヒント</b>　「天門」でも「ヘブンズ・ゲート」が見つかります。絵柄まで指定するなら収録番号を入力してみよう。</p>
   <p class="muted">登場順は登録済みの収録・配布情報のうち最も早い時期が基準です。絵柄を変更しても変わりません。配布月が不明なプロモは各年度（4月〜翌年3月）の最後にまとめます。</p>
   <p class="muted">全カードの「使い方」から「詳しい解説」を開くと、組み合わせや注意点を確認できます。</p>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">種族・能力・パワー・文明・コスト・種類は同じ面で絞り込みます。天門、ST、シールドトリガーなどの略称でも検索できます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
   <p class="muted">収録番号順は一覧に表示中の番号、収録数順は登録された収録番号の数で並べます。パワー順は絞り込んだ面の値を使い、面の指定がなければ最初に記載されたパワーを使います。パワーのないカードは最後に並びます。</p>
-  </details></div><div id="results" class="tiles image-grid">${cards.slice(0,pageSize).map(c=>resultTile(c)).join('')}</div>
+  </details></div><div id="results" class="tiles image-grid">${catalogRows.slice(0,pageSize).map(c=>resultTile(c,undefined,defaultOrder)).join('')}</div>
   ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);
 const descriptions={
@@ -325,6 +339,19 @@ for(const [slug,deck] of Object.entries(metaDecks)){
     recipesByCard.get(id).push({slug,deck,count});
   }
 }
+import {createCatalogue} from '../dist/catalogue.js';
+import {deckActions} from './transfers.mjs';
+const transfer=deckActions(createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]),byID,byPrinting);
+const archiveSets=collectSets(cards,sets,releaseDate);
+const editionsFor=setHistory(archiveSets,standardNumbers);
+const hostName='ラボドラ';
+function cardHint(card,examples){
+  const text=card.faces?.length>1?'カード名の下で各面のコストを見比べよう。使いたい面が決まったら「使い方」で動きを確認できます。':
+    examples.length?'「採用デッキ」で実際の採用枚数を確認しよう。同じカードでも、デッキによって入れる枚数や役割が変わります。':
+    card.prints.length?'好きな絵柄を探すときは収録番号を選ぼう。所持枚数も絵柄ごとに分けて記録できます。':
+    '「近い条件のカード」から、同じ文明とコストで役割の違うカードを探してみよう。';
+  return '<details class="lab-tip"><summary>'+hostName+'のヒント</summary><p>'+text+'</p></details>';
+}
 function detail(c){
   const {id,name,civ,prints}=c;
   const tip=tips.get(name),versions=[id,...prints],matched=c.products||{};
@@ -337,10 +364,25 @@ function detail(c){
   for(const {count} of examples)distribution.set(count,(distribution.get(count)||0)+1);
   const breakdown=[...distribution].sort(([a],[b])=>a-b).map(([n,d])=>n+'枚入りが'+d+'件').join('、');
   const summary=examples.length?`収録した大会デッキ${records.length}件のうち${examples.length}件で採用。${breakdown}です。`:'';
-  const rows=examples.map(({d,count})=>`<li><a href="${e(d.source)}">${e(d.year)}年度　${e(d.event)}　${e(d.result)} ↗</a>　${count}枚</li>`).join('');
+  const rows=examples.map(({d,count})=>`<li>${d.result==='優勝'?`<a href="/decks/#${e(d.id)}">優勝リスト</a>　`:''}<a href="${e(d.source)}">${e(d.year)}年度　${e(d.event)}　${e(d.result)} ↗</a>　${count}枚</li>`).join('');
   const related=new Map();
   for(const {main} of examples)for(const key of main.keys())if(key!==id)related.set(key,(related.get(key)||0)+1);
-  const others=[...related].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([key,n])=>`<div>${tile(byID.get(key))}<small>一緒に採用　${n} / ${examples.length}件</small></div>`).join('');
+  const companions=new Map();
+  for(const [key,n] of [...related].sort((a,b)=>b[1]-a[1]).slice(0,3))companions.set(key,'同時採用 '+n+' / '+examples.length+'件');
+  for(const [a,b,label] of combos)if(a===id||b===id)companions.set(a===id?b:a,label);
+  const comparison=comparisons.get(id);
+  const substitutes=new Map();
+  for(const [a,b,label] of swaps)if(a===id||b===id)substitutes.set(a===id?b:a,label);
+  if(comparison&&!comparison.heading&&comparison.other.id!==id)substitutes.set(comparison.other.id,'同じ文明・コストで比較');
+  function suggestions(select,title){
+    if(!select.size)return '';
+    const content=[...select].map(([key,reason])=>{
+      const other=byID.get(key),print=other.photos?.[0];
+      return '<div class="related-item">'+photoSlot(other,print)+'<div>'+tile(other,print)+'<small>'+e(reason)+'</small></div></div>';
+    }).join('');
+    return '<h2>'+title+'</h2><div class="tiles related-cards" data-product-photos>'+content+'</div>'+
+      (content.includes('data-photo=')?'<small>画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。</small>':'');
+  }
   const heading=faces.length>1&&name.includes('/')?
     name.split('/').map((part,i)=>`<span>${i?'/':''}${e(part)}</span>`).join(''):e(name);
   const specs=faces.map(f=>{
@@ -371,6 +413,7 @@ function detail(c){
   const recipes=recipesByCard.get(id)||[];
   const partners=recipes.flatMap(({slug,deck})=>deck.focus.filter(other=>other!==id).map(other=>({other,slug,deck})));
   const focusLinks=[...new Map(partners.map(p=>[p.other,p])).values()].slice(0,3);
+  for(const {other,deck} of focusLinks)if(!companions.has(other)&&companions.size<4)companions.set(other,deck.name+'の構築例で採用');
   const pairings=focusLinks.length?`<h2>一緒に使われるキーカード</h2><ul>${focusLinks.map(({other,slug,deck})=>`<li><a href="${cardPath(other)}">${e(byID.get(other).name)}</a>　<a href="${metaPath(slug)}">${e(deck.name)}</a>の構築例で${deck.cards[other]}枚採用</li>`).join('')}</ul>`:'';
   const first=recipes[0];
   const example=recipes.slice(0,2).map(({deck,count})=>deck.name+'の構築例で'+count+'枚').join('、');
@@ -381,7 +424,8 @@ function detail(c){
   const observed=common?`<p>大会での組み合わせ　<a href="${cardPath(common[0])}">${e(byID.get(common[0]).name)}</a>と同時採用されたのは、このカードを使った${examples.length}件中${common[1]}件です。<a href="#adoptions">採用例を確認</a></p>`:'';
   const identity=[...new Set([...c.tags,...faces.flatMap(f=>(f.race||'').split('/'))].filter(Boolean))].slice(0,3);
   const keywordNote=identity.length?'特徴は'+identity.join('・')+'。':'';
-  const topics=['使い方',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
+  const historyList=editionsFor(c);
+  const topics=['使い方',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
     name+'（'+stats+'）。'+keywordNote+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
@@ -400,7 +444,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0])}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes))}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -423,7 +467,8 @@ function detail(c){
     ${pairBlocks.has(id)?headline('TIPS','一緒に使う・入れ替える')+'<div class="pair-grid">'+pairBlocks.get(id).join('')+'</div>':''}
     ${rows?`<article><h2>大会デッキでの採用例</h2><p>${summary}</p><ul>${rows}</ul><small>大会当時の構築です。記録の確認日　${e(examples.map(x=>x.d.checkedAt).filter(Boolean).sort().at(-1)||recordDate)}。<a href="https://dm.takaratomy.co.jp/rule/regulation/">現在の殿堂レギュレーション ↗</a></small>${archive}</article>`:''}
     ${citations}
-    ${others?headline('RELATED','同じデッキに入ったカード')+'<div class="tiles">'+others+'</div>':''}
+    ${suggestions(companions,'一緒に使うカード')}
+    ${substitutes.size?'<details class="box"><summary>入れ替え・比較候補を見る</summary><p>条件や効果は異なります。「使い方」で違いを確認してください。</p>'+suggestions(substitutes,'役割やコストから比べる')+'</details>':''}
     </section>
     <section id="detail-recent" hidden><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
     ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
@@ -449,18 +494,30 @@ render(listPath,'不足カード・購入リスト','必要な枚数と手持ち
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
   ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。デッキから開いたときは、URLにカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 const starterRecipes=read('starter-recipes.json');
+const fromList=list=>[{cards:list.split(',').map(pair=>{
+  const [id,count]=pair.split(':');
+  return {print:decodeURIComponent(id),count:Number(count)};
+})}];
+renderArchive(render,archiveSets,evidence,{
+  dm24sd1:fromList(attackPreset),dm24sd2:fromList(preset(1)),
+  dm25sd1:[starterRecipes[17]],dm25sd2:[starterRecipes[18]],
+  dm26sd1:STARTER25_DATA.decks.map(deck=>({...deck,letter:String.fromCharCode(96+deck.number)}))
+},transfer);
 const recipeSet=[
   ...Object.entries(metaDecks).map(([slug,d])=>({name:d.name,url:metaPath(slug),cards:Object.fromEntries(Object.entries(d.cards).map(([id,n])=>[byID.get(id).photos?.[0]||id,n]))})),
   ...[...Object.values(starterRecipes),...STARTER25_DATA.decks.filter(d=>[7,20].includes(d.number))].map(d=>({name:d.name,url:'/decks/beginner/',cards:Object.fromEntries(d.cards.map(r=>[r.id,r.count]))})),
   ...[attackPreset,preset(1)].map((hash,i)=>({name:i?'守りの王道':'攻めの王道',url:'/decks/budget/',cards:Object.fromEntries(hash.split(',').map(x=>{const [id,n]=x.split(':');return [decodeURIComponent(id),+n]}).filter(([,n])=>n))}))
 ];
 for(const d of recipeSet)if(Object.values(d.cards).reduce((a,b)=>a+b,0)!==40||Object.keys(d.cards).some(id=>!editions.has(id)))throw Error(d.name);
-const collection=`<details class="box" id="collection"><summary>所持カードからデッキを探す</summary>
+const weeklyPick='<section class="weekly-pick" hidden><small>今週のおすすめデッキ</small>'+
+  Object.entries(metaDecks).map(([slug,d])=>'<div hidden><a href="'+metaPath(slug)+'">'+e(d.name)+' →</a><p>'+e(d.style)+'</p></div>').join('')+'</section>';
+const collection=`<div id="inventory-tools"><details class="box" id="collection"><summary>所持カード・枚数の管理</summary>
 <p>この端末の所持カード　<b data-total></b></p>
 <label>所持一覧を絞り込む<input type="search" placeholder="カード名・収録番号"></label>
 <div data-shelf></div><button data-more hidden>続きを表示</button><small role="status"></small>
 <details><summary>所持一覧のバックアップ</summary><button data-export>ファイルに保存</button><label>ファイルから復元<input type="file" accept=".json,application/json"></label></details>
-<h2>手持ちで組みやすいデッキ</h2>
+</details>
+<details class="box" id="deck-fit"><summary>手持ちで組みやすいデッキ・不足分</summary>
 <small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
 <label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label>
 <label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
@@ -468,9 +525,9 @@ const collection=`<details class="box" id="collection"><summary>所持カード�
 <label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label>
 <small>チェックを外すと、同じ名前の別の絵柄も使います。予算・仮の単価・収録番号の条件はこのタブの購入リストに引き継ぎます。</small>
 <p data-fit-status role="status"></p>
-<script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details>`;
+<script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details></div>`;
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting)+suppliesByDeck);
+  '<h1>デッキ紹介</h1><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const supplyTips=new Map([
   [2,'40枚と予備を同じ柄でそろえる'],
   [3,'スリーブを付けた40枚の厚さで選ぶ'],

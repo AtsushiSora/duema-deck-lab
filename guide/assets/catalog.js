@@ -1,6 +1,14 @@
 import {normalize,resultPrinting,debutKey} from './shared.js';
 
 export const pageSize=36;
+export const defaultOrder='debut-desc';
+
+// Keep the source array in tournament order for the ranking option and ties.
+export function defaultCatalog(cards){
+  const rows=cards.slice();
+  sortHits(rows,defaultOrder);
+  return rows;
+}
 const collator=new Intl.Collator('ja',{numeric:true});
 const civilizations=['光','水','闇','火','自然','ゼロ','無色','文明表記なし'];
 

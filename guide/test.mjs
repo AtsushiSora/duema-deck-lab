@@ -1,6 +1,11 @@
+import {archivePages,archivePath,setPath} from './set-index.mjs';
+import scenes from './strategy-scenes.json' with {type:'json'};
+import {metaPages as deckPaths} from './meta.mjs';
+import {extraDeckZone as planZone} from '../dist/deck-format.js';
+import {records} from './events.mjs';
 import test from 'node:test';
 import {rankingCatalog,rankedTemplate} from './sales.mjs';
-import {fetchCards,createSearch,pageSize} from './assets/catalog.js';
+import {fetchCards,createSearch,pageSize,defaultCatalog} from './assets/catalog.js';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {paths,origin,home,spotlightCandidates} from './layout.mjs';
@@ -24,8 +29,14 @@ test('all app cards and selectable art have a matching page',()=>{
   assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
   assert(!cards.some(c=>c.id==='dm23bd4-010'));
   const found=new Set();
-  const indexedAdvice=new Map();
+  const allAdvice=new Map();
+  const ids=new Set(cards.map(c=>c.id));
+  for(const [id,scene] of Object.entries(scenes)){
+    assert(ids.has(id),'Unknown strategy scene '+id);
+    assert(typeof scene==='string'&&scene.trim().length>=20&&scene.endsWith('。'),id);
+  }
   const byPath=new Map(cards.map(c=>[cardPath(c.id),c]));
+  const rules=new Map(appCards.map(c=>[c.id,c]));
   const filters=get('/cards/');
   const labels=new Set(cards.flatMap(c=>c.civ.split('/')));
   for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
@@ -38,11 +49,21 @@ test('all app cards and selectable art have a matching page',()=>{
     assert.doesNotMatch(usage,/undefined|NaN|\[object Object\]|null/);
     const strategy=usage.match(/<details class="strategy">([\s\S]+?)<\/details>/)?.[1];
     assert(strategy?.includes('カード情報から自動作成'),c.id);
-    if(!html.includes('noindex,follow')){
-      const key=strategy.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-      assert(!indexedAdvice.has(key),'Duplicate indexed advice '+indexedAdvice.get(key)+' and '+c.id);
-      indexedAdvice.set(key,c.id);
-    }
+    const plan=strategy.match(/<section class="playbook" data-mode="([^"]+)">([\s\S]*?)<\/section>/);
+    assert(plan,c.id);
+    assert.deepEqual([...plan[2].matchAll(/<li><b>([^<]+)<\/b><span>[^<]+<\/span><\/li>/g)].map(m=>m[1]),['序盤','中盤','終盤'],c.id);
+    assert.match(plan[2],/<h4>(?:対策と注意点|相手に使われたら)<\/h4>/,c.id);
+    for(const title of ['採用の狙い','環境デッキとの相性'])assert(plan[2].includes(title),c.id);
+    const rule=rules.get(c.id),zone=planZone(rule);
+    if(zone)assert.equal(plan[1],zone,c.id);
+    if(rule.limit===0)assert(plan[2].includes('採用不可'),c.id);
+    if(zone||rule.limit<=1||['special','unknown','variable','cell'].includes(plan[1]))assert(!plan[2].includes('試すなら'),c.id);
+    for(const [,path] of plan[2].matchAll(/href="([^"]+)"/g))assert(deckPaths.includes(path)||byPath.has(path),c.id+' / '+path);
+    assert.doesNotMatch(plan[2],/対応する掲載例は未確認|勝率|パワーの本体|\[[a-z]+\d+\]/,c.id);
+    if(scenes[c.id])assert(plan[2].includes(escapeHTML(scenes[c.id])),c.id);
+    const key=strategy.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+    assert(!allAdvice.has(key),'Duplicate advice '+allAdvice.get(key)+' and '+c.id);
+    allAdvice.set(key,c.id);
     const faces=strategy.split('<section class="strategy-face">').slice(1);
     assert.equal(faces.length,c.faces?.length||1,c.id);
     for(const face of faces){
@@ -103,10 +124,11 @@ test('photo index only contains active card snippets, and filters by the request
   }
   assert.deepEqual(JSON.parse(read('/photo-links.json')),sources);
   const pages=photoPages(cards);
+  const ordered=defaultCatalog(cards);
   assert.equal(pages.length,adsPath&&Object.keys(sources).length?Math.ceil(cards.length/pageSize):0);
   for(const [i,{file}] of pages.entries()){
     const expected={};
-    for(const card of cards.slice(i*pageSize,(i+1)*pageSize)){
+    for(const card of ordered.slice(i*pageSize,(i+1)*pageSize)){
       for(const id of card.photos||[]){
         assert.equal(card.photoPage,i);
         assert(resultTile(card,id).includes('data-photo-page="'+i+'"'));
@@ -198,7 +220,7 @@ test('only the deck editor and saved decks on approved hosts expose guide links'
 test('internal links, ads, canonical URLs and sitemap',()=>{
   const map=new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
   const targets=new Set(),graph=new Map(),titles=new Set(),descriptions=new Set();
-  for(const path of [...Object.values(paths),...metaPages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
+  for(const path of [...Object.values(paths),...metaPages,...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
     const html=get(path);
     // An edition-specific ?print link should not substitute for a link to the canonical page.
     if(map.has(origin+path)){
@@ -280,8 +302,21 @@ if(adsPath)test('Rakuten originals appear once per eligible product, never on a 
   if(preview)assert(read('/robots.txt').includes('Disallow: /'));
 });
 
+test('guide-only winners have a complete list and a single official result',()=>{
+  const additions=JSON.parse(readFileSync(new URL('guide-winners.json',import.meta.url)));
+  const sources=JSON.parse(readFileSync(new URL('event-cards.json',import.meta.url)));
+  for(const d of additions){
+    assert.equal(d.mainCount,40);
+    assert.equal(d.cards.reduce((sum,row)=>sum+row.count,0),40);
+    assert.equal(new Set(d.cards.map(row=>row.id)).size,d.cards.length);
+    assert.equal(records.filter(row=>row.event===d.event&&row.result==='優勝').length,1);
+    assert(get('/decks/').includes(d.source));
+    if(d.id==='guide-area26hk'){
+      for(const {id,count} of d.cards)assert(sources.area26hk_deck[id].includes(count),id);
+    }
+  }
+});
 test('the event archive links every card and counts decks once',()=>{
-  const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url),'utf8')).records;
   const index=get('/cards/events/');
   const notes=JSON.parse(readFileSync(new URL('play-notes.json',import.meta.url),'utf8'));
   for(const [id,note] of Object.entries(notes))assert(get(cardPath(id)).includes(escapeHTML(note)));
@@ -329,7 +364,10 @@ test('play advice distinguishes timing, thresholds, multiple faces and other edi
 test('first page, guided cards and same-face filters including linked cards',()=>{
   const search=createSearch(cards);
   const html=get('/cards/');
-  const first=cards.slice(0,pageSize).map(c=>resultTile(c)).join('');
+  const first=search({order:'debut-desc'}).hits.slice(0,pageSize).map(c=>resultTile(c,undefined,'debut-desc')).join('');
+  assert.match(html,/<option value="debut-desc" selected>初登場が新しい順/);
+  assert.match(html,/<a id="all-cards" href="\/cards\/" aria-current="page">全て<\/a>/);
+  assert.deepEqual(search({order:'tournament'}).hits.map(c=>c.id),cards.map(c=>c.id));
   assert(html.includes('id="results" class="tiles image-grid">'+first+'</div>'));
   assert.deepEqual([...html.matchAll(/data-view="(\w+)" aria-controls="results" aria-pressed="(\w+)"/g)].map(m=>m.slice(1)),[['grid','true'],['list','false'],['album','false']]);
   assert(html.includes('1 / '+Math.ceil(cards.length/pageSize)));
@@ -495,7 +533,9 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
  assert.equal(all.length,161);
  assert.equal(all.filter(x=>x.alternate).length,66);
  const feature=get('/cards/dm26rp4/').split('<article class="showcase new-set">')[1].split('</article>')[0];
- assert.doesNotMatch(feature,/<svg|<img|<picture|<canvas|background-image/i);
+ const mascot='<img class="lab-dragon" src="/dragon-booster.png" width="144" height="144" alt="">';
+ assert(feature.split('<h1>')[0].includes(mascot));
+ assert.doesNotMatch(feature.replace(mascot,''),/<svg|<img|<picture|<canvas|background-image/i);
  assert.equal(feature.match(/data-group="new"/g).length,95);
  assert.equal(feature.match(/data-group="reprint"/g).length,41);
  assert.equal(feature.match(/data-group="variant"/g).length,25);
@@ -558,7 +598,6 @@ test('deck lessons, examples and purchase lists remain accessible',()=>{
 });
 test('review queue excludes confirmed names and paused editions and never promotes candidates',()=>{
   const ready=new Set(Object.keys(products)),pausedIDs=new Set(['dm26rp4-SEC001a']);
-  const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
   const candidates=JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url)));
   const {queue,count,total,targets,held}=planReviews(cards,records,ready,pausedIDs,candidates,destinations);
   assert.equal(total,new Set(cards.map(c=>photoKey(c.name))).size);
@@ -691,7 +730,6 @@ function expectedSpots(){
   for(const row of JSON.parse(readFileSync(adsPath,'utf8'))){
     if(!paused.has(row.id)&&destinations.has(row.id)&&validateAd(row)==='image')images.set(row.id,row.source);
   }
-  const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
   const owners=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
   const active=new Map();
   for(const id of images.keys()){
@@ -770,7 +808,7 @@ test('homepage features, categories, search and bookmarks lead to the right page
     assert(existsSync(new URL(output+'/'+image,import.meta.url)));
   }
   assert.deepEqual(Array.from(html.split('<nav class="supplies"')[1].split('</nav>')[0].matchAll(/<a href="([^"]+)">/g),m=>m[1]),[paths[2],paths[3],paths[4],paths[19]]);
-  assert.deepEqual(Array.from(get('/cards/').matchAll(/data-card="([^"]+)"/g),m=>m[1]),cards.slice(0,pageSize).map(c=>c.id));
+  assert.deepEqual(Array.from(get('/cards/').matchAll(/data-card="([^"]+)"/g),m=>m[1]),defaultCatalog(cards).slice(0,pageSize).map(c=>c.id));
   assert(get(paths[9]).includes('ローカルストレージ'));
   assert(!/scenery|画像はイメージ/.test(html));
   const expected=expectedSpots();
@@ -938,14 +976,15 @@ test('new set, rankings, supplies, comparison and budget recipes',()=>{
   const prints=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
   const set=get('/cards/dm26rp4/');
   for(const p of prints)assert(set.includes('data-set-print="'+p.id+'" href="'+cardPath(p.canonicalId)+(p.alternate&&p.id!==p.canonicalId?'?print='+encodeURIComponent(p.id):'')+'"'),p.id);
-  const latest=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
+  const latest=records;
   const year=Math.max(...latest.map(r=>r.year));
   const decks=latest.filter(d=>Number(d.year)===year);
   const ranking=get('/cards/ranking/');
   let last=Infinity;
-  const rows=[...ranking.matchAll(/<li><b>\d+位<\/b><a href="\/cards\/([^/]+)\/".*?\n\s*<span>(\d+) \/ (\d+)件<small>計(\d+)枚/g)];
+  const rows=[...ranking.matchAll(/<li><b>\d+位<\/b><a href="\/cards\/([^/]+)\/".*?\n\s*<span>(\d+) \/ (\d+)件<small>(\d+\.\d)% ・ 計(\d+)枚/g)];
   assert(rows.length>0);
-  for(const [,id,n,total,copies] of rows){
+  for(const [,id,n,total,percent,copies] of rows){
+    assert.equal(percent,(+n*100/+total).toFixed(1));
     const c=cards.find(c=>c.id===decodeURIComponent(id));
     const lists=decks.map(d=>d.cards.filter(r=>[c.id,...c.prints].includes(r.id))).filter(a=>a.length);
     assert.equal(+total,decks.length);
@@ -1058,7 +1097,7 @@ test('practice, official coverage, historical winners and meta listings have usa
     assert.equal(trials.length,3);
     for(const [,link] of trials)assert.equal(guideRecipe(new URL(link).hash,registry).cards.reduce((sum,c)=>sum+c.count,0),40);
   }
-  assert.equal(get('/decks/').split('大会当時の公式リスト').length-1,recipeData('../dist/champion-decks.json').records.filter(d=>d.result==='優勝').length);
+  assert.equal(get('/decks/').split('大会当時の公式リスト').length-1,records.filter(d=>d.result==='優勝').length);
   const source=recipeData('event-cards.json');
   for(const id of new Set(Object.values(source).flatMap(Object.keys))){
     const page=get(cardPath(id));
@@ -1070,4 +1109,78 @@ test('practice, official coverage, historical winners and meta listings have usa
     assert.equal(list.numberOfItems,Object.keys(d.cards).length);
     assert.deepEqual(list.itemListElement.map(i=>i.url),Object.keys(d.cards).map(id=>origin+cardPath(id)));
   }
+});
+
+test('カード個別の手順と相方の具体例が解説に反映される',()=>{
+  const detail=id=>get(cardPath(id)).match(/<details class="strategy">([\s\S]*?)<\/details>/)[1];
+  const pepper=detail('dmx12a-011');
+  assert.match(pepper,/マナの枚数は元に戻る/);
+  assert.doesNotMatch(pepper,/マナを伸ばす|マナ加速/);
+  assert.match(detail('dmrp17-079'),/アンタップ中/);
+  const brush=detail('dm26rp4-022');
+  assert.match(brush,/通常の召喚では相手の手札は減らない/);
+  assert.match(brush,/ヨンク=ドラン/);
+  assert.doesNotMatch(brush,/入れ替え候補/);
+  const hitane=detail('dm26rp4-063');
+  assert.match(hitane,/自分のメインステップ/);
+  assert.match(hitane,/バーン=レスクを捨て/);
+});
+
+test('archive uses unique product URLs, exact editions and confirmed deck quantities',()=>{
+  const links=[...get(archivePath).matchAll(/class="set-link" href="([^"]+)" data-kind="([^"]+)" data-year="\d+" data-slug="([^"]+)"/g)];
+  assert.equal(links.length,329);
+  assert.deepEqual(new Set(links.map(m=>m[1])),new Set([...archivePages.slice(1),'/cards/dm26rp4/']));
+  const editions=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
+  const seen=new Set(),totals=new Map();
+  for(const [,path,,slug] of links){
+    assert.equal(path,setPath(slug));
+    if(slug==='dm26rp4')continue;
+    const html=get(path);
+    const tiles=html.split('<div class="set-item"').slice(1);
+    assert(tiles.length>0,slug);
+    if(slug==='dm01')assert.equal(tiles.length,120);
+    for(const tile of tiles){
+      const [,id,url]=tile.match(/data-set-print="([^"]+)" href="([^"]+)"/);
+      const c=editions.get(id);
+      assert(c&&!seen.has(id),id);
+      seen.add(id);
+      assert.equal(url,cardPath(c.id)+(id===c.id?'':'?print='+encodeURIComponent(id)),id);
+      assert.equal(tile.match(/data-photo="([^"]+)"/)?.[1],c.photos?.includes(id)?id:undefined,id);
+      const qty=Number(tile.match(/<strong>(\d+)枚<\/strong>/)?.[1]);
+      if(qty){
+        const deck=slug==='dm26sd1'?id.slice(0,9):slug;
+        totals.set(deck,(totals.get(deck)||0)+qty);
+      }
+    }
+  }
+  assert.equal(totals.size,29);
+  for(const [deck,total] of totals)assert.equal(total,40,deck);
+});
+
+test('product and championship links pass the app validator and preserve each required printing',()=>{
+  const registry=createCatalogue(recipeData('../dist/catalogue.json'),appCards);
+  const winners=get('/decks/').split('id="champions"').at(-1);
+  const winning=records.filter(d=>d.result==='優勝');
+  function check(html){
+    const actions=[...html.matchAll(/<div class="deck-actions">([\s\S]*?)<\/div>/g)];
+    let games=0;
+    for(const [,section] of actions){
+      const shopping=section.match(/href="\/decks\/list\/\?collection=1(#[^"]+)"/)[1];
+      const rows=listRows(cards,shopping);
+      const hash=section.match(/href="[^"]+?(#try=[^"]+)"/)?.[1];
+      if(!hash)continue;
+      const counts=new Map();
+      for(const {card,need} of rows)counts.set(card.id,(counts.get(card.id)||0)+need);
+      assert.deepEqual(guideRecipe(hash,registry).cards,Array.from(counts,([id,count])=>({id,count})));
+      games++;
+    }
+    return {games,lists:actions.length};
+  }
+  assert.equal(check(winners).lists,winning.length);
+  assert(check(winners).games>0);
+  for(const d of winning)assert(winners.includes('id="'+d.id+'"'));
+  const feature=archivePages.slice(1).map(get).join('');
+  assert.deepEqual(check(feature),{games:29,lists:29});
+  assert(get('/cards/dm16-007/').includes('class="edition-timeline"'));
+  assert(get('/cards/sets/').includes('data-jump="2002"'));
 });

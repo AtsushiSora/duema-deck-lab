@@ -1,3 +1,5 @@
+import {manaExchange} from './effect-guidance.mjs';
+import {featuredPairs} from './playbook.mjs';
 // Static strategy examples use only this printing's face, never the simulation flags.
 // Suggested partners are not tournament results. Keep observed pairs in their own sections.
 import {cardPath,escapeHTML as e} from './assets/shared.js';
@@ -100,7 +102,7 @@ function caution(face,text,tags){
   if(tags.includes('チャージャー'))return '唱えた後にマナに置けば、墓地の呪文を数える能力には使えません。次のターンに必要なマナと、墓地に残したい呪文の枚数を比べましょう。';
   if(/自分の墓地/.test(text))return '墓地のカードを先にマナや手札へ移すと、参照できる枚数や候補が減ります。相手が墓地を山札に戻せる場合は、準備したターンに使う手もあります。';
   if(attack.test(text))return '攻撃する時の能力を狙うなら、攻撃を宣言できる状態を残します。登場後すぐ動けないときは、相手に1ターン対処されることも考えて出しましょう。';
-  if(entry.test(text))return '場にいるだけで登場時の能力が毎ターン繰り返されるわけではありません。出す前に対象や手札をそろえ、出た後は本体の使い道も決めておきます。';
+  if(entry.test(text))return '登場時の効果をもう一度使うなら、一度手札に戻して出し直す手段と、そのためのマナも必要です。';
   if(type==='呪文'&&cost>0)return '通常の支払いでこの呪文を唱え、さらに2コストの札を使うなら合計'+(cost+2)+'マナが目安です。必要な文明を両方の支払いに残せる順番でタップしましょう。';
   if(type.includes('クロスギア'))return '装備先がいないと強化を攻撃に生かせません。先に出した味方が除去されたときのために、次の装備先も用意します。';
   if(type.includes('オーラ'))return '重ねたオーラごと場を離れると、失う戦力が大きくなります。攻撃する前に、ほかの味方にも分けた方がよいか比べます。';
@@ -221,7 +223,7 @@ export function buildComparisons(cards,details){
     for(const b of group){
       if(c===b||b.name===c.name)continue;
       const shared=races.find(r=>b.race.split('/').includes(r));
-      const common=c.tags.find(k=>b.tags.includes(k));
+      const common=c.tags.find(k=>!k.includes('ブレイカー')&&b.tags.includes(k));
       let body,rank;
       if(c.type==='呪文'){
         const key=['S・トリガー','G・ストライク','チャージャー'].find(k=>b.tags.includes(k)!==c.tags.includes(k));
@@ -231,7 +233,10 @@ export function buildComparisons(cards,details){
           [/自分の墓地から[^。\n]{0,42}手札に戻/,'墓地回収'],[/自分の山札の上から[^。\n]{0,26}マナゾーンに置/,'マナ加速'],
           [/相手の[^。\n]{0,42}持ち主の手札に戻/,'手札への除去'],[/相手の[^。\n]{0,36}タップする/,'タップ']
         ];
-        const role=roles.find(([pattern])=>[c,b].every(card=>pattern.test(details.get(card.id).faces[0].abilityText)));
+        const role=roles.find(([pattern,label])=>[c,b].every(card=>{
+          const text=details.get(card.id).faces[0].abilityText;
+          return pattern.test(text)&&(label!=='マナ加速'||!manaExchange(text.normalize('NFKC')));
+        }));
         if(!role)continue;
         const why={'S・トリガー':'シールドから使える受け札','G・ストライク':'シールドから見せて次の攻撃を止める札','チャージャー':'唱えた後にマナを伸ばせる札'}[key];
         body='どちらにも'+role[1]+'に関わる効果があります。'+why+'を増やすなら、'+key+'を持つ'+(c.tags.includes(key)?'このカード':'比較先')+'が候補です。';
@@ -284,11 +289,11 @@ function exampleOdds(byID,example,common){
   return `<h4>最初の5枚にそろう確率</h4><p>${e(d.event)}の${e(d.result)}デッキ（メイン${size}枚）の例です。このカード${count}枚と<a href="${cardPath(common)}">${e(other.name)}</a>${n}枚を採用しています。</p>
     <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
 }
-export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common){
+export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook){
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
-    const [id,deck,how]=partner(face,text,tags,card.id);
+    const [id,deck,how]=i===0&&featuredPairs[card.id]||partner(face,text,tags,card.id);
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
     const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
@@ -304,8 +309,8 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
       '<h4>注意点</h4><p>'+e(caution(face,text,tags))+'</p>'+
       compare+matchups(card.id,i,[id,comparison?.other.id])+'</section>';
   });
-  return '<details class="strategy"><summary>詳しい解説<span>組み合わせ・注意点</span></summary>'+
+  return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
     '<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>'+
-    parts.join('')+exampleOdds(byID,example,common)+'</details>';
+    playbook+parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }

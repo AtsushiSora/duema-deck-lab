@@ -36,9 +36,142 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--mascots-only')){
+      const {page,capture,fits}=await openPage();
+      page.setDefaultTimeout(9000);
+      const pages={archive:'/cards/sets/',booster:'/cards/dm26rp4/',search:'/cards/?q=zznotacardzz',favorite:'/cards/?saved=1',trophy:'/decks/#champions'};
+      for(const [name,path] of Object.entries(pages)){
+        await page.goto(origin+path);
+        const icon=page.locator('.lab-dragon');
+        await icon.waitFor();
+        await icon.scrollIntoViewIfNeeded();
+        await icon.evaluate(el=>el.decode());
+        assert.equal(await icon.count(),1);
+        assert.equal(await icon.getAttribute('src'),'/dragon-'+name+'.png');
+        assert.ok(await icon.evaluate(img=>{
+          const box=img.getBoundingClientRect();
+          return box.width>0&&box.height>0&&Array.from(img.parentNode.querySelectorAll('h1,h2,a,strong')).every(el=>{
+            const r=el.getBoundingClientRect();
+            return r.right<=box.left+1||r.left>=box.right-1||r.bottom<=box.top+1||r.top>=box.bottom-1;
+          });
+        }),width+' '+name+' overlaps text');
+        await fits();
+        if(await page.locator('.lab-empty').count()){
+          await page.locator('.lab-empty').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+        }
+        await capture('guide-new-set-'+name);
+      }
+      await page.goto(origin+'/cards/');
+      await page.locator('#results a').first().waitFor();
+      assert.equal(await page.locator('.lab-dragon').count(),0);
+      await page.close();
+      console.log(width+' mascots OK');
+      continue;
+    }
+    if(process.argv.includes('--updates-only')){
+      const {page,capture,fits}=await openPage();
+      page.setDefaultTimeout(7500);
+      await page.goto(origin+'/cards/sets/');
+      await page.click('.yearbook summary');
+      await page.click('[data-jump="2002"]');
+      assert.equal(await page.locator('#archive-filters select').inputValue(),'2002');
+      await fits();
+      await page.goto(origin+'/cards/dm16-007/');
+      await page.click('.lab-tip summary');
+      const favorite=page.locator('.name-row .bookmark');
+      await favorite.click();
+      assert.equal(await favorite.getAttribute('aria-pressed'),'true');
+      await page.reload();
+      await page.locator('.name-row .bookmark[aria-pressed=true]').waitFor();
+      await fits();
+      await page.click('.edition-timeline summary');
+      const link=page.locator('.edition-timeline a').first();
+      const number=new URL(await link.getAttribute('href'),origin).searchParams.get('number');
+      await link.click();
+      await page.click('[data-stock-start]');
+      assert.equal(await page.locator('#set-tools input').inputValue(),number);
+      const step=page.locator('.set-item:visible .stock-step').first();
+      await step.locator('button').last().click();
+      assert.equal(await step.locator('output').innerText(),'1枚');
+      await page.reload();
+      await page.click('[data-stock-start]');
+      await step.waitFor();
+      assert.equal(await step.locator('output').innerText(),'1枚');
+      await fits();
+      await capture('guide-updates');
+      await page.goto(origin+'/decks/');
+      await page.locator('.weekly-pick div:visible').first().waitFor();
+      const deck=page.locator('#champions .archive:has(.try-deck)').first();
+      await page.goto(origin+'/decks/#collection');
+      await page.locator('#collection .own-row').waitFor();
+      assert.equal(await page.locator('#collection .own-row b').innerText(),'1枚');
+      assert.equal(await page.locator('#collection [data-matches]').count(),0);
+      await page.click('#deck-fit summary');
+      await page.locator('#deck-fit .deck-fit').first().waitFor();
+      await fits();
+      await page.goto(origin+'/decks/#'+await deck.getAttribute('id'));
+      await deck.locator('.deck-actions').waitFor();
+      await deck.locator('.deck-actions a[href^="/decks/list/"]').click();
+      await page.locator('#shopping [data-bulk]').waitFor();
+      assert(page.url().includes('collection=1#'));
+      await fits();
+      await page.close();
+      console.log('updates OK',width);
+      continue;
+    }
+    if(process.argv.includes('--archive-only')){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/cards/');
+      await page.click('.archive-entry');
+      await page.locator('#archive-filters').waitFor();
+      const rows=page.locator('.set-link:visible');
+      assert.equal(await rows.count(),12);
+      await fits();
+      await capture('guide-archive');
+      await page.click('.set-more');
+      assert.equal(await rows.count(),24);
+      await page.click('[data-filter=pack]');
+      await page.selectOption('#archive-filters select','2002');
+      await page.fill('#archive-filters input','ＤＭ－０１');
+      assert.equal(await rows.count(),1);
+      await rows.first().click();
+      await page.locator('#set-tools').waitFor();
+      assert.equal(await page.locator('.set-item').count(),120);
+      await fits();
+      await capture('guide-dm01');
+      await page.goBack();
+      await page.locator('#archive-filters').waitFor();
+      assert.equal(await rows.count(),1);
+      await page.click('.set-status button');
+      assert.equal(await rows.count(),12);
+      await page.goto(origin+'/cards/sets/?kind=deck');
+      await page.locator('[data-filter=deck][aria-pressed=true]').waitFor();
+      await page.fill('#archive-filters input','25の王道');
+      await page.click('[data-slug=dm26sd1]');
+      await page.locator('#set-tools').waitFor();
+      await fits();
+      await page.selectOption('[data-section]','dm26sd1-a');
+      const matches=page.locator('.set-item:visible [data-set-print]');
+      assert(await matches.count()>0);
+      assert(await matches.evaluateAll(els=>els.every(a=>a.dataset.setPrint.startsWith('dm26sd1-a'))));
+      await page.click('.set-status button');
+      assert.equal(await page.inputValue('[data-section]'),'');
+      await page.goto(origin+'/cards/sets/dm24sd2/');
+      await page.locator('#set-tools').waitFor();
+      await fits();
+      await page.click('[data-set-print="dm24sd2-006"]');
+      await page.locator('#compare-add').waitFor();
+      assert.equal(await page.inputValue('#edition'),'dm24sd2-006');
+      await page.close();
+      await checkNewSet();
+      console.log('Historical and latest sets '+width+'px');
+      continue;
+    }
     if(width===390){
       const {page,capture,fits}=await openPage();
       await page.goto(origin+'/cards/?q=ドラゴン');
+      // Wait for the filtered rows to replace the static all-cards page.
+      await page.locator('#results[data-order="debut-desc"] .tile').first().waitFor();
       const results=page.locator('#results .tile');
       await results.nth(1).waitFor();
       const first=await results.first().getAttribute('href'),second=await results.nth(1).getAttribute('href');
@@ -56,19 +189,56 @@ try{
         await fits();
         if(id==='usage')await capture('guide-dark-usage');
       }
-      await page.locator('#basic').evaluate(el=>{
-        for(const [type,x] of [['touchstart',270],['touchend',65]]){
-          const event=new Event(type,{bubbles:true});
-          const point={clientX:x,clientY:240};
-          Object.assign(event,{touches:type==='touchstart'?[point]:[],changedTouches:[point]});
-          el.dispatchEvent(event);
-        }
-      });
-      await page.waitForURL(u=>u.pathname===new URL(second,origin).pathname);
-      await page.locator('#neighbor button').first().click();
-      await page.waitForURL(u=>u.pathname===new URL(first,origin).pathname);
+      // The swipe handler deliberately ignores an active text selection.
+      await page.evaluate(()=>getSelection()?.removeAllRanges());
+      await Promise.all([
+        page.waitForURL(u=>u.pathname===new URL(second,origin).pathname,{waitUntil:'domcontentloaded'}),
+        page.locator('#basic').evaluate(el=>{
+          for(const [type,x] of [['touchstart',270],['touchend',65]]){
+            const event=new Event(type,{bubbles:true});
+            const point={clientX:x,clientY:240};
+            Object.assign(event,{touches:type==='touchstart'?[point]:[],changedTouches:[point]});
+            el.dispatchEvent(event);
+          }
+        })
+      ]);
+      // A fragment navigation restores the active tab on the next animation frame.
+      // Let that scroll finish before the browser scrolls the previous button into view.
+      await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+      const previous=page.locator('#neighbor button').first();
+      await previous.evaluate(button=>button.scrollIntoView({block:'center',behavior:'instant'}));
+      await Promise.all([
+        page.waitForURL(u=>u.pathname===new URL(first,origin).pathname,{waitUntil:'domcontentloaded'}),
+        previous.tap()
+      ]);
+      await page.locator('#neighbor button:disabled').first().waitFor();
+      assert(await page.locator('#neighbor button').first().isDisabled());
       await page.close();
       console.log('Dark mode, tabs and search navigation OK');
+    }
+    {
+      const {page,fits}=await openPage();
+      await page.goto(origin+'/cards/dm23ex1-003/');
+      if(width===390){
+        await page.click('#menu summary');
+        await page.selectOption('#theme-choice','dark');
+        await page.click('#menu summary');
+      }
+      await page.locator('#read-tabs a[href="#usage"]').click();
+      const plan=page.locator('.tips .playbook');
+      assert(!await plan.isVisible());
+      await page.locator('.tips .strategy summary').click();
+      await plan.waitFor();
+      assert.equal(await plan.locator('li:visible').count(),3);
+      assert((await plan.innerText()).includes('場に合計5体なら3マナ'));
+      await fits();
+      await page.goto(origin+'/cards/dmrp17-079/');
+      await page.locator('#read-tabs a[href="#usage"]').click();
+      await page.locator('.tips .strategy summary').click();
+      await plan.locator('.play-example').waitFor();
+      assert.match(await plan.locator('.play-example').innerText(),/アンタップ中の1体だけ/);
+      await fits();
+      await page.close();
     }
     if(process.argv.includes('--reading-only'))continue;
     async function checkPersonalList(){
@@ -203,6 +373,8 @@ try{
       assert.equal(await row.locator('.list-photo').count(),0);
       await page.locator('[data-step="1"]').click();
       await choice.selectOption(alt);
+      // The printing selector may scroll its lazily loaded picture out of view.
+      await row.locator('.list-photo').scrollIntoViewIfNeeded();
       assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
       await page.locator('[data-step="1"]').click();
       await page.click('#my-list');
@@ -271,10 +443,19 @@ try{
       await page.waitForURL(/#printing$/);
       const field=page.locator('#filters input[type=search]');
       await page.goto(origin+'/cards/');
+      const all=page.locator('#all-cards');
+      const order=page.locator('#filters [name=order]');
+      assert.equal(await order.inputValue(),'debut-desc');
+      assert.equal(await all.getAttribute('aria-current'),'page');
+      assert.equal(await page.locator('.catalog-tools a').evaluateAll(items=>new Set(items.map(el=>el.offsetTop)).size),1);
+      const debutFirst=await page.locator('#results .tile').first().getAttribute('href');
+      await order.selectOption('tournament');
+      await page.waitForURL(/order=tournament/);
+      assert.equal(await all.getAttribute('aria-current'),'false');
+      assert.notEqual(await page.locator('#results .tile').first().getAttribute('href'),debutFirst);
       await field.fill('へぶんずげーと');
       await page.locator('[data-query="ヘブンズ・ゲート"]').click();
       await page.getByText('1 件',{exact:true}).waitFor();
-      const order=page.locator('#filters [name=order]');
       await order.selectOption('number-desc');
       await page.waitForURL(/order=number-desc/);
       await fits();
@@ -292,6 +473,11 @@ try{
       await page.locator('#saved-filters summary').click();
       await page.click('[data-remove]');
       assert(await page.locator('#saved-filters').isHidden());
+      await all.click();
+      await page.waitForURL(origin+'/cards/');
+      assert.equal(await field.inputValue(),'');
+      assert.equal(await order.inputValue(),'debut-desc');
+      assert.equal(await page.locator('#results .tile').first().getAttribute('href'),debutFirst);
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
       await page.goto(preview+'/cards/?photos=1&page=2');
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
@@ -299,7 +485,7 @@ try{
       assert.equal(await order.inputValue(),'photos');
       assert(!new URL(page.url()).searchParams.has('photos'));
       await order.selectOption('debut-desc');
-      await page.waitForURL(/order=debut-desc/);
+      await page.waitForURL(preview+'/cards/');
       assert.equal(new URL(page.url()).searchParams.has('page'),false);
       await page.locator('#results .tile').first().filter({hasText:'初登場 2026年12月19日'}).waitFor();
       await fits();
@@ -450,7 +636,15 @@ try{
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
       await page.goto(preview+'/cards/dm26rp4/');
       await page.locator('.assembly-grid').evaluate(el=>el.scrollIntoView({block:'center'}));
-      await page.locator('.assembly-grid .list-photo img').first().waitFor();
+      const pieces=page.locator('.assembly-grid .show-piece');
+      assert.equal(await pieces.count(),4);
+      const paused=JSON.parse(readFileSync(new URL('paused.json',import.meta.url)));
+      for(const piece of await pieces.all()){
+        const href=await piece.locator('.show-detail').getAttribute('href');
+        const edition=href.split('/')[2];
+        if(paused.includes(edition))assert.equal(await piece.locator('[data-photo]').count(),0);
+        else await piece.locator('.list-photo img').waitFor();
+      }
       await fits();
       await capture('guide-new-set-ads');
       await page.click('.set-counts a');

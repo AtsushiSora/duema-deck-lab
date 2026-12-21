@@ -1,3 +1,4 @@
+import {records} from './events.mjs';
 // Private inventory for editorial checks. Output contains no tracking codes.
 import {readFileSync} from 'node:fs';
 import {destinations,validateAd} from './ads.mjs';
@@ -13,7 +14,7 @@ const versions=c=>[c.id,...c.prints];
 const done=cards.filter(c=>versions(c).some(p=>ready.has(p)));
 const number=done.reduce((n,c)=>n+versions(c).filter(p=>ready.has(p)).length,0);
 const candidates=read('product-candidates.json');
-const plan=planReviews(cards,read('../dist/champion-decks.json').records,ready,paused,candidates,destinations);
+const plan=planReviews(cards,records,ready,paused,candidates,destinations);
 const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');

@@ -1,7 +1,7 @@
 import {initReading,rememberResults} from './reading.js';
 
 import {printOffers,watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
-import {catalogParams,initSuggestions,initResults,initSet} from './discover.js';
+import {catalogParams,catalogSelection,initSuggestions,initResults,initSet,initArchive} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 const theme=document.getElementById('theme-choice');
@@ -95,6 +95,21 @@ if(week){
   watchQuotes(repaint);
   addEventListener('pageshow',repaint);
 }
+const weekly=document.querySelector('.weekly-pick');
+if(weekly){
+  const picks=weekly.querySelectorAll('div');
+  const paintWeek=()=>{
+    // Monday 00:00 JST, editorial rotation, independent of sales and results.
+    const week=Math.floor((Date.now()+9*3600000-4*86400000)/(7*86400000));
+    picks.forEach((el,i)=>el.hidden=i!==week%picks.length);
+    weekly.hidden=false;
+  };
+  paintWeek();
+  addEventListener('pageshow',paintWeek);
+  document.addEventListener('visibilitychange',paintWeek);
+}
+const archive=document.getElementById('archive-list');
+if(archive)initArchive(archive);
 const showcase=document.querySelector('.showcase');
 if(showcase){
   if(showcase.classList.contains('new-set'))initSet(showcase);
@@ -251,7 +266,7 @@ if(picker){
   get('product').after(alternatives);
   const refreshPrice=()=>{
     const q=quoteFor(picker.value,products[picker.value]);
-    price.innerHTML=quoteNote(q);
+    price.innerHTML=quoteNote(q)||(picker.value?'<small>この収録番号の価格・在庫は未確認です。購入前に販売店でご確認ください。</small>':'');
     const offers=printOffers(versions,products,picker.value,failed);
     const fallback=q?.soldOut||failed.has(picker.value)||!products[picker.value];
     alternatives.hidden=!offers.length||!picker.value;
@@ -368,7 +383,7 @@ const form=get('filters');
 const searchForm=form||document.querySelector('form[role=search]');
 if(searchForm)initSuggestions(searchForm);
 if(form){
-  const {pageSize:size,catalogData,createSearch}=await import('./catalog.js');
+  const {pageSize:size,catalogData,createSearch,defaultOrder}=await import('./catalog.js');
   const params=catalogParams(location.search,form);
   for(const field of form.elements){
     if(!field.name||!params.has(field.name))continue;
@@ -411,7 +426,10 @@ if(form){
     toggle.hidden=!saved;
     form.hidden=saved&&!open;
     toggle.setAttribute('aria-expanded',String(!form.hidden));
-    const active=[...new FormData(form)].some(([k,v])=>k!=='saved'&&v);
+    const selection=catalogSelection(form);
+    get('all-cards').setAttribute('aria-current',selection.size?'false':'page');
+    selection.delete('saved');
+    const active=selection.size>0;
     toggle.textContent=form.hidden?'検索条件を開く'+(active?'（絞り込み中）':''):'検索条件を閉じる';
   }
   toggle.onclick=()=>filters(form.hidden);
@@ -433,8 +451,11 @@ if(form){
         search=createSearch(cards);
         paintList=initFavoriteList(cards,get('results'),display);
       }catch{
-        get('results').replaceChildren();
-        get('count').textContent='一覧を読み込めませんでした。もう一度「検索」を押してください。';
+        const retry=document.createElement('button');
+        retry.type='button';retry.className='sub';retry.textContent='同じ条件でもう一度読み込む';
+        retry.onclick=display;
+        get('results').replaceChildren(retry);
+        get('count').textContent='一覧を読み込めませんでした。通信状況を確認してください。';
         return;
       }finally{pending=null;get('results').removeAttribute('aria-busy')}
     }
@@ -455,15 +476,16 @@ if(form){
       const print=printing(card);
       return saved?favoriteTile(card,print,criteria.photos,criteria.order):resultTile(card,print,criteria.order);
     }).join('')||
-      (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
+      (saved&&!favorites.size?
+        '<div class="lab-empty"><img class="lab-dragon" src="/dragon-favorite.png" width="88" height="88" alt=""><div><strong>お気に入りはまだありません。</strong><p>しおりを押すと保存できます。</p><a href="/cards/">カード一覧へ →</a></div></div>':
+        '<div class="lab-empty"><img class="lab-dragon" src="/dragon-search.png" width="88" height="88" alt=""><div><strong>一致するカードがありません。</strong><p>条件を減らしてみてください。</p><a href="/cards/'+(saved?'?saved=1':'')+'">条件をすべて解除 →</a></div></div>');
     paintBookmarks();
     showPhotos(get('results'));
     paintList();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;
-    const url=new URL(location.href);url.search='';
-    for(const [k,v] of new FormData(form))if(v)url.searchParams.set(k,v);
+    const url=new URL(location.href);url.search=catalogSelection(form).toString();
     if(page>1)url.searchParams.set('page',page);
     history.replaceState(history.state,'',url);
     restore();
@@ -478,13 +500,13 @@ if(form){
     history.replaceState(null,'');page+=delta;display();get('count').scrollIntoView({block:'start'});
   };
   document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
-  if(page!==1||[...new FormData(form).values()].some(Boolean))display();
+  if(page!==1||catalogSelection(form).size)display();
   else {
     showPhotos(get('results'));restore();
     // Preserve static first paint. No need to rebuild the initial rows.
     catalogData().then(cards=>{
       if(search||pending)return;
-      const {hits,printing}=createSearch(cards)();
+      const {hits,printing}=createSearch(cards)({order:defaultOrder});
       rememberResults(get('results'),hits,printing);
     }).catch(()=>{});
   }
@@ -528,5 +550,17 @@ if(get('shopping')){
   }
 }
 
-const collection=document.getElementById('collection');
+const champions=document.getElementById('champions');
+if(champions){
+  function openChampion(){
+    const deck=document.getElementById(location.hash.slice(1));
+    if(!deck?.matches('details.archive')||!champions.contains(deck))return;
+    deck.parentElement.open=true;
+    deck.open=true;
+    deck.scrollIntoView({block:'start'});
+  }
+  addEventListener('hashchange',openChampion);
+  openChampion();
+}
+const collection=document.getElementById('inventory-tools');
 if(collection)import('./collection.js').then(m=>m.initCollection(collection));
