@@ -21,7 +21,8 @@ try{
     urls.push(data.toString().trim().split(' ').at(-1));
   }
   const [origin,preview]=urls;
-  const widths=process.argv.includes('--mascots-only')?[320,375,390,768,901,1280]:[320,375,390,1280];
+  const catalogOnly=process.argv.includes('--catalog-only');
+  const widths=catalogOnly?[320,390,760,761,960,961,1079,1080,1280]:process.argv.includes('--mascots-only')?[320,375,390,768,901,1280]:[320,375,390,1280];
   for(const width of widths){
     async function openPage(){
       const page=await browser.newPage({viewport:{width,height:width===320?568:800},isMobile:width<600,hasTouch:width<600});
@@ -36,6 +37,40 @@ try{
         if(overflow>1)errors.push(width+' '+new URL(page.url()).pathname+' overflow '+overflow);
       };
       return {page,capture,fits};
+    }
+    if(catalogOnly||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,fits}=await openPage();
+      await page.route('https://hbb.afl.rakuten.co.jp/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'}));
+      const requested=new Set();
+      page.on('request',req=>requested.add(new URL(req.url()).pathname));
+      await page.goto(preview+'/cards/');
+      const results=page.locator('#results');
+      // The default first page is rendered at build time, before catalogData resolves.
+      await page.locator('form.quick-query').waitFor({state:'attached'});
+      assert.equal(await results.locator('.result-row').count(),36);
+      const total=await page.locator('#count').textContent();
+      if(width>=761)assert((await results.boundingBox()).y<660,'Results below the first screen at '+width);
+      await fits();
+      if(width<=760)await page.locator('#refine').click();
+      await page.locator('.advanced summary').click();
+      assert(await page.locator('.advanced').evaluate(el=>el.offsetWidth>=el.parentElement.offsetWidth*.98));
+      await fits();
+      await page.locator('[name=minPower]').fill('3000');
+      await page.locator('[name=minPower]').blur();
+      await page.waitForFunction(n=>document.querySelector('#count').textContent!==n,total);
+      await page.locator('#filters [type=reset]').click();
+      await page.waitForFunction(n=>document.querySelector('#count').textContent===n&&!document.querySelector('.advanced').open,total);
+      const photo=results.locator('.list-photo').first();
+      if(await photo.count()){
+        await photo.scrollIntoViewIfNeeded();
+        await results.locator('.list-photo.loaded').first().waitFor({state:'attached'});
+      }
+      assert(!requested.has('/photo-links.json'),'Unexpected full-catalogue photo request');
+      await page.goto(preview+'/guides/');
+      await fits();
+      assert(await page.locator('.shelf .ad a:has(img)').evaluateAll(nodes=>nodes.every(el=>getComputedStyle(el).display==='grid'&&el.offsetWidth<=el.parentElement.offsetWidth)));
+      await page.close();
+      if(catalogOnly){console.log('Checked catalogue layout '+width+'px');continue}
     }
     if(process.argv.includes('--spots-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
