@@ -153,7 +153,11 @@ test('Sun of Thunder gains 4000 only while the opposing battle zone has no multi
  assert.equal(e.power(source,false,s),7000);
  const gear=put(s,1,'battle','dm23ex1-024');
  assert.equal(e.power(source,false,s),3000);
- gear.sealed=true;
+ // A physical seal ignores a creature, not the multicolor Cross Gear (116.2).
+ s.players[1].battle=s.players[1].battle.filter(x=>x!==gear);
+ const sealed=put(s,1,'battle','dmrp13-084');
+ sealed.sealed=true;
+ s.players[1].seals=[{...inst(LIGHT),faceDown:true,sealOf:sealed.uid}];
  assert.equal(e.power(source,false,s),7000);
  const other=put(s,1,'battle','dmrp13-084');
  assert.equal(e.power(source,false,s),3000);
@@ -161,10 +165,11 @@ test('Sun of Thunder gains 4000 only while the opposing battle zone has no multi
  assert.equal(e.power(source,false,s),7000);
  s.active=1;
  const ralfas=put(s,1,'battle',RALFAS);
- s.players[1].seals=[{...inst(LIGHT),sealOf:gear.uid}];
  addColor(s,ralfas,mono,'闇');
  assert.equal(e.power(source,false,s),3000);
  end(s);
+ assert.ok(sealed.sealed);
+ assert.deepEqual(civs(s,mono),['水']);
  assert.equal(e.power(source,false,s),7000);
  assert.ok(has(s,0,'battle',ally));
 });

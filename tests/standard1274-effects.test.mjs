@@ -112,7 +112,8 @@ test('fixed zero power with a protected empty library requires a rematch (QA4060
  const saved=structuredClone(s);
  assert.deepEqual(e.getLegalActions(saved),[]);
  assert.equal(e.chooseAI(saved),null);
- assert.throws(()=>e.step(saved,0),/選択できない行動/);
+ assert.equal(e.step(saved,0),saved);
+ assert.deepEqual(saved,s);
 });
 
 test('simultaneous destruction determines Dis Penter eligibility before Takonchu gains power (QA39667)',()=>{

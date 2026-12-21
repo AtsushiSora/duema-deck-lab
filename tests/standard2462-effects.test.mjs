@@ -24,7 +24,21 @@ for(const p of[0,1]){
  for(const mode of['ignored','sealed','faceDown','Momomugen'])test('inactive source does not watch opposing draws '+[p,mode],()=>{const s=board(1-p),x=add(s,p,'battle',D,mode==='ignored'?{g35Ignored:s.turn}:mode==='faceDown'?{faceDown:true}:{});if(mode==='sealed')add(s,p,'seals',N,{sealOf:x.uid});if(mode==='Momomugen')add(s,1-p,'battle','dm26ex4-017');draw(s,1-p);assert.equal(s.decision,null);assert.equal(s.players[p].hand.length,0);assert.equal(s.players[1-p].hand.length,1);});
  test('opposing draw replaced to mana is not an actual draw event '+p,()=>{const s=board(1-p);add(s,p,'battle',D);add(s,p,'battle',AMO);s.players[1-p].drawsThisTurn=1;const before=s.players[1-p].mana.length;draw(s,1-p);assert.equal(s.decision,null);assert.equal(s.players[p].hand.length,0);assert.equal(s.players[1-p].hand.length,0);assert.equal(s.players[1-p].mana.length,before+1);});
  test('actual copied Doro uses carrier controller and full replacement '+p,()=>{const s=board(p),original=add(s,1-p,'battle',D),copy=cast(s,'dmex18-022');pick(s,original.uid);done(s);original.g35Ignored=s.turn;const old=last(s,p),spell=add(s,p,'grave',S1);draw(s,p);replace(s,copy);order(s,[spell.uid]);done(s);assert.ok(has(s,p,'hand',spell)&&has(s,p,'deck',old));});
- for(const chooseWin of[false,true])test('same owner chooses mandatory Doro or Shako; replacement draw cannot chain Shako '+[p,chooseWin],()=>{const s=board(p);add(s,p,'battle',D);add(s,p,'battle',SHAKO);last(s,p);draw(s,p);assert.ok(legal(s).some(a=>!a.replace&&a.label.includes('シャコガイル')));if(chooseWin)act(s,'replaceDraw',a=>!a.replace);else{replace(s);order(s,[]);}done(s);assert.equal(s.winner,chooseWin?p:1-p);});
+ test('QA44088: Babylonia draws the last two cards and Shako replaces the loss '+p,()=>{
+  const s=board(p);add(s,p,'battle',BABI);add(s,p,'battle',SHAKO);
+  give(s,p,'deck',[N,N]);give(s,p,'hand',[]);
+  draw(s,p);act(s,'replaceDraw',a=>a.replace);
+  assert.equal(s.players[p].hand.length,2);
+  assert.equal(s.winner,p);
+ });
+ for(const withSpell of [false,true])test('QA44088: Shako replaces loss after the mandatory Doro draw '+[p,withSpell],()=>{
+  const s=board(p);add(s,p,'battle',D);add(s,p,'battle',SHAKO);
+  if(withSpell)add(s,p,'grave',S1);
+  last(s,p);draw(s,p);
+  assert.deepEqual(legal(s).map(a=>a.cardId),[D]);
+  replace(s);order(s,[]);done(s);
+  assert.equal(s.winner,p);
+ });
  test('Doro returning one spell does not spuriously apply Shako to its unreplaceable draw '+p,()=>{const s=board(p);add(s,p,'battle',D);add(s,p,'battle',SHAKO);const old=last(s,p),spell=add(s,p,'grave',S1);draw(s,p);replace(s);order(s,[spell.uid]);done(s);assert.equal(s.winner,null);assert.ok(has(s,p,'hand',spell)&&has(s,p,'deck',old));});
  test('Doro competes with native optional draw replacements without allowing decline-all '+p,()=>{const s=board(p);add(s,p,'battle',D);add(s,p,'battle',BABI);last(s,p);add(s,p,'grave',S1);draw(s,p);assert.equal(legal(s).length,2);assert.ok(legal(s).every(a=>a.replace));assert.ok(legal(s).some(a=>a.cardId===BABI));replace(s);order(s,[s.players[p].grave[0].uid]);done(s);assert.equal(s.winner,null);});
  for(const active of[p,1-p])test('turn player replacement priority vs opposing Amodegoras '+[p,active],()=>{const s=board(active);add(s,p,'battle',D);add(s,1-p,'battle',AMO);s.players[p].drawsThisTurn=1;const old=last(s,p),spell=add(s,p,'grave',S1);draw(s,p);if(active===p){replace(s);order(s,[spell.uid]);done(s);assert.ok(has(s,p,'hand',spell)&&has(s,p,'deck',old));assert.equal(s.winner,null);}else{done(s);assert.ok(has(s,p,'mana',old));assert.equal(s.players[p].hand.length,0);assert.equal(s.winner,1-p);}});
@@ -33,7 +47,11 @@ for(const p of[0,1]){
 }
 for(const p of[0,1]){
  test('native AI preserves state, returns actual spells and finishes safely '+p,()=>{const s=board(p);add(s,p,'battle',D);const old=last(s,p);add(s,p,'grave',S1);add(s,p,'grave',S2);draw(s,p);for(let n=0;s.decision;n++){assert.ok(n<15);const before=JSON.stringify(s),a=e.chooseAI(s);assert.equal(JSON.stringify(s),before);assert.ok(a);e.step(s,a);}assert.equal(s.winner,null);assert.ok(has(s,p,'deck',old));assert.equal(s.players[p].hand.length,1);});
- test('native AI can choose immediate Shako replacement victory '+p,()=>{const s=board(p);add(s,p,'battle',D);add(s,p,'battle',SHAKO);last(s,p);draw(s,p);const a=e.chooseAI(s);assert.equal(a.replace,false);e.step(s,a);assert.equal(s.winner,p);});
+ test('AI resolves Doro and leaves the last draw available for Shako '+p,()=>{
+  const s=board(p);add(s,p,'battle',D);add(s,p,'battle',SHAKO);add(s,p,'grave',S1);last(s,p);draw(s,p);
+  const a=e.chooseAI(s);assert.equal(a.cardId,D);e.step(s,a);
+  const b=e.chooseAI(s);assert.equal(b.kind,'lastDrawFinish2462');e.step(s,b);assert.equal(s.winner,p);
+ });
  test('unreplaceable draw does not trigger a second Doro replacement '+p,()=>{const s=board(p);add(s,p,'battle',D);last(s,p);const a=add(s,p,'grave',S1);task(s,p,[{op:'Draw',n:1,unreplaceable:true}]);done(s);assert.equal(s.winner,1-p);assert.ok(has(s,p,'grave',a));});
  test('native last-return-to-hand remains a valid alternative to mandatory Doro '+p,()=>{const s=board(p);add(s,p,'battle',D);const native=add(s,p,'battle','dmx15-s05'),old=last(s,p),spell=add(s,p,'grave',S1);draw(s,p);assert.ok(legal(s).some(x=>x.sourceUid===native.uid));act(s,'replaceDraw',x=>x.replace&&x.sourceUid===native.uid);assert.equal(s.decision.stage,'graveReturn1826');act(s,'returnDraw1826',x=>x.uid===spell.uid);done(s);assert.ok(has(s,p,'hand',spell)&&has(s,p,'deck',old));assert.equal(s.players[p].drawsThisTurn||0,0);});
 }

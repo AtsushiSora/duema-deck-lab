@@ -60,7 +60,18 @@ function withoutCivilizations1363(c){
   ...(c.spellFace?{spellFace:withoutCivilizations1363(c.spellFace)}:{}),
   ...(c.g393JWDFaces?{g393JWDFaces:c.g393JWDFaces.map(withoutCivilizations1363)}:{})};
 }
+// A single effective-card calculation repeatedly inspects the same physical
+// cards. Only share unmodified catalogue definitions during that read.
+let definitionRead;
 export function card(id){
+ if(!definitionRead||definitionRead.scope!==civilizationContext1363||!id?.uid)return readCardDefinition(id);
+ const cached=definitionRead.cards.get(id);
+ if(cached)return cached;
+ const result=readCardDefinition(id);
+ if(result&&result===catalogue.get(id.cardId))definitionRead.cards.set(id,result);
+ return result;
+}
+function readCardDefinition(id){
  const printed=printedCard1363(id),raw=overdriveEntry1439(printed,typeof id==='string'?0:id?.g1439PaidMask||0),s=civilizationContext1363;
  const chosenNames=(id?.g2466ChosenName||id?.godLinks?.length)?[id,...(id.godLinks||[])].flatMap(x=>x.g2466ChosenName?[correctedGodName2716(x.g2466ChosenName)]:[]):null;
  const named=chosenNames?.length?{...raw,additionalNames:[...new Set([...(raw.additionalNames||[]),...chosenNames])]}:raw;
@@ -183,7 +194,11 @@ function travelIgnored(s,x){return rawTravelIgnored(s,x)&&!genmuActive(s);}
 function rawNumberIgnored(s,x){return !!s&&(s.extLimits||[]).some(l=>l.kind==='numberIgnore'&&x.g9IgnoreScopes?.includes(l.scope)&&costValue(card(x))===(l.cost==='∞'?Infinity:l.cost));}
 const aceColor=c=>c.aceCivilization??(c.natureAce4?'自然':null);
 const hasAceCondition2733=c=>!!(aceColor(c)||c.g2733GraveACE);
-const aceCondition2733=(s,p,c,entering=false)=>c.g2733GraveACE?s.players[p].grave.length>=c.g2733GraveACE:aceElements(s,p,aceColor(c))+Number(entering)>=4;
+function aceCondition2733(s,p,c,entering=false){
+ if(c.g2733GraveACE)return s.players[p].grave.length>=c.g2733GraveACE;
+ const needed=entering?3:4;
+ return aceElements(s,p,aceColor(c),needed)>=needed;
+}
 function rawSixCreature(s,x){const c=card(x);if(c.type!=='creature')return false;if(!hasAceCondition2733(c))return true;const p=s?.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));return p>=0&&(!!x.aceIgnored||aceCondition2733(s,p,c));}
 function rawSixMute(s,x){
  const limits=s?.extLimits||[];
@@ -300,14 +315,23 @@ function battleCivilizations920(s,x,c=card(x),own){
  }
  return applyCivilizationAuras920(colors,rules);
 }
-function aceElements(s,p,color){
- const own=s.players[p],hasAura=own.battle.some(x=>civilizationAura920(card(x))?.add===color);
- return own.battle.filter(x=>{
+function aceElements(s,p,color,limit=Infinity){
+ const own=s.players[p];
+ // Without Joe, battle effects can add colors but cannot remove a printed civilization.
+ const keepPrinted=!s.g1363JoePlayed&&fullManaColors.includes(color);
+ let count=0,hasAura;
+ for(const x of own.battle){
+  if(x.sealed||x.faceDown)continue;
   const c=card(x);
-  return !x.sealed&&!x.faceDown&&['creature','seed'].includes(c.type)&&
-   (battleCivilizations805(s,x,c).includes(color)||
-    hasAura&&c.type==='creature'&&!hasAceCondition2733(c)&&battleCivilizations920(s,x,c,own).includes(color));
- }).length;
+  if(c.type!=='creature'&&c.type!=='seed')continue;
+  if(!(keepPrinted&&civilizations(c).includes(color))&&!battleCivilizations805(s,x,c).includes(color)){
+   if(c.type!=='creature'||hasAceCondition2733(c))continue;
+   hasAura??=own.battle.some(y=>civilizationAura920(card(y))?.add===color);
+   if(!hasAura||!battleCivilizations920(s,x,c,own).includes(color))continue;
+  }
+  if(++count>=limit)break;
+ }
+ return count;
 }
 export function natureElements(s,p){return aceElements(s,p,'自然');}
 function aceMutesOnEntry(s,c){
@@ -590,6 +614,14 @@ export function effectiveCard(inst,context,forPower=false){
  }finally{mainReads=frame;}
 }
 function resolveEffectiveCard(inst,context,forPower){
+ const previous=definitionRead;
+ if(previous?.state===context||!context)return computeEffectiveCard(inst,context,forPower);
+ definitionRead=context.g1363JoePlayed||civilizationContext1363?.g1363JoePlayed
+  ?undefined:{state:context,scope:civilizationContext1363,cards:new Map()};
+ try{return computeEffectiveCard(inst,context,forPower);}
+ finally{definitionRead=previous;}
+}
+function computeEffectiveCard(inst,context,forPower){
  let c=effectiveCardNative2750(inst,context,forPower);
  if(context&&c?.g2757Age&&!abilitiesIgnored(context,inst)){const p=context.players.findIndex(v=>v.battle.some(x=>x.uid===inst.uid)),n=context.externalConditions2750?.[p]?.age2757;if(Number.isInteger(n)&&n>=0&&n<=9)c={...c,breaker:n};}
  if(context&&(c?.g2750Sunglasses||c?.g2752Wind||c?.g2752Children||c?.g2752DjShow)&&!abilitiesIgnored(context,inst)){
@@ -1611,7 +1643,9 @@ function draw(s,p,n,{unreplaceable=false,drawn,turnDraw=false,g1178Resolved=fals
    continue;
   }
   if(!unreplaceable&&deckStaySources2690(s,p).length){if(infinite)break;continue;}
-  if(!unreplaceable&&!s.players[p].deck.length&&extra.deckSafe(s,p)&&s.players[p].battle.some(x=>effectiveCard(x,s).bigBang)){extra.put(s,extra.task("g10_Draws",p,s.players[p].battle.find(x=>effectiveCard(x,s).bigBang).cardId,{n:infinite?n:n-i}));break;}const last=!replacementEvent&&s.players[p].deck.length===1&&!extra.deckSafe(s,p)&&!extra.seed.noLose(s,1-p,'replacementWin')&&s.players[p].battle.some(x=>effectiveCard(x,s).shako),c=takeDrawCard(s,p);if(c){clearBattleState(c,'hand');s.players[p].hand.push(c);drawn?.push(c.uid);actual++;extra.six.drawnCard2464(s,p,c);if(!last&&c.g11FromSideways){checkSidewaysHand(s,p);if(gameFinished(s)||s.lossEvent){if((infinite||n-i-1)&&s.lossEvent)extra.put(s,extra.task('draw',p,c.cardId,{n:infinite?n:n-i-1}));break;}}}if(last&&c){finish(s,p,'シャコガイル：山札の最後の1枚を引いて勝利','replacementWin');if(!gameFinished(s))deckCheck(s,p);}else deckCheck(s,p);checkSidewaysHand(s,p);if(c&&!gameFinished(s)&&!s.lossEvent){declareHiddenDraw2465(s,p,c);markVividDraw1335(s,p,c);}if(infinite&&!c)break;}
+  if(!unreplaceable&&!s.players[p].deck.length&&extra.deckSafe(s,p)&&s.players[p].battle.some(x=>effectiveCard(x,s).bigBang)){extra.put(s,extra.task("g10_Draws",p,s.players[p].battle.find(x=>effectiveCard(x,s).bigBang).cardId,{n:infinite?n:n-i}));break;}
+  // QA 44088: Shako replaces the loss after drawing, even for a replacement draw.
+  const last=shakoLastDraw2462(s,p),c=takeDrawCard(s,p);if(c){clearBattleState(c,'hand');s.players[p].hand.push(c);drawn?.push(c.uid);actual++;extra.six.drawnCard2464(s,p,c);if(!last&&c.g11FromSideways){checkSidewaysHand(s,p);if(gameFinished(s)||s.lossEvent){if((infinite||n-i-1)&&s.lossEvent)extra.put(s,extra.task('draw',p,c.cardId,{n:infinite?n:n-i-1}));break;}}}if(last&&c){finish(s,p,'シャコガイル：山札の最後の1枚を引いて勝利','replacementWin');if(!gameFinished(s))deckCheck(s,p);}else deckCheck(s,p);checkSidewaysHand(s,p);if(c&&!gameFinished(s)&&!s.lossEvent){declareHiddenDraw2465(s,p,c);markVividDraw1335(s,p,c);}if(infinite&&!c)break;}
  if(turnDraw&&actual&&!gameFinished(s))extra.six.turnDrawn947(s,p,actual);
  extra.drawn(s,p,actual,turnDraw);if(actual||!replacementDraws)log(s,p,'draw',`カードを${actual}枚引いた`);return actual+replacementDraws;}
 // A fixed number of cards moves together; replacements must not shuffle between those cards (QA40188).
@@ -6033,7 +6067,7 @@ function babyloniaDraw(s,p,firstDraw,drawOptions={}){
  const tx=manaTransaction,index=tx.drawIndex++,selected=tx.drawChoices[index],source=selected?.sourceUid?sources.find(x=>x.uid===selected.sourceUid):sources[0];
  if(!source)throw Error('ドローの置換元を確認できません');
  if(selected===undefined)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'replace',normalWin2462:!stays.length&&shakoLastDraw2462(s,p),replacementSources:sources.map(x=>({uid:x.uid,cardId:x.cardId,...(stays.some(r=>r.uid===x.uid)?{kind:'deckStay2690',mandatory:true}:effectiveCard(x,s).g2463Protagonist?{kind:'handShuffle2463',mandatory:true}:effectiveCard(x,s).g2462LastDrawTop?{kind:'lastDrawTop2462',mandatory:true}:effectiveCard(x,s).g2014FirstDrawSearch?{kind:'searchDraw2014'}:card(x).g1826LastDrawReturn?{kind:'graveReturn1826'}:effectiveCard(x,s).g1929DoubleDraw?{kind:'doubleDraw1929'}:{})}))});
- if(!selected.replace){if((stays.length||sources.some(x=>effectiveCard(x,s).g2462LastDrawTop||effectiveCard(x,s).g2463Protagonist))&&(!shakoLastDraw2462(s,p)||stays.length))throw Error('必須のドロー置換を選んでください');return null;}
+ if(!selected.replace){if(stays.length||sources.some(x=>effectiveCard(x,s).g2462LastDrawTop||effectiveCard(x,s).g2463Protagonist))throw Error('必須のドロー置換を選んでください');return null;}
  if(stays.some(r=>r.uid===source.uid))return 0;
  if(effectiveCard(source,s).g2463Protagonist){
   const own=s.players[p],cards=own.hand.splice(0),n=cards.length;
@@ -6056,7 +6090,7 @@ function babyloniaDraw(s,p,firstDraw,drawOptions={}){
  if(effectiveCard(source,s).g2462LastDrawTop){
   const cards=doroSpells2462(s,p),ids=selected.topUids2462||[];
   if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(uid=>!cards.some(x=>x.uid===uid)))throw Error('山札に戻す呪文を確認できません');
-  if(!selected.topFinish2462)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'lastDrawTop2462',title:'山札の上から置く順に墓地の呪文を選ぶ',selected:ids,cards:cards.map(x=>({uid:x.uid,cardId:x.cardId}))});
+  if(!selected.topFinish2462)throw new DrawSelectionRequired({player:p,source:source.cardId,drawIndex:index,stage:'lastDrawTop2462',normalWin2462:shakoLastDraw2462(s,p),title:'山札の上から置く順に墓地の呪文を選ぶ',selected:ids,cards:cards.map(x=>({uid:x.uid,cardId:x.cardId}))});
   const moved=ids.map(uid=>remove(s.players[p].grave,uid));for(const x of moved)clearBattleState(x,'deck');
   if(moved.length){for(const x of moved)committedDeckMoves1365.add(x);try{addZone(s,p,'deckTop',...moved);}finally{for(const x of moved)committedDeckMoves1365.delete(x);}}
   log(s,p,'drawReplace',card(source).name+'：墓地の呪文'+moved.length+'枚を山札の上へ置き、カードを1枚引く',{cardId:source.cardId});
@@ -9308,8 +9342,7 @@ function legalActionsCore1363(s,executionPlayer2628=null){
    option('lastDrawFinish2462',d.selected.length?'この順序で戻して1枚引く':'呪文を戻さず最後の1枚を引く',{score:d.selected.length?0:-1000})
   ].map((a,id)=>({...a,id,player:p}));
   if(d.type==='drawReplacement'&&d.stage==='replace'&&d.replacementSources?.some(x=>x.mandatory))return [
-   ...d.replacementSources.map(x=>option('replaceDraw',card(x.cardId).name+(x.kind==='deckStay2690'?'で引くかわりに山札にとどめる':x.kind==='handShuffle2463'?'で手札をシャッフルして山札の下へ置き、元の手札より1枚多く引く':x.kind==='lastDrawTop2462'?'で墓地の呪文を山札の上に戻して1枚引く':x.kind==='searchDraw2014'?'で山札からカード1枚を手札に加える':x.kind==='graveReturn1826'?'で墓地のカード1枚を手札に戻す':x.kind==='doubleDraw1929'?'で2枚引く':'で2枚引いて1枚捨てる'),{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10})),
-   ...(d.normalWin2462?[option('replaceDraw','シャコガイルでゲームに勝つ',{replace:false,score:1000})]:[])
+   ...d.replacementSources.map(x=>option('replaceDraw',card(x.cardId).name+(x.kind==='deckStay2690'?'で引くかわりに山札にとどめる':x.kind==='handShuffle2463'?'で手札をシャッフルして山札の下へ置き、元の手札より1枚多く引く':x.kind==='lastDrawTop2462'?'で墓地の呪文を山札の上に戻して1枚引く':x.kind==='searchDraw2014'?'で山札からカード1枚を手札に加える':x.kind==='graveReturn1826'?'で墓地のカード1枚を手札に戻す':x.kind==='doubleDraw1929'?'で2枚引く':'で2枚引いて1枚捨てる'),{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10}))
   ].map((a,id)=>({...a,id,player:p}));
   if(d.type==='drawReplacement'&&d.stage==='graveReturn1826')return d.cards.map((x,id)=>({...option('returnDraw1826',card(x.cardId).name+'を墓地から手札に戻す',{uid:x.uid,cardId:x.cardId,score:costValue(card(x.cardId))}),id,player:p}));
   if(d.type==='drawReplacement')return (d.stage==='replace'?[...(d.replacementSources?.length>1||d.replacementSources?.some(x=>x.kind==='searchDraw2014'||x.kind==='graveReturn1826'||x.kind==='doubleDraw1929')?d.replacementSources.map(x=>option('replaceDraw',card(x.cardId).name+(x.kind==='searchDraw2014'?'で山札からカード1枚を手札に加える':x.kind==='graveReturn1826'?'で墓地のカード1枚を手札に戻す':x.kind==='doubleDraw1929'?'で2枚引く':'で2枚引いて1枚捨てる'),{replace:true,sourceUid:x.uid,cardId:x.cardId,score:10})):[option('replaceDraw','2枚引いて1枚捨てる',{replace:true,score:10})]),option('replaceDraw','通常どおり1枚引く',{replace:false,score:0})]:d.cards.flatMap(x=>[
@@ -12032,7 +12065,14 @@ export function chooseAI(s){
   return getLegalActions(s).reduce((best,a)=>!best||(a.score||0)>(best.score||0)?a:best,null);
  }
  if(s.decision?.type==='deckMove1365'&&s.decision.choices.every(x=>x.g2463Vivid))return getLegalActions(s).sort((a,b)=>s.decision.choices[a.choice].cost-s.decision.choices[b.choice].cost||a.choice-b.choice)[0];
- if(s.decision?.type==='drawReplacement'&&s.decision.stage==='replace'&&s.decision.normalWin2462&&s.decision.replacementSources?.some(x=>x.mandatory))return getLegalActions(s).find(a=>!a.replace);
+ if(s.decision?.type==='drawReplacement'&&s.decision.normalWin2462){
+  const d=s.decision;
+  if(d.stage==='lastDrawTop2462'&&!d.selected.length)return getLegalActions(s).find(a=>a.kind==='lastDrawFinish2462');
+  if(d.stage==='replace'){
+   const winner=d.replacementSources?.find(x=>x.kind==='lastDrawTop2462'||x.kind==='handShuffle2463');
+   if(winner)return getLegalActions(s).find(a=>a.sourceUid===winner.uid);
+  }
+ }
  if(s.decision?.type==='drawReplacement'&&s.decision.stage==='untap2459')return getLegalActions(s).find(a=>a.untap===!s.decision.destructionRisk);
  if(s.decision?.type==='drawReplacement'&&s.decision.stage==='baySource2061'){
   const d=s.decision,actions=getLegalActions(s),source=d.sources.find(x=>x.tapped&&x.canUntap);

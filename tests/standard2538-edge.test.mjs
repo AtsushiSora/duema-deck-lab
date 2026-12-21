@@ -3,7 +3,17 @@ import test from'node:test';import assert from'node:assert/strict';import{pick}f
  test('QA39890 stolen source owner chooses Twin cost but entry draws for controller '+p,()=>{let s=board(p);give(s,p,'deck',[T,...Array(12).fill(N)]);const x=add(s,p,'hand',C,{cardOwner:1-p});act(s,'play',a=>a.uid===x.uid);assert.equal(s.decision.player,1-p);s=restore(s);pick(s,3);done(s);assert.equal(s.players[p].hand.length,5);assert.equal(s.players[1-p].hand.length,0);});
  test('QA39890 stolen loss source owner may select even through actual encrypted opponent account '+p,async()=>{const s=board(1-p),x=add(s,p,'battle',C,{cardOwner:1-p});give(s,p,'deck',[T,...Array(12).fill(N)]);attacked(s,p);assert.equal(s.decision.player,p);pick(s,x.uid);assert.equal(s.decision.player,1-p);const io=await online(s,2538),all=physical(s);await io.move(legal(io.get()).find(a=>io.get().decision.choices[a.choice]?.value===4));assert.equal(io.get().winner,1-p);assert.deepEqual(physical(io.get()),all);});
  test('Actual iFormula end trigger is a one-time alternate win, odd replacement resumes next turn '+p,()=>{const s=board(1-p),x=add(s,p,'battle',C);add(s,1-p,'battle','dmr06-010',{tapped:true});give(s,1-p,'hand',Array(10).fill(N));give(s,p,'deck',[OD,...Array(12).fill(EV)]);s.phase='attack';act(s,'endTurn');assert.equal(s.decision?.task?.op,'g12Loss');pick(s,x.uid);done(s);assert.equal(s.winner,null);assert.equal(s.active,p);assert.equal(s.players[p].hand.length,6,'5 replaced draws and new-turn draw');});
- test('Ordinary CIP last draw can be replaced by Shako win, replacement-event last draw cannot chain Shako '+p,()=>{const s=board(p);add(s,p,'battle',SH);give(s,p,'deck',[OD,...Array(4).fill(N)]);cast(s);done(s);assert.equal(s.winner,p);const t=board(1-p),x=add(t,p,'battle',C);add(t,p,'battle',SH);give(t,p,'deck',[OD,...Array(4).fill(N)]);attacked(t,p);pick(t,x.uid);done(t);assert.equal(t.winner,1-p);assert.equal(t.players[p].deck.length,0);});
+ test('QA44088: a new deck-out after Grand Dice draws is distinct from the original attack loss '+p,()=>{
+  const s=board(p);add(s,p,'battle',SH);give(s,p,'deck',[OD,...Array(4).fill(N)]);cast(s);done(s);
+  assert.equal(s.winner,p);
+  for(const shako of [false,true]){
+   const t=board(1-p),x=add(t,p,'battle',C);
+   if(shako)add(t,p,'battle',SH);
+   give(t,p,'deck',[OD,...Array(4).fill(N)]);attacked(t,p);pick(t,x.uid);done(t);
+   assert.equal(t.players[p].deck.length,0);
+   assert.equal(t.winner,shako?p:1-p);
+  }
+ });
  for(const n of[9,10])test('Actual native W2 or Q4 attack and unblockability follow current hand threshold '+[p,n],()=>{const s=board(p),x=add(s,p,'battle',C),b=add(s,1-p,'battle','dm01-082');give(s,p,'hand',Array(n).fill(N));s.phase='attack';act(s,'attack',a=>a.uid===x.uid&&a.target==='player');if(n===9){assert.ok(legal(s).some(a=>a.kind==='block'&&a.uid===b.uid));act(s,'noBlock');}else assert.ok(!legal(s).some(a=>a.kind==='block'));done(s);assert.equal(s.players[1-p].shields.length,n===9?3:1);});
  test('Hidden unknown top identities do not change loss replacement options or consume randomness before reveal '+p,()=>{const s=board(1-p),x=add(s,p,'battle',C);give(s,p,'deck',[OD,...Array(12).fill(N)]);attacked(s,p);const before=structuredClone(legal(s)),rng=s.rng;s.players[p].deck[0].cardId=EV;assert.deepEqual(legal(s),before);assert.equal(s.rng,rng);assert.ok(!s.log.some(l=>l.type==='reveal'));});
  test('Already queued entry draw is not cancelled when source becomes ignored during public Twin choice '+p,()=>{let s=board(p);give(s,p,'deck',[T,...Array(12).fill(N)]);const x=cast(s);s=restore(s);s.players[p].battle.find(y=>y.uid===x.uid).g35Ignored=s.turn;pick(s,3);done(s);assert.equal(s.players[p].hand.length,5);});
