@@ -96,6 +96,7 @@ export function resultTile(card,printing=resultPrinting(card),order=''){
 
 // Use one entry per category on the Japanese calendar day. When a category
 // is empty, fill its space from the remaining pools without relabelling cards.
+export const jstDay=ms=>new Date(ms+9*3600000).toISOString().slice(0,10);
 export function dailySpots(groups,now=Date.now()){
   const day=Math.floor((now+9*3600000)/86400000);
   const result=[];

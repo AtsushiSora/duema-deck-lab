@@ -44,13 +44,42 @@ const tap=action=>page.locator('[data-action="'+action+'"]:visible').first().tap
 // let browser.close() release all tabs at the end of the test.
 const returnToApp=tab=>browser.browserType().name()==='webkit'?page.bringToFront():tab.close();
 async function openGuide(link){
-  const href=await link.getAttribute('href');
+  const href=new URL(await link.getAttribute('href'),page.url()).href;
   assert.equal(new URL(href).origin,guide);
   assert(!decodeURIComponent(href).includes(deck.name));
   assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
   const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
   await tab.waitForURL(href);
   return tab;
+}
+async function checkReport(link,printing){
+  const tab=await openGuide(link);
+  const url=new URL(tab.url());
+  assert.equal(url.pathname,'/contact/');
+  assert.equal(url.search,'');
+  assert(url.hash.startsWith('#card-report?'));
+  const params=new URLSearchParams(url.hash.split('?')[1]);
+  assert.deepEqual([...params.keys()].sort(),printing?['card','number','version']:['version']);
+  await tab.locator('#report-fields').waitFor();
+  assert.match(await tab.innerText('#report-version'),/v\d+\.\d+\.\d+/);
+  if(printing){
+    assert.match(await tab.inputValue('[name=card]'),/パーフェクト・ギャラクシー/);
+    assert.equal(await tab.inputValue('[name=number]'),printing.toUpperCase());
+  }else{
+    assert.equal(await tab.inputValue('[name=card]'),'');
+    assert.equal(await tab.inputValue('[name=number]'),'');
+    await tab.fill('[name=card]','確認用のカード');
+  }
+  // Keep the real clipboard and external mail handlers untouched.
+  await tab.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+  await tab.fill('[name=problem]','マナの支払い後に止まった');
+  await tab.locator('#copy-report').tap();
+  const text=await tab.inputValue('#report-text');
+  assert(text.includes('マナの支払い後に止まった')&&text.includes('対戦アプリ：v'+params.get('version')));
+  if(printing)assert(text.includes('収録番号：'+printing.toUpperCase()));
+  assert(!text.includes(deck.name)&&!text.includes(deck.id));
+  assert.equal(tab.url(),url.href);
+  await returnToApp(tab);
 }
 async function verify(mode){
   const row=page.locator('[data-card-id="'+id+'"]');
@@ -73,6 +102,7 @@ async function verify(mode){
     assert.equal(new URL(await link.getAttribute('href')).searchParams.get('print'),print);
     if(i===0)await dialog.locator('.card-info-head .image-unavailable').waitFor();
     if(i===1)await dialog.locator('.card-info-head .image-loaded').waitFor();
+    if(combined&&mode==='saved deck'&&i!==0)await checkReport(dialog.locator('.card-report-link'),prints[i]);
     const tab=await openGuide(link);
     await tab.locator('#copy-number').waitFor();
     assert.equal(await tab.inputValue('#edition'),prints[i]);
@@ -124,6 +154,11 @@ try{
     await tab.locator("#menu summary").tap();
     assert.equal(await tab.locator('a[href="/"]').first().innerText(),'対戦アプリを開く');
     await returnToApp(tab);
+    const help=page.locator('.home-help');
+    const paths=await help.locator('a').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
+    assert.deepEqual(paths,['/contact/','/faq/','/contact/','/about/','/terms/','/privacy/']);
+    for(const path of new Set(paths))assert(existsSync(resolve(combined,'.'+path+'index.html')),path);
+    await checkReport(help.locator('.card-report-link'));
     await tap('app-menu');
     assert.equal(await page.locator('.app-menu-tools a').getAttribute('href'),'/guide/');
   }

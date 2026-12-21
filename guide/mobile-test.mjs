@@ -37,6 +37,43 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--spots-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,fits}=await openPage();
+      const now=Date.parse('2026-12-20T21:00:00+09:00');
+      await page.clock.setFixedTime(new Date(now));
+      await page.route('https://hbb.afl.rakuten.co.jp/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="330"/>'}));
+      await page.goto(preview+'/');
+      const picks=()=>page.locator('.spot .bookmark').evaluateAll(nodes=>nodes.map(n=>n.dataset.card));
+      const first=await picks();
+      assert.equal(new Set(first).size,4);
+      const row=page.locator('.spot').first();
+      const bad=await row.locator('img').getAttribute('src');
+      const card={id:first[0],name:await row.locator('.spot-detail b').innerText(),civ:'水',type:'クリーチャー'};
+      const edition=new URL(await row.locator('.spot-detail').getAttribute('href'),preview).searchParams.get('print');
+      const image=await row.locator('.spot-product a').evaluate(a=>a.outerHTML);
+      await page.route(bad,route=>route.abort(),{times:1});
+      await page.reload();
+      await page.locator('.spot .bookmark[data-card="'+first[0]+'"]').waitFor({state:'detached'});
+      const fallback=await picks();
+      assert.equal(new Set(fallback).size,4);
+      assert.deepEqual(fallback.slice(1),first.slice(1));
+      const rank=rankedTemplate({day:'2026-12-20',pick:{url:'mock',edition,rank:35}},{mock:{card,edition,image}},now);
+      const markup=readFileSync(new URL('preview/index.html',import.meta.url),'utf8');
+      await page.route(preview+'/',route=>route.fulfill({contentType:'text/html; charset=utf-8',body:markup.replace('<!-- daily-ranking -->',()=>rank)}));
+      await page.reload();
+      assert.equal(await page.locator('.spot-source time').count(),1);
+      await page.clock.setFixedTime(new Date('2026-12-21T00:00:00+09:00'));
+      await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+      assert.equal(await page.locator('.spot-source').count(),0);
+      assert.equal(new Set(await picks()).size,4);
+      await page.reload();
+      assert.equal(await page.locator('.spot-source').count(),0);
+      assert.equal(new Set(await picks()).size,4);
+      await fits();
+      await page.close();
+      console.log('Spotlights '+width+'px');
+      if(process.argv.includes('--spots-only'))continue;
+    }
     if(process.argv.includes('--lab-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,capture,fits}=await openPage();
       await page.goto(origin+'/contact/');

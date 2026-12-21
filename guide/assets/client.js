@@ -2,7 +2,7 @@ import {initReading,rememberResults} from './reading.js';
 
 import {printOffers,watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
 import {catalogParams,catalogSelection,initSuggestions,initResults,initSet,initArchive} from './discover.js';
-import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
+import {jstDay,dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 const theme=document.getElementById('theme-choice');
 if(theme){
@@ -26,21 +26,45 @@ const spotlight=document.querySelector('.spotlight');
 if(spotlight){
   const group=name=>spotlight.querySelectorAll('template[data-spot="'+name+'"]');
   const slots=spotlight.querySelector('.spots');
-  // Reserve the ranked printing even when another edition is in a regular pool.
-  const sales=group('sales');
   const cardId=t=>t.content.querySelector('.bookmark').dataset.card;
-  const rankedId=sales.length?cardId(sales[0]):null;
-  const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>cardId(t)!==rankedId));
-  const now=Date.now();
-  const picks=dailySpots([...pools,sales],now);
-  const reserve=sales.length&&dailySpots(pools,now).find(t=>!picks.includes(t));
-  for(const template of picks){
-    const spot=template.content.firstElementChild;
-    spot.dataset.group=template.dataset.spot;
-    slots.append(spot);
-    watchSpot(spot,template.dataset.spot==='sales'&&reserve);
+  let day,timer;
+  function refreshSpots(){
+    if(document.hidden)return;
+    const now=Date.now(),today=jstDay(now);
+    clearTimeout(timer);
+    timer=setTimeout(refreshSpots,86400000-(now+9*3600000)%86400000);
+    if(day===today)return;
+    day=today;
+    // An open tab or a cached homepage must never carry yesterday's rank.
+    const sales=[...group('sales')].filter(t=>t.content.querySelector('time')?.dateTime===today);
+    const rankedId=sales.length?cardId(sales[0]):null;
+    const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>cardId(t)!==rankedId));
+    const picks=dailySpots([...pools,sales],now);
+    const reserves=dailySpots(pools.map(pool=>pool.filter(t=>!picks.includes(t))),now);
+    slots.replaceChildren();
+    for(const template of picks)place(template);
+    spotlight.hidden=!slots.childElementCount;
+    paintBookmarks();
+
+    function place(template,failed){
+      const spot=template.content.firstElementChild.cloneNode(true);
+      spot.dataset.group=template.dataset.spot;
+      if(failed)failed.replaceWith(spot);
+      else slots.append(spot);
+      watchImage(spot,()=>{
+        // At most one additional request per slot if an ad host is unavailable.
+        const spare=!failed&&reserves.shift();
+        if(spare){
+          place(spare,spot);
+          paintBookmarks();
+        }else spot.remove();
+        spotlight.hidden=!slots.childElementCount;
+      });
+    }
   }
-  spotlight.hidden=!slots.childElementCount;
+  refreshSpots();
+  document.addEventListener('visibilitychange',refreshSpots);
+  window.addEventListener('pageshow',refreshSpots);
 }
 initNavigation();deckRecent();
 const moreRanks=document.getElementById('more-ranks');
@@ -121,7 +145,7 @@ if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);
 function watchImage(ad,onFailure){
   const image=ad.querySelector('img');
-  if(!image)return;
+  if(!image){onFailure?.();return;}
   const update=()=>{
     if(!ad.isConnected)return;
     const ok=image.naturalWidth>1&&image.naturalHeight>1;
@@ -135,29 +159,6 @@ function watchImage(ad,onFailure){
   }
 }
 for(const ad of document.querySelectorAll('article .ad, .shelf .ad'))watchImage(ad);
-function watchSpot(spot,reserve){
-  const image=spot.querySelector('img');
-  const section=spot.closest('.spotlight');
-  const check=()=>{
-    if(image&&image.naturalWidth>1&&image.naturalHeight>1)return;
-    // Try one regular candidate only when the ranked image itself is unavailable.
-    if(reserve){
-      const replacement=reserve.content.firstElementChild;
-      replacement.dataset.group=reserve.dataset.spot;
-      spot.replaceWith(replacement);
-      paintBookmarks();
-      watchSpot(replacement);
-      return;
-    }
-    spot.remove();
-    if(!section.querySelector('.spot'))section.hidden=true;
-  };
-  if(!image||image.complete)check();
-  else{
-    image.addEventListener('load',check,{once:true});
-    image.addEventListener('error',check,{once:true});
-  }
-}
 // A single active slide keeps Rakuten's original link and image together.
 // Inactive slides contain only the number, so passing over them makes no requests.
 function printingGallery(versions,choose){

@@ -1,11 +1,10 @@
 import {priceCron,refreshPrices,servePrices} from './prices.mjs';
-import {normalize} from './assets/shared.js';
+import {jstDay,normalize} from './assets/shared.js';
 import {spotTemplate,origin} from './layout.mjs';
 
 const genre='207659'; // 楽天市場 > カードゲーム (all games, not just Duel Masters)
 const endpoint='https://openapi.rakuten.co.jp/ichibaranking/api/IchibaItem/Ranking/20220601';
 const dailyURL='https://ranking.rakuten.co.jp/daily/'+genre+'/';
-const jstDay=ms=>new Date(ms+9*3600000).toISOString().slice(0,10);
 const validRank=value=>Number.isInteger(value)&&value>=1&&value<=1000;
 
 // Built only from validated, active image ads. A shop's item URL is specific
@@ -76,7 +75,7 @@ export async function refreshRanking(env,catalog,now=Date.now(),request=fetch,
     if(pick)break;
   }
   // No product text, image markup or credentials from the response go into KV.
-  await store.put('daily:'+day,JSON.stringify({day,pick}),{expirationTtl:86400});
+  await store.put('daily:'+day,JSON.stringify({day,pick,checkedAt:now}),{expirationTtl:86400});
   return pick?'matched':'empty';
 }
 

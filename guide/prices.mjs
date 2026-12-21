@@ -1,5 +1,5 @@
 import {origin} from './layout.mjs';
-import {normalize} from './assets/shared.js';
+import {jstDay,normalize} from './assets/shared.js';
 import {validPrice,checkedQuote,lifetime} from './assets/market.js';
 
 const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
@@ -50,6 +50,7 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
   // Save a partial pass once. Rate limits and timeouts must not discard
   // the successful lookups, or turn the interrupted listing into a sellout.
   let completed=0;
+  const soldOut=new Set();
   try{
     for(let i=0;i<batch;i++){
       // Checkpoint a slow run before the next scheduled invocation.
@@ -67,6 +68,7 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
       const items=data?.Items??data?.items;
       if(response.ok&&!Array.isArray(items))throw Error('商品情報の応答形式を確認してください');
       const quote=matchQuote(items,url,card.name,now,values[edition]);
+      if(quote?.soldOut)soldOut.add(url);
       if(quote)values[edition]=quote;
       else delete values[edition];
       cursor=(cursor+1)%entries.length;
@@ -74,6 +76,17 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
     }
   }finally{
     if(completed)await env.RANKING.put(kvKey,JSON.stringify({cursor,values}),{expirationTtl:lifetime/1000});
+    // Only withdraw the exact ranked printing on a later confirmed sellout.
+    // No extra shop requests or large price reads when serving the homepage.
+    if(soldOut.size){
+      const day=jstDay(now),key='daily:'+day;
+      const snapshot=await env.RANKING.get(key,'json');
+      const pick=snapshot?.pick;
+      if(snapshot?.day===day&&Number.isSafeInteger(snapshot.checkedAt)&&snapshot.checkedAt<now&&
+         soldOut.has(pick?.url)&&catalog[pick.url].edition===pick.edition){
+        await env.RANKING.put(key,JSON.stringify({day,pick:null,checkedAt:now}),{expirationTtl:86400});
+      }
+    }
   }
   return 'updated';
 }

@@ -60,7 +60,7 @@ test('daily API uses exact item and availability, keeps the original rank and ne
   };
   assert.equal(await refreshRanking(env,catalog,noon,request,ms=>calls.push(ms)),'matched');
   assert.deepEqual(calls,['1',1100,'2']);
-  assert.deepEqual(writes,[{name:'daily:'+day,data:{day,pick},options:{expirationTtl:86400}}]);
+  assert.deepEqual(writes,[{name:'daily:'+day,data:{day,pick,checkedAt:noon},options:{expirationTtl:86400}}]);
 });
 test('no matches stop at empty result or page 34 and remove the sales slot',async()=>{
   for(const limit of [1,34]){
@@ -300,4 +300,22 @@ test('price smoke test keeps credentials private, validates exact editions and n
   }
   assert.equal((await prices(uri=>{throw Error(uri)})).status,'failed');
   assert.deepEqual(writes,[]);
+});
+
+test('only a newer sold-out result for the ranked printing withdraws the daily feature',async()=>{
+  for(const [change,stamp,edition,remove] of [
+    [{availability:0},noon-60000,'second',true],
+    [{availability:0},noon+60000,'second',false],
+    [{availability:0},noon-60000,'other',false],
+    [{availability:0,itemName:'別のカード'},noon-60000,'second',false],
+    [{availability:1,itemPrice:180},noon-60000,'second',false]
+  ]){
+    const {env,writes}=setup();
+    env.PRICE_SYNC='1';
+    env.RANKING.get=async key=>key==='daily:'+day?{day,pick:{...pick,edition},checkedAt:stamp}:null;
+    await refreshPrices(env,catalog,noon,()=>page([{...item,...change}]),()=>{});
+    const withdrawn=writes.find(row=>row.name==='daily:'+day);
+    assert.equal(!!withdrawn,remove);
+    if(remove)assert.equal(rankedTemplate(withdrawn.data,catalog,noon),'');
+  }
 });
