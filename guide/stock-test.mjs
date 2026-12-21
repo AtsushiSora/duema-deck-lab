@@ -2,6 +2,29 @@ import {soldListings} from './sold-listings.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reconcile} from './stock.mjs';
+import {planReviews} from './queue.mjs';
+
+test('売り切れを記録した店を避けて再録・別店舗を選び、候補数には重複を含めない',()=>{
+  const card={id:'dmrp10-s01',name:'ゴッド・ガヨンダム',prints:['dmsp04-004']};
+  const [alt]=card.prints;
+  const store=id=>'https://item.rakuten.co.jp/'+id+'/product/';
+  const sold=soldListings({[card.id]:{productUrl:store('one'),checked:'2026-12-22',
+    otherListings:[{productUrl:store('two'),checked:'2026-12-21'}]}});
+  const plan=(candidates={},paused=[],ready=[])=>planReviews([card],[],new Set(ready),new Set(paused),candidates,new Map(),sold);
+  const [row]=plan().queue;
+  assert.equal(row.id,alt);
+  assert.deepEqual(row.soldItems.map(r=>r.shop),['one','two']);
+  assert.equal(row.links.official,'https://dm.takaratomy.co.jp/card/detail/?id='+alt);
+  assert.equal(plan({[card.id]:store('one')}).queue[0].id,alt);
+  assert.equal(plan({[card.id]:store('third')}).queue[0].url,store('third'));
+  const only=plan({[card.id]:store('one')},[alt]);
+  assert.equal(only.queue[0].id,card.id);
+  assert.equal(only.queue[0].url,undefined);
+  assert.deepEqual([only.queue.length,only.count,only.held],[1,0,0]);
+  assert.equal(plan({},[card.id]).queue[0].soldItems.length,0);
+  assert.equal(plan({},[card.id,alt]).held,1);
+  assert.equal(plan({},[],[alt]).queue.length,0);
+});
 test('stock review distinguishes unavailable, mismatched, restocked and missing versions',()=>{
   const productUrl='https://item.rakuten.co.jp/shop/a/',secondUrl='https://item.rakuten.co.jp/shop/b/';
   const row={id:'a',productUrl,status:200,avail:['InStock'],photoMatch:true,nameMatch:true};

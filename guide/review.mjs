@@ -15,8 +15,9 @@ const versions=c=>[c.id,...c.prints];
 const done=cards.filter(c=>versions(c).some(p=>ready.has(p)));
 const number=done.reduce((n,c)=>n+versions(c).filter(p=>ready.has(p)).length,0);
 const candidates=read('product-candidates.json');
-const plan=planReviews(cards,records,ready,paused,candidates,destinations);
-const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
+const sold=soldListings(read('sold-out.json'));
+const plan=planReviews(cards,records,ready,paused,candidates,destinations,sold);
+const queue=cards.filter(c=>!versions(c).some(p=>ready.has(p))&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');
 console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。全'+plan.total+'種類まで残り'+(plan.total-plan.count)+'種類（候補'+plan.queue.length+'種類、全版停止中'+plan.held+'種類）。\n');
@@ -40,6 +41,18 @@ if(alternatives.length){
   }
   console.log();
 }
+const restocks=plan.queue.filter(row=>row.soldItems.length);
+if(restocks.length){
+  console.log('## 売り切れ履歴のある未掲載カード　'+restocks.length+'種類（候補の内数）\n');
+  console.log('確認日時点の店舗ごとの記録です。売り切れの記録がない収録版や別店舗を優先します。在庫の有無は商品ページで再確認してください。\n');
+  console.log('|カード|確認日と店舗|次に確認する商品・収録版|\n|---|---|---|');
+  for(const {card,id,links,url,soldItems} of restocks){
+    const previous=soldItems.map(r=>r.checked+'　'+r.id+'　['+r.shop+']('+r.url+')').join('<br>');
+    const action=url?'候補の店舗を見る':soldItems.some(item=>item.id===id)?'別店舗を探す':'この収録版を探す';
+    console.log('|'+label(card.name)+'|'+previous+'|['+id+']('+links.official+') ／ ['+action+']('+(url||links.product)+')|');
+  }
+  console.log();
+}
 if(queue.length){
 console.log('## 次に確認するカード\n');
 console.log('同じカードの再録は重複して数えない。以下は通常の商品ページを確認し、画像広告の原文が未取得のカード。購入欄を確認した時点で一部の状態ランクのみ在庫がある商品を含む。公開前に番号と在庫を再確認する。\n');
@@ -55,7 +68,6 @@ console.log('公開直前に商品名・版・写真・在庫・送料・個数�
 console.log('|版・管理番号|商品名|通常の商品ページ|\n|---|---|---|');
 for(const row of originals)console.log('|'+row.id+'|'+label(row.name)+(paused.has(row.id)?'（停止中）':'')+'|[商品を確認]('+destinations.get(row.id)+')|');
 
-const sold=soldListings(read('sold-out.json'));
 const registered=new Set(destinations.values());
 if(sold.size){
   console.log('\n## 確認時に売り切れていた商品（未掲載）\n');

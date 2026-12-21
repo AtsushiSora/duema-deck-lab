@@ -29,16 +29,20 @@ const server=http.createServer(async(req,res)=>{
       if(!Array.isArray(entries)||!entries.length)throw Error('入力なし');
     }
     const rows=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
+    const saved=new Set(rows.map(row=>row.id));
     for(const {productUrl,name,source} of entries){
       const id=[...allowed].find(([,url])=>url===productUrl)?.[0];
-      if(!id||(staging&&names.get(id)!==name)||validateAd({id,source,productUrl},allowed)!=='image'||typeof name!=='string'||!name.trim()||rows.some(r=>r.id===id))throw Error('確認が必要 '+id);
+      if(!id||(staging&&names.get(id)!==name)||validateAd({id,source,productUrl},allowed)!=='image'||typeof name!=='string'||!name.trim()||saved.has(id))throw Error('確認が必要 '+id);
+      saved.add(id);
       rows.push({id,productUrl,source,name});
     }
     if(entries.length){
       writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{mode:0o600,flag:'wx'});
       renameSync(temp,path);
+      // Reload the inventory with GET. Refreshing the page must never resubmit the batch.
+      return res.writeHead(303,{Location:'/'}).end();
     }
-    const next=[...allowed].filter(([id])=>!rows.some(r=>r.id===id));
+    const next=[...allowed].filter(([id])=>!saved.has(id));
     res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>${staging?'候補（未掲載）':'確認済み'} 保存済み ${rows.length} 件</h1><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+(staging?' '+e(names.get(id)||'未登録'):'')+'</li>').join('')}</ol></html>`);
   }catch{res.writeHead(400).end('保存できませんでした。入力形式、収録版、重複、保存先を確認してください。')}
 });

@@ -12,7 +12,13 @@ const excluded=photoKey('キズナ・チャージャー');
 import published from './event-cards.json' with {type:'json'};
 const articles=new Map();
 for(const cards of Object.values(published))for(const id of Object.keys(cards))articles.set(id,(articles.get(id)||0)+1);
-export function planReviews(cards,records,ready,paused,candidates,products){
+export function planReviews(cards,records,ready,paused,candidates,products,sold=new Map()){
+  // Stock belongs to a specific store listing, never to the entire printing.
+  const byPrinting=new Map();
+  for(const [url,{id,checked}] of sold){
+    if(!byPrinting.has(id))byPrinting.set(id,[]);
+    byPrinting.get(id).push({id,url,checked,shop:new URL(url).pathname.split('/')[1]});
+  }
   const ids=new Map(),stats=new Map(),names=new Set();
   for(const card of cards){
     if(card.id==='dm23bd4-010'||photoKey(card.name)===excluded)continue;
@@ -42,16 +48,21 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     if(!ids.has(card.id)||used.has(photoKey(card.name)))continue;
     const versions=[card.id,...card.prints].filter(id=>!paused.has(id));
     if(!versions.length)continue;
-    const source=versions.find(id=>products.has(id))||versions.find(id=>Object.hasOwn(candidates,id));
-    const id=source||versions.find(id=>id.startsWith(currentSet))||versions[0];
+    const product=id=>products.get(id)||candidates[id];
+    const source=versions.find(id=>products.has(id)&&!sold.has(products.get(id)))||
+      versions.find(id=>Object.hasOwn(candidates,id)&&!sold.has(product(id)));
+    const unexplored=versions.filter(id=>!byPrinting.has(id));
+    const choices=unexplored.length?unexplored:versions;
+    const id=source||choices.find(id=>id.startsWith(currentSet))||choices[0];
+    const soldItems=versions.flatMap(id=>byPrinting.get(id)||[]);
     const number=(id===card.id&&card.number)||id;
-    const url=products.get(id)||candidates[id];
+    const url=source?product(source):undefined;
     const {decks=0,year=0}=stats.get(card)||{};
     const reports=articles.get(card.id)||0;
     // Work through verified shop candidates from competitions before searching for new shops.
     const tier=(decks||reports)?(source?0:1):id.startsWith(currentSet)?2:source?3:card.guide?4:5;
     const links=editionLinks(card.name,number);
-    rows.push({card,id,number,url,tier,decks,reports,year,links});
+    rows.push({card,id,number,url,tier,decks,reports,year,links,soldItems});
   }
   rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||b.reports-a.reports||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
   // Collect before assigning ranks. A searchable printing is not proof of a usable photo.
