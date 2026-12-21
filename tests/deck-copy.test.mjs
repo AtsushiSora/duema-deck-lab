@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createCatalogue} from '../dist/catalogue.js';
-import {prepareDeckCopy} from '../dist/deck-copy.js';
+import {findMatchingDeck,prepareDeckCopy} from '../dist/deck-copy.js';
 import {resolveEnvironmentDecks} from '../dist/environment.js';
 import {PRESETS} from '../dist/decks.js';
 import {setCards,validateDeck} from '../dist/engine.js';
@@ -30,4 +30,19 @@ test('selecting an existing opponent composition reuses its name and identity ev
 test('invalid destination and non-forty decks cannot enter a collection through selection',()=>{
  assert.throws(()=>prepareDeckCopy([],PRESETS[0],registry,{id:'a',category:'account'}),/保存先/);
  const bad=structuredClone(PRESETS[0]);bad.cards.pop();assert.throws(()=>prepareDeckCopy([],bad,registry,{id:'a',category:'相手'}),/40枚/);
+});
+
+test('shared recipes reuse the friend only for the same name, cards, rules and artwork',()=>{
+ const shared={shared:true};
+ const deck=structuredClone(PRESETS[0]);
+ deck.cards[0].id='dm28-002';
+ const friend={...deck,id:'saved-1',description:'残すメモ',cards:deck.cards.slice().reverse()};
+ const lookup=changes=>findMatchingDeck([{name:deck.name,cards:[{}]},friend],{...deck,...changes},registry,shared);
+ assert.equal(lookup({}),friend);
+ assert.equal(lookup({name:deck.name+' 改'}),undefined);
+ assert.equal(lookup({format:'advance'}),undefined);
+ assert.equal(lookup({historicalId:'different'}),undefined);
+ assert.equal(lookup({cardArt:{'dm28-002':['dmc66-026']}}),undefined);
+ assert.equal(lookup({cards:PRESETS[0].cards}),undefined);
+ assert.equal(friend.description,'残すメモ');
 });
