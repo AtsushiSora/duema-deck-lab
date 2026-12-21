@@ -1,4 +1,4 @@
-// Only the 12 fields/records that differ in 93adc505:dist/cards.json are
+// Only the 13 records that differ in 93adc505:dist/cards.json are
 // stored. A shallow checkout can build without the old commit or a second pack.
 import records from './friend-edition-104.json' with {type:'json'};
 import {friendVersion,verifyFriendCatalogue} from '../dist/friend-catalogue.js';

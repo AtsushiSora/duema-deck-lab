@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {riskHTML,risk,replayReview,replayMoments,canPayEarly} from '../dist/deck-review.js';
+import {drawChance,riskHTML,risk,replayReview,replayMoments,canPayEarly} from '../dist/deck-review.js';
 import {compactLink,decodeDeck,deckQR} from '../dist/deck-qr.js';
 
 test('opening calculation allows charging the draw on turn one when going second, but not the last draw',()=>{
@@ -14,6 +14,50 @@ test('opening calculation allows charging the draw on turn one when going second
  assert(risk(deck,get,3000,true).candidates>risk(deck,get).candidates);
  assert.match(riskHTML(deck,get),/先攻.*後攻/s);
 });
+test('exact draw comparison counts physical cards and adjusts to the main deck',()=>{
+ for(const size of [40,45,50,55,60])for(const seen of [5,6,7]){
+  assert.equal(drawChance(size,0,seen),0);
+  assert.equal(drawChance(size,size,seen),1);
+  assert(Math.abs(drawChance(size,1,seen)-seen/size)<1e-12);
+  const miss=(size-seen)*(size-seen-1)/(size*(size-1));
+  assert(Math.abs(drawChance(size,2,seen)-(1-miss))<1e-12);
+ }
+ for(const count of [-1,41,1.5])assert.throws(()=>drawChance(40,count,5),RangeError);
+ const html=riskHTML({cards:[{id:'a',count:40}]},()=>({cost:1,civ:'光'}));
+ assert.match(html,/現在 40枚/);
+ assert.doesNotMatch(html,/41枚/);
+ assert.match(html,/38枚/);
+});
+
+test('mana restrictions and Joker colors apply to individual plays, before and after loading details',async()=>{
+ const {createCatalogue}=await import('../dist/catalogue.js');
+ const {readFileSync}=await import('node:fs');
+ const read=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'.json',import.meta.url)));
+ const {cards}=read('cards');
+ const raw=new Map(cards.map(c=>[c.id,c]));
+ const charger='dm26ex4-081',oracle='dm23ex3-052';
+ for(const get of [id=>raw.get(id),createCatalogue(read('catalogue'),cards,read('details')).get]){
+  for(const second of [false,true]){
+   for(const [target,source,reason,first] of [
+    [oracle,'dm01-013','color',false],[oracle,charger,'paid',false],[oracle,'dmsp02-008','paid',false],
+    ['dmrp14-047',charger,'paid',true],['dmsd14-015',charger,'paid',false],
+    ['dm01-100',charger,'color',false],['dmsd08-007',charger,'color',false],['dmsd20-016',charger,'color',false]
+   ]){
+    const deck={cards:[{id:target,count:1},{id:source,count:39}]};
+    const r=risk(deck,get,300,second);
+    assert(r.candidates>0,target);
+    assert.equal(r[reason],r.candidates,target);
+    assert.equal(r.first>0,first,target);
+   }
+  }
+ }
+ const joker={plays:[{cost:2,civ:['火','自然'],joker:true}],civ:new Set(['火','自然']),value:1};
+ const wild={plays:[],jokerMana:true,civ:new Set(),value:1};
+ const blank={...wild,jokerMana:false};
+ assert(!canPayEarly([joker,wild,blank]));
+ assert(canPayEarly([joker,wild,{...blank,civ:new Set(['自然'])}]));
+});
+
 test('replay selects distinct public events and handles noncombat finishes',()=>{
  const events=['attack','break','finish'].map(type=>({type,player:1}));
  assert.deepEqual(replayMoments(events).map(([i])=>i),[0,1,2]);

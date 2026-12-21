@@ -15,6 +15,20 @@ test('official mana cell preserves printed zero, one and legacy dash independent
  for(const [text,n] of [['0',0],['1',1],['１',1],['-',0]])assert.equal(printedManaValue("<td class='civil'>光/水/闇/火/自然</td><td class='mana'>"+text+'</td>'),n);
  for(const html of ["<td class='cost'>1</td>","<td class='mana'></td>","<td class='mana'>?</td>"])assert.throws(()=>printedManaValue(html),/マナ数/);
 });
+test('Lionel GS supplies one colorless mana, including when rebuilt from the verified source',()=>{
+ const id='dmsp02-008',read=name=>JSON.parse(fs.readFileSync(new URL('../tools/'+name+'.json',import.meta.url)));
+ const row=read('support-phase-1551').cards.find(c=>c.id===id);
+ const pinned=read('target9000-card-spec')[id];
+ assert.deepEqual(row.manaImageEvidence,pinned.manaImageEvidence);
+ assert.equal(row.manaImageEvidence.printedManaValue,1);
+ assert.equal(row.manaImageEvidence.htmlManaValue,1);
+ assert.equal(championDefinition(row).manaValue,1);
+ assert.equal(e.manaValue(e.card(id)),1);
+ const pool=[inst(id)];
+ assert.deepEqual(e.manaPayment(pool,{cost:1,civilizations:[]}),[pool[0].uid]);
+ assert.equal(e.manaPayment(pool,{cost:2,civilizations:[]}),null);
+ assert.equal(e.manaPayment(pool,{cost:1,civilizations:['火']}),null);
+});
 test('source manifests retain official mana on regeneration for all three corrected cards',()=>{
  for(const [phase,id] of [[52,Q],[49,DOL],[27,DECISION]]){
   const m=JSON.parse(fs.readFileSync(new URL('../tools/support-phase-'+phase+'.json',import.meta.url))),row=m.cards.find(c=>c.id===id);

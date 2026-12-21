@@ -38,7 +38,9 @@ test('友達対戦の全定義は現行サーバーとバイト単位で一致�
  const check=createDeckValidator(cards);
  for(const deck of PRESETS)assert.deepEqual(check(deck),validateDeck(deck));
  assert(check({cards:[{id:'missing',count:40}]}).length);
- assert.equal(edition.records.length,12);
+ assert.equal(edition.records.length,13);
+ assert.equal(card('dmsp02-008').manaValue,1);
+ assert.equal(cards.find(c=>c.id==='dmsp02-008').manaValue,5);
  assert(script.length<16000);
 });
 
@@ -64,11 +66,11 @@ test('欠落・重複・異なるCPU版は認証に進まず、相手サーバ�
  }
 });
 
-test('二つの版を使う時だけ該当する3件を友達対戦で対応中と表示',()=>{
+test('二つの版を使う時だけ該当する4件を友達対戦で対応中と表示',()=>{
  const path='/cards/'+updates.release.id+'/';
  const mixed=bulletin(updates,path,release.version,friendVersion);
- assert.equal(mixed.match(/友達対戦は対応中/g).length,3);
- for(const id of ['MG-01','NR-01','JD-01'])assert(mixed.includes(updates.issues.find(c=>c.id===id).friendNote));
+ assert.equal(mixed.match(/友達対戦は対応中/g).length,4);
+ for(const id of ['GS-01','MG-01','NR-01','JD-01'])assert(mixed.includes(updates.issues.find(c=>c.id===id).friendNote));
  assert.doesNotMatch(bulletin(updates,path,release.version),/友達対戦は対応中/);
  assert.match(mixed,/CPU対戦のシールド・フォース/);
 });
