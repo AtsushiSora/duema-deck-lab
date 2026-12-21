@@ -78,6 +78,24 @@ test('custom domain uses the local deck, same-domain invitation and the existing
  assert.equal(h.read('saved.history[0].id'),'existing-result');
  h.read('onlineClient.dispose()');
 });
+test('friend report from the menu omits room details and leaves the live turn and deck untouched',async()=>{
+ const h=harness({origin:'https://duema-deck-lab.com'});
+ await h.login();await h.click('online-create');await h.friend();
+ const before=h.read('JSON.stringify([onlineState.room,saved])');
+ await h.click('online-menu');
+ const match=h.dialog.innerHTML.match(/href="(\/contact\/#card-report\?[^"]+)"/);
+ assert(match);
+ assert.equal(match[1],'/contact/#card-report?version='+updates.APP_VERSION+'&amp;scene=friend');
+ const link=h.read('onlineReportLink({textContent:JSON.stringify({version:"1.2.3",records:["SECRET"]})})');
+ assert.match(link,/scene=friend&amp;rules=1\.2\.3"/);
+ assert.doesNotMatch(link,/SECRET|1122334455667788|自分の40枚/);
+ assert.doesNotMatch(h.read('onlineReportLink({textContent:"invalid"})'),/rules=/);
+ await h.click('close-dialog');
+ assert.equal(h.read('JSON.stringify([onlineState.room,saved])'),before);
+ h.read("location.origin='https://duema-deck-lab.netlify.app'");
+ assert.equal(h.read('onlineReportLink()'),'');
+ h.read('onlineClient.dispose()');
+});
 test('GitHub Pages forwards invitations to the room server and keeps CPU play in home navigation',async()=>{
  const origin='https://atsushisora.github.io';
  const h=harness({origin});h.read("onlineCode='1122334455667788';const savedBefore=JSON.stringify(saved)");await h.click('nav',{view:'online'});

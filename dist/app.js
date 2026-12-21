@@ -1427,7 +1427,16 @@ async function onlineMove(index,confirmed=false,number){
  if(!confirmed&&(a.kind==='attack'||a.kind==='endTurn'&&g.actions.some(a=>a.kind==='attack')||onlineChoiceNeedsReview(room,a))){onlinePending={revision:room.revision,action:clone(a)};onlineActionsOpen=true;render();return;}
  await onlineClient?.move(a.id,number);
 }
-function onlineMenu(){const r=onlineState.room;if(!r?.game)return;const conditions=r.game.externalConditions2750?.length&&r.phase==='playing'?'<button class="btn" data-action="online-conditions">場外の状況を更新</button>':'';showDialog('オンライン対戦メニュー','<p class="small">ページを閉じても対戦は保存されます。同じアカウントで「進行中の対戦を再開」から戻れます。手札・山札・シールドの中身は相手に送信しません。</p>',`${conditions}${r.game.actor===r.seat&&r.phase==='playing'?'<button class="btn" data-action="online-all-actions">使える操作を見る</button>':''}<button class="btn" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn" data-action="display-settings">画面の色・表示設定</button><button class="btn" data-action="online-log">対戦ログ</button><button class="btn" data-action="online-account">アカウント</button><button class="btn" data-action="online-leave">対戦画面を離れる</button>${r.phase==='playing'&&!r.drawOffer?'<button class="btn" data-action="online-draw-offer" data-code="'+esc(r.code)+'">引き分けを提案する</button>':''}${r.phase==='playing'?'<button class="btn" data-action="online-confirm-resign">投了する</button>':''}<button class="btn primary" data-action="close-dialog">盤面へ戻る</button>`);}
+// Only the two public release identifiers belong in the support link.
+function onlineReportLink(edition=friendEdition){
+ if(location.origin!=='https://duema-deck-lab.com')return '';
+ let rules;
+ if(edition)try{rules=JSON.parse(edition.textContent)?.version;}catch{/* keep the form available without an unverified version */}
+ const extra=/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(rules)?'&rules='+rules:'';
+ const href='/contact/#card-report?version='+APP_VERSION+'&scene=friend'+extra;
+ return `<a class="card-report-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">カードの不具合を報告 <span aria-hidden="true">↗</span></a>`;
+}
+function onlineMenu(){const r=onlineState.room;if(!r?.game)return;const conditions=r.game.externalConditions2750?.length&&r.phase==='playing'?'<button class="btn" data-action="online-conditions">場外の状況を更新</button>':'';showDialog('オンライン対戦メニュー','<p class="small">ページを閉じても対戦は保存されます。同じアカウントで「進行中の対戦を再開」から戻れます。手札・山札・シールドの中身は相手に送信しません。</p>'+onlineReportLink(),`${conditions}${r.game.actor===r.seat&&r.phase==='playing'?'<button class="btn" data-action="online-all-actions">使える操作を見る</button>':''}<button class="btn" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn" data-action="display-settings">画面の色・表示設定</button><button class="btn" data-action="online-log">対戦ログ</button><button class="btn" data-action="online-account">アカウント</button><button class="btn" data-action="online-leave">対戦画面を離れる</button>${r.phase==='playing'&&!r.drawOffer?'<button class="btn" data-action="online-draw-offer" data-code="'+esc(r.code)+'">引き分けを提案する</button>':''}${r.phase==='playing'?'<button class="btn" data-action="online-confirm-resign">投了する</button>':''}<button class="btn primary" data-action="close-dialog">盤面へ戻る</button>`);}
 
 function renderAccount(){shell(accountScreenHTML(accountState,saved,playtimeSnapshot()));}
 async function initAccount(){

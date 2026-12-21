@@ -15,12 +15,14 @@ for(const name of ['card','number']){
   const value=(params.get(name)||'').slice(0,input.maxLength);
   if(!input.value)input.value=name==='number'?value.toUpperCase():value;
 }
-if(fromApp){
-  const note=document.getElementById('report-version');
-  note.textContent='対戦アプリのバージョン　v'+version;
-  note.hidden=false;
+const fromFriend=fromApp&&params.get('scene')==='friend';
+const rules=fromFriend&&/^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(params.get('rules'))?params.get('rules'):'';
+if(fromFriend&&!field('scene').value)field('scene').value='友達対戦';
+let battleContext='',battleScene='';
+function contextLine(){
+  if(rules&&field('scene').value==='友達対戦')return '友達対戦のカード処理　v'+rules;
+  return field('scene').value===battleScene?battleContext:'';
 }
-let battleContext='';
 function receiveDraft(key){
   history.replaceState(history.state,'','#card-report?version='+version);
   const expired='入力内容を受け取れませんでした。元の画面からもう一度開くか、こちらに直接入力してください。';
@@ -55,13 +57,18 @@ function receiveDraft(key){
     }
     for(const name of names)field(name).value=name==='number'?data[name].toUpperCase():data[name];
     battleContext=data.context;
-    document.getElementById('report-version').textContent+='　'+battleContext;
+    battleScene=data.scene;
     updateSummary();
     status.textContent='入力内容を引き継ぎました。対戦ログは含まれません。送信前に内容をご確認ください。';
   };
   channel.postMessage('ready');
 }
 function updateSummary(){
+  if(fromApp){
+    const note=document.getElementById('report-version');
+    note.textContent=['対戦アプリのバージョン　v'+version,contextLine()].filter(Boolean).join('　');
+    note.hidden=false;
+  }
   const problem=field('problem');
   document.getElementById('report-length').textContent=problem.value.length+' / '+problem.maxLength;
   const parts=[field('number').value.trim(),field('scene').value];
@@ -75,7 +82,7 @@ function report(){
   if(value('number'))lines.push('収録番号：'+value('number'));
   if(value('scene'))lines.push('発生した場面：'+value('scene'));
   if(fromApp)lines.push('対戦アプリ：v'+version);
-  if(battleContext)lines.push('対戦状況：'+battleContext);
+  if(contextLine())lines.push('対戦状況：'+contextLine());
   lines.push('','【起きたこと】',value('problem'));
   if(value('expected'))lines.push('','【本来の動き・再現手順】',value('expected'));
   return lines.join('\n').replace(/\r?\n/g,'\r\n');
@@ -117,5 +124,5 @@ document.getElementById('copy-report').addEventListener('click',async()=>{
 });
 form.hidden=false;
 const transfer=params.get('transfer');
-if(fromApp&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(transfer))receiveDraft(transfer);
+if(fromApp&&!fromFriend&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(transfer))receiveDraft(transfer);
 if(location.hash.startsWith('#card-report'))panel.scrollIntoView({block:'start'});

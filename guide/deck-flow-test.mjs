@@ -262,6 +262,26 @@ async function verifyReportDraft(){
   await late.evaluate(()=>testChannel.onmessage({data:{card:'引き継がない',number:'',scene:'CPU対戦',problem:'長'.repeat(1201),context:'ターン 1'}}));
   assert.equal(await late.inputValue('[name=card]'),'');
   assert.match(await late.innerText('#report-status'),/受け取れませんでした/);
+  // Use the versions actually bundled together, without signing into a live room.
+  const {version,friendVersion}=JSON.parse(readFileSync(resolve(combined,'release.json'),'utf8'));
+  // The menu opens a new document, not a hash-only navigation in the previous form.
+  await late.goto('about:blank');
+  await late.goto(guide+'/contact/#card-report?version='+version+'&scene=friend'+(friendVersion?'&rules='+friendVersion:''));
+  await late.locator('#report-fields').waitFor();
+  assert.equal(await late.inputValue('[name=scene]'),'友達対戦');
+  assert.equal(await late.inputValue('[name=card]'),'');
+  await late.fill('[name=card]','確認用');
+  await late.fill('[name=problem]','状況の確認');
+  await late.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+  await late.locator('#copy-report').tap();
+  const friendText=await late.inputValue('#report-text');
+  assert(friendText.includes('発生した場面：友達対戦')&&friendText.includes('対戦アプリ：v'+version));
+  if(friendVersion)assert(friendText.includes('友達対戦のカード処理　v'+friendVersion));
+  await late.locator('.report-options summary').tap();
+  await late.selectOption('[name=scene]','CPU対戦');
+  await late.locator('#copy-report').tap();
+  assert(!(await late.inputValue('#report-text')).includes('友達対戦'));
+  assert(!(await late.innerText('#report-version')).includes('友達対戦'));
   await returnToApp(late);
   console.log('Battle report draft, manual edit protection, invalid packet and return to board OK');
 }
