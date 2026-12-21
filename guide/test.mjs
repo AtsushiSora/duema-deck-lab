@@ -20,8 +20,40 @@ const output='./'+outputDir;
 const read=p=>readFileSync(new URL(output+p,import.meta.url),'utf8');
 const file=path=>path.endsWith('/')?path+'index.html':path;
 const get=path=>read(file(path));
-import {shieldNotes,shieldTag,shieldTags} from './shield-tactics.mjs';
+import {featuredPairs} from './playbook.mjs';
+import {shieldDecisions,shieldNotes,shieldTag,shieldTags} from './shield-tactics.mjs';
 const cards=JSON.parse(read('/cards.json'));
+test('山札が少ない時の判断と、組み合わせ・比較する相手を個別に確認できる',()=>{
+  const ids=new Set(cards.map(c=>c.id));
+  assert.equal(Object.keys(shieldDecisions).length,36);
+  const examples=new Set();
+  for(const [id,{caution,pair,compare:[peer,body]}] of Object.entries(shieldDecisions)){
+    const [other,title,how]=pair??featuredPairs[id];
+    assert.equal(new Set([id,other,peer]).size,3,id);
+    for(const k of [id,other,peer])assert(ids.has(k),k);
+    const page=get(cardPath(id)),face=page.split('<section class="strategy-face">')[1].split('</section>')[0];
+    assert.match(caution,/山札/,id);
+    assert(!examples.has(caution),id);
+    examples.add(caution);
+    for(const text of [title,how,caution,body])assert(face.includes(escapeHTML(text)),id+' '+text);
+    assert(face.includes('構築例　'+escapeHTML(title)+'</h4><p><a href="'+cardPath(other)+'"'),id);
+    assert(face.includes('守り方を比べる</h4><p><a href="'+cardPath(peer)+'"'),id);
+    assert(!face.includes('同じ文明・コストで比較'),id);
+    const link='href="/cards/compare/?pair='+id+','+peer+'"';
+    assert(face.includes(link),id);
+    assert(page.split('<section id="adoptions">')[1].includes(link),id);
+  }
+  for(const id of ['promoy16-026','dm26rp4-044','dm23rp2-002'])assert(get(cardPath(id)).includes('/rule/qa/38718/'));
+  for(const [id,example] of [
+    ['dm23rp3-014','先に3枚引いて2枚戻すと残り3枚'],
+    ['dmrp03-017','通常ドローで山札が尽きます'],
+    ['dmrp05-017','手札交換は見送れます'],
+    ['dm23rp2-015','2枚引かずに'],
+    ['dm26rp4-044','手札に加えるのを見送り'],
+    ['dmrp01-019','0枚を選んでも'],
+    ['dmex08-018','12枚以上']
+  ])assert(get(cardPath(id)).includes(example),id);
+});
 test('追加条件の異なる3種のトリガーを検索・使い方・公式Q&Aで区別する',()=>{
   const source=JSON.parse(readFileSync(new URL('../dist/details.json',import.meta.url))).cards;
   const search=createSearch(cards);
@@ -218,7 +250,13 @@ test('all app cards and selectable art have a matching page',()=>{
     assert.equal(faces.length,c.faces?.length||1,c.id);
     for(const face of faces){
       assert.match(face,/<h4>構築例　[^<]+<\/h4><p>.+?<\/p><h4>注意点<\/h4><p>[^<]{20,}<\/p>/,c.id);
-      for(const [,path] of face.matchAll(/href="([^"]+)"/g))assert(byPath.has(path),c.id+' / '+path);
+      for(const [,path] of face.matchAll(/href="([^"]+)"/g)){
+        if(path.startsWith('/cards/compare/?pair=')){
+          const peer=shieldDecisions[c.id]?.compare[0];
+          assert(peer&&byPath.has(cardPath(peer)),c.id);
+          assert.equal(path,'/cards/compare/?pair='+c.id+','+peer);
+        }else assert(byPath.has(path),c.id+' / '+path);
+      }
       const base=face.match(/進化元の候補<\/h4><p><a href="([^"]+)">[^<]+<\/a>は「([^」]+)」/);
       if(base){
         const other=byPath.get(base[1]);

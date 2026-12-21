@@ -402,7 +402,10 @@ function detail(c){
   const comparison=comparisons.get(id);
   const substitutes=new Map();
   for(const [a,b,label,why] of swaps)if(a===id||b===id)substitutes.set(a===id?b:a,label+'　'+why);
-  if(comparison&&!comparison.heading&&comparison.other.id!==id&&!substitutes.has(comparison.other.id))substitutes.set(comparison.other.id,'同じ文明・コストで比較');
+  if(comparison&&comparison.other.id!==id&&!substitutes.has(comparison.other.id)){
+    if(!comparison.heading)substitutes.set(comparison.other.id,'同じ文明・コストで比較');
+    else if(comparison.editorial)substitutes.set(comparison.other.id,comparison.heading);
+  }
   function suggestions(select,title){
     if(!select.size)return '';
     const content=[...select].map(([key,reason])=>{

@@ -117,6 +117,27 @@ try{
         await page.waitForURL(base+'/cards/'+other+'/');
         assert(await page.locator('h1').innerText());
       }
+      for(const [base,id,peer,example] of [
+        [origin,'dm23rp3-014','dmr05-086','先に3枚引いて2枚戻すと残り3枚'],
+        [preview,'dm26rp4-044','dmrp05-028','手札に加えるのを見送り']
+      ]){
+        await page.goto(base+'/cards/'+id+'/');
+        await page.evaluate(()=>localStorage.setItem('guide.compare.v1','["dm01-100"]'));
+        await page.locator('#read-tabs a[href="#usage"]').click();
+        const detail=page.locator('.tips .strategy');
+        await detail.locator('summary').click();
+        assert((await detail.innerText()).includes(example),id);
+        const link=detail.getByRole('link',{name:'この2枚を並べて見る'});
+        await link.waitFor();
+        assert((await link.boundingBox()).height>=44,id);
+        await fits();
+        await link.click();
+        await page.locator('#comparison table').waitFor();
+        assert.deepEqual(await page.locator('#comparison [data-remove]').evaluateAll(nodes=>nodes.map(el=>el.dataset.remove)),[id,peer]);
+        assert.equal(await page.evaluate(()=>localStorage.getItem('guide.compare.v1')),'["dm01-100"]');
+        await page.evaluate(()=>localStorage.removeItem('guide.compare.v1'));
+        await fits();
+      }
       await page.close();
       console.log('Card tactics and comparison links OK',width);
       if(process.argv.includes('--tactics-only'))continue;

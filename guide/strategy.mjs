@@ -1,4 +1,4 @@
-import {shieldGuide} from './shield-tactics.mjs';
+import {shieldGuide,shieldDecisions} from './shield-tactics.mjs';
 import {combatGuide} from './combat-guide.mjs';
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
@@ -326,6 +326,11 @@ export function buildComparisons(cards,details){
     if(best)out.set(c.id,best);
   }
   const pool=new Map(cards.map(c=>[c.id,c]));
+  for(const [id,{compare:[peer,body]}] of Object.entries(shieldDecisions)){
+    if(!pool.has(id))continue;
+    if(!pool.has(peer)||id===peer)throw Error('トリガーの比較先を確認 '+id+' / '+peer);
+    out.set(id,{other:pool.get(peer),body,heading:'守り方を比べる',editorial:true,compareLink:true});
+  }
   for(const [a,b,first,second] of sameSlots){
     if(!pool.has(a)||!pool.has(b))continue;
     out.set(a,{other:pool.get(b),body:first,editorial:true});
@@ -386,12 +391,13 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
     const alternative=drawFace?.compare;
     const peer=alternative?{other:byID.get(alternative[0]),body:alternative[1],heading:'役割を比べる'}:comparison;
     const compare=peer&&peer.other.id!==id?'<h4>'+e(peer.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(peer.other.id)+'">'+e(peer.other.name)+'</a>'+e(peer.body)+'</p>':'';
+    const compareLink=peer?.compareLink&&compare?'<a class="compare-pair" href="/cards/compare/?pair='+encodeURIComponent(card.id)+','+encodeURIComponent(peer.other.id)+'">この2枚を並べて見る →</a>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
       '<h4>注意点</h4><p>'+e(defenses[i]?.caution||specific?.caution||combat?.caution||caution(face,text,tags))+'</p>'+
-      (twin?'':compare)+(defenses[i]||drawFace||twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
+      (twin?'':compare+compareLink)+(defenses[i]||drawFace||twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
