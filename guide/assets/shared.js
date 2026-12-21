@@ -97,9 +97,11 @@ export function editionLinks(name,print,url,reference) {
 export function bookmark(id,name){
   return `<button class="bookmark" hidden type="button" data-card="${escapeHTML(id)}" aria-pressed="false" aria-label="${escapeHTML(name)}のお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1 1-1h12q1 0 1 1v17l-7-5z"/></svg></button>`;
 }
-export function photoSlot(card,printing){
+export function photoSlot(card,printing,order){
   if(!card.photos?.includes(printing))return '';
-  const page=Number.isInteger(card.photoPage)?' data-photo-page="'+card.photoPage+'"':'';
+  const group=order==='tournament'&&Number.isInteger(card.tournamentPage)
+    ?'tournament-'+card.tournamentPage:Number.isInteger(card.photoPage)?card.photoPage:null;
+  const page=group===null?'':' data-photo-page="'+group+'"';
   return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
 }
 // The detail-page history needs only display text and the one visited edition.
@@ -108,7 +110,7 @@ export function recentSummary({id,name,civ,type,cost,number,debut},printing){
   return {id,name,civ,type,cost,number,debut,prints:printing&&printing!==id?[printing]:[]};
 }
 export function resultTile(card,printing=resultPrinting(card),order=''){
-  return `<div class="result-row" data-color="${escapeHTML(card.civ.split('/')[0])}">`+photoSlot(card,printing)+tile(card,printing,order,true)+bookmark(card.id,card.name)+'</div>';
+  return `<div class="result-row" data-color="${escapeHTML(card.civ.split('/')[0])}">`+photoSlot(card,printing,order)+tile(card,printing,order,true)+bookmark(card.id,card.name)+'</div>';
 }
 
 // Use one entry per category on the Japanese calendar day. When a category

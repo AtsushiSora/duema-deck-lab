@@ -236,8 +236,31 @@ test('photo index only contains active card snippets, and filters by the request
   assert.deepEqual(JSON.parse(read('/photo-links.json')),sources);
   const pages=photoPages(cards);
   const ordered=defaultCatalog(cards);
-  assert.equal(pages.length,adsPath&&Object.keys(sources).length?Math.ceil(cards.length/pageSize):0);
-  for(const [i,{file}] of pages.entries()){
+  const defaults=Object.keys(sources).length?Math.ceil(cards.length/pageSize):0;
+  const played=new Set(records.flatMap(deck=>deck.cards.map(r=>r.id)));
+  const count=cards.filter(c=>[c.id,...c.prints].some(id=>played.has(id))).length;
+  const eventGroups=new Map();
+  for(const [index,card] of cards.entries()){
+    const group=Math.floor(index/pageSize);
+    const hasGroup=card.photos?.length&&group<Math.ceil(count/pageSize);
+    assert.equal(card.tournamentPage,hasGroup?group:undefined,card.id);
+    for(const id of card.photos||[]){
+      const expected=hasGroup?'tournament-'+group:card.photoPage;
+      assert(resultTile(card,id,'tournament').includes('data-photo-page="'+expected+'"'),id);
+      if(!hasGroup)continue;
+      const name='photo-links-tournament-'+group+'.json';
+      if(!eventGroups.has(name))eventGroups.set(name,{});
+      eventGroups.get(name)[id]=sources[id];
+    }
+  }
+  assert.equal(pages.length,defaults+eventGroups.size);
+  for(const {file} of pages.slice(defaults)){
+    assert(eventGroups.has(file));
+    assert.deepEqual(JSON.parse(read('/'+file)),eventGroups.get(file),file);
+    eventGroups.delete(file);
+  }
+  assert.equal(eventGroups.size,0);
+  for(const [i,{file}] of pages.slice(0,defaults).entries()){
     const expected={};
     for(const card of ordered.slice(i*pageSize,(i+1)*pageSize)){
       for(const id of card.photos||[]){
@@ -977,7 +1000,7 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
   for(const path of files){
     const raw=readFileSync(tree+'/'+path);
     // Exact ID and source equality for this file is audited in the photo index test.
-    if(/^photo-links(-\d+)?\.json$/.test(path))continue;
+    if(/^photo-links(-(tournament-)?\d+)?\.json$/.test(path))continue;
     if(!expected.has(path)){checkPublicContent(path,raw);continue}
     let html=raw.toString();
     const block=path==='index.html'?'<div class="spot-product">':'<aside class="ad">';

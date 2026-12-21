@@ -11,10 +11,18 @@ export const assets=['card-report.js','reading.js','cover-decks.png','cover-guid
 export function photoPages(cards){
   if(!cards.some(c=>c.photos?.length))return [];
   const rows=defaultCatalog(cards);
-  return Array.from({length:Math.ceil(rows.length/pageSize)},(_,index)=>({
+  const pages=Array.from({length:Math.ceil(rows.length/pageSize)},(_,index)=>({
     file:'photo-links-'+index+'.json',
     ids:rows.slice(index*pageSize,(index+1)*pageSize).flatMap(c=>c.photos||[])
   }));
+  const tournament=new Map();
+  for(const {tournamentPage,photos} of cards){
+    if(!Number.isInteger(tournamentPage))continue;
+    if(!tournament.has(tournamentPage))tournament.set(tournamentPage,[]);
+    tournament.get(tournamentPage).push(...photos);
+  }
+  for(const [index,ids] of tournament)pages.push({file:'photo-links-tournament-'+index+'.json',ids});
+  return pages;
 }
 export function checkFiles(directory,cards){
   const pages=[...Object.values(paths),...metaPages,...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];

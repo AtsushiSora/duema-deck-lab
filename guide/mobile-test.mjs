@@ -892,6 +892,15 @@ try{
       await page.locator('#results .list-photo').last().locator('img').waitFor();
       assert.deepEqual(photoRequests,['/photo-links-0.json']);
       await fits();
+      photoRequests.length=0;
+      await page.selectOption('[name="order"]','tournament');
+      const matches=page.locator('#results[data-order="tournament"] .list-photo');
+      await matches.first().scrollIntoViewIfNeeded();
+      await matches.first().locator('img').waitFor();
+      await matches.last().scrollIntoViewIfNeeded();
+      await matches.last().locator('img').waitFor();
+      assert.deepEqual(photoRequests,['/photo-links-tournament-0.json']);
+      await fits();
       // A shop-only reprint must never donate its picture to the base card.
       const reprints=JSON.parse(readFileSync(new URL('product-printings.json',import.meta.url)));
       const example=cards.find(c=>c.photos?.some(p=>reprints[p]===c.id)&&!c.photos.includes(c.id));

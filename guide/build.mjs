@@ -244,6 +244,12 @@ for(const [index,card] of catalogRows.entries()){
   const links=ids.filter(id=>products[id]);
   if(links.length)card.products=Object.fromEntries(links.map(id=>[id,products[id]]));
 }
+// The tournament sort starts with all cards from event lists. Include the last
+// partial page's neighbors so even that page needs just one photo index.
+const eventLimit=Math.ceil(featured.length/pageSize)*pageSize;
+for(const [i,card] of cards.slice(0,eventLimit).entries()){
+  if(card.photos)card.tournamentPage=Math.floor(i/pageSize);
+}
 write('/guide-prices.json','{}');
 // Keep the full index for the ranking build and earlier clients.
 write('/photo-links.json',JSON.stringify(Object.fromEntries(cardImages)));
