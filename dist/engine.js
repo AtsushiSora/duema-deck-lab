@@ -10524,9 +10524,84 @@ export function rankHeuristicActions(s){
   for(const d of defs){if(d.optional||!['Draw','Mill','Ramp','ShieldTop','Refill261'].includes(d.op))break;if(d.owner==='opponent')continue;const hand=me.hand.length-(entry&&x&&me.hand.some(y=>y.uid===x.uid)?1:0),n=d.op==='Refill261'?(hand<=d.max?Math.max(0,d.n-hand):0):(d.n||1);if(!n)continue;remaining-=n;if(remaining<=0)return ['Draw','Refill261'].includes(d.op)&&living(me.battle).some(y=>effectiveCard(y,v).shako)?1000:-1000;}
   if(budget)budget.remaining=remaining;return null;
  };
+ // Shield declarations are optional. Count only mandatory moves, using the
+ // flags fixed at declaration, never the identity or order of deck cards.
+ const shieldExhaustion=(a,c)=>{
+  if(!c?.triggerPlus&&!c?.superTrigger)return null;
+  if(extra.deckSafe(v,p)||extra.noLose(s,p,'loss'))return null;
+  const x=me.hand.find(y=>y.uid===a.uid);
+  if(!x||s.triggers?.g2713Execution||c.type==='spell'&&spellIgnored(v,c))return null;
+  // Mill also models non-draw deck consumption for the shared exhaustion scorer.
+  const defs=[];
+  let canStack=me.shields>0;
+  const collect=tasks=>{
+   for(const d of tasks||[]){
+    if(d.optional||d.owner==='opponent')continue;
+    switch(d.op){
+     case 'Sequence':collect(d.defs);break;
+     case 'IfOwn':if(extra.six.ownCondition(v,p,d.filter,x.uid))collect(d.defs);break;
+     case 'Draw':case 'Ramp':case 'Mill':defs.push(d);break;
+     case 'ShieldTop':if(canAddShield(s,p)){defs.push(d);canStack=true;}break;
+     case 'ShieldPlus414':if(d.g1843Mandatory&&canStack)defs.push({op:'Mill',n:1});break;
+     case 'BottomHand1953':defs.push({op:'Mill',n:1});break;
+     case 'Look':{
+      const n=d.stages?.reduce((sum,q)=>sum+(q.optional||q.filter&&Object.keys(q.filter).length?0:q.n),0);
+      const moved=Math.min(n,lookCount(v,p,d.n));
+      if(moved)defs.push({op:'Mill',n:moved});
+      break;
+     }
+     case 'Custom':
+      // HAL immediately starts the next turn, including its normal draw.
+      if(d.name==='endTurn'&&s.active!==p&&!s.g31ExtraTurn&&!s.extraTurns?.length&&!s.g43Skip?.[p])defs.push({op:'Draw',n:1});
+      break;
+     case 'CountDraw':{
+      const n=living(me.battle).length;
+      if(n)defs.push({op:'Draw',n});
+      break;
+     }
+    }
+   }
+  };
+  // These four spells resolve outside the generic effect queue.
+  switch(c.effect){
+   case 'burningLoot':defs.push({op:'Draw',n:2});break;
+   case 'kenjiCocoon':defs.push({op:'Ramp',n:1});break;
+   case 'madoGyap':defs.push({op:'Draw',n:1});break;
+   case 'madoJaw':defs.push({op:'Mill',n:3});break;
+  }
+  if(x.superTrigger&&c.g2251SuperFirst)collect(c.g437Super);
+  collect(c.g34Tasks);
+  if(x.superTrigger&&!c.g2251SuperFirst)collect(c.g437Super);
+  if(x.triggerPlus)collect(c.g34Plus);
+  return defs.length?entryExhaustion236(c,c.type==='creature'?x:null,{defs}):null;
+ };
+ // Keep the beneficial part of an optional trigger and decline only the
+ // unsafe draw, deployment, or move from the last card of the library.
+ const shieldOption=(a,t)=>{
+  if(!['g34_Offer','g34_LookPick','g34_Jakon1694','g34_Select'].includes(t?.op))return null;
+  const source=t.source&&card(t.source);
+  if((!source?.triggerPlus&&!source?.superTrigger)||extra.deckSafe(v,p)||extra.noLose(s,p,'loss'))return null;
+  const value=s.decision.choices[a.choice]?.value;
+  if(value==null)return null;
+  if(t.op==='g34_Offer')return entryExhaustion236(source,null,{entry:false,defs:t.defs});
+  if(t.op==='g34_LookPick'&&t.stages?.[t.stage]?.optional&&me.deckCount<=(t.chosen?.length||0)+1)return -1000;
+  if(t.op==='g34_Jakon1694'&&me.deckCount<=2*((t.selected?.length||0)+1))return -1000;
+  if(t.op==='g34_Select'&&t.g2147GrantUntilStart&&me.deckCount<=living(me.battle).length+1&&
+     s.extTasks?.some(q=>q.op==='g34_CountDraw'&&q.uid===t.uid&&q.p===p))return -1000;
+  return null;
+ };
  const failedCost2711=s.players[p].g2711FailedCost,skipFailed2711=failedCost2711?.turn===s.turn&&failedCost2711.position===offboardCostState2711(s,p);
  const score=a=>{
   const c=a.cardId?(a.kind==='play'?playFaces(card(a.cardId))[a.face||0]:card(a.cardId)):null;
+  if(a.kind==='useTrigger'){const danger=shieldExhaustion(a,c);if(danger!==null)return danger;}
+  if(a.kind==='extended'){const danger=shieldOption(a,s.decision?.task);if(danger!==null)return danger;}
+  // 海底の超人 returns two cards after its draw. Resolve it before taking
+  // the top card, or decline the reveal if a saved game took the other order.
+  if(me.deckCount===4&&(a.kind==='orderEntry'||a.kind==='extended'&&s.decision?.task?.op==='g34_RevealTopCreatureOrSpell1251')){
+   const pending=s.triggers?.entries?.find(row=>row.player===p&&row.source==='dm23rp3-014'&&row.effect==='entry');
+   if(pending&&a.kind==='orderEntry'&&pending.effectId===a.effectId)return 500;
+   if(pending&&a.kind==='extended'&&s.decision.task.uid===pending.uid&&s.decision.choices[a.choice]?.value!=null)return -1000;
+  }
   if(a.kind==='play'&&c?.g2711OffboardCost&&skipFailed2711&&failedCost2711.uids.includes(a.uid))return -1000;
   if(a.kind==='battleChoiceCount1369')return a.n?10:0;
  if(a.kind==='duelist1367'){

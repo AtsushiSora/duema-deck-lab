@@ -6,7 +6,7 @@ export const beginnerCPUOptions=battle=>battle?.practiceScenario?.beginner===tru
 // Tutorial policy: current legal moves only, without search, private opponent
 // identities, library order, random draws or changes to the position.
 export function chooseBeginnerCPU(s,player=1){
- if(!s||gameFinished(s))return null;
+ if(!s||gameFinished(s)||s.decision?.externalFact2742)return null;
  const actions=getLegalActions(s);if(!actions.length||actions[0].player!==player)return null;
  const first=kind=>actions.find(a=>a.kind===kind),own=s.players[player],other=s.players[1-player];
  // The engine's payment branch only uses the pending pool, colors and cost.
@@ -14,8 +14,14 @@ export function chooseBeginnerCPU(s,player=1){
  if(s.decision?.type==='block')return first('block')||first('guardman')||first('noBlock')||actions[0];
  if(s.decision?.type==='trigger'){
   const use=first('useTrigger');
-  if(use?.cardId==='dmrp03-023')return chooseAI(s)??actions[0];
+  const c=use?.cardId&&card(use.cardId);
+  if(c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
   return use||actions[0];
+ }
+ if(s.decision?.type==='entryOrder'&&own.deck.length===4&&actions.some(a=>a.cardId==='dm23rp3-014'))return chooseAI(s);
+ if(s.decision?.type==='extended'){
+  const source=s.decision.task?.source,c=source&&card(source);
+  if(c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
  }
  if(s.decision)return actions[0];
  const charges=actions.filter(a=>a.kind==='charge');
