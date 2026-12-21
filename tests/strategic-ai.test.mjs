@@ -62,14 +62,16 @@ test('strategic policy is invariant to private identities, hidden order, seed an
   }
  }
 });
-test('strategic AI completes every supported configuration legally and conserves all cards',()=>{
- assert.equal(decks.length,49);
- for(const [index,deck] of decks.entries()){
+test('strategic AI covers all supported configurations',()=>assert.equal(decks.length,49));
+// One named case per deck so slow matchups can be isolated with --test-name-pattern.
+// Use the full catalogue index for the seed and first player even in a filtered run.
+for(const [index,deck] of decks.entries()){
+ test('strategic AI completes every supported configuration legally and conserves all cards #'+index+' '+deck.name,()=>{
   const s=e.createGame([deck,deck],{seed:6300+index,first:index%2});
   while(s.winner===null&&s.turn<160&&s.actions<2500){const a=e.chooseAI(s);assert.ok(a,deck.name);e.step(s,a);const all=e.physicalCards(s);assert.equal(all.length,80,deck.name);assert.equal(new Set(all.map(x=>x.uid)).size,80,deck.name);}
   assert.notEqual(s.winner,null,deck.name);assert.ok([0,1].includes(s.winner));
- }
-});
+ });
+}
 
 test('strategic seal removal keeps a valid unknown card in hypothetical graveyards',()=>{
  const s=setup();give(s,0,'mana',Array(5).fill('dm01-097'));give(s,0,'hand',['dm25rp3-DM1','dm01-097']);give(s,0,'battle',['dmex18-s13']);const host=s.players[0].battle[0];host.sealed=true;const seal=inst('dm01-108');seal.sealOf=host.uid;seal.faceDown=true;s.players[0].seals=[seal];const before=structuredClone(s);

@@ -29,11 +29,11 @@ import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from '
 import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.39';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
 import {createExtendedRules} from './extended-rules.js?v=0.722.105';
-import {createStrategicAI} from './strategic-ai.js?v=0.722.59';
+import {createStrategicAI} from './strategic-ai.js?v=0.722.105';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.445';
+export const AI_VERSION='2.3.446';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -10444,6 +10444,31 @@ function waveSpellCast(s,p){
  }
 }
 const aiCost=c=>Math.min(20,costValue(c));
+// Only for prospective creature targets. A player attack that is blocked later
+// does not trigger these effects. Never write the estimate into a real battle.
+function aiCreatureAttack(s,p,x,y,attacker,enemy){
+ const triggers=extra.six.creatureAttackTriggers(s,p,attacker,y)?attacker.g691AttackCreature:null;
+ const destroys=triggers?.some(d=>d.op==='DestroyDefender1650');
+ const removal=destroys||
+  enemy.g447Attacked?.some(d=>d.op==='SelfDestroy');
+ const shields=s.players[1-p].shields;
+ const protectedTarget=!!y.g19Protected||(typeof shields==='number'?shields:shields.length)>=7&&
+  s.players[1-p].battle.some(z=>effectiveCard(z,s).engelsProtect);
+ // No battle or Slayer when the original defender leaves before combat.
+ // Keep replacement and multi-layer cases out of the guaranteed removal estimate.
+ const beforeBattle=!!removal&&!protectedTarget&&!enemy.exLife&&!y.under?.length&&!y.godLinks?.length&&
+  !extra.six.destroySafe409(s,y)&&!extra.six.zeroSafe(s,y)&&
+  extra.canLeave(s,1-p,y,{to:'grave',destroy:true,causedBy:destroys?p:1-p});
+ const boost=triggers?.find(d=>d.op==='SelfBoost313'&&d.g536Source&&Number.isFinite(d.power));
+ if(boost&&!beforeBattle){
+  const source=x;
+  x={...x,powerModifiers:[...(x.powerModifiers||[]),{amount:boost.power,expires:'end',who:p}]};
+  s={...s,players:s.players.map((own,i)=>i===p?{...own,battle:own.battle.map(z=>z===source?x:z)}:own)};
+ }
+ const ap=matchupPower(x,y,true,s),bp=matchupPower(y,x,false,s,boost?true:undefined);
+ const safe=protectedTarget||enemy.g34BattleSafe||((boost||removal)&&extra.six.battleSafe(s,y,x,ap));
+ return {ap,bp,beforeBattle,safe,boosted:!!boost};
+}
 export function rankHeuristicActions(s){
  if(externalFactInput2742(s)||extra.six.conditions2750.needs(s))return [];
  const acts=getLegalActions(s);if(!acts.length)return [];const p=acts[0].player,v=observation(s,p),me=v.players[p],them=v.players[1-p];
@@ -11937,7 +11962,11 @@ export function rankHeuristicActions(s){
    if(attacker.supportBatch==='phase-620'&&attacker.gNeo&&x.under?.length&&attacker.slayer&&aiCost(enemy)>=7&&
       !enemy.g34BattleSafe&&!y.g19Protected&&!y.under?.length&&!enemy.exLife&&
       !extra.six.destroySafe409(v,y)&&extra.canLeave(v,1-p,y))return 33+aiCost(enemy);
-   if(enemy.g35Role==='venom')return effectiveCard(x,v).mustAttack?1:-5;if(effectiveCard(y,v).g34BattleSafe||y.g19Protected||them.shields>=7&&them.battle.some(z=>effectiveCard(z,v).engelsProtect))return effectiveCard(x,v).mustAttack?1:-10;return recovery+(matchupPower(x,y,true,v)>matchupPower(y,x,false,v)?40+aiCost(card(y)):matchupPower(x,y,true,v)===matchupPower(y,x,false,v)?16:effectiveCard(x,v).mustAttack?1:-10);
+   if(enemy.g35Role==='venom')return attacker.mustAttack?1:-5;
+   const {ap,bp,beforeBattle,safe,boosted}=aiCreatureAttack(v,p,x,y,attacker,enemy);
+   if(safe&&!beforeBattle)return attacker.mustAttack?1:-10;
+   if(boosted&&enemy.slayer&&!beforeBattle&&ap>=bp)return recovery+16;
+   return recovery+(beforeBattle||ap>bp?40+aiCost(card(y)):ap===bp?16:attacker.mustAttack?1:-10);
   }
   if(a.kind==='endTurn')return 0;
   if(a.kind==='defendMany')return -1;
@@ -12237,5 +12266,5 @@ const extra=createExtendedRules({wonderReplaced2770,appRulePhysical2770:x=>catal
  const t=d?.task;if(!t)return false;
  return withAbilitySource(s,t.source||d.source,()=>choosingSpell996(s)?opposingSpell1262(s,p):choosingCreatureAbility2529(s)&&inheritedAbilityOrigin1362(s,s.g35ChoosingSource)===1-p,t.creatureOrigin,t.elementOrigin1411,t);
 },finishPaidCosts2739,isFireSpellChoice:s=>{const spell=choosingSpell996(s);return !!spell&&civilizations(spell).includes('火');},isNonLightSpellChoice:s=>{const spell=choosingSpell996(s);return !!spell&&!civilizations(spell).includes('光');},wouldEnterCreature,shieldCards,shieldGroup,findShield,removeShieldCard,shieldStaySource1352,deferShieldMove1352,moveShield,shieldHasTrigger1162,addShieldCard,moveShields:moveShields535,sendBattleCardToShield,skipTurn,resolveEntry,copySource,takeTop:takeDeckTop,hasAvailableDeckCard:(s,p)=>deckTopIndex(s,p)>=0,canSwapShield585,swapShield585,canSwapShieldGroup1262,beginShieldGroupSwap1262,finishShieldGroupSwap1262,shieldLeavesToGrave,resolveEffect:doEffect,resolveAttack,peekTop:peekDeckTop,visionTop:visionTop1332,finishCharger,pay,manaRedirect:(s,p,evaluation)=>extra.manaRedirect(s,p,evaluation),destroyReplacementCards,completeLossReplacement,replaceJohnnyHandLoss,manaMoveForbidden:shevaProtection,card,zoneCard,faces:playFaces,cost:costValue,colors:civilizations,effective:effectiveCard,ignoresOpponentAttack2701,power,layers:x=>x.sealed?[]:layers(x),draw,librarySources1829,activateLibrary1829,mill,move:moveCreatures,beginManaExchange753,manaExchangeBases753,enter:enterCreature,cast:playCard,remove,removeShield,clear:clearBattleState,enqueue:enqueueEffect,log,random,canEnter:canEnterCreature,canCast:canCastSpell,evolutionBases,battle,tap:tapCard,selfStopped:selfTriggersStopped,ignored:abilitiesIgnored,spellIgnored,deckRedirect,shieldTop,canPay:validMana,freeSpell,summonCost,shuffled,manaColors,deckCheck,deckChecks,withSimultaneousDeckLosses,finish,isCreature,castBattleSpell,breakShields,interruptBreak,canUntap,canUntapMana,limitedStartUntap1986(s,chosen,selected){if(s.startStep?.stage==='limited1986')finishStartUntap496(s,chosen,selected);},cannotUntapSpellMana,singleJudge:(s,p,source,uid,onWin,onLose)=>startJudge(s,p,source,uid,'single',onWin,onLose),replaceLoss,replaceStackLoss1137,replaceHandLoss,declineLoss,payDeferred(s,p,n,civ){const ids=paymentIds(s,p,{cost:n,civilizations:Array.isArray(civ)?civ:[civ]},[],true);if(!ids)return false;tapPayment(s,p,ids);return true;},shieldHand:(s,p,x)=>extra.shieldHand(s,p,x),defenseOptions,defend,defendRequired,defenseSequence1295,resolveDefense1295,handMana:(s,p,x)=>extra.handMana(s,p,x)});
-const strategicAI=createStrategicAI({canCast:canCastSpell,canRemove:(s,p,x,to)=>extra.canLeave(s,p,x,{to,destroy:to==='grave',causedBy:1-p})&&(to!=='grave'||!extra.six.zeroSafe(s,x)&&!extra.six.destroySafe409(s,x)),battleSafe:(s,x,y,n)=>extra.firebird.battleSafe(s,x)||extra.six.battleSafe(s,x,y,n),matchupPower,blockersFor:(s,p,x)=>defenseOptions({...s,active:1-p,attack:{attacker:x.uid,target:'player',player:1-p}},p).filter(a=>a.kind==='block'||a.kind==='guardman').map(a=>a.uid),directAttackProtected:(s,p)=>extra.noLose({...s,attack:{player:1-p,target:"player"}},p,'directAttack'),canAttack,canAttackPlayer,canUntap,card,faces:playFaces,effective:effectiveCard,power,isCreature,summonCost,legal:getLegalActions,step:(s,a)=>{aiPlanningDepth++;try{return step(s,a);}finally{aiPlanningDepth--;}},rank:rankHeuristicActions,observe:observation,colors:manaCivilizations,mark:s=>aiProjections.add(s)});
+const strategicAI=createStrategicAI({canCast:canCastSpell,canRemove:(s,p,x,to)=>extra.canLeave(s,p,x,{to,destroy:to==='grave',causedBy:1-p})&&(to!=='grave'||!extra.six.zeroSafe(s,x)&&!extra.six.destroySafe409(s,x)),battleSafe:(s,x,y,n)=>extra.firebird.battleSafe(s,x)||extra.six.battleSafe(s,x,y,n),matchupPower,aiCreatureAttack,blockersFor:(s,p,x)=>defenseOptions({...s,active:1-p,attack:{attacker:x.uid,target:'player',player:1-p}},p).filter(a=>a.kind==='block'||a.kind==='guardman').map(a=>a.uid),directAttackProtected:(s,p)=>extra.noLose({...s,attack:{player:1-p,target:"player"}},p,'directAttack'),canAttack,canAttackPlayer,canUntap,card,faces:playFaces,effective:effectiveCard,power,isCreature,summonCost,legal:getLegalActions,step:(s,a)=>{aiPlanningDepth++;try{return step(s,a);}finally{aiPlanningDepth--;}},rank:rankHeuristicActions,observe:observation,colors:manaCivilizations,mark:s=>aiProjections.add(s)});
 export const analyzeAI=s=>strategicAI.analyze(s);

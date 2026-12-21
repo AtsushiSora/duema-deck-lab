@@ -10,7 +10,9 @@ export function createStrategicAI(api){
  const body=c=>c.type==='creature';
  const damage=c=>c.breaker==='∞'?20:Number(c.breaker??1)+(Number(c.extraBreak)||0);
  const key=a=>JSON.stringify(Object.fromEntries(Object.entries(a).filter(([k])=>k!=='id'&&k!=='label')));
- const publicCounters=['g2259PowerEntryTurns','g1224Uses','g1131CreatureTapTurns','g618ShieldTurns','g612CreatureDeathTurn','g484BreakEnds','g481Attackers','g160FBad','g160FDiscardSerial','g160FDiscards','g160NAttacks','g160SAbisUses','g160SGraveTurn','g160SLost','g43Skip','g43UntapLimits','g47ManaLeft','g47ManaSeedUsed','g48MimiUsed','g49MolUsed','g50DiscardSerial','g42Lures','g41MomoUsed','g40Dachi','g40Summons','g40BadDebt','g39ClinnUsed','g37Gifts','g37Spells','g35BakuNoLose','g35SpellLocks','g35ZeroMana','g35AttackStops','g35Deferred','g35Permits','g35Terminal','g35FinalRev','g35Fuji','g35FirstGrave','g35Limone','g35GraveLeft','g34Executions','g34ShieldLeftTurn','g34Muku','g34Scarlet','g34Souzan','g34FirstTap','g34Discounts','g31Discounts','g31ExtraTurn','g2254OrdinaryNext','g29Grants','g29Delays','g29MolReady','challenge','g28DragonOnce','g27WestUsed','extLimits','once','extraTurns','noManaUse','creaturesEntered','finalUsed','finalHistory','g26Extreme','g26GardenUsed','darkTriggers',
+ // Preserve public attack prerequisites in main-phase projections. Destroyed
+ // elements are tracked only by public instance references, without card faces.
+ const publicCounters=['g587BattleWins','g448NoncreatureUses','g2563DestroyedElements','g2259PowerEntryTurns','g1224Uses','g1131CreatureTapTurns','g618ShieldTurns','g612CreatureDeathTurn','g484BreakEnds','g481Attackers','g160FBad','g160FDiscardSerial','g160FDiscards','g160NAttacks','g160SAbisUses','g160SGraveTurn','g160SLost','g43Skip','g43UntapLimits','g47ManaLeft','g47ManaSeedUsed','g48MimiUsed','g49MolUsed','g50DiscardSerial','g42Lures','g41MomoUsed','g40Dachi','g40Summons','g40BadDebt','g39ClinnUsed','g37Gifts','g37Spells','g35BakuNoLose','g35SpellLocks','g35ZeroMana','g35AttackStops','g35Deferred','g35Permits','g35Terminal','g35FinalRev','g35Fuji','g35FirstGrave','g35Limone','g35GraveLeft','g34Executions','g34ShieldLeftTurn','g34Muku','g34Scarlet','g34Souzan','g34FirstTap','g34Discounts','g31Discounts','g31ExtraTurn','g2254OrdinaryNext','g29Grants','g29Delays','g29MolReady','challenge','g28DragonOnce','g27WestUsed','extLimits','once','extraTurns','noManaUse','creaturesEntered','finalUsed','finalHistory','g26Extreme','g26GardenUsed','darkTriggers',
   'g13JagaUsed','g12LossUsed','g12NoLose','g15StarUsed','g16UsedMana','g17ManaUsed','g19MekraidUsed',
   'g20Attacks','g21ZenonUsed','g22UsedDiscount','g22UsedMana','g23Attacks','g23BalEntered','g25ManaUsed',
   'g2Spells','g3AttackSerial','g3CycleUsed','g3Debts','g3ReverseUsed','g5NextSummons','g7Battles',
@@ -45,7 +47,7 @@ export function createStrategicAI(api){
     // Only the public shield shape/links are copied, never its card identity.
     shields:original.shields.map(x=>({...unknown(x.uid),...(x.shieldGroup?{shieldGroup:x.shieldGroup}:{}),
      ...(x.faceUp?{cardId:x.cardId,faceUp:true}:{}),...(x.shieldStack?{shieldStack:x.shieldStack.map(y=>({...unknown(y.uid),...(y.faceUp?{cardId:y.cardId,faceUp:true}:{})}))}:{} )}))};
-   for(const k of ['enteredThisTurn','blockerEnteredTurn','creatureLeftTurn','brokenThisTurn','spellsThisTurn','g26FirstEventTurn'])if(original[k]!==undefined)player[k]=original[k];
+   for(const k of ['enteredThisTurn','drawsThisTurn','blockerEnteredTurn','creatureLeftTurn','brokenThisTurn','spellsThisTurn','g26FirstEventTurn'])if(original[k]!==undefined)player[k]=original[k];
    if(original.g1219SeedEntries?.turn===out.turn)player.g1219SeedEntries=structuredClone(original.g1219SeedEntries);
    if(i===p){const pool=ownSample(x,player.shields.flatMap(y=>[y,...y.shieldStack||[]]).filter(y=>y.faceUp));if(x.deckTop){const j=pool.indexOf(x.deckTop.cardId);if(j>=0)pool.splice(j,1);}
     player.deck=player.deck.map((y,j)=>({...y,cardId:pool[j]||y.cardId}));
@@ -408,12 +410,14 @@ export function createStrategicAI(api){
     const y=find(1-p,a.target),d=effective(y,ctx);
     // The effect policy recognises destruction protection and mandatory attacks.
     // Keep those exclusions so an invulnerable target cannot cause a repeat loop.
-    if(r.value>0&&api.matchupPower(x,y,true,ctx)>api.matchupPower(y,x,false,ctx)&&!d.slayer)score=30+creatureValue(ctx,y)*.25+(d.blocker?18:0);
-    if(r.value>0&&!d.slayer&&!d.exLife&&!y.under?.length&&api.matchupPower(x,y,true,ctx)>api.matchupPower(y,x,false,ctx)&&!api.battleSafe(ctx,y,x,api.matchupPower(x,y,true,ctx)))score+=engineThreat(ctx,1-p,y)*.7;
+    const {ap,bp,beforeBattle,safe}=api.aiCreatureAttack(ctx,p,x,y,c,d);
+    const wins=beforeBattle||(!safe&&ap>bp&&!d.slayer);
+    if(r.value>0&&wins)score=30+creatureValue(ctx,y)*.25+(d.blocker?18:0);
+    if(r.value>0&&wins&&!d.exLife&&!y.under?.length&&(beforeBattle||!api.battleSafe(ctx,y,x,ap)))score+=engineThreat(ctx,1-p,y)*.7;
     if(reserve.has(a.uid)){
      // Spending a vital guard on a trade is safe only when that battle also
      // removes the visible counterattack. Protected stacks remain uncertain.
-     const removes=api.matchupPower(x,y,true,ctx)>=api.matchupPower(y,x,false,ctx)&&!api.battleSafe(ctx,y,x,api.matchupPower(x,y,true,ctx))&&!d.exLife&&!y.under?.length;
+     const removes=beforeBattle||(!safe&&ap>=bp&&!api.battleSafe(ctx,y,x,ap)&&!d.exLife&&!y.under?.length);
      const after={...counterView,players:counterView.players.map((own,i)=>i===1-p&&removes?{...own,battle:own.battle.filter(z=>z.uid!==y.uid)}:own)};
      if(!removes||visibleThreat(after,1-p,me.shields.length,counterGuards.filter(uid=>uid!==a.uid))!==false)score-=90;
     }
