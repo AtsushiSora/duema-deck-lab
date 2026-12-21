@@ -27,33 +27,67 @@ if(spotlight){
   const group=name=>spotlight.querySelectorAll('template[data-spot="'+name+'"]');
   const slots=spotlight.querySelector('.spots');
   const cardId=t=>t.content.querySelector('.bookmark').dataset.card;
-  let day,timer;
+  const available=new Map();
+  const shown=new Map();
+  const failedImages=new Set();
+  const withdrawn=new Set();
+  for(const template of spotlight.querySelectorAll('template[data-spot]')){
+    const content=template.content;
+    const edition=new URL(content.querySelector('.spot-detail').getAttribute('href'),location.href).searchParams.get('print');
+    const url=new URL(content.querySelector('.spot-product a').getAttribute('href'),location.href).searchParams.get('pc');
+    const stamp=content.querySelector('time');
+    available.set(template,()=>{
+      const q=quoteFor(edition,url);
+      if(!stamp)return !q?.soldOut;
+      // A newer sellout withdraws today's rank, even after a later restock.
+      if(q?.soldOut&&q.time>Number(stamp.dataset.checked||0))withdrawn.add(template);
+      return stamp.dateTime===day&&!withdrawn.has(template);
+    });
+  }
+  let day,timer,lastStock;
   function refreshSpots(){
     if(document.hidden)return;
     const now=Date.now(),today=jstDay(now);
     clearTimeout(timer);
     timer=setTimeout(refreshSpots,86400000-(now+9*3600000)%86400000);
-    if(day===today)return;
-    day=today;
-    // An open tab or a cached homepage must never carry yesterday's rank.
-    const sales=[...group('sales')].filter(t=>t.content.querySelector('time')?.dateTime===today);
-    const rankedId=sales.length?cardId(sales[0]):null;
-    const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>cardId(t)!==rankedId));
-    const picks=dailySpots([...pools,sales],now);
+    if(day!==today){
+      day=today;
+      slots.replaceChildren();
+      shown.clear();
+      failedImages.clear();
+      lastStock=undefined;
+    }
+    // Repeated pageshow and price checks must not retry blocked images.
+    const stock=[...available.values()].map(inStock=>inStock()?'1':'0').join('');
+    if(stock===lastStock)return;
+    lastStock=stock;
+    const eligible=t=>!failedImages.has(t)&&available.get(t)();
+    // Replacing all four on each poll would lose focus and reload good ads.
+    for(const [t,spot] of shown)if(!eligible(t)){
+      spot.remove();
+      shown.delete(t);
+    }
+    if(shown.size===4)return;
+    const sales=[...group('sales')].filter(eligible);
+    const used=new Set([...shown.keys(),...sales].map(cardId));
+    const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>!used.has(cardId(t))&&eligible(t)));
+    const picks=dailySpots([...pools,sales.filter(t=>!shown.has(t))],now).slice(0,4-shown.size);
     const reserves=dailySpots(pools.map(pool=>pool.filter(t=>!picks.includes(t))),now);
-    slots.replaceChildren();
     for(const template of picks)place(template);
     spotlight.hidden=!slots.childElementCount;
     paintBookmarks();
 
     function place(template,failed){
       const spot=template.content.firstElementChild.cloneNode(true);
+      shown.set(template,spot);
       spot.dataset.group=template.dataset.spot;
       if(failed)failed.replaceWith(spot);
       else slots.append(spot);
       watchImage(spot,()=>{
         // At most one additional request per slot if an ad host is unavailable.
-        const spare=!failed&&reserves.shift();
+        shown.delete(template);
+        failedImages.add(template);
+        const spare=!failed&&reserves.find(t=>!shown.has(t)&&eligible(t));
         if(spare){
           place(spare,spot);
           paintBookmarks();
@@ -63,7 +97,7 @@ if(spotlight){
     }
   }
   refreshSpots();
-  document.addEventListener('visibilitychange',refreshSpots);
+  watchQuotes(refreshSpots);
   window.addEventListener('pageshow',refreshSpots);
 }
 initNavigation();deckRecent();

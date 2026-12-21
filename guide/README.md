@@ -62,7 +62,7 @@
 ### 接続と定期実行を別々に確認する
 
 - **楽天の実データ**　受付再開後にこのサイトのアプリIDとアクセスキーを環境変数 `RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` に安全に設定します。広告付きビルドを生成して `npm run guide:ranking-check` を実行すると、楽天APIを呼び出し、当日分の順位と掲載可能な版を照合します。結果はローカルだけに表示します。Cloudflareへの書き込みや広告のクリックはありません。該当なしは通信成功と表示確認を分けて記録します。キー未設定、アクセス拒否、利用制限、形式不正は失敗として終了します。
-- `npm run guide:mobile -- --spots-only` で注目枠の画像エラーと日付変更を確認します。事前に `npm run guide:ads` でプレビューを作成します。画像と順位はテスト用です。
+- `npm run guide:mobile -- --spots-only` で注目枠の画像エラー、日付変更、販売店と収録番号別の売り切れ、再入荷を確認します。売れ筋はランキング取得後に売り切れを確認したときだけ外し、再入荷だけでは順位を復活させません。価格情報の読み取りに失敗した場合は503を返し、端末にある直近の有効な確認結果を最長で確認時点から12時間維持します。事前に `npm run guide:ads` でプレビューを作成します。画像と順位はテスト用です。
 - **Cloudflareの模擬試験**　Wranglerと同じ環境のMiniflareを利用します。専用のローカル出力先を `DIR` に指定し、`wrangler deploy --dry-run --config "$DIR/wrangler.json" --outdir "$DIR/output"` でバンドルを作成します。続いて `node guide/worker-test.mjs "$DIR"` を実行します。Miniflareがリポジトリ外にある場合は、WranglerとMiniflareを含む `node_modules` のパスを `NODE_PATH` に指定します。外部リクエストはすべて模擬応答に差し替え、売れ筋の表示、該当なしへの切り替え、価格照合をテストします。実際の価格取得設定や公開中のWorkerは変更しません。
 
 ## ローカルで公開用ZIPを作る

@@ -84,7 +84,9 @@ export function rankedTemplate(snapshot,catalog,now=Date.now()){
   if(snapshot?.day!==day||!validRank(pick?.rank)||!Object.hasOwn(catalog,pick.url))return '';
   const entry=catalog[pick.url];
   if(entry.edition!==pick.edition)return '';
-  const source=`<a class="spot-source" href="${dailyURL}" target="_blank" rel="noopener">楽天市場・カードゲーム部門 ↗<time datetime="${day}">${day.replaceAll('-','/')} 更新</time></a>
+  const checked=snapshot.checkedAt??0;
+  if(!Number.isSafeInteger(checked)||checked<0||checked>now||(checked&&jstDay(checked)!==day))return '';
+  const source=`<a class="spot-source" href="${dailyURL}" target="_blank" rel="noopener">楽天市場・カードゲーム部門 ↗<time datetime="${day}" data-checked="${checked}">${day.replaceAll('-','/')} 更新</time></a>
       <small><!-- Rakuten Web Services Attribution Snippet FROM HERE -->
 <a href="https://developers.rakuten.com/" target="_blank">Supported by Rakuten Developers</a>
 <!-- Rakuten Web Services Attribution Snippet TO HERE --></small>`;

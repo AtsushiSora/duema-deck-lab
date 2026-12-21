@@ -85,6 +85,9 @@ test('a ranking expires at midnight JST, and cannot survive a withdrawal or chan
   const html=rankedTemplate(snap,catalog,noon+43200000-1);
   assert.match(html,/print=second/);
   assert.match(html,/楽天デイリー 37位/);
+  assert(rankedTemplate({...snap,checkedAt:noon},catalog,noon).includes('data-checked="'+noon+'"'));
+  for(const checkedAt of [noon+1,-1,'bad timestamp'])assert.equal(rankedTemplate({...snap,checkedAt},catalog,noon),'');
+  assert.equal(rankedTemplate({...snap,checkedAt:noon-86400000},catalog,noon),'');
   assert.match(html,/Supported by Rakuten Developers/);
   assert.equal(rankedTemplate(snap,catalog,noon+43200000),'');
   assert.equal(rankedTemplate(snap,{},noon),'');
@@ -137,6 +140,24 @@ test('scheduled shop check matches the reviewed item only and never sends a key 
     assert.equal(matchQuote([{...item,itemPrice:100,...change}],url,card.name,now),null);
   }
   assert.equal(matchQuote([],url,card.name,now),null);
+});
+test('a KV outage does not clear still-valid sold-out notices as if the shop had restocked',async()=>{
+  const {env}=setup();
+  env.PRICE_SYNC='1';
+  env.RANKING.get=async()=>{throw Error('private failure')};
+  const response=await servePrices(env,catalog,noon);
+  assert.equal(response.status,503);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await response.json(),{});
+  for(const damaged of [{},{values:[]},{values:'unexpected'}]){
+    env.RANKING.get=async()=>damaged;
+    assert.equal((await servePrices(env,catalog,noon)).status,503);
+  }
+  env.RANKING.get=async()=>null;
+  assert.equal((await servePrices(env,catalog,noon)).status,200);
+  env.PRICE_SYNC='0';
+  env.RANKING.get=async()=>assert.fail('disabled');
+  assert.equal((await servePrices(env,catalog,noon)).status,200);
 });
 import {rankingConfig,stageRanking} from './ranking-config.mjs';
 test('daily ranking build preserves game APIs, no secrets and no implicit price polling',()=>{

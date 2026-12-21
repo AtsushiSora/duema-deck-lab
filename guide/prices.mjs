@@ -92,9 +92,16 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
 }
 
 export async function servePrices(env,catalog,now=Date.now()){
-  let values={};
-  if(enabled(env))try{
-    values=publicQuotes(catalog,await env.RANKING.get(kvKey,'json'),now);
-  }catch{}
-  return Response.json(values,{headers:{'cache-control':'no-store'}});
+  const headers={'cache-control':'no-store'};
+  if(!enabled(env))return Response.json({},{headers});
+  try{
+    const state=await env.RANKING.get(kvKey,'json');
+    // null is a missing or expired key. Only a successful read can clear
+    // unexpired data already held by a visitor.
+    if(state!==null&&(!state?.values||typeof state.values!=='object'||Array.isArray(state.values)))
+      throw Error('Invalid price snapshot');
+    return Response.json(publicQuotes(catalog,state,now),{headers});
+  }catch{
+    return Response.json({},{status:503,headers});
+  }
 }
