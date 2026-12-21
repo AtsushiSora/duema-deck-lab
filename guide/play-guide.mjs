@@ -1,3 +1,4 @@
+import {costGuide} from './cost-guide.mjs';
 import {manaExchange} from './effect-guidance.mjs';
 // Build-time reading aids. Work from a single printed face, never from
 // artwork, app effect flags, or keywords on a different face.
@@ -11,8 +12,6 @@ function linesFor(face){
 // etc. from clauses that can also describe the opponent or an optional cost.
 function technique(text,type){
   let match;
-  if((match=text.match(/(?:^|\n)(?:ウラ・)?ニンジャ・ストライク(\d+)/)))
-    return 'ニンジャ・ストライクを狙うなら、マナを'+match[1]+'枚以上そろえて手札に温存します。相手の最初の攻撃で使うか、後続に備えるかを決めておきましょう。';
   if((match=text.match(/(?:^|\n)革命チェンジ[:―-]([^。\n]{1,28})(?:$|\n|。)/)))
     return '革命チェンジの攻撃役は「'+match[1]+'」。出た時の能力をもう一度使いたい味方を手札に戻せると、次のターンにもつながります。';
   if((match=text.match(/(?:^|\n)(?:スター進化|進化|NEO進化|G-NEO進化)[:―ー-](?:自分の、?)?([^。\n]{1,26}?)1体の上に置/)))
@@ -43,7 +42,9 @@ function technique(text,type){
     return '下にあるカードを何枚使えるかで、能力を狙える回数が変わります。複数あるなら、墓地で再利用したいものから使う順番を考えましょう。';
   if(/^G・リンク|^左G・リンク|^右G・リンク/m.test(text))
     return 'G・リンクの相方を手札にそろえ、どちらを先に出すかを比べましょう。相手の除去が多いなら、同じターンに並べるためのマナを準備します。';
-  if(/^シンパシー|^G・ゼロ|(?:召喚する|唱える|使う)コストを.{0,10}少なく/m.test(text))
+  if(/^G・ゼロ/m.test(text))
+    return 'G・ゼロの条件を先に確認しましょう。条件をそろえるためにマナを使うなら、普通に支払った場合と、次に使える札を比べます。';
+  if(/^シンパシー|(?:召喚する|唱える|使う)コストを.{0,10}少なく/m.test(text))
     return 'コストを下げる条件を満たすために使うマナと、実際に節約できるマナを比べましょう。すでに条件が整っていれば、余ったマナで次の手を打てます。';
   if(/^革命チェンジ/m.test(text))return '革命チェンジの条件に合う味方を先に用意しましょう。手札に戻した味方を出し直せると、次の攻撃も準備できます。';
   if(/^S-MAX進化/.test(type))return 'S-MAX進化は同時に複数体を維持できないので、すでに場にいる味方と、どちらを残して戦うか決めてから出しましょう。';
@@ -244,7 +245,7 @@ export function playAdvice(face,tags){
   const move=manaExchange(text);
   if(move)return move.plan[2].replace('増える。','増えます。').replace('戻る。','戻ります。');
   const has=k=>tags.includes(k)||text.split('\n').some(l=>l===k||l===k+k);
-  const theme=technique(text,face.typeText);
+  const theme=costGuide(face)?.brief??technique(text,face.typeText);
   const action=effect(text);
   const use=role(face,text,has);
   const choices=[theme,action,use].filter(Boolean);

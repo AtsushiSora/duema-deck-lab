@@ -1,3 +1,4 @@
+import {costGuide} from './cost-guide.mjs';
 import {manaExchange,handExchange,forcedChoice,brandResponse,blockResponse} from './effect-guidance.mjs';
 // Strategy examples are local editorial guidance, not win rates or rulings.
 import {escapeHTML as e,cardPath} from './assets/shared.js';
@@ -11,6 +12,41 @@ const special=/デュエルメイト|デュエリスト|禁断|零龍|キング�
 
 // [role, first decision, setup, closing decision, counterplay, optional perspective]
 const routes={
+  'dmrp07-s03':[
+    '5枚目の呪文から追加ターンを取る',
+    '手札を補える軽い呪文を残す。今の手札とマナだけで5枚に届かなければ、次のターンにまとめて唱える。',
+    '4枚唱えたら、最後の1枚を使った後もスコーラーが手札に残るか確認。5枚目を解決してからG・ゼロで召喚する。',
+    '追加ターンには、場に残ったスコーラーも攻撃に参加できる。相手のシールドが2枚なら、最後の一撃を担当する味方も残す。',
+    '追加ターンを得るのは、このゲームで自分が初めて出したスコーラーが召喚で出た場合。先に別の効果で召喚せずに出すと、後から召喚しても追加ターンは取れない。'
+  ],
+  'dm29-037':[
+    '相手の攻撃に合わせてブロッカーを増やす',
+    'マナが3枚の時に通常召喚して次の相手ターンに備えるか、4枚目を置いて手札から守るかを選ぶ。',
+    'マナが4枚あれば、全部タップしていてもニンジャ・ストライクを狙える。ほかに味方がいなければ、出たハヤブサマル自身にブロッカーを与える。',
+    'パワー4000の相手には、アンタップしているパワー5000の味方をブロッカーにすると、補正なしなら一方的に勝てる。',
+    '同じ攻撃中に別のニンジャ・ストライクを使うと、この札は使えない。この方法で出したハヤブサマルはターンの終わりに山札の下へ戻る。'
+  ],
+  'dm04-030':[
+    '光のS・トリガーを止めて攻め切る',
+    '自分の守りに光のS・トリガーが何枚あるか確認。次の相手ターンを守る必要があるなら、出すのを待つ。',
+    '先に攻撃役を並べる。シールドを割るターンのメインステップにギガボルバを出すと、相手が除去を準備する時間を減らせる。',
+    '《ヘブンズ・ゲート》のS・トリガーは止められる。水の《終末の時計 ザ・クロック》で攻撃が止まった場合に備え、ブロッカーを残す。',
+    '光の呪文を手札から普通に唱えることはできる。光以外のS・トリガーでギガボルバを場から離せば、次に割られるシールドで光のS・トリガーを使える。','相手に使われたら'
+  ],
+  'dmrp03-020':[
+    '場の1体を墓地の1コスト上の仲間と入れ替える',
+    '出た時に役目を果たす味方を使う。コスト3の味方を残すなら、墓地に送りたいのはコスト4のクリーチャー。',
+    '墓地にコスト4と5がいて、場の味方がコスト3なら、出せるのは4だけ。必要な1体が墓地にあるうちに唱える。',
+    '出したいのがコスト5なら、場にコスト4を用意する。出た時の能力だけで攻め切れるか、次のターンまで守るかを決める。',
+    '相手の墓地にある候補と、場でそれより1コスト小さい味方を見比べる。先に墓地の候補を山札へ戻すと入れ替えを防げる。','相手に使われたら'
+  ],
+  'dmbd15-008':[
+    '4マナから進化と追加の展開を狙う',
+    '光・水・火を使えるようにマナを置く。4枚目のマナがタップして置かれると、ほかに使えるマナが3枚では召喚できない。',
+    '出たらまず1枚引く。その1枚も進化先にできるので、引いた後の手札からコスト5以下でこの上に置ける候補を選ぶ。',
+    '《「正義星帝」 ＜鬼羅.Star＞》に進化できるなら、登場時と攻撃時に出したいコスト4以下の味方を手札に残しておく。',
+    'コスト5以下でも進化条件が合わないカードは置けない。進化は任意なので、次のターンまで進化先を温存してもよい。'
+  ],
   'dmex18-019':[
     '増やした枠で初動の種類を増やす',
     '初手の5枚を見て、2ターン目までに使える札と、支払いに必要な文明を分ける。追加した重い札ばかりなら、次の調整では軽い札を増やす。',
@@ -77,6 +113,11 @@ const routes={
 };
 
 export const featuredPairs={
+  'dmrp07-s03':['dmsd09-018','呪文を途切れさせずに5枚へ','3枚唱えた後にセンサーを使えば4枚目。上の3枚から、残ったマナで使える呪文を手札に加えて5枚目を狙います。オーラを選んでも、使った呪文の枚数は増えません。'],
+  'dm29-037':['dm15-024','相手の手札に触れながら守る','4マナを使い切ってパクリオを出し、相手の攻めの要をシールドへ。返しに攻撃されたら手札からハヤブサマルを出し、どちらでブロックするかを選べます。'],
+  'dm04-030':['dmr09-021','自分のシールドに水の守りを残す','ギガボルバが場にいても、水のクロックはシールドから使えます。相手の攻撃を途中で止め、次のターンの反撃につなげます。'],
+  'dmrp03-020':['dmbd10-010','墓地と場を一度に用意する','デドダムで見た3枚にコスト4のクリーチャーがあれば、それを墓地へ。次に晩餐でコスト3のデドダムを破壊すれば、今置いた1体を出せます。'],
+  'dmbd15-008':['dmrp17-s01','進化先のドローをもう一度使う','エヴォ・ルピアは光を含むので鬼羅.Starの進化元になります。進化した時にもう1枚引き、手札からコスト4以下のクリーチャーを追加できます。'],
   'dm26rp4-063':['dm26rp4-005','捨てたカードでそのまま攻める','ステイ・バーストでバーン=レスクを捨て、相手の手札を減らします。3マナ残っていれば、ナイトラッシュで今捨てた1体を墓地から召喚し、攻撃に移れます。'],
   'dm26rp4-022':['dm26rp4-002','ブロッカーをシールドに仕込む','ヨンク=ドランで見た2枚にブラシがあれば、シールドに置けます。相手に割られてブラシを出せば2枚引けるので、次の攻撃を止めながら手札を補えます。'],
   'dm26rp4-008':['dm26rp4-063','防いだ後は相手の手札を減らす','墓地のヒタネをクリーチャーとして出します。ブロックで失いそうなら、もう1体で守れるか確認。ヒタネが残れば、次の自分のメインステップにステイ・バーストを使えます。'],
@@ -129,7 +170,7 @@ function tactic(t,tags){
 }
 
 
-function planFor({card,faces,f,t,tags,zone,mode}){
+function planFor({card,faces,f,t,tags,zone,mode,alternate}){
   if(routes[card.id])return routes[card.id];
   if(f.typeText==='キング・セル'&&faces[1]?.name&&['Volzeos-Balamord','新世界秩序'].includes(faces[1].name)){
     const order=faces[1].name==='新世界秩序';
@@ -167,6 +208,12 @@ function planFor({card,faces,f,t,tags,zone,mode}){
   }
   if(type.includes('オーラ'))return ['GRクリーチャーに能力を加える','GR召喚の候補を確認。'+price+'をそろえ、すでにいるGRクリーチャーを強化するか新たに増やすか選ぶ。','攻撃できる味方に付けてすぐに生かすか、別の味方に分けて除去に備える。','付けた味方が離れた時に失う枚数と、攻撃に必要な戦力を比べる。','装着先をまとめて除去されると後続が足りない。オーラを1体に集中させすぎない。'];
   const action=tactic(t,tags);
+  if(alternate){
+    const {name,prepare,play,caution}=alternate;
+    const role=name==='G・ゼロ'?'G・ゼロで後続のマナを残す':name+'で攻撃中に動く';
+    const end=action?.[3]??(name==='G・ゼロ'?'このカードを先に使った場合と後に使った場合で、ターンを終える時に残る手札と場を比べる。':'次の攻撃にも手札から動くなら、別のシノビを残す。同じ攻撃に2枚使うことはできない。');
+    return [role,prepare,play,end,caution];
+  }
   if(action)return action;
   if(/進化/.test(type)&&!/S-MAX/.test(type))return ['進化条件を満たして戦力を強化','進化元の条件と置き場所を確認し、先に使う札を選ぶ。','進化に'+price+'を使う前に、進化元の能力を使っておきたいか考える。','重ねる前と後で攻撃できる数を比較する。タップ状態も確認する。','進化元が足りないと手札で止まる。進化先だけが重なったら、先に元を増やす。'];
   if(/クロスギア/.test(type))return ['装備先を変えて強みを生かす','先にクロス先の味方を出すか、先にジェネレートするかを決める。','通常のジェネレートとクロスを同じターンに行うなら、両方の支払いを確保する。','装備先を変更するコストと、別の味方を出すコストを比べる。','装備先を取り除かれた時のため、次にクロスする候補を手札に残す。'];
@@ -183,7 +230,7 @@ function planFor({card,faces,f,t,tags,zone,mode}){
 }
 
 
-function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
+function copies({raw,zone,mode,f,faces,t,tags,examples,recipes,alternate}){
   if(raw.limit===0)return 'アプリの構築制限で採用不可です。以下は過去の使い方を読むための参考です。';
   if(raw.g2672Plan){
     const sizes=[40,45,50,55,60].map(size=>size+'枚で'+openingChance(4,size)+'%');
@@ -210,7 +257,9 @@ function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
   const n=mode==='twin'?Math.min(...faces.map(x=>x.cost)):f.cost;
   const setup=/進化|オーラ|クロスギア/.test(f.typeText)||/^革命チェンジ|^侵略/m.test(t);
   const move=manaExchange(t);
-  const [trial,why]=move&&!move.delta&&!move.optional?[2,'マナを入れ替える枠。次のターンに必要な枚数まで増やす役は別に確保する']:
+  const [trial,why]=alternate?.name==='G・ゼロ'?[2,'条件がそろう前に手札で重なる回数と、そろった時に手札にない回数を比べる']:
+    alternate?[2,'必要なマナがそろう前に攻め切られるなら、より早く使える守りを増やす']:
+    move&&!move.delta&&!move.optional?[2,'マナを入れ替える枠。次のターンに必要な枚数まで増やす役は別に確保する']:
     setup?[2,'先に使う札が足りず、これだけ手札に残る回数を見る']:
     tags.includes('S・トリガー')?[3,'守りの枠で試し、盾に入らず手札に来ても使えるかを確かめる']:
     n<=2?[4,'初動として使う場合の目安。使う場面を選ぶ札なら2枚まで減らして比べる']:
@@ -314,15 +363,17 @@ export function createPlaybook(rawById,byID,decks,tagsFor){
   return (card,faces,examples,recipes)=>{
     const raw=rawById.get(card.id),zone=extraDeckZone(raw);
     const mode=category(faces,zone),f=faces[0],tags=tagsFor(f),t=textOf(f);
-    const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes};
+    const alternate=costGuide(f);
+    const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes,alternate};
     const [role,early,mid,end,counter]=planFor(context);
-    const example=routes[card.id]?'':(scenes[card.id]??(handExchange(t)||manaExchange(t)?'':scenario(context)));
+    const example=routes[card.id]?'':(scenes[card.id]??(alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
+    const requirement=alternate&&!routes[card.id]?'<p class="play-example"><b>'+e(alternate.name)+'</b>　'+e(alternate.condition)+'</p>':'';
     const matchup=versus(context,decks,byID)||'対応する掲載例は未確認です。';
     const label=routes[card.id]?.[5]||'対策と注意点';
     const rush=raw.g568Alt?.g2725NightRush?raw.g568Alt:null;
     const payment=rush?'<p class="play-example"><b>ナイトラッシュ</b>　'+e(rush.paymentColors.join('と'))+'を含む'+rush.cost+'マナ。墓地から召喚したターンに相手プレイヤーを攻撃できます。場に残っていればターンの終わりに山札の下へ戻ります。</p>':'';
     const steps=[early,mid,end].map((line,i)=>'<li><b>'+['序盤','中盤','終盤'][i]+'</b><span>'+e(line)+'</span></li>').join('');
-    return '<section class="playbook" data-mode="'+mode+'"><h4>採用の狙い　'+e(role)+'</h4><p>'+e(copies(context))+'</p>'+payment+
+    return '<section class="playbook" data-mode="'+mode+'"><h4>採用の狙い　'+e(role)+'</h4><p>'+e(copies(context))+'</p>'+requirement+payment+
       '<ol aria-label="試合の進め方">'+steps+'</ol>'+(example?'<p class="play-example"><b>判断の目安</b>　'+e(example)+'</p>':'')+'<h4>'+label+'</h4><p>'+e(counter)+'</p>'+
       '<h4>環境デッキとの相性</h4><p>'+matchup+'</p></section>';
   };
@@ -349,7 +400,6 @@ function scenario({f,t,mode,zone,tags}){
     const q=Number(m[1]);
     return '残り山札20枚に欲しい札が1枚だけある場合、無作為な並びで上から'+q+'枚に含まれる確率は'+q*5+'%。外した時の支払いも残します。';
   }
-  if((m=t.match(/(?:^|\n)(?:ウラ・)?ニンジャ・ストライク(\d+)/)))return '必要なのはマナゾーンの枚数。'+m[1]+'枚あるなら、支払いでタップした分も数えます。相手のどの攻撃に合わせるかを決めましょう。';
   if((m=t.match(/^ムゲンクライム(\d+)/m)))return 'ムゲンクライムで'+m[1]+'体タップする時、守りに1体を残すには合計'+(Number(m[1])+1)+'体のアンタップ状態の味方が目安です。';
   if((m=t.match(/^マナドライブ(\d+)/m))){
     const condition=t.match(/枚以上で(ジョーカーズ|[光水闇火自然]文明)があれば/)?.[1];

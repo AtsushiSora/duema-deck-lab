@@ -58,6 +58,19 @@ test('all app cards and selectable art have a matching page',()=>{
     if(rule.spellFace?.civilizations?.length&&c.faces?.[1]?.type==='呪文'&&rule.spellFace.name===c.name.split('/').at(-1).trim()){
       assert.equal(c.faces[1].civ,rule.spellFace.civilizations.join('/'),c.id);
     }
+    const ability=(rule.text||'').normalize('NFKC');
+    const strike=ability.match(/^(ウラ・)?ニンジャ・ストライク\s*(\d+)(?:\(([光水闇火自然/]+)\))?/m);
+    if(strike){
+      assert(plan[2].includes('ニンジャ・ストライク'),c.id);
+      if(strike[1]){
+        const requirement=strike[3].split('/').join('と')+'を含む'+strike[2]+'枚以上';
+        assert(plan[2].includes(requirement),c.id+' '+requirement);
+      }else assert(plan[2].includes(strike[2]+'枚'),c.id);
+    }
+    if(/^G・ゼロ/m.test(ability)){
+      assert(plan[2].includes('G・ゼロ'),c.id);
+      assert.doesNotMatch(plan[2],/に届くまでの防御とマナ加速|1体にマナを集中/,c.id);
+    }
     if(rule.g2672Plan){
       for(const size of [40,45,50,55,60]){
         const p=1-Array.from({length:4},(_,i)=>(size-5-i)/(size-i)).reduce((a,b)=>a*b,1);
@@ -406,8 +419,11 @@ test('first page, guided cards and same-face filters including linked cards',()=
   const guided=search({guide:'1'}).hits;
   assert.doesNotMatch(html,/name="(?:guide|photos)"|詳しい解説あり|value="guide"/);
   assert(html.includes('全カードの「使い方」から「詳しい解説」'));
-  assert.equal(guided.length,504);
-  assert.equal(new Set(guided.map(c=>c.name)).size,504);
+  const notes=JSON.parse(readFileSync(new URL('play-notes.json',import.meta.url),'utf8'));
+  // Six long-form guides are sourced from the combinations article.
+  const expected=new Set([...Object.keys(notes),'dm16-007','dmrp09-s03','dmrp18-km2','dm01-100','dm22rp1-1B','dm22rp1-017']);
+  assert.deepEqual(new Set(guided.map(c=>c.id)),expected);
+  assert.equal(new Set(guided.map(c=>c.name)).size,guided.length);
   assert(cards.slice(0,37).every(c=>c.guide));
   for(const c of guided)assert(get(cardPath(c.id)).includes('<h2>使い方</h2>'));
   assert.equal(search().hits.length,cards.length);
@@ -425,6 +441,26 @@ test('first page, guided cards and same-face filters including linked cards',()=
   assert(cards.every(c=>!c.faces||c.faces.every(f=>f.type&&f.civ)));
   assert.equal(search({q:'dmrp05-011',type:'呪文'}).hits[0].cost,'5');
   assert.equal(search({q:'dmrp05-011',type:'クリーチャー'}).hits[0].cost,'2');
+});
+
+test('card plans preserve timing, printed requirements and links to the partner',()=>{
+  for(const [id,pair,...parts] of [
+    ['dmrp07-s03','dmsd09-018','5枚目を解決','オーラを選んでも'],
+    ['dm29-037','dm15-024','全部タップ','自身にブロッカー'],
+    ['dm04-030','dmr09-021','水のクロック','自分の守り'],
+    ['dmrp03-020','dmbd10-010','出せるのは4だけ','デドダムを破壊'],
+    ['dmbd15-008','dmrp17-s01','まず1枚引く','コスト5以下','コスト4以下'],
+    ['dm26ex4-010',null,'光と水を含む6枚以上'],
+    ['dm25ex1-084',null,'自然を含む3枚以上'],
+    ['dmex17-107',null,'ジェネレート','クロスする分は別'],
+    ['dm30-s01',null,'シールドが0枚','同名クリーチャーがいない'],
+    ['dmr15-010',null,'相手の墓地にカードが5枚以上'],
+    ['dm16-004',null,'双方の場を合わせてアーマード・ドラゴンが2体']
+  ]){
+    const strategy=get(cardPath(id)).match(/<details class="strategy">([\s\S]+?)<\/details>/)[1];
+    if(pair)assert(strategy.includes('href="'+cardPath(pair)+'"'),id);
+    for(const part of parts)assert(strategy.includes(part),id+' '+part);
+  }
 });
 
 test('catalog orders keep ties stable, missing stats last and the selected edition in sync',()=>{
