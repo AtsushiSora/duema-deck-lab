@@ -116,7 +116,7 @@ test('scheduled shop check matches the reviewed item only and never sends a key 
   const {env,writes}=setup();
   const now=Date.now();
   let count=0;
-  env.RANKING.get=async()=>writes.at(-1)?.data;
+  env.RANKING.get=async()=>writes.at(-1)?.data??null;
   const request=async(uri,options)=>{
     count++;
     const q=new URL(uri);
@@ -141,6 +141,42 @@ test('scheduled shop check matches the reviewed item only and never sends a key 
     assert.equal(matchQuote([{...item,itemPrice:100,...change}],url,card.name,now),null);
   }
   assert.equal(matchQuote([],url,card.name,now),null);
+});
+test('unconfirmed product queries cannot lift or extend a sold-out notice',async()=>{
+  const {env,writes}=setup();
+  env.PRICE_SYNC='1';
+  const old={url,time:noon,soldOut:true},available={...item,itemPrice:120};
+  let state={cursor:0,values:{second:old}};
+  env.RANKING.get=async()=>state;
+  const update=async(time,res)=>{
+    await refreshPrices(env,catalog,time,()=>res);
+    state=writes.at(-1).data;
+    return (await (await servePrices(env,catalog,time)).json()).second;
+  };
+  let time=noon;
+  for(const res of [page([]),new Response(null,{status:400}),page([available,available]),
+      page([{...available,itemUrl:url+'other/'}]),page([{...available,itemName:'別カード'}]),
+      page([{...available,itemPrice:0}])]){
+    time+=3600000;
+    assert.deepEqual(await update(time,res),old);
+  }
+  assert.deepEqual(await update(time+1,page([available])),{url,time:time+1,price:120,soldOut:false});
+  assert.equal(await update(time+2,page([])),undefined,'do not advertise an unverified price');
+  state={values:{second:old}};
+  assert.equal(await update(noon+43200000,page([])),undefined,'original expiry');
+  state={values:{second:{...old,url:url+'alternate/'}}};
+  assert.equal(await update(noon+1000,page([])),undefined,'different listing');
+});
+test('unreadable price snapshots and API errors never overwrite stored availability',async()=>{
+  const {env,writes}=setup();
+  env.PRICE_SYNC='1';
+  for(const invalid of [undefined,{},{values:[]},{values:'error'}]){
+    env.RANKING.get=async()=>invalid;
+    await assert.rejects(refreshPrices(env,catalog,noon,()=>assert.fail('no query')),/Invalid price snapshot/);
+  }
+  env.RANKING.get=async()=>null;
+  await assert.rejects(refreshPrices(env,catalog,noon,()=>Response.json({error:'bad data',Items:[]})),/応答形式/);
+  assert.equal(writes.length,0);
 });
 test('a KV outage does not clear still-valid sold-out notices as if the shop had restocked',async()=>{
   const {env}=setup();
@@ -255,7 +291,7 @@ test('price batches can cover all target names and existing reprints within 12 h
 test('the full product catalog cycles within 12 hours and detects reductions on the next pass',async()=>{
   const {env,writes}=setup();
   env.PRICE_SYNC='1';
-  env.RANKING.get=async()=>writes.at(-1)?.data;
+  env.RANKING.get=async()=>writes.at(-1)?.data??null;
   const size=Object.keys(JSON.parse(readFileSync(new URL('./products.json',import.meta.url)))).length;
   const catalog=Object.fromEntries(Array.from({length:size},(_,i)=>
     ['https://item.rakuten.co.jp/example/p'+i+'/',{edition:'p'+i,card}]));
@@ -284,7 +320,7 @@ test('the full product catalog cycles within 12 hours and detects reductions on 
 test('interrupted price checks checkpoint only verified results and resume at the failed listing',async()=>{
   const {env,writes}=setup();
   env.PRICE_SYNC='1';
-  env.RANKING.get=async()=>writes.at(-1)?.data;
+  env.RANKING.get=async()=>writes.at(-1)?.data??null;
   const other='https://item.rakuten.co.jp/other/next/';
   const two={...catalog,[other]:{edition:'other',card}};
   let n=0;

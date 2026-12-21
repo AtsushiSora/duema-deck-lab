@@ -38,11 +38,19 @@ export function publicQuotes(catalog,state,now){
   }
   return result;
 }
+async function readPriceState(store){
+  const state=await store.get(kvKey,'json');
+  // A malformed value is not an empty inventory. Never replace it with a
+  // partial batch or tell open pages that every previous sellout disappeared.
+  if(state!==null&&(!state?.values||typeof state.values!=='object'||Array.isArray(state.values)))
+    throw Error('Invalid price snapshot');
+  return state;
+}
 export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))){
   if(!enabled(env))return 'disabled';
   const entries=Object.entries(catalog);
   if(!entries.length)return 'empty';
-  const state=await env.RANKING.get(kvKey,'json');
+  const state=await readPriceState(env.RANKING);
   const values=publicQuotes(catalog,state,now);
   let cursor=Number.isSafeInteger(state?.cursor)&&state.cursor>=0?state.cursor%entries.length:0;
   const batch=priceBatch(entries.length);
@@ -66,11 +74,13 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
       if(!response.ok&&response.status!==400)throw Error('楽天の商品情報を取得できません');
       const data=response.ok?await response.json():null;
       const items=data?.Items??data?.items;
-      if(response.ok&&!Array.isArray(items))throw Error('商品情報の応答形式を確認してください');
+      if(response.ok&&(!Array.isArray(items)||data.error))throw Error('商品情報の応答形式を確認してください');
       const quote=matchQuote(items,url,card.name,now,values[edition]);
       if(quote?.soldOut)soldOut.add(url);
       if(quote)values[edition]=quote;
-      else delete values[edition];
+      // An empty result, rejected query or ambiguous match cannot prove a
+      // restock. publicQuotes already filters by exact URL and original expiry.
+      else if(!values[edition]?.soldOut)delete values[edition];
       cursor=(cursor+1)%entries.length;
       completed++;
     }
@@ -95,11 +105,7 @@ export async function servePrices(env,catalog,now=Date.now()){
   const headers={'cache-control':'no-store'};
   if(!enabled(env))return Response.json({},{headers});
   try{
-    const state=await env.RANKING.get(kvKey,'json');
-    // null is a missing or expired key. Only a successful read can clear
-    // unexpired data already held by a visitor.
-    if(state!==null&&(!state?.values||typeof state.values!=='object'||Array.isArray(state.values)))
-      throw Error('Invalid price snapshot');
+    const state=await readPriceState(env.RANKING);
     return Response.json(publicQuotes(catalog,state,now),{headers});
   }catch{
     return Response.json({},{status:503,headers});
