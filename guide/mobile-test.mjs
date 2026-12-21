@@ -1114,18 +1114,31 @@ try{
       await page.locator('#set-tools').waitFor();
       assert.equal(await items.count(),1);
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
-      await page.goto(preview+'/cards/dm26rp4/');
-      await page.locator('.assembly-grid').evaluate(el=>el.scrollIntoView({block:'center'}));
-      const pieces=page.locator('.assembly-grid .show-piece');
-      assert.equal(await pieces.count(),4);
       const paused=JSON.parse(readFileSync(new URL('paused.json',import.meta.url)));
-      for(const piece of await pieces.all()){
-        const href=await piece.locator('.show-detail').getAttribute('href');
-        const edition=href.split('/')[2];
-        if(paused.includes(edition))assert.equal(await piece.locator('[data-photo]').count(),0);
-        else await piece.locator('.list-photo img').waitFor();
+      const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+      for(const path of ['/','/cards/dm26rp4/']){
+        await page.goto(preview+path);
+        await page.locator('.assembly-grid').evaluate(el=>el.scrollIntoView({block:'center'}));
+        const pieces=page.locator('.assembly-grid .show-piece');
+        assert.equal(await pieces.count(),4);
+        const seen=new Set();
+        for(const piece of await pieces.all()){
+          const href=await piece.locator('.show-detail').getAttribute('href');
+          const edition=href.split('/')[2];
+          seen.add(edition);
+          if(paused.includes(edition)){
+            assert.equal(await piece.locator('[data-photo]').count(),0);
+            continue;
+          }
+          const photo=piece.locator('.list-photo');
+          await photo.locator('img').waitFor();
+          assert.equal(await photo.getAttribute('data-photo'),edition);
+          const target=new URL(await photo.locator('a').getAttribute('href'));
+          assert.equal(target.searchParams.get('pc'),products[edition]);
+        }
+        assert.deepEqual([...seen].sort(),[2,3,4,5].map(n=>'dm26rp4-SPR'+n));
+        await fits();
       }
-      await fits();
       await capture('guide-new-set-ads');
       await page.click('.set-counts a');
       await page.locator('.set-item .list-photo img').first().waitFor();
