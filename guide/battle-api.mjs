@@ -6,6 +6,19 @@ export const battlePaths = ['/api/duel', '/api/qr-ability'];
 const privateHeaders = {'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff'};
 const fail = (status,error,message) => Response.json({error,message},{status,headers:privateHeaders});
 
+// Older room servers can include a private physical card ID even when the
+// label is hidden. The browser only needs display order and the undo action.
+function publicSelection(data) {
+  const progress=data?.room?.game?.selectionProgress;
+  if(progress){
+    progress.selected=progress.selected.map(({label,removeAction},index)=>({
+      uid:'slot-'+index, label,
+      ...(Number.isSafeInteger(removeAction)?{removeAction}:{})
+    }));
+  }
+  return data;
+}
+
 export function withBattleApi(site, send = fetch) {
   return {
     ...site,
@@ -52,6 +65,7 @@ export function withBattleApi(site, send = fetch) {
         for (const name of ['X-Duema-Rules','Retry-After']) {
           if (upstream.headers.has(name)) output.set(name,upstream.headers.get(name));
         }
+        if(duel)return Response.json(publicSelection(await upstream.json()),{status:upstream.status,headers:output});
         return new Response(upstream.body,{status:upstream.status,headers:output});
       } catch {
         return fail(502,'room/unavailable','通信を完了できませんでした。再接続して状態を確認してください。');

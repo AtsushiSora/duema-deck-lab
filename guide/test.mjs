@@ -24,6 +24,7 @@ test('all app cards and selectable art have a matching page',()=>{
   assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
   assert(!cards.some(c=>c.id==='dm23bd4-010'));
   const found=new Set();
+  const indexedAdvice=new Map();
   const byPath=new Map(cards.map(c=>[cardPath(c.id),c]));
   const filters=get('/cards/');
   const labels=new Set(cards.flatMap(c=>c.civ.split('/')));
@@ -37,11 +38,25 @@ test('all app cards and selectable art have a matching page',()=>{
     assert.doesNotMatch(usage,/undefined|NaN|\[object Object\]|null/);
     const strategy=usage.match(/<details class="strategy">([\s\S]+?)<\/details>/)?.[1];
     assert(strategy?.includes('カード情報から自動作成'),c.id);
+    if(!html.includes('noindex,follow')){
+      const key=strategy.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+      assert(!indexedAdvice.has(key),'Duplicate indexed advice '+indexedAdvice.get(key)+' and '+c.id);
+      indexedAdvice.set(key,c.id);
+    }
     const faces=strategy.split('<section class="strategy-face">').slice(1);
     assert.equal(faces.length,c.faces?.length||1,c.id);
     for(const face of faces){
       assert.match(face,/<h4>構築例　[^<]+<\/h4><p>.+?<\/p><h4>注意点<\/h4><p>[^<]{20,}<\/p>/,c.id);
       for(const [,path] of face.matchAll(/href="([^"]+)"/g))assert(byPath.has(path),c.id+' / '+path);
+      const base=face.match(/進化元の候補<\/h4><p><a href="([^"]+)">[^<]+<\/a>は「([^」]+)」/);
+      if(base){
+        const other=byPath.get(base[1]);
+        assert.equal(c.type,'進化クリーチャー');
+        assert.equal(other.type,'クリーチャー');
+        assert.equal(c.civ,other.civ);
+        assert(other.race.split('/').includes(base[2])||base[2]===other.civ+'のクリーチャー',c.id);
+        assert(Number(other.cost)<Number(c.cost),c.id);
+      }
       const alternative=face.match(/同じ文明・コストで比較<\/h4><p><a href="([^"]+)"/);
       if(alternative){
         const other=byPath.get(alternative[1]);
@@ -273,6 +288,7 @@ test('the event archive links every card and counts decks once',()=>{
   const strategies=JSON.parse(readFileSync(new URL('strategy-notes.json',import.meta.url),'utf8'));
   assert.equal(new Set(Object.values(strategies)).size,Object.keys(strategies).length);
   for(const [id,note] of Object.entries(strategies))assert(get(cardPath(id)).includes(escapeHTML(note)),id);
+  for(const id of Object.keys(strategies))assert(!get(cardPath(id)).includes('noindex,follow'),id);
   const ids=new Set(records.flatMap(d=>d.cards.map(row=>row.id)));
   const groups=cards.filter(c=>[c.id,...c.prints].some(id=>ids.has(id)));
   const decks=JSON.parse(readFileSync(new URL('meta-decks.json',import.meta.url),'utf8'));
@@ -921,7 +937,7 @@ import {estimate,checkedQuote} from './assets/market.js';
 test('new set, rankings, supplies, comparison and budget recipes',()=>{
   const prints=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
   const set=get('/cards/dm26rp4/');
-  for(const p of prints)assert(set.includes('data-set-print="'+p.id+'" href="'+cardPath(p.canonicalId)+'?print='+encodeURIComponent(p.alternate?p.id:p.canonicalId)+'"'),p.id);
+  for(const p of prints)assert(set.includes('data-set-print="'+p.id+'" href="'+cardPath(p.canonicalId)+(p.alternate&&p.id!==p.canonicalId?'?print='+encodeURIComponent(p.id):'')+'"'),p.id);
   const latest=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
   const year=Math.max(...latest.map(r=>r.year));
   const decks=latest.filter(d=>Number(d.year)===year);

@@ -9,7 +9,7 @@ function galleryItem(p,card){
   const civs=[...new Set((card.faces||[card]).flatMap(f=>f.civ.split('/')))];
   return `<div class="set-item" data-group="${group}" data-civ="${e(civs.join(' '))}" data-color="${e(color)}">
     <div class="set-art">${photoSlot(card,id)}</div>
-    <a data-set-print="${e(p.id)}" href="${cardPath(card.id)}?print=${encodeURIComponent(id)}"><small>${e(p.id.toUpperCase())}</small><b>${e(p.name)}</b>
+    <a data-set-print="${e(p.id)}" href="${cardPath(card.id)}${id===card.id?'':'?print='+encodeURIComponent(id)}"><small>${e(p.id.toUpperCase())}</small><b>${e(p.name)}</b>
     <span>${e(card.civ)} ・ ${e(card.cost)}マナ</span></a>
   </div>`;
 }
@@ -17,6 +17,13 @@ function galleryItem(p,card){
 export function newSet(byID,prints,geld){
   const total=new Set(prints.map(p=>p.canonicalId)).size;
   const reprints=new Set(prints.filter(p=>!p.canonicalId.startsWith('dm26rp4-')).map(p=>p.canonicalId)).size;
+  // Reprints open their exact edition in the gallery. Keep a separate
+  // route to the base card for readers comparing an older printing.
+  const reissued=[...new Set(prints.filter(p=>!p.canonicalId.startsWith('dm26rp4-')).map(p=>p.canonicalId))];
+  const originals=reissued.map(key=>{
+    const c=byID.get(key);
+    return `<li><a href="${cardPath(key)}">${e(c.name)}</a>　${e((c.number||c.id).toUpperCase())}</li>`;
+  }).join('');
   const items=prints.map(p=>galleryItem(p,byID.get(p.canonicalId))).join('');
   return `<article class="showcase new-set">
     <div class="set-banner">
@@ -61,5 +68,7 @@ export function newSet(byID,prints,geld){
       <button class="set-more sub" hidden></button>
       ${items.includes('data-photo=')?'<small>商品画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。</small>':''}
     </section>
+    <details class="box"><summary>再録${reprints}種類を別の収録番号と見比べる</summary>
+      <p>カード名から一覧に記載した収録番号を開きます。新弾の絵柄は上の一覧から選べます。</p><ul>${originals}</ul></details>
   </article>`;
 }

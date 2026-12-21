@@ -400,7 +400,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups)}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0])}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -426,7 +426,7 @@ function detail(c){
     ${others?headline('RELATED','同じデッキに入ったカード')+'<div class="tiles">'+others+'</div>':''}
     </section>
     <section id="detail-recent" hidden><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
-    ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||rows||first||family||citations));
+    ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
 }
 for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{
@@ -551,6 +551,18 @@ for(const [key,{title,body}] of Object.entries(content)){
     '<h3>慣れたら「25の王道」に挑戦</h3><p>こちらは予算別の比較対象外です。アプリで試してから、手持ちでそろう枚数を確認しましょう。</p>'+
     practiceDeck(STARTER25_DATA.decks.find(d=>d.number===7),'火と光で攻める練習です。チャラ・ルピアを出した後で、手札にあるドラゴンを何マナで召喚できるか比べましょう。')+
     practiceDeck(STARTER25_DATA.decks.find(d=>d.number===20),'守りの王道からの組み替えを考える人向けです。ヘブンズ・ゲートなど共通のカードを先に数え、足りない分の合計と送料を確認しましょう。');
+  if(id===13){
+    const drills=[
+      ['ブロックを避ける','相手の守りが2体なら、2体ともタップするか、決め手の1体にブロックされない能力を与えるかを比べます。',['046','077','049','078']],
+      ['守りに残す1体を選ぶ','ブロッカーでも攻撃できる範囲が違います。守る必要がないターンにどこを攻撃できるか確かめましょう。',['048','051','055','076']],
+      ['攻撃後の反撃に備える','攻撃中だけパワーを上げる方法と、ターン終了時にアンタップして反撃を避ける方法の違いを確認します。',['040','042','043','075']],
+      ['手札の差を作る','相手の手札を減らす場合と、場から手札へ戻ってもう一度使える場合を比べます。',['050','054']]
+    ];
+    extra+=`<h2>基本カードで考える4つの場面</h2>`+drills.map(([title,body,numbers])=>`<details class="box"><summary>${title}</summary><p>${body}</p><ul>${numbers.map(n=>{
+      const c=byID.get('dm01-'+n);
+      return `<li><a href="${cardPath(c.id)}">${e(c.name)}</a>　${e(c.cost)}マナ</li>`;
+    }).join('')}</ul></details>`).join('');
+  }
   if(id===19)extra='<h2>幅60cmの机で使う例</h2><p>mini2xの黒無地マットは幅60cm、奥行き35cmです。幅60cmの机では横に余白が残らないので、ケースはマットの外に置く場所を決めておきましょう。収納袋が付いています。</p>';
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';

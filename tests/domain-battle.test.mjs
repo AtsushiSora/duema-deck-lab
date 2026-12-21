@@ -71,3 +71,25 @@ test('ordinary assets, unknown paths and the optional ranking worker retain thei
   assert.equal(ranked.scheduled(),1);
   assert.equal(await (await ranked.fetch(get('/guide/'))).text(),'ranking');
 });
+
+test('both polling and moves redact legacy private selections before reaching the browser',async()=>{
+  const progress={count:2,selected:[
+    {uid:'private-shield-id',label:'選択したカード 1',removeAction:0},
+    {uid:'other-instance',label:'公開カード',removeAction:9}
+  ]};
+  const service=withBattleApi({},()=>Response.json({room:{revision:7,game:{selectionProgress:progress}}}));
+  for(const request of [get('/api/duel'),post()]){
+    const response=await service.fetch(request);
+    const text=await response.text();
+    assert.doesNotMatch(text,/private-shield-id|other-instance/);
+    assert.deepEqual(JSON.parse(text).room.game.selectionProgress.selected,[
+      {uid:'slot-0',label:'選択したカード 1',removeAction:0},
+      {uid:'slot-1',label:'公開カード',removeAction:9}
+    ]);
+    assert.match(response.headers.get('Cache-Control'),/no-store/);
+  }
+  const malformed=withBattleApi({},()=>Response.json({room:{game:{selectionProgress:{selected:'private'}}}}));
+  assert.equal((await malformed.fetch(post())).status,502);
+  const empty=withBattleApi({},()=>Response.json({room:null}));
+  assert.deepEqual(await (await empty.fetch(get('/api/duel'))).json(),{room:null});
+});

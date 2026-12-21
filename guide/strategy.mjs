@@ -153,6 +153,13 @@ function decision(face,text,tags){
     return '例えばパワー3000の味方に使うと、攻撃中だけ'+(3000+Number(m[1]))+'になります。攻撃を終えた後に狙われても守れる味方を選びましょう。';
   if((m=text.match(/^マナドライブ(\d+)/m)))
     return 'マナドライブの目安はマナ'+m[1]+'枚です。あと1枚なら、先にマナを増やしてからGR召喚します。指定された文明も数えておきます。';
+  if(face.typeText==='クロスギア'&&face.cost>0&&face.cost<=10&&/このカードのコストをもう一度支払う/.test(text)){
+    const bonus=text.match(/^これをクロスしたクリーチャーのパワーは、?\+(\d+)され/m);
+    const tip=bonus?'基本パワー2000の味方なら、この上昇分を加えて'+(2000+Number(bonus[1]))+'です。':
+      /これをクロスしたクリーチャーが攻撃する時/.test(text)?'攻撃時の能力をすぐ使うなら、攻撃できる味方に先にクロスします。':
+      '先に場に置いておけば、次のターンはクロスする分だけ残して味方を出せます。';
+    return '通常の支払いで場に置くのに'+face.cost+'マナ、クロスにさらに'+face.cost+'マナ。同じターンなら計'+(face.cost*2)+'マナです。'+tip;
+  }
   if(/これをクロスしたクリーチャーが攻撃する時/.test(text))
     return 'すでに攻撃できる味方に先にクロスすれば、そのターン中に攻撃時の効果を狙えます。次のターンまで待つ場合は、装備先が除去されるリスクも考えます。';
   if(tags.includes('マッハファイター')&&p>0)
@@ -172,6 +179,33 @@ function decision(face,text,tags){
 // keyword. Never compare printed power as if it guaranteed a battle result.
 export function buildComparisons(cards,details){
   const groups=new Map(),out=new Map();
+  // Match only ordinary, single-base evolutions. Never treat a partial
+  // tribe name, an alternative zone or an extra condition as a match.
+  const bases=new Map();
+  for(const c of cards){
+    if(c.type!=='クリーチャー'||c.faces||c.civ.includes('/'))continue;
+    const f=details.get(c.id).faces[0];
+    if(!(f.cost>=1&&f.cost<=6)||c.race.includes('カレンダー'))continue;
+    // Use simple bodies only. An obligatory entry effect such as discarding
+    // your hand can remove the very evolution we want to play next.
+    const lines=f.abilityText.normalize('NFKC').replace(/\([^()]*\)/g,'').split('\n');
+    if(!lines.every(line=>/^(?:ブロッカー|スレイヤー|スピードアタッカー|W・ブレイカー|S・トリガー|パワーアタッカー\s*\+\d+|このクリーチャーは、?(?:相手プレイヤーを)?攻撃(?:できない|することができない)。|このクリーチャーは、?毎ターン攻撃しなければならない。)?$/.test(line.trim())))continue;
+    for(const key of [c.civ+'のクリーチャー',...c.race.split('/').filter(Boolean)]){
+      const slot=c.civ+'|'+key,previous=bases.get(slot);
+      const score=f.cost*1000+f.abilityText.length;
+      if(!previous||previous.score>score)bases.set(slot,{other:c,cost:f.cost,score});
+    }
+  }
+  for(const c of cards){
+    if(c.type!=='進化クリーチャー'||c.faces)continue;
+    const f=details.get(c.id).faces[0];
+    const rule=f.abilityText.normalize('NFKC').match(/^進化[:―-]\s*(?:自分の)?([^。\n]+?)(?:・クリーチャー)?1体の上に置く。?$/m);
+    if(!rule||!(f.cost>0&&f.cost<=20))continue;
+    const base=bases.get(c.civ+'|'+rule[1]);
+    if(!base||base.cost>=f.cost)continue;
+    const body='は「'+rule[1]+'」の条件に合う'+base.cost+'コストの進化元です。先に出して場に残せれば、次は通常'+f.cost+'マナで進化できます。相手の除去を警戒し、両方を同じターンに召喚するなら、軽減なしで計'+(f.cost+base.cost)+'マナが目安です。';
+    out.set(c.id,{other:base.other,heading:'進化元の候補',body});
+  }
   for(const c of cards){
     if(c.faces||!['クリーチャー','呪文'].includes(c.type))continue;
     const f=details.get(c.id).faces[0];
@@ -228,7 +262,29 @@ function timing(text){
   return triggers.filter(([match])=>match.test(text)).map(([,label])=>label).join('・');
 }
 
-export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups){
+// Sample five cards without replacement. Count the actual main deck only,
+// independent of opening effects, tutoring and whether either can be played.
+export function openingPair(total,a,b){
+  if(![total,a,b].every(Number.isSafeInteger)||a<1||b<1||total<5||a+b>total)return null;
+  const miss=n=>{
+    let q=1;
+    for(let i=0;i<5;i++)q*=Math.max(0,total-i-n)/(total-i);
+    return q;
+  };
+  return {single:1-miss(a),both:1-miss(a)-miss(b)+miss(a+b)};
+}
+function exampleOdds(byID,example,common){
+  if(!example||!common)return '';
+  const {d,count,main}=example,other=byID.get(common);
+  const size=[...main.values()].reduce((sum,n)=>sum+n,0);
+  if(!other||size!==d.mainCount)return '';
+  const n=main.get(common),odds=openingPair(size,count,n);
+  if(!odds)return '';
+  const percent=x=>(x*100).toFixed(1)+'%';
+  return `<h4>最初の5枚にそろう確率</h4><p>${e(d.event)}の${e(d.result)}デッキ（メイン${size}枚）の例です。このカード${count}枚と<a href="${cardPath(common)}">${e(other.name)}</a>${n}枚を採用しています。</p>
+    <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
+}
+export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common){
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
@@ -240,7 +296,7 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups){
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
     const choice=decision(face,text,tags);
-    const compare=comparison&&comparison.other.id!==id?'<h4>同じ文明・コストで比較</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
+    const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
@@ -251,5 +307,5 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups){
   return '<details class="strategy"><summary>詳しい解説<span>組み合わせ・注意点</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
     '<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>'+
-    parts.join('')+'</details>';
+    parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }

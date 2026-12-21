@@ -180,7 +180,7 @@ test('assembled ranking Worker serves static pages without keys and keeps battle
   }
 });
 
-import {checkRanking} from './ranking-check.mjs';
+import {checkRanking,checkPrices} from './ranking-check.mjs';
 test('local connection test never writes remote KV or prints errors containing keys',async()=>{
   const {env,writes}=setup();
   let calls=0;
@@ -279,4 +279,25 @@ test('interrupted price checks checkpoint only verified results and resume at th
   assert.equal(writes[1].data.values.second.previous,125);
   await assert.rejects(refreshPrices(env,two,noon+600000,async()=>Response.json({}),()=>{}),/応答形式/);
   assert.equal(writes.length,2);
+});
+
+test('price smoke test keeps credentials private, validates exact editions and never writes remote KV',async()=>{
+  const {env,writes}=setup();
+  const prices=send=>checkPrices(env,catalog,send,noon);
+  const disabled=await checkPrices({},catalog,()=>assert.fail('unexpected call'));
+  assert.equal(disabled.status,'disabled');
+  const valid=await prices((uri,opts)=>{
+    assert.equal(opts.redirect,'manual');
+    assert.equal(opts.headers.accessKey,env.RAKUTEN_ACCESS_KEY);
+    return page([{...item,itemPrice:125}]);
+  });
+  assert.deepEqual(valid,{status:'matched',responses:1,quotes:[{edition:'second',price:125}]});
+  assert.deepEqual((await prices(()=>page([{...item,availability:0}]))).quotes,[{edition:'second',soldOut:true}]);
+  assert.equal((await prices(()=>page([{...item,itemPrice:125,itemUrl:url+'other'}]))).status,'empty');
+  for(const [status,expected] of [[401,'denied'],[429,'limited'],[503,'failed']]){
+    const result=await prices(()=>new Response('fake-access',{status}));
+    assert.deepEqual(result,{status:expected,responses:0,quotes:[]});
+  }
+  assert.equal((await prices(uri=>{throw Error(uri)})).status,'failed');
+  assert.deepEqual(writes,[]);
 });

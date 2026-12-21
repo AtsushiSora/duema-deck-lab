@@ -195,3 +195,27 @@ test('card and deck leaderboards use separate measured view and search counts',(
  assert.match(top[0],/dm01-100/);assert.match(top[1],/該当データなし/);
  assert.match(top[2],/該当データなし/);assert.match(top[3],/jokers/);
 });
+
+import {openingPair} from './strategy.mjs';
+test('opening pairs use deck size, do not double count and exclude impossible inputs',()=>{
+  assert.deepEqual(openingPair(5,1,1),{single:1,both:1});
+  assert(Math.abs(openingPair(40,1,1).both-5/40*4/39)<1e-12);
+  assert.equal(openingPair(60,3,4).both,openingPair(60,4,3).both);
+  assert(openingPair(45,2,4).both<openingPair(40,2,4).both);
+  for(const args of [[40,0,1],[40,3,39],[40,4,undefined],[4,1,1]])assert.equal(openingPair(...args),null);
+});
+
+import {buildComparisons} from './strategy.mjs';
+test('evolution examples require the exact base and exclude forced discards and special evolution',()=>{
+  const cards=['discard','raceVariant','safe','evolution','grave'].map((id,i)=>({
+    id,civ:'火',race:i===1?'ヒューマノイド爆':'ヒューマノイド',type:i<3?'クリーチャー':'進化クリーチャー',power:'',tags:[]
+  }));
+  const details=new Map(cards.map(({id},i)=>[id,{faces:[{cost:[1,1,2,4,4][i],abilityText:[
+    'このクリーチャーが出た時、自分の手札をすべて捨てる。','','',
+    '進化－自分のヒューマノイド１体の上に置く。','墓地進化－自分のヒューマノイド１体の上に置く。'
+  ][i]}]}]));
+  const result=buildComparisons(cards,details);
+  assert.equal(result.size,1);
+  assert.equal(result.get('evolution').other.id,'safe');
+  assert.match(result.get('evolution').body,/計6マナ/);
+});
