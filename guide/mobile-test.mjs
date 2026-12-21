@@ -250,12 +250,14 @@ try{
       await page.waitForSelector('.deck-fit');
       await page.check('[data-ready]');
       assert.equal(await page.locator('.deck-fit').count(),0);
+      assert.equal(await page.locator('.play-owned').count(),0);
       await page.evaluate(()=>localStorage.setItem('guide.collection.v1',JSON.stringify(JSON.parse(document.querySelector('#deck-fit script').textContent)[0].cards)));
       await page.reload();
       await page.waitForSelector('.deck-fit');
       await page.check('[data-ready]');
       assert.match(await page.innerText('[data-matches]'),/40枚そろいました/);
       assert.doesNotMatch(await page.innerText('[data-matches]'),/あと\d+枚/);
+      assert.match(await page.locator('.play-owned').first().getAttribute('href'),/^\/#try=/);
       await fits();await capture('lab-owned');
       await page.close();
       console.log('lab OK',width);

@@ -46,17 +46,18 @@ export function initCounter(picker){
   });
   refresh();
 }
-export function allocate(rows,items,allowOther){
+export function allocate(rows,items,allowOther,onUse){
   const left={...items},used=Object.create(null);
   // Reserve every exact printing before assigning any substitute.
   for(const {id,need} of rows){
     used[id]=Math.min(need,left[id]||0);
     left[id]=(left[id]||0)-used[id];
+    if(used[id])onUse?.(id,id,used[id]);
   }
   if(allowOther)for(const {id,need,card} of rows){
     for(const print of [card.id,...card.prints]){
       const qty=Math.min(need-used[id],left[print]||0);
-      if(qty){used[id]+=qty;left[print]-=qty}
+      if(qty){used[id]+=qty;left[print]-=qty;onUse?.(id,print,qty)}
       if(used[id]===need)break;
     }
   }
@@ -152,16 +153,34 @@ export function initCollection(panel){
   };
 }
 
+// The fragment carries only the selected 40 copies. Keep all surplus, costs
+// and the rest of the collection on this device.
+function trialHash(name,copies){
+  const cards=[],cardArt=Object.create(null);
+  for(const [id,art] of copies){
+    cards.push({id,count:art.length});
+    if(art.some(Boolean))cardArt[id]=art;
+  }
+  const data={name,cards};
+  if(Object.keys(cardArt).length)data.cardArt=cardArt;
+  return '#try='+encodeURIComponent(JSON.stringify(data));
+}
 export function matches(recipes,index,items,manual,unit,lookup,exact=false){
   return recipes.map(({name,url,cards})=>{
     const rows=Object.entries(cards).map(([id,need])=>({card:index.get(id),id,need}));
-    const used=allocate(rows,items,!exact);
+    const copies=new Map();
+    const used=allocate(rows,items,!exact,(requested,print,count)=>{
+      const id=index.get(requested).id;
+      if(!copies.has(id))copies.set(id,[]);
+      copies.get(id).push(...Array(count).fill(print===id?null:print));
+    });
     const needs=rows.map(r=>({...r,missing:r.need-used[r.id]}));
     const missing=needs.reduce((s,r)=>s+r.missing,0);
     const {total,unknown}=estimate(needs,manual,lookup);
     const cost=projectedCost(total,unknown,unit);
     const hash=rows.map(r=>encodeURIComponent(r.id)+':'+r.need).join(',');
-    return {name,url,missing,total,unknown,cost,hash};
+    const trial=!missing&&rows.reduce((sum,row)=>sum+row.need,0)===40?trialHash(name,copies):'';
+    return {name,url,missing,total,unknown,cost,hash,trial};
   });
 }
 function renderMatches(panel,index,items){
@@ -183,6 +202,7 @@ function renderMatches(panel,index,items){
     <div><b>${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
     ${budget!==null?`<small class="budget-note">${budgetNote(r.cost,budget)}</small>`:''}
     <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
+    ${r.trial?`<a class="play-owned" href="/${e(r.trial)}" aria-label="${e(r.name)}を手持ちの40枚で編集">手持ちの40枚で編集 →</a><small>保存前に確認できます。対戦アプリにない絵柄は標準の絵柄になります。</small>`:''}
     <a href="/decks/list/?collection=1#${e(r.hash)}">${r.missing?'不足分と内訳':'40枚の内訳'}を見る →</a></div>`).join('')||
     '<p>まだ40枚そろう構築はありません。絞り込みを外すと、不足枚数を確認できます。</p>';
 }

@@ -1,4 +1,4 @@
-import {deckCardArt} from './card-printings.js';
+import {deckCardArt,deckArtFields} from './card-printings.js';
 import {extraDeckKeys} from './deck-format.js';
 
 // Only expose the public guide on the two public app hosts and local previews.
@@ -32,7 +32,7 @@ export function purchaseListURL(view,deck,hostname,allowed=()=>true){
   return url.href;
 }
 
-// Import only the public recipe's name and 40 main-deck cards. Never import
+// Import only the public recipe's name, 40 main-deck cards and known printings. Never import
 // saved identifiers, formats, user metadata or historical rule exemptions.
 export function guideRecipe(hash,registry){
   if(!hash.startsWith('#try=')||hash.length>8192)throw Error('構築例の形式を確認してください');
@@ -47,5 +47,5 @@ export function guideRecipe(hash,registry){
   });
   const deck={name:data.name,cards,format:'original'};
   if(cards.reduce((n,c)=>n+c.count,0)!==40||registry.validate(deck).length)throw Error('使用できない構築例です');
-  return deck;
+  return {...deck,...deckArtFields({...deck,cardArt:data.cardArt})};
 }

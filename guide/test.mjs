@@ -1106,6 +1106,34 @@ test('unknown and sold-out prices are excluded, not treated as free copies',()=>
 import {weeklyRows,metaPages,metaPath,renderMeta} from './meta.mjs';
 import {guideRecipe} from '../dist/guide-link.js';
 import {createCatalogue} from '../dist/catalogue.js';
+import {matches as ownedMatches} from './assets/collection.js';
+import {cardPrinting as recognizedArt} from '../dist/card-printings.js';
+test('each complete collection recipe opens a legal 40-card draft with only its supported printings',()=>{
+  const registry=createCatalogue(recipeData('../dist/catalogue.json'),appCards);
+  const index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
+  const recipes=JSON.parse(get('/decks/').split('id="deck-fit"')[1].split('<script type="application/json">')[1].split('</script>')[0]);
+  assert(recipes.length>=16);
+  for(const recipe of recipes){
+    const inventory={...recipe.cards,spare:4};
+    const [result]=ownedMatches([recipe],index,inventory,{},0,()=>null,true);
+    assert(!result.trial.includes('spare'));
+    const deck=guideRecipe(result.trial,registry);
+    const expected=new Map();
+    for(const [print,n] of Object.entries(recipe.cards)){
+      const id=index.get(print).id;
+      if(!expected.has(id))expected.set(id,[]);
+      expected.get(id).push(...Array(n).fill(recognizedArt(id,print)?.id||null));
+    }
+    assert.equal(deck.name,recipe.name);
+    assert.equal(deck.cards.length,expected.size);
+    for(const {id,count} of deck.cards){
+      assert.equal(expected.get(id).length,count);
+      assert.deepEqual(Array.from({length:count},(_,i)=>deck.cardArt?.[id]?.[i]??null),expected.get(id));
+    }
+    inventory[Object.keys(recipe.cards)[0]]--;
+    assert.equal(ownedMatches([recipe],index,inventory,{},0,()=>null)[0].trial,'');
+  }
+});
 const recipeData=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
 test('a deck leaving the weekly list keeps its own linked recipe outside the rankings',()=>{
   const decks=recipeData('meta-decks.json');

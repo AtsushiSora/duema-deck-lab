@@ -18,8 +18,8 @@ import {externalConditionSettings2750} from './external-condition-settings2750.j
 import {nextPractice,replayTarget,replayReview,riskHTML,pairHTML,shareImage,practiceSummary} from './deck-review.js?v=0.722.105';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
 import {QR_ABILITIES2713,QR_ABILITY_SOURCE,qrAbilityReading2713,validQrAbilityReading2713} from './qr-ability2713.js';
-import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.104';
-import {cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDeckArt} from './card-printings.js';
+import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.105';
+import {cardPrinting,cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDeckArt} from './card-printings.js';
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
 import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.29';
@@ -1164,12 +1164,15 @@ function registerSupportDeck(confirmed=false){
  if(edit.cards.length&&!confirmed){showDialog('この40枚で登録しますか？','<p class="small">編集中のカード構成を、画像から確認した40枚に置き換えて保存します。デッキ名はそのまま使います。</p>', '<button class="btn" data-action="close-dialog">編集を続ける</button><button class="btn primary" data-action="support-register-confirm">40枚に置き換えて保存</button>');return;}
  edit.cards=result.cards;closeDialog();if(requiredMainDeckSize(edit,card)>40){clearPhoto();editTab='deck';refreshEditor();toast(`40枚を読み込みました。残り${requiredMainDeckSize(edit,card)-40}枚を追加して保存してください`);return;}saveDeck();if(!edit)clearPhoto();
 }
-function guideCandidate(c){
+function guideCandidate(c,print){
  if(!c||c.deckSelectionError||extraDeckZone(c)||c.ritual){toast('メインデッキには追加できません');return}
+ const art=cardPrinting(c.id,print);
+ const printNote=art?'<p class="small">追加する絵柄　'+esc(art.label)+'</p>':
+  print&&print!==c.id?'<p class="small">この絵柄は未対応のため、標準の絵柄で追加します。</p>':'';
  if(!edit){
   const draft=readEditorDraft(appLocalStorage(),registry);
   if(!draft){
-   showDialog('追加先を選択',`<h3>${esc(c.name)}</h3><div class="stack">${saved.decks.map(d=>`<button class="btn" data-action="lab-target" data-id="${esc(c.id)}" data-deck="${esc(d.id)}">${esc(d.name)} · ${sum(d)}枚</button>`).join('')}<button class="btn primary" data-action="lab-target" data-id="${esc(c.id)}">新しいデッキ</button></div>`);
+   showDialog('追加先を選択',`<h3>${esc(c.name)}</h3><div class="stack">${saved.decks.map(d=>`<button class="btn" data-action="lab-target" data-id="${esc(c.id)}" data-print="${esc(print||c.id)}" data-deck="${esc(d.id)}">${esc(d.name)} · ${sum(d)}枚</button>`).join('')}<button class="btn primary" data-action="lab-target" data-id="${esc(c.id)}" data-print="${esc(print||c.id)}">新しいデッキ</button></div>`);
    return;
   }
   resumeEditorDraft();
@@ -1177,12 +1180,12 @@ function guideCandidate(c){
  if(!edit)return;
  const {mana,swaps,allies}=fit(edit,c,card),full=sum(edit)>=requiredMainDeckSize(edit,card);
  const limit=(edit.cards.find(x=>x.id===c.id)?.count||0)>=maxCopies(c);
- showDialog('デッキとの相性',`<h2>${esc(c.name)}</h2><p>${esc(edit.name)} · ${sum(edit)}枚</p>
+ showDialog('デッキとの相性',`<h2>${esc(c.name)}</h2>${printNote}<p>${esc(edit.name)} · ${sum(edit)}枚</p>
  ${mana.length?`<p>同じ文明のカード　${mana.map(([color,n])=>color+' '+n+'枚').join(' / ')}</p>`:''}
  ${allies.length?'<p>種族が共通　'+allies.slice(0,3).map(x=>esc(x.c.name)).join('、')+'</p>':''}
  ${!c.supported?'<p>登録はできますが対戦効果には未対応です。</p>':''}
  ${limit?'<p>このデッキでの採用上限に達しています。</p>':full?`<label>抜くカード（共通点の多い順）<select class="field" id="lab-out"><option value="">1枚選んでください</option>${swaps.map(x=>`<option value="${esc(x.id)}">${esc(x.c.name)} ×${x.count}　${esc(x.reason)}</option>`).join('')}</select></label>`:''}
- <p class="small">編集画面で元に戻せます。保存するまで元のデッキは変わりません。</p>`,limit?'':`<button class="btn primary" data-action="lab-apply" data-id="${esc(c.id)}">${full?'1枚入れ替える':'1枚追加する'}</button>`);
+ <p class="small">編集画面で元に戻せます。保存するまで元のデッキは変わりません。</p>`,limit?'':`<button class="btn primary" data-action="lab-apply" data-id="${esc(c.id)}" data-print="${esc(art?.id||c.id)}">${full?'1枚入れ替える':'1枚追加する'}</button>`);
 }
 async function compareMeta(target,prior){
  const valid=d=>d&&deckFormat(d)===ORIGINAL&&!validateDeck(d).length;
@@ -1450,7 +1453,7 @@ if(typeof BroadcastChannel!=='undefined'&&globalThis.crypto?.randomUUID){
   if(data.editor!==editor||data.request!==offered||typeof data.id!=='string')return;
   offered=null;
   if(dialog.open)closeDialog();
-  guideCandidate(registry.get(data.id));
+  guideCandidate(registry.get(data.id),typeof data.print==='string'?data.print:undefined);
  };
 }
 document.addEventListener('click',async event=>{
@@ -1465,7 +1468,7 @@ document.addEventListener('click',async event=>{
  else if(action==='lab-target'&&!edit){
   const selected=saved.decks.find(x=>x.id===el.dataset.deck);
   if(el.dataset.deck&&!selected)return;
-  closeDialog();startEdit(selected,{tab:'deck'});if(edit)guideCandidate(registry.get(id));
+  closeDialog();startEdit(selected,{tab:'deck'});if(edit)guideCandidate(registry.get(id),el.dataset.print);
  }
  else if(action==='lab-apply'&&edit){
   const c=registry.get(id),out=$('#lab-out')?.value;
@@ -1474,7 +1477,8 @@ document.addEventListener('click',async event=>{
   const rows=changedRows(edit.cards,id,out);
   const next={...edit,cards:rows};
   if(sum(next)>requiredMainDeckSize(next,card)){toast('デッキの枚数を調整してください');return}
-  rememberEdit();edit.cards=rows;editTab='deck';closeDialog();refreshEditor();flushEditorDraft();toast(c.name+'を追加しました');
+  const added=setDeckArt(next,id,rows.find(r=>r.id===id).count-1,cardPrinting(id,el.dataset.print)?.id||id);
+  rememberEdit();edit=added;editTab='deck';closeDialog();refreshEditor();flushEditorDraft();toast(c.name+'を追加しました');
  }
  else if(action==='lab-run'){
   const target=edit||saved.decks.find(x=>x.id===id);
@@ -1991,11 +1995,12 @@ window.addEventListener('pagehide',()=>flushEditorDraft());
 window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK||running||(battle&&!gameFinished(battle.state))){e.preventDefault();e.returnValue='';}});
 async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}const resumed=restoreUpdatedSession();initPlaytime();if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();render();if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
  if(location.hash.startsWith('#add=')){
-  const key=location.hash.slice(5);
+  const params=new URLSearchParams(location.hash.slice(1).replaceAll('+','%2B'));
+  const key=params.get('add');
   history.replaceState(null,'',location.pathname+location.search);
   if(resumed||battle||edit||updateResumeRecovery||view==='online'){toast('再開中のデータを優先しました');return}
   try{await detailsLoader.load()}catch{toast('カード情報を取得できません。再度お試しください');return}
-  if(!battle&&!edit&&view==='home'&&!dialog.open)guideCandidate(registry.get(key));
+  if(!battle&&!edit&&view==='home'&&!dialog.open)guideCandidate(registry.get(key),params.get('print'));
  }
  if(location.hash.startsWith('#cpu=')){
   const slug=location.hash.slice(5);

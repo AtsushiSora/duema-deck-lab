@@ -94,13 +94,15 @@ export function initReading(picker){
   }
   const id=document.querySelector('.name-row .bookmark').dataset.card;
   const add=document.createElement('a');
-  add.className='sub';add.href='/#add='+encodeURIComponent(id);
+  add.className='sub';
   add.textContent='デッキに追加';tools.append(add);
   const list=document.createElement('a');
   list.className='more';list.textContent='この1枚の不足・購入先を確認 →';
   buy.append(list);
   function selected(){
-    list.hidden=!picker.value;
+    list.hidden=add.hidden=!picker.value;
+    add.href='/#add='+encodeURIComponent(id)+(picker.value&&picker.value!==id?'&print='+encodeURIComponent(picker.value):'');
+    add.textContent='デッキに追加';
     if(picker.value)list.href='/decks/list/?collection=1#'+encodeURIComponent(picker.value)+':1';
   }
   picker.addEventListener('change',selected);selected();
@@ -109,14 +111,14 @@ export function initReading(picker){
     let channel;
     try{channel=new BroadcastChannel('decklab.editor.v1')}catch{return}
     event.preventDefault();
-    const request=crypto.randomUUID();
-    const timer=setTimeout(()=>{channel.close();location.assign(add.href)},750);
+    const request=crypto.randomUUID(),print=picker.value,href=add.href;
+    const timer=setTimeout(()=>{channel.close();location.assign(href)},750);
     channel.onmessage=({data})=>{
       if(data?.request!==request||!data.editor)return;
       clearTimeout(timer);
-      channel.postMessage({request,editor:data.editor,id});
+      channel.postMessage({request,editor:data.editor,id,print});
       channel.close();
-      add.textContent='編集画面のタブで追加を確認';
+      if(picker.value===print)add.textContent='編集画面のタブで追加を確認';
     };
     channel.postMessage({request,probe:true});
   };

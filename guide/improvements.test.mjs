@@ -32,6 +32,17 @@ test('reserve the exact version first and never count the same copy twice',()=>{
  assert.equal(a.missing,1);assert.equal(a.cost,null);assert.equal(b.cost,0);
  assert.equal(matches(recipes,index,{b:3,c:1},{},120,()=>null)[0].cost,120);
 });
+test('a mixed collection reserves exact copies before filling from alternate art',()=>{
+ const basic={id:'plain',prints:[]};
+ const map=new Map([...index,['plain',basic]]);
+ const recipe={name:'example',cards:{a:2,b:2,plain:36}};
+ const items={b:3,c:7,plain:38};
+ const get=exact=>matches([recipe],map,items,{},0,()=>null,exact)[0];
+ assert.equal(get(true).trial,'');
+ const data=JSON.parse(decodeURIComponent(get(false).trial.slice(5)));
+ assert.deepEqual(data,{name:'example',cards:[{id:'a',count:4},{id:'plain',count:36}],cardArt:{a:['b','b','b','c']}});
+ assert.deepEqual(items,{b:3,c:7,plain:38});
+});
 test('a cheaper print has no advertised saving if unavailable or unknown',()=>{
  const row={...rows[0],missing:3};
  assert.equal(alternativesFor(row,{a:100,b:70},()=>null)[0].saving,90);

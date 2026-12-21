@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 import {PRESETS} from '../dist/decks.js';
+import {cardPrinting} from '../dist/card-printings.js';
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const browser=process.argv.includes('--webkit')?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
 // Requests for both origins are fulfilled locally by context.route below.
@@ -126,7 +127,65 @@ async function verify(mode){
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log(browser.browserType().name(),mode,'40 cards, 10 types, 12 printings OK');
 }
-try{
+async function verifyOwned(){
+  await page.goto(guide+'/decks/#deck-fit');
+  const select=page.locator('#deck-fit');
+  await select.locator('.deck-fit').first().waitFor();
+  assert.equal(await select.locator('.play-owned').count(),0);
+  const recipes=await select.locator('script').evaluate(el=>JSON.parse(el.textContent));
+  const cards=JSON.parse(readFileSync(resolve(combined,'cards.json')));
+  const choices=new Map(cards.flatMap(c=>c.prints.map(p=>[p,cardPrinting(c.id,p)?.id])));
+  const recipe=recipes.find(r=>Object.keys(r.cards).some(print=>choices.get(print)));
+  const alternate=Object.keys(recipe.cards).map(print=>choices.get(print)).find(Boolean);
+  await page.evaluate(items=>localStorage.setItem('guide.collection.v1',JSON.stringify(items)),recipe.cards);
+  await page.reload();
+  const editLink=page.getByRole('link',{name:recipe.name+'を手持ちの40枚で編集'});
+  await editLink.tap();
+  await page.locator('#deck-name').waitFor();
+  assert.equal(await page.inputValue('#deck-name'),recipe.name);
+  assert.equal(new URL(page.url()).hash,'');
+  const stored=key=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  assert.equal((await stored('duema-deck-lab-v1')).decks.length,1);
+  await tap('save-deck');
+  await page.locator('.deck-view-entry').first().waitFor();
+  const decks=(await stored('duema-deck-lab-v1')).decks;
+  const made=decks.find(d=>d.name===recipe.name);
+  assert.equal(made.cards.reduce((n,r)=>n+r.count,0),40);
+  assert(Object.values(made.cardArt).flat().includes(alternate));
+  assert.deepEqual(await stored('guide.collection.v1'),recipe.cards);
+  await page.goto(guide+'/cards/'+id+'/');
+  await page.selectOption('#edition',prints[1]);
+  const add=page.getByRole('link',{name:'デッキに追加'});
+  assert.equal(await add.getAttribute('href'),'/#add='+id+'&print='+prints[1]);
+  await add.tap();
+  await page.locator('[data-action="lab-target"]:not([data-deck])').tap();
+  const apply=page.locator('[data-action="lab-apply"]');
+  assert.equal(await apply.getAttribute('data-print'),prints[1]);
+  await apply.tap();
+  const extra=await context.newPage();
+  await extra.goto(guide+'/cards/'+id+'/?print='+prints[0]);
+  await extra.getByRole('link',{name:'デッキに追加'}).tap();
+  await apply.waitFor();
+  assert.equal(await apply.getAttribute('data-print'),prints[0]);
+  await returnToApp(extra);
+  await apply.tap();
+  assert.deepEqual((await stored('duema.editorDraft.v1')).deck.cardArt[id],[prints[1],prints[0]]);
+  assert.deepEqual((await stored('duema-deck-lab-v1')).decks,decks);
+  assert.deepEqual(await stored('guide.collection.v1'),recipe.cards);
+  const missing=cards.find(c=>c.id===id).prints.find(p=>!choices.get(p));
+  if(missing){
+    await page.goto(guide+'/cards/'+id+'/?print='+encodeURIComponent(missing));
+    await add.tap();
+    await apply.waitFor();
+    assert.match(await page.locator('dialog[open]').innerText(),/標準の絵柄で追加/);
+    await apply.tap();
+    const current=(await stored('duema.editorDraft.v1')).deck;
+    assert.deepEqual(current.cardArt[id],[prints[1],prints[0]]);
+    assert.equal(current.cards.find(c=>c.id===id).count,3);
+  }
+  console.log('Owned deck, URL and cross-tab printing choices OK');
+}
+async function verifyDeckFlow(){
   if(combined){
     await page.goto(app+'/');
     await page.locator('.dashboard-grid').waitFor();
@@ -243,6 +302,12 @@ try{
     assert.match(await page.innerText('#lab-result'),/→/);
     console.log('Paired CPU games OK',await page.innerText('#lab-result'));
   }
+}
+try{
+  if(process.argv.includes('--owned-only')){
+    assert(combined);
+    await verifyOwned();
+  }else await verifyDeckFlow();
   assert.deepEqual(errors,[]);
 }catch(error){
   console.log((await page.locator('body').innerText()).slice(0,360),errors.slice(0,5));
