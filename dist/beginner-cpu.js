@@ -1,4 +1,4 @@
-import {card,playFaces,power,getLegalActions,gameFinished,manaCivilizations,manaPayment,chooseAI} from './engine.js';
+import {card,playFaces,power,getLegalActions,gameFinished,manaCivilizations,manaPayment,risksLastCardsOnEntry,chooseAI} from './engine.js';
 
 export const beginnerCPULabel=cpu=>cpu==='easy'?'やさしいCPU':'通常CPU';
 export const beginnerCPUOptions=battle=>battle?.practiceScenario?.beginner===true&&battle.practiceScenario.id==='beginner-free'&&battle.practiceScenario.cpu==='easy'?{choose:chooseBeginnerCPU}:{};
@@ -18,7 +18,9 @@ export function chooseBeginnerCPU(s,player=1){
  if(s.decision?.type==='extended'){
   const source=s.decision.task?.source,c=source&&card(source);
   // Respect optional stops throughout the shield resolution, even for ordinary triggers.
-  if(s.triggers?.player===player||c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
+  if(s.decision.task?.op==='g20Select'&&s.decision.task.origin==='hand'&&own.deck.length<=6)return chooseAI(s);
+  if(s.decision.task?.op==='g27_RaidPick'&&own.deck.length===1)return chooseAI(s);
+  if(s.decision.task?.op==='g34_GraveSpell594'||s.triggers?.player===player||c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
  }
  if(s.decision)return actions[0];
  const charges=actions.filter(a=>a.kind==='charge');
@@ -37,6 +39,7 @@ export function chooseBeginnerCPU(s,player=1){
  }
  const plays=actions.filter(a=>a.kind==='play'),face=a=>playFaces(card(a.cardId))[a.face||0];
  const creatures=plays.filter(a=>face(a).type==='creature').sort((a,b)=>(a.cost??face(a).cost)-(b.cost??face(b).cost)||a.id-b.id);
+ if(creatures.length&&risksLastCardsOnEntry(face(creatures[0]),own.deck.length))return chooseAI(s);
  if(creatures.length)return creatures[0];
  const publicOther=other.battle.filter(x=>!x.faceDown&&!x.hidden&&!x.sealed),ready=own.battle.some(x=>!x.tapped&&!x.sealed&&x.entered<s.turn&&!card(x).blocker);
  const useful=a=>{const c=face(a);
