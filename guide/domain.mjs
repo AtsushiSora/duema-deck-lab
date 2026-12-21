@@ -16,7 +16,10 @@ const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
 const text=file=>readFileSync(file,'utf8');
 const cards=JSON.parse(text(join(guide,'cards.json')));
 const {version}=JSON.parse(text(join(root,'dist/release.json')));
-const expectedBulletin=bulletin(JSON.parse(text(join(root,'guide/updates.json'))),paths[21],version);
+const updates=JSON.parse(text(join(root,'guide/updates.json')));
+const expectedBulletin=bulletin(updates,paths[21],version);
+const friendVersion=process.env.GUIDE_FRIEND_VERSION||null;
+const friendTag=friendVersion?await (await import('./friend-edition.mjs')).buildFriendEdition(JSON.parse(text(join(root,'dist/cards.json'))),friendVersion):'';
 assert(text(join(guide,'updates/index.html')).includes(expectedBulletin),
   '対戦アプリと不具合の修正状況が異なります。GUIDE_APP_VERSION='+version+' で紹介サイトを再生成してください。');
 const {pages,files}=checkFiles(guide,cards);
@@ -44,7 +47,7 @@ for(const file of files){
       .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a>');
     assert(html.includes('class="brand" href="/guide/"')&&html.includes('href="/">対戦アプリを開く'),file);
     assert(html.includes('rel="canonical" href="'+(file==='index.html'?home:origin+pagePath.get(file))+'"'),file);
-    writeFileSync(dest,html);
+    writeFileSync(dest,friendVersion&&file==='updates/index.html'?html.replace(expectedBulletin,()=>bulletin(updates,paths[21],version,friendVersion)):html);
   }else if(file==='sitemap.xml'){
     const map=text(src);
     const entry='<url><loc>'+origin+'/</loc></url>';
@@ -71,10 +74,12 @@ for(const file of appFiles){
 <meta property="og:image" content="${origin}/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
-    const html=app.replace('</head>',tags+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const html=app.replace('</head>',()=>tags+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);
+  }else if(friendVersion&&file==='dist/release.json'){
+    writeFileSync(dest,JSON.stringify({...JSON.parse(text(src)),friendVersion})+'\n');
   }else copyFileSync(src,dest);
 }
 assert(text(join(directory,'public/app.js')).includes("'game-cards.json'"));

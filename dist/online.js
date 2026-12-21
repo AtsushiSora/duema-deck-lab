@@ -1,9 +1,20 @@
 import {updateOnlineFeedback} from './online-feedback.js';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.42';
+import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.105';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+ // Verify the actual room definitions before authentication, once per app load.
+ let rulesReady;
+ function roomRules(){
+  return rulesReady??=(async()=>{
+   const {metadata,edition}=friendSource();
+   const verified=await verifyFriendCatalogue(metadata,ONLINE_COMPATIBILITY,edition);
+   onCatalogue(verified.cards);
+   return verified.rules;
+  })().catch(()=>{throw Object.assign(Error('友達対戦のカード情報を確認できません。ページを再読み込みしてください。'),{code:'room/version'});});
+ }
  let identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
  const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
@@ -37,12 +48,14 @@ export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},inter
  async function request(body,code){
   const ownController=new AbortController();controller=ownController;const limit=timer(()=>ownController.abort(),timeout);
   try{
+   const rules=friendSource?await roomRules():ONLINE_COMPATIBILITY;
+   if(ownController.signal.aborted)throw new DOMException('Aborted','AbortError');
    const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
-   const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':ONLINE_COMPATIBILITY.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
+   const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
    let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status});}
    if(!r.ok)throw Object.assign(Error(data?.message||'対戦サーバーに接続できません。'),{code:data?.error,status:r.status});
-   if(r.headers.get('x-duema-rules')!==ONLINE_COMPATIBILITY.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
-   if(data.room&&data.room.engineVersion&&data.room.engineVersion!==ONLINE_COMPATIBILITY.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
+   if(r.headers.get('x-duema-rules')!==rules.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
+   if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
    return data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}

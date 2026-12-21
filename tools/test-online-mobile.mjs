@@ -6,15 +6,23 @@ import {withBattleApi} from '../guide/battle-api.mjs';
 import {randomBytes} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {createDuelService,DuelError} from '../server/duel-core.mjs';
-import {setRandomSource} from '../dist/engine.js';
-import {createDuelHandler} from '../server/duel-handler.mjs';
+import {pathToFileURL} from 'node:url';
+import {readFileSync} from 'node:fs';
+// Optionally run the real handler and engine from the deployed commit in
+// isolation. The two browsers still load the current staged client.
+const serviceRoot=process.env.FRIEND_SERVICE_ROOT;
+const serviceFile=file=>serviceRoot?pathToFileURL(resolve(serviceRoot,file)):new URL('../'+file,import.meta.url);
+const {createDuelService,DuelError}=await import(serviceFile('server/duel-core.mjs'));
+const {setRandomSource}=await import(serviceFile('dist/engine.js'));
+const {createDuelHandler}=await import(serviceFile('server/duel-handler.mjs'));
 
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const useWebKit=process.argv.includes('--webkit');
+const domainPublic=process.env.DOMAIN_PUBLIC;
+const edition=domainPublic&&JSON.parse(readFileSync(resolve(domainPublic,'release.json'))).friendVersion;
+if(edition)assert.equal(JSON.parse(readFileSync(serviceFile('dist/release.json'))).version,edition);
 const browser=useWebKit?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
 console.log(browser.browserType().name(),browser.version());
-const domainPublic=process.env.DOMAIN_PUBLIC;
 const site=spawn(process.execPath,['tools/server.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
 const rooms=new Map(),sessions=new Map(),clients=[],errors=[],ops=[];
 let version=0;
@@ -98,6 +106,11 @@ try{
   const [host,guest]=clients;
   await Promise.all(clients.map(c=>c.page.goto(origin+'/?view=online')));
   const button=(c,action)=>c.page.locator('[data-action="online-'+action+'"]:visible').first();
+  if(edition)for(const {page} of clients){
+    const notice=page.locator('.online-deck-setup a[href="/updates/#issues"]');
+    await notice.waitFor();
+    assert.match(await notice.locator('..').innerText(),/ナイトラッシュ.*ジャデンカ/);
+  }
   await button(host,'create').tap();
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);

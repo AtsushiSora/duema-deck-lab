@@ -203,6 +203,9 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 友達対戦は同じドメインの `/api/duel`、QR能力は `/api/qr-ability` から既存のNetlify Functionsに接続します。招待URLは `/?view=online&room=ルームコード` です。Workerと静的ファイルを一緒に配信してください。対戦ルールを変更した場合は、Netlify側のルールとの一致も公開前に確認します。ランキングを有効にする場合も、同じ中継処理を含む `ranking-worker.mjs` と両APIのルートを維持します。
 
 1. 対戦アプリと紹介サイトの両方の変更範囲を確認し、掲載承認済みの広告だけを使います。通常はリポジトリ直下で `npm run domain:build` を実行します。紹介サイトの公開版を固定する場合は、検証済みの紹介サイト単体の public ディレクトリを `node guide/domain.mjs <ディレクトリ>` に指定します。
+   - CPU対戦 v0.722.105 と友達対戦 v0.722.104 を同じ独自ドメインにまとめる場合は、紹介サイトを v0.722.105 で作成し、統合時だけ `GUIDE_FRIEND_VERSION=0.722.104 node guide/domain.mjs <紹介サイトの出力ディレクトリ>` を使います。指定を省くと従来通り、CPUと友達対戦の定義が同一であることが必要です。環境変数にルールのハッシュを入れる操作はありません。
+   - この組み合わせでは、`guide/friend-edition-104.json` に保存した `93adc505` との差分を使い、接続前に友達対戦用の全定義を復元します。両方の定義が検証済みの組み合わせと一致した場合のみ、友達対戦のデッキ確認に復元した定義を使います。対戦中の操作と結果はサーバーが決定します。CPUと保存データには適用しません。`guide/updates.json` の `friendNote` で友達対戦に残る問題を説明します。友達対戦と同じルールで配信できる時点で `GUIDE_FRIEND_VERSION` を外し、再ビルドと公開前検査を行います。
+   - 検証には `node --test tests/friend-edition.test.mjs tests/domain-preflight.test.mjs` を使います。端末の代わりにブラウザ2画面で試す場合は、`DOMAIN_PUBLIC` に統合後の public、`FRIEND_SERVICE_ROOT` に対応するコミットの dist と server があるディレクトリを指定し、`node tools/test-online-mobile.mjs` と `node tools/test-online-mobile.mjs --webkit` を使います。外部通信を止め、認証と保管先を模擬してローカルのサーバー処理を呼びます。
    - 対戦アプリを以前の互換版に固定して最新の紹介サイトと組み合わせる場合は、別の作業用ディレクトリで対象コミットの `dist` を丸ごと使います。紹介サイト側で `GUIDE_APP_VERSION=0.722.104 npm run guide:affiliate` のように対象の `dist/release.json` の版を指定し、組み合わせ先で最新の `guide/domain.mjs` と検査済みの紹介サイトを使って統合します。バージョン指定は不具合の案内だけに反映され、対戦ルールや通信の互換情報は変わりません。
    - `guide/updates.json` の各修正に、修正が入った最初のバージョン `fixedIn` と修正前の案内 `pendingNote` を記録してください。統合時に対戦アプリの版で案内を再計算し、内容が一致しない場合は停止します。
 2. 出力された新しいフォルダの public を `DOMAIN_PUBLIC` に指定し、`npm run guide:deck-flow` と `npm run guide:deck-flow -- --webkit` で確認します。対戦データは /game-cards.json、紹介用の検索データは既存の /cards.json を使います。カード詳細、記事、購入リストのURLは維持します。
