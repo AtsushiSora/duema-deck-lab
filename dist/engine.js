@@ -3,7 +3,7 @@ import {filterCuteActions2768} from './cute-jolagon2768.js';
 import{VIRTUAL_PRODUCTS2761}from'./virtual-product-pools2761.js';
 import {beginElementEntryBatch,endElementEntryBatch} from './element-entry-batch.js';
 import {externalFactInput2742} from './external-facts2742.js';
-import {gachaPending2740} from './gacha2740.js';
+import {GACHA_TABLE2740,gachaPending2740} from './gacha2740.js';
 import {gameOutcome,endWithoutWinner} from './game-outcome.js';
 import {canonicalCardName,correctedPrintedName2716} from './card-name-aliases.js';
 import {correctedGodName2716} from './god-creature-names2466.js';
@@ -33,7 +33,7 @@ import {createStrategicAI} from './strategic-ai.js?v=0.722.105';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.447';
+export const AI_VERSION='2.3.448';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -10528,8 +10528,14 @@ export function rankHeuristicActions(s){
   for(const d of defs){if(d.optional||!['Draw','Mill','Ramp','ShieldTop','Refill261'].includes(d.op))break;if(d.owner==='opponent')continue;const hand=me.hand.length-(entry&&x&&me.hand.some(y=>y.uid===x.uid)?1:0),n=d.op==='Refill261'?(hand<=d.max?Math.max(0,d.n-hand):0):(d.n||1);if(!n)continue;remaining-=n;if(remaining<=0)return ['Draw','Refill261'].includes(d.op)&&living(me.battle).some(y=>effectiveCard(y,v).shako)&&!extra.seed.noLose(v,1-p,'replacementWin')?1000:-1000;}
   if(budget)budget.remaining=remaining;return null;
  };
- // Shield declarations are optional. Count only mandatory moves, using the
- // flags fixed at declaration, never the identity or order of deck cards.
+ // The target has to be chosen before Super Hand can destroy it and mill its cost.
+ const superHandTargets=()=>{
+  const rows=living(them.battle).filter(y=>extra.targetable(v,p,1-p,y));
+  const forced=rows.filter(y=>extra.forcedCreatureTarget(v,p,1-p,y));
+  return forced.length?forced:rows;
+ };
+ // Shield declarations are optional. Include forced moves and risks that cannot
+ // be declined after revealing a card or rolling. Never peek at the deck or RNG.
  const shieldExhaustion=(a,c)=>{
   if(!c)return null;
   if(a.face)c=playFaces(c)[a.face];
@@ -10549,9 +10555,35 @@ export function rankHeuristicActions(s){
      case 'ShieldTop':if(canAddShield(s,p)){defs.push(d);canStack=true;}break;
      case 'ShieldPlus414':if(d.g1843Mandatory&&canStack)defs.push({op:'Mill',n:1});break;
      case 'BottomHand1953':defs.push({op:'Mill',n:1});break;
+     case 'Choose':{
+      // If every mode opens with a mandatory non-draw, even the cheapest may lose.
+      const costs=d.modes.map(m=>m.defs?.[0]).map(q=>
+       q&&!q.optional&&q.owner!=='opponent'&&['Mill','Ramp'].includes(q.op)?q.n:0);
+      if(costs.length)spend('Mill',Math.min(...costs));
+      break;
+     }
+     case 'Gacha2740':{
+      // Bound direct library costs across all rolls using the published faces.
+      if(s.g2740Consent?.[p]===false)break;
+      const table=GACHA_TABLE2740[d.machine]||[];
+      const worst=Math.max(0,...table.map(([, ,q])=>['Mill','Ramp','Draw'].includes(q.op)?q.n:0));
+      spend('Mill',worst*d.n);
+      break;
+     }
+     case 'RevealTop514':
+      if(d.to==='battle'&&d.elseTo==='hand')spend('Mill',lookCount(v,p,1));
+      break;
+     case 'LookSpell841':
+      if(d.g878SpellBlue)spend('Mill',lookCount(v,p,1));
+      break;
+     case 'ZenithScratch2087':spend('Mill');break;
+     case 'LookDeploy530':
+      if(d.rest==='hand'||d.g749Required&&d.g2100OpponentChooser)
+       spend('Mill',Math.min(d.rest==='hand'?d.n:d.limit,lookCount(v,p,d.n)));
+      break;
      case 'Look':{
       const allLeave=['mana','grave','hand'].includes(d.rest);
-      const n=allLeave?d.n:d.stages?.reduce((sum,q)=>sum+(q.optional||q.filter&&Object.keys(q.filter).length||!Number.isInteger(q.n)?0:q.n),0);
+      const n=allLeave?d.n:d.stages?.reduce((sum,q)=>sum+(q.optional||(!q.g1660OpponentChooses&&q.filter&&Object.keys(q.filter).length)||!Number.isInteger(q.n)?0:q.n),0);
       const moved=Math.min(n,lookCount(v,p,d.n));
       if(moved)defs.push({op:'Mill',n:moved});
       break;
@@ -10595,6 +10627,10 @@ export function rankHeuristicActions(s){
     if(c.recommendRole==='water')spend('Ramp',2);
     break;
    case 'champion':
+    if(c.g67Effect==='SuperHand'){
+     const targets=superHandTargets();
+     if(targets.length)spend('Mill',Math.min(...targets.map(y=>costValue(effectiveCard(y,v)))));
+    }
     if(c.g38Effect==='Lood'||c.g71Effect==='Surf'||c.g159ShieldEffect==='Christy')spend('Draw');
     if(c.g39Hyakume||c.g51Effect==='Ruins')spend('Ramp');
     if(c.g44Effect==='Yuzo'||c.g52Effect==='Book')spend('Draw',2);
@@ -10609,6 +10645,7 @@ export function rankHeuristicActions(s){
   }
   if(x.superTrigger&&c.g2251SuperFirst)collect(c.g437Super);
   collect(c.g34Tasks);
+  if(c.g527ExtraEntry)for(const effect of eligibleExtraEntry527(c,a.origin??'shields'))collect(effect.defs);
   if(x.superTrigger&&!c.g2251SuperFirst)collect(c.g437Super);
   if(x.triggerPlus)collect(c.g34Plus);
   return defs.length?entryExhaustion236(c,c.type==='creature'?x:null,{defs}):null;
@@ -10616,7 +10653,7 @@ export function rankHeuristicActions(s){
  // Keep the beneficial part of an optional trigger and decline only the
  // unsafe draw, deployment, or move from the last card of the library.
  const shieldOption=(a,t)=>{
-  if(t?.p!==p||!s.decision.choices||!['g32_Cube','g37Hogan','g47_LookPick','g15_Slotton',
+  if(t?.p!==p||!s.decision.choices||!['modes','g32_Cube','g37Hogan','g47_LookPick','g15_Slotton',
      'g34_Choose','g34_Offer','g34_LookPick','g34_Jakon1694','g34_Select'].includes(t.op))return null;
   const value=s.decision.choices[a.choice]?.value;
   if(value==null)return null;
@@ -10626,8 +10663,14 @@ export function rankHeuristicActions(s){
   if(['g32_Cube','g37Hogan','g47_LookPick'].includes(t.op)&&me.deckCount===1&&
      s.decision.choices.some(q=>q.value==null))return -1000;
   if(t.op==='g15_Slotton'&&value==='draw')return entryExhaustion236(source,null,{entry:false,defs:[{op:'Draw',n:1}]});
-  if(t.op==='g34_Choose'&&!t.opponentChooses&&t.modes?.[value]?.defs)
-   return entryExhaustion236(source,null,{entry:false,defs:t.modes[value].defs});
+  if(t.op==='modes'&&t.family==='serpent'&&value===0)
+   return entryExhaustion236(source,null,{entry:false,defs:[{op:'Draw',n:2}]});
+  if(t.op==='g34_Choose'&&!t.opponentChooses&&t.modes?.[value]?.defs){
+   // Cards put on the bottom before drawing cancel out. Only the extra draws cost cards.
+   const defs=t.modes[value].defs.map(q=>q.op==='HandCycle460'&&q.to==='deck'&&q.order&&q.extra>0
+    ?{op:'Draw',n:q.extra,optional:q.optional}:q);
+   return entryExhaustion236(source,null,{entry:false,defs});
+  }
   if(!source.triggerPlus&&!source.superTrigger&&!(t.op==='g34_LookPick'&&t.rest==='bottom'))return null;
   if(t.op==='g34_Offer')return entryExhaustion236(source,null,{entry:false,defs:t.defs});
   if(t.op==='g34_LookPick'&&t.stages?.[t.stage]?.optional&&me.deckCount<=(t.chosen?.length||0)+1)return -1000;
@@ -12016,7 +12059,7 @@ export function rankHeuristicActions(s){
     if(c.g67Role==='scramble')return me.deckCount>3?27:0;
     if(c.g67Effect==='Zombie')return canMoveZone(v,p,'grave')&&me.grave.some(x=>card(x).type==='creature')?29:0;
     if(c.g67Effect==='Mobius')return me.mana.length<7?23:0;
-    if(c.g67Effect==='SuperHand'){const forced=enemies.filter(x=>effectiveCard(x,v).forceTarget),list=forced.length?forced:enemies;return list.some(x=>costValue(effectiveCard(x,v))<me.deckCount)?32:0;}
+    if(c.g67Effect==='SuperHand')return superHandTargets().some(x=>costValue(effectiveCard(x,v))<me.deckCount)?32:0;
     if(c.g67Effect==='Castle')return enemies.some(x=>power(x,x.uid===v.attack?.attacker,v)<=3000)?30:enemies.some(x=>!x.tapped)&&me.battle.some(x=>isCreature(v,x)&&!x.tapped&&!effectiveCard(x,v).noAttack&&(x.entered<v.turn||effectiveCard(x,v).speedAttacker||isEvolution(x)))?18:0;
    }
    if(c.type==='spell'&&c.g66Role==='spark'){
@@ -12163,6 +12206,13 @@ export function rankHeuristicActions(s){
   if(a.kind==='endUntap')return a.yes?10:0;
   if(a.kind==='fight'){
    const own=find(a.sourcePlayer??p,a.uid),target=find(1-p,a.target),ap=matchupPower(own,target,own.uid===v.attack?.attacker,v),bp=matchupPower(target,own,target.uid===v.attack?.attacker,v);
+   if(ap>bp&&(a.sourcePlayer??p)===p&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
+    const fighter=effectiveCard(own,v);
+    if(fighter.g189BattleWin){
+     const danger=entryExhaustion236(fighter,own,{entry:false,defs:fighter.g189BattleWin});
+     if(danger!==null)return danger;
+    }
+   }
    if(effectiveCard(target,v).g34BattleSafe&&!slayerCount534(v,own,target))return -20;
    return ap>bp?25+aiCost(c)*3-(slayerCount534(v,target,own)?aiCost(card(own))*4:0):ap===bp?aiCost(c)*3-aiCost(card(own))*3:-20;
   }

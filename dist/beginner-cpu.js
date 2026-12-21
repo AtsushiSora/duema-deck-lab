@@ -12,6 +12,7 @@ export function chooseBeginnerCPU(s,player=1){
  // The engine's payment branch only uses the pending pool, colors and cost.
  if(s.decision?.type==='manaPayment')return chooseAI(s)??first('cancelMana')??actions[0];
  if(s.decision?.type==='block')return first('block')||first('guardman')||first('noBlock')||actions[0];
+ if(s.decision?.type==='fight'&&s.decision.source&&card(s.decision.source)?.g189BattleWin)return chooseAI(s)??first('skipFight');
  if(s.decision?.type==='trigger')return chooseAI(s)??actions[0];
  if(s.decision?.type==='entryOrder'&&own.deck.length===4&&actions.some(a=>a.cardId==='dm23rp3-014'))return chooseAI(s);
  if(s.decision?.type==='extended'){

@@ -91,3 +91,69 @@ for(const p of [0,1]){
   });
  }
 }
+
+// The 15 remaining last-card losses. The number is the direct library risk in
+// this fixture, including both rolls of each machine, before follow-up effects.
+const riskyTriggers=[
+ ['dmex02-031',2],['dm23rp4-026',1],['dmr09-018',1],['dmr19-013',1],
+ ['dm25bd3-017',1],['dm22ex1-038',1],['dm26-049',1],['dm22ex2-075',1],
+ ['dmx13-014',1],['dmbd18-005',1],['dmd34-004',2],['dmd35-005',6]
+];
+const optionalTriggers=['dm25rp2-072','dm24ex4-055','promoy14-044'];
+function resolveCPU(s,choose){
+ for(let i=0;s.decision&&!e.gameFinished(s);i++){
+  assert.ok(i<60,'unresolved trigger');
+  const a=choose(s,s.decision.player);
+  assert.ok(a);
+  e.step(s,a);
+ }
+}
+for(const p of [0,1])for(const choose of [e.chooseAI,chooseBeginnerCPU]){
+ const label=choose.name+' seat '+p;
+ test(label+': avoid forced or unpredictable depletion without peeking or touching RNG',()=>{
+  for(const [id,n] of riskyTriggers){
+   for(const left of new Set([1,n,n+1])){
+    const s=trigger(id,left,p),before=structuredClone(s);
+    const kind=left<=n?'skipTrigger':'useTrigger';
+    assert.equal(choose(s,p).kind,kind,id+' '+left);
+    assert.deepEqual(s,before,id);
+    const other=structuredClone(s);
+    other.players[p].deck[0].cardId='dm06-110';
+    other.rng=19013;
+    assert.equal(choose(other,p).kind,kind,id+' hidden information');
+    resolveCPU(s,choose);
+    assert.equal(s.winner,null,id);
+    if(left===1)assert.ok(s.players[p].hand.some(x=>x.cardId===id),id);
+   }
+  }
+ });
+ test(label+': choose removal or retain the body instead of drawing the final card',()=>{
+  for(const id of optionalTriggers){
+   const s=trigger(id,1,p);
+   assert.equal(choose(s,p).kind,'useTrigger',id);
+   act(s,'useTrigger');
+   const a=choose(s,p);
+   if(id==='promoy14-044')assert.equal(a.kind,'skipFight');
+   else assert.equal(s.decision.choices[a.choice].value,1,id);
+   e.step(s,a);resolveCPU(s,choose);
+   assert.equal(s.winner,null,id);
+   assert.equal(s.players[p].deck.length,1,id);
+   if(id==='promoy14-044')assert.ok(s.players[p].battle.some(x=>x.cardId===id));
+   else assert.equal(s.players[1-p].battle.length,2,id);
+  }
+ });
+ test(label+': take a winning draw instead when Shako can replace the loss',()=>{
+  for(const id of [...optionalTriggers,'dm25bd3-017']){
+   const s=trigger(id,1,p,[shako]);
+   resolveCPU(s,choose);
+   assert.equal(s.winner,p,id);
+  }
+ });
+ test(label+': a cheaper legal Super Hand target keeps the trigger usable',()=>{
+  const s=trigger('dmex02-031',2,p,[],[],['dm01-100']);
+  resolveCPU(s,choose);
+  assert.equal(s.winner,null);
+  assert.equal(s.players[p].deck.length,1);
+  assert.ok(s.players[1-p].grave.some(x=>x.cardId==='dm01-100'));
+ });
+}
