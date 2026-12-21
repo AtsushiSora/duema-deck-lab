@@ -118,7 +118,7 @@ test('price display retries after an outage, clears expired data and pauses in a
  globalThis.window=new EventTarget();
  t.after(()=>{for(const [key,v] of Object.entries(original))if(v===undefined)delete globalThis[key];else globalThis[key]=v});
  const url=card.products.a;
- let now=100000000,calls=0,shown;
+ let now=100000000,calls=0,shown,sold;
  t.mock.method(Date,'now',()=>now);
  const jobs=new Map();
  t.mock.method(globalThis,'setTimeout',(fn,ms)=>{jobs.set(fn,ms);return fn});
@@ -126,27 +126,45 @@ test('price display retries after an outage, clears expired data and pauses in a
  t.mock.method(globalThis,'fetch',async path=>{
   assert.equal(path,'/guide-prices.json');
   if(!calls++)throw Error('offline');
-  return {ok:true,json:async()=>({a:{time:now-api.lifetime+5000,price:120,url,soldOut:false}})};
+  if(calls===3)return {ok:false,status:503};
+  if(calls===4)throw Error('offline');
+  if(calls===5)return {ok:true,json:async()=>[]};
+  if(calls===7)return {ok:true,json:async()=>({})};
+  const time=now-api.lifetime+5000;
+  return {ok:true,json:async()=>({a:{time,price:120,url,soldOut:false},b:{time,url,soldOut:true}})};
  });
  const flush=()=>new Promise(resolve=>setImmediate(resolve));
- api.watchQuotes(()=>{shown=api.quoteFor('a',url)});
+ api.watchQuotes(()=>{shown=api.quoteFor('a',url);sold=api.quoteFor('b',url)});
  await flush();
  assert.equal(shown,null);
  assert.equal(calls,1);
  window.dispatchEvent(new Event('online'));
  await flush();
  assert.equal(shown.price,120);
+ for(const call of [3,4,5]){
+  window.dispatchEvent(new Event('online'));
+  await flush();
+  assert.equal(calls,call);
+  assert.equal(sold.soldOut,true);
+  assert.equal(shown.price,120);
+ }
  const trigger=ms=>[...jobs].find(([,delay])=>ms===delay)[0]();
  now+=5000;trigger(5000);
  assert.equal(shown,null);
+ assert.equal(sold,null);
  document.hidden=true;
  now+=600000;await trigger(600000);
- assert.equal(calls,2);
+ assert.equal(calls,5);
  document.hidden=false;
  document.dispatchEvent(new Event('visibilitychange'));
  await flush();
- assert.equal(calls,3);
+ assert.equal(calls,6);
  assert.equal(shown.price,120);
+ window.dispatchEvent(new Event('online'));
+ await flush();
+ assert.equal(calls,7);
+ assert.equal(shown,null);
+ assert.equal(sold,null);
 });
 
 import {fit,changedRows,describeStats} from '../dist/guide-lab.js';

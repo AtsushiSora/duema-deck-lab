@@ -161,12 +161,14 @@ function watchImage(ad,onFailure){
 for(const ad of document.querySelectorAll('article .ad, .shelf .ad'))watchImage(ad);
 // A single active slide keeps Rakuten's original link and image together.
 // Inactive slides contain only the number, so passing over them makes no requests.
-function printingGallery(versions,choose){
+function printingGallery(versions,products,choose){
   const gallery=get('gallery'), track=get('edition-ad'), options=get('print-options');
   const stage=gallery?.querySelector('.photo-stage');
   const prev=get('photo-prev'),next=get('photo-next'),show=get('photo-show');
   const templates=new Map([...document.querySelectorAll('template[data-image]')].map(t=>[t.dataset.image,t]));
-  const photos=versions.filter(v=>templates.has(v.id));
+  const allPhotos=versions.filter(v=>templates.has(v.id));
+  let photos=allPhotos,selected;
+  const imageError='画像を表示できないため、収録番号で検索できます。';
   const label=v=>(v.number||v.id).toUpperCase();
   const buttons=new Map();
   if(options){
@@ -185,28 +187,31 @@ function printingGallery(versions,choose){
     }
   }
   let active=-1,timer;
-  const slides=photos.map(v=>{
+  const slides=new Map(allPhotos.map(v=>{
     const slide=document.createElement('div');
     slide.className='photo-slide';
     slide.dataset.number=label(v);
     track.append(slide);
-    return slide;
-  });
+    return [v.id,slide];
+  }));
   if(photos.length){
     show.onclick=()=>choose(photos[0].id);
     prev.onclick=()=>choose(photos[active-1].id);
     next.onclick=()=>choose(photos[active+1].id);
-    prev.hidden=next.hidden=photos.length<2;
     track.onscroll=()=>{
       clearTimeout(timer);
       timer=setTimeout(()=>{
-        if(!track.clientWidth)return;
+        if(active<0||!track.clientWidth)return;
         const i=Math.round(track.scrollLeft/track.clientWidth);
         if(i!==active&&photos[i])choose(photos[i].id);
       },120);
     };
   }
   return (id,onFailure)=>{
+    // Keep the selected printing, but remove sold offers from swipe navigation.
+    const available=allPhotos.filter(v=>!quoteFor(v.id,products[v.id])?.soldOut);
+    if(selected===id&&available.length===photos.length&&available.every((v,i)=>photos[i]===v))return;
+    selected=id;
     if(options){
       options.hidden=false;
       for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===id));
@@ -215,20 +220,38 @@ function printingGallery(versions,choose){
     }
     if(!gallery)return;
     clearTimeout(timer);
-    if(active>=0)slides[active].replaceChildren();
+    const previous=slides.get(photos[active]?.id);
+    photos=available;
+    for(const v of allPhotos){
+      const slide=slides.get(v.id);
+      slide.hidden=!photos.includes(v);
+      const badge=buttons.get(v.id)?.querySelector('span');
+      if(badge)badge.textContent=slide.hidden?'売り切れ':slide.dataset.failed?'画像を読み込めません':'画像あり';
+    }
     active=photos.findIndex(v=>v.id===id);
+    const slide=active<0?null:slides.get(id);
+    if(previous&&previous!==slide){
+      previous.replaceChildren();
+      delete previous.dataset.failed;
+    }
     gallery.hidden=false;
     stage.hidden=active<0;
-    show.hidden=active>=0;
+    prev.hidden=next.hidden=photos.length<2;
+    show.hidden=active>=0||!photos.length;
     const status=get('photo-position');
     if(active<0){
-      status.textContent='この収録番号の商品画像はありません。';
+      status.textContent=slides.get(id)?.hidden?'この店舗では売り切れです。収録番号でほかの販売店を探せます。':'この収録番号の商品画像はありません。';
       return;
     }
     status.textContent=photos.length>1?'画像 '+(active+1)+' / '+photos.length+'　左右にスライドして絵柄を変更':'';
     prev.disabled=active===0;
     next.disabled=active===photos.length-1;
-    const slide=slides[active];
+    // A price change for another printing must not reload the current ad.
+    if(previous===slide){
+      track.scrollLeft=slide.offsetLeft;
+      if(slide.dataset.failed)status.textContent=imageError;
+      return;
+    }
     delete slide.dataset.failed;
     const badge=buttons.get(id)?.querySelector('span');
     if(badge)badge.textContent='画像あり';
@@ -237,7 +260,7 @@ function printingGallery(versions,choose){
     watchImage(slide.querySelector('.ad'),()=>{
       slide.dataset.failed='true';
       if(badge)badge.textContent='画像を読み込めません';
-      status.textContent='画像を表示できないため、収録番号で検索できます。';
+      status.textContent=imageError;
       onFailure();
     });
   };
@@ -292,20 +315,28 @@ if(picker){
       }
       if(fallback)alternatives.open=true;
     }
-    if(q?.soldOut){
-      get('product').href=editionLinks(get('card-name').textContent,picker.selectedOptions[0].dataset.number||picker.value).product;
+    const id=picker.value;
+    if(!id)return;
+    if(q?.soldOut)failed.delete(id);
+    get('fallback').hidden=!failed.has(id);
+    if(q?.soldOut||failed.has(id)){
+      get('product').href=editionLinks(get('card-name').textContent,number()).product;
       get('product').textContent=productLabel();
-    }else if(products[picker.value]&&get('fallback').hidden){
-      get('product').href=products[picker.value];
-      get('product').textContent=productLabel(products[picker.value]);
+    }else if(products[id]){
+      get('product').href=products[id];
+      get('product').textContent=productLabel(products[id]);
     }
+    showPrinting(id,()=>{
+      failed.add(id);
+      refreshPrice();
+    });
   };
 
   const number=()=>picker.selectedOptions[0].dataset.number||picker.value;
   const copy=get('copy-number');
   const versions=[...picker.options].map(o=>({id:o.value,number:o.dataset.number}));
   const initial=resolvePrinting(versions,new URL(location.href).searchParams.getAll('print'));
-  const showPrinting=printingGallery(versions,id=>{
+  const showPrinting=printingGallery(versions,products,id=>{
     if(id===picker.value)return;
     picker.value=id;
     picker.dispatchEvent(new Event('change'));
@@ -331,6 +362,7 @@ if(picker){
     }catch{get('chosen').textContent='長押しでコピー　'+number().toUpperCase()}
   };
   const reportLink=get('report-this-card');
+  let lastPrinting;
   function change(){
     if(reportLink){
       const params=new URLSearchParams({card:get('card-name').textContent.trim(),number:picker.value?number():''});
@@ -355,16 +387,9 @@ if(picker){
     get('number').textContent=number().toUpperCase();
     get('current-print').textContent=number().toUpperCase();
     get('chosen').textContent=number().toUpperCase();
-    get('fallback').hidden=true;
+    if(lastPrinting!==id)failed.delete(id);
+    lastPrinting=id;
     refreshPrice();
-    failed.delete(id);
-    showPrinting(id,()=>{
-      failed.add(id);
-      get('product').href=editionLinks(get('card-name').textContent,number()).product;
-      get('product').textContent=productLabel();
-      get('fallback').hidden=false;
-      refreshPrice();
-    });
   }
   change();
   if(Object.keys(products).length)watchQuotes(refreshPrice);

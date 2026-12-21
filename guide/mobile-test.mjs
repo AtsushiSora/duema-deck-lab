@@ -38,6 +38,81 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--gallery-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,fits}=await openPage();
+      const [id,alt]=['dm26rp3-004','dm26rp3-SEC013'];
+      const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+      const priceURL=preview+'/guide-prices.json';
+      let snapshot={},requests=0,rejectImage=false;
+      await page.route(priceURL,r=>r.fulfill({json:snapshot}));
+      await page.route('https://hbb.afl.rakuten.co.jp/**',r=>{
+        requests++;
+        if(rejectImage)return r.abort();
+        return r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'});
+      });
+      await page.goto(preview+'/cards/'+id+'/?print='+id+'#printing');
+      const ad=page.locator('#edition-ad a'),badge=page.locator('#print-options [aria-pressed=true] span');
+      const sold=key=>({url:products[key],soldOut:true,time:Date.now()-5000});
+      const refresh=async(data,text)=>{
+        snapshot=data;
+        await page.evaluate(()=>dispatchEvent(new Event('online')));
+        await page.locator('.quote b').filter({hasText:text}).waitFor();
+      };
+      // Two matching photos are optional when an offer is paused or ads are unavailable.
+      const photos=await page.locator('template[data-image]').evaluateAll(els=>els.map(el=>el.dataset.image));
+      if(photos.length===2&&photos.includes(id)&&photos.includes(alt)){
+        await page.locator('#edition-ad img').waitFor();
+        await page.locator('.enlarge').click();
+        await refresh({[id]:sold(id)},'売り切れ');
+        assert.equal(await ad.count(),0);
+        assert.equal(await page.inputValue('#edition'),id);
+        assert.equal(new URL(page.url()).searchParams.get('print'),id);
+        assert.match(await badge.innerText(),/売り切れ/);
+        assert(!await page.isVisible('.enlarge'));
+        assert.match(decodeURIComponent(await page.getAttribute('#product','href')),/search\.rakuten.*DM26RP3-004/);
+        await page.click('#photo-show');
+        assert.equal(await page.inputValue('#edition'),alt);
+        assert.equal(await page.getAttribute('#product','href'),products[alt]);
+        assert(!await page.isVisible('#photo-prev'));
+        assert(!await page.isVisible('#photo-next'));
+        await refresh({[id]:sold(id),[alt]:sold(alt)},'売り切れ');
+        assert.equal(await ad.count(),0);
+        assert(!await page.isVisible('#photo-show'));
+        await fits();
+        const stock=price=>({...sold(alt),price,soldOut:false});
+        await refresh({[id]:sold(id),[alt]:stock(120)},'120円');
+        await page.locator('.enlarge').waitFor();
+        assert.equal(await page.getAttribute('#product','href'),products[alt]);
+        assert.equal(await badge.innerText(),'画像あり');
+        assert.equal(new URL(await ad.getAttribute('href')).searchParams.get('pc'),products[alt]);
+        await ad.scrollIntoViewIfNeeded();
+        await page.waitForFunction(()=>document.querySelector('#edition-ad img')?.naturalWidth>1);
+        const original=await ad.elementHandle(),before=requests;
+        await refresh({[id]:sold(alt),[alt]:stock(130)},'130円');
+        assert(await page.isVisible('#photo-prev'));
+        await refresh({[id]:{...sold(id),time:Date.now()-43200001},[alt]:stock(140)},'140円');
+        assert(await page.isVisible('#photo-prev'));
+        assert(await original.evaluate(el=>el.isConnected));
+        assert.equal(requests,before);
+        await page.click('#photo-prev');
+        assert.equal(await page.inputValue('#edition'),id);
+        await fits();
+        rejectImage=true;
+        await page.reload();
+        await page.locator('#fallback').waitFor();
+        await page.selectOption('#edition',id);
+        assert.match(await page.getAttribute('#product','href'),/search\.rakuten/);
+        await refresh({[id]:sold(id)},'売り切れ');
+        assert(!await page.isVisible('#fallback'));
+        rejectImage=false;
+        await refresh({[id]:{...sold(id),soldOut:false,price:160}},'160円');
+        await page.locator('#edition-ad img').waitFor();
+        assert.equal(await page.getAttribute('#product','href'),products[id]);
+        console.log('Gallery stock '+width+'px');
+      }else console.log('Skipped gallery stock test (requires both approved photos)');
+      await page.close();
+      if(process.argv.includes('--gallery-only'))continue;
+    }
     if(catalogOnly||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
       await page.route('https://hbb.afl.rakuten.co.jp/**',r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'}));

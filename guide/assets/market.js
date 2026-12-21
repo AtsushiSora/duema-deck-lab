@@ -42,9 +42,13 @@ export function watchQuotes(view){
     pending=true;
     try{
       const res=await fetch('/guide-prices.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
-      const data=res.ok?await res.json():null;
-      quotes=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
-    }catch{quotes={}}
+      // A failed poll is not a restock. Keep the previous snapshot only until
+      // checkedQuote's expiry. A valid empty response explicitly clears it.
+      if(res.ok){
+        const data=await res.json();
+        if(data&&typeof data==='object'&&!Array.isArray(data))quotes=data;
+      }
+    }catch{/* Retry on the next timer or when the browser comes online. */}
     finally{
       pending=false;
       next=Date.now()+interval;

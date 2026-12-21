@@ -84,7 +84,7 @@ export function initReading(picker){
       zoom.hidden=stage.hidden||!!stage.querySelector('[data-failed]:not(:empty)');
       if(zoom.hidden)toggle(false);
     }
-    new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['data-failed'],subtree:true});
+    new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['data-failed','hidden'],subtree:true});
     zoom.onclick=()=>toggle(!gallery.classList.contains('expanded'));
     picker.addEventListener('change',()=>queueMicrotask(sync));
     sync();
