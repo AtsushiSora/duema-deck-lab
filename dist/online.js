@@ -18,7 +18,13 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
  let identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
  const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
- const later=()=>{cancel(handle);handle=null;if(active&&identity&&state.retry?.automatic!==false)handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??(live?.ready?Math.max(interval,liveInterval):interval));};
+ const later=()=>{
+  cancel(handle);handle=null;
+  if(!active||!identity||state.retry?.automatic===false||arenaCode&&state.room?.phase==='finished')return;
+  const room=state.room;
+  const delay=arenaCode?(room?.game?.actor===room?.seat?12000:5000):live?.ready?Math.max(interval,liveInterval):interval;
+  handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??delay);
+ };
  function stopWatching(){const previous=live;live=null;previous?.stop?.();}
  function flushLive(){
   const scope=live;
@@ -50,7 +56,9 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
  }
  async function request(body,code,lobby=false){
   // Keep lobby heartbeats independent of the board's cancellation scope.
-  if(arenaCode&&!lobby)body={op:'arena',task:'game',command:body||{op:'get',code:arenaCode}};
+  const cached=arenaCode&&!lobby&&!body&&state.connected&&state.room?.code===arenaCode&&state.room.phase==='playing'?state.room:null;
+  if(arenaCode&&!lobby)body={op:'arena',task:'game',command:body||{op:'get',code:arenaCode,
+    ...(cached?{known:cached.revision,idleChecked:!!cached.arena?.idleChecked,stampTime:cached.arena?.stamp?.at||0}:{})}};
   const generation=epoch,account=identity;
   const ownController=new AbortController();if(!lobby)controller=ownController;const limit=timer(()=>ownController.abort(),timeout);
   try{
@@ -64,6 +72,7 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
    if(r.headers.get('x-duema-rules')!==rules.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
+   if(cached&&data.unchanged===true)return cached;
    return lobby?data:data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
  }
@@ -103,14 +112,16 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
  }
  function reset(){arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
- function setActive(value){if(active===value)return;active=value;if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
+ function setActive(value){if(active===value)return;active=value;
+  if(!active&&arenaCode&&reading&&!state.busy){epoch++;controller?.abort();reading=false;verifiedRules=false;}
+  if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;
   // A move selected on a disconnected board must never reach a newer revision.
   if('revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;}return run({op,requestId:crypto.randomUUID(),...body});};
  async function arena(task,details={}){
   if(!identity)throw Error('ログインしてください。');
   const account=identity;
-  const response=await request({...details,op:'arena',task},null,true);
+  const response=await request({...details,op:'arena',task,...(task==='status'?{}:{requestId:crypto.randomUUID()})},null,true);
   if(account!==identity)throw new DOMException('Aborted','AbortError');
   return response;
  }
@@ -120,5 +131,5 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   verifiedRules=false;arenaCode=code;active=true;
   return refresh();
  }
- return{arena,openArena,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number)=>mutation('move',{code:state.room?.code,revision:state.room?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
+ return{arena,openArena,endIdle:()=>arenaCode&&state.room?.arena?.canEndIdle?mutation('endIdle',{code:arenaCode,revision:state.room.revision}):null,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number)=>mutation('move',{code:state.room?.code,revision:state.room?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
 }

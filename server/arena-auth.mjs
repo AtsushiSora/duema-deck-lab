@@ -40,7 +40,7 @@ export function arenaHandler(key,secret,openDatabase=connect){
   ready??=prepare().catch(err=>{ready=undefined;throw err;});
   const {service,cleanup}=await ready;
   const result=await service(body,user);
-  if(body.task==='status'&&!result.lobby.current&&!result.lobby.waiting)await cleanup();
+  if(body.task==='status'&&result.lobby&&!result.lobby.current&&!result.lobby.waiting)await cleanup();
   return result;
  };
 }

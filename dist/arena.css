@@ -52,3 +52,51 @@
 .ar-banner button{min-height:36px;border-radius:24px;box-shadow:0 4px 14px #0005;padding:5px 14px}
 @media(min-width:700px){.ar-banner,.manual-playing .ar-banner{left:auto;right:20px;transform:none}.ar-row{padding:14px 3px}}
 @media(max-width:370px){.arena .ar-tabs{grid-template-columns: .78fr 1.35fr .8fr 1.35fr .8fr}.ar-head .ar-btn{font-size:12px;padding:6px}.arena h2{font-size:16px}}
+
+/* Arena status and player cards */
+.ar-stats{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-radius:14px;background:#041511;border:1px solid var(--ar-line);padding:9px 0}
+.ar-stats>span{display:flex;align-items:baseline;justify-content:center;gap:4px;color:#c3dacc;font-size:12px}
+.ar-stats>span+span{border-left:1px solid var(--ar-line)}
+.ar-stats b{color:#e6fff5;font-size:20px;line-height:1.35;font-variant-numeric:tabular-nums}
+.ar-stats i{width:7px;height:7px;align-self:center;border-radius:50%;background:#7df6ac;box-shadow:0 0 8px #7df6ac88}
+.ar-help{color:#c3dacc;font-size:12px}
+.ar-help summary{padding:5px 0;text-align:right;cursor:pointer}
+.ar-practice{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--ar-line);margin-top:14px;padding:8px 0}
+.ar-practice p{width:100%}
+.ar-practice button{flex:1 1 auto}
+.ar-policy{display:flex;gap:18px}
+.ar-policy a{color:#bee4d1;font-size:12px;padding:6px 0;text-decoration:underline}
+.ar-medal{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;line-height:1.5;font-weight:750;white-space:nowrap;font-size:12px;padding:3px 9px;border-radius:18px;color:#d2f2e6;background:#264339;border:1px solid #ffffff30}
+.ar-tier-1{color:#ffe0bc;background:#603b27}
+.ar-tier-2{color:#ebf4ff;background:#3e5269}
+.ar-tier-3{color:#ffe7a3;background:#574116}
+.ar-tier-4{color:#fff0ff;background:linear-gradient(110deg,#632d84,#4c4699);border-color:#f1c8ff}
+.ar-ready.ar-wait{position:relative;overflow:hidden;background:linear-gradient(120deg,#193d33,#12504c);border-color:#84e8c1;isolation:isolate}
+.ar-ready.ar-wait small{letter-spacing:.2em;color:#a0efc9;font-weight:850;font-size:11px}
+.ar-ready.ar-wait strong{font-size:18px}
+.ar-ready.ar-wait button{width:100%}
+@media(prefers-reduced-motion:no-preference){
+ .ar-ready.ar-wait::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 30%,#c2ffeb33,transparent 70%);animation:ar-glint .85s ease-out both}
+ .ar-banner.ar-ready button{animation:ar-arrive .42s ease-out both}
+ @keyframes ar-glint{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+ @keyframes ar-arrive{from{transform:translateY(12px);opacity:.4}to{transform:translateY(0);opacity:1}}
+}
+@media(max-width:540px){
+ .arena .ar-tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .arena .ar-tabs button{grid-column:span 2;font-size:13px;min-height:44px}
+ .arena .ar-tabs button:nth-child(n+4){grid-column:span 3}
+ .arena .ar-btn{min-height:44px}
+ .arena .ar-actions{max-width:100%}
+ .arena .ar-row>div:first-child{min-width:min(116px,100%)}
+ .arena .ar-row>div:last-child{margin-left:auto}
+ .arena .ar-stats>span{flex-wrap:wrap;align-content:center;gap:3px}
+ .ar-stats b{font-size:17px}
+ .ar-help summary{padding:8px 0}
+}
+@media(max-width:360px){
+ .arena .ar-head>div{flex-basis:100%}
+ .arena .ar-head>.ar-btn{flex:1}
+ .ar-stats>span{font-size:11px}
+ .ar-stats i{display:none}
+ .arena .ar-segment button{font-size:12px}
+}

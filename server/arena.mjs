@@ -1,10 +1,13 @@
 import {randomUUID,createHmac} from 'node:crypto';
-import {DuelError,createDuelService,deckInput,openRoom,roomCode,ROOM_LIFETIME} from './duel-core.mjs';
+import {DuelError,createDuelService,deckInput,openRoom,sealRoom,projectRoom,roomCode,ROOM_LIFETIME} from './duel-core.mjs';
+import {endWithoutWinner} from '../dist/game-outcome.js';
 import {styles,stamps,reportTypes,ratingTitle} from '../dist/arena-options.js';
 import {ONLINE_COMPATIBILITY} from '../dist/online-compatibility.js';
 
 const error=(message,status=409)=>{throw new DuelError('arena/request',message,status);};
 const ensure=(ok,message='操作できません。画面を更新してください。',status)=>{if(!ok)error(message,status);};
+const idleTime=180000;
+const dayOf=t=>Math.floor((t+9*3600000)/86400000);
 const season=t=>new Date(t+9*3600000).toISOString().slice(0,7);
 const ratingPath=(month,id)=>'arenaSeasons/'+month+'/scores/'+id;
 const playerPath=id=>'arenaPlayers/'+id;
@@ -56,8 +59,8 @@ async function pair(tx,engine,first,second,mode,now){
  }
  const who=p=>({uid:p.id,name:p.name});
  const host=await engine.create({deck:first.deck,requestId:randomUUID()},who(first));
- await engine.join({code:host.code,deck:second.deck,requestId:randomUUID()},who(second));
- tx.write('arenaMatches/'+host.code,{mode,month:season(now),ids:[first.id,second.id],stamps:[null,null],
+ const joined=await engine.join({code:host.code,deck:second.deck,requestId:randomUUID()},who(second));
+ tx.write('arenaMatches/'+host.code,{mode,progressAt:now,revision:joined.revision,seen:[now,now],month:season(now),ids:[first.id,second.id],stamps:[null,null],
   expiresAt:now+ROOM_LIFETIME,settled:false});
  for(const p of [first,second]){
   delete p.deck;
@@ -66,11 +69,35 @@ async function pair(tx,engine,first,second,mode,now){
  }
  return host.code;
 }
-async function recordScore(tx,meta,room){
+async function recordScore(tx,meta,room,now){
  if(meta.settled||room.phase!=='finished')return;
  meta.settled=true;
+ const players=await Promise.all(meta.ids.map(id=>tx.read(playerPath(id))));
+ for(const [seat,p] of players.entries()){
+  const peer=players[1-seat];
+  const entry={code:room.code,peer:peer.id,name:peer.name,at:now,expiresAt:meta.expiresAt,
+   result:room.game.winner===seat?'勝ち':room.game.winner===1-seat?'負け':room.game.draw?'引き分け':'未決着'};
+  p.history=[entry,...(p.history||[]).filter(x=>x.expiresAt>now)].slice(0,10);
+  tx.write(playerPath(p.id),p);
+ }
  const winner=room.game.winner;
  if(meta.mode!=='ranked'||![0,1].includes(winner))return;
+ // Bound repeat farming without keeping unlimited per-opponent logs.
+ const daily=players.map(p=>p.rated?.day===dayOf(now)?p.rated:{day:dayOf(now),opponents:{}});
+ if(daily.some((d,i)=>(d.opponents[meta.ids[1-i]]||0)>=3)){
+  meta.excluded='同じ相手との集計は1日3戦までです。';
+  return;
+ }
+ if(daily.some(d=>Object.keys(d.opponents).length>=180)){
+  meta.excluded='本日の集計上限に達しました。';
+  return;
+ }
+ for(const [i,p] of players.entries()){
+  p.rated=daily[i];
+  const peer=meta.ids[1-i];
+  p.rated.opponents[peer]=(p.rated.opponents[peer]||0)+1;
+  tx.write(playerPath(p.id),p);
+ }
  const scores=[];
  for(const id of meta.ids){
   const p=await tx.read(playerPath(id));
@@ -89,13 +116,40 @@ async function recordScore(tx,meta,room){
  });
 }
 const actions=new Set(['move','resign','externalCondition2750','offerDraw','acceptDraw','declineDraw','withdrawDraw']);
-async function game(tx,engine,who,b,now){
+// Only the waiting seat may leave a stalled match. Never infer a winner.
+async function endIdle(tx,room,meta,who,b,now,key){
+ const actor=room.game?.actor;
+ ensure(room.phase==='playing'&&actor===1-room.seat&&room.revision===b.revision&&
+  now-(meta.progressAt??room.updatedAt)>=idleTime,'盤面が変わったか、まだ中断できません。');
+ const doc=await tx.read(roomPath(room.code));
+ const s=openRoom(doc,key);
+ endWithoutWinner(s.game,'unresolved','相手の操作がないため中断しました。','arena-idle');
+ s.phase='finished';s.updatedAt=now;s.revision++;delete s.drawOffer;
+ tx.write(roomPath(room.code),sealRoom(s,key));
+ const absent=await tx.read(playerPath(meta.ids[actor]));
+ absent.pauseUntil=now+60000;
+ tx.write(playerPath(absent.id),absent);
+ return projectRoom(s,who,now);
+}
+async function game(tx,engine,who,b,now,key){
  const code=roomCode(b.code),path='arenaMatches/'+code,meta=await tx.read(path);
  const seat=meta?.ids.indexOf(who.uid)??-1;
  ensure(seat>=0,'対戦の参加者だけが操作できます。',403);
  const other=meta.ids[1-seat];
+ // A poll with a known board only needs the small membership document.
+ // Compare the stamp too, so its expiry erases it on the client.
+ meta.seen??=[0,0];
+ const heartbeat=now-meta.seen[seat]>=60000;
+ const latest=meta.stamps[1-seat];
+ const stampTime=latest&&latest.at+12000>now?latest.at:0;
+ if(b.op==='get'&&!heartbeat&&meta.expiresAt>now&&!meta.settled&&
+    Number.isSafeInteger(b.known)&&b.known===meta.revision&&b.stampTime===stampTime&&
+    (now-(meta.progressAt??0)<idleTime||b.idleChecked===true))return {unchanged:true};
  const me=await tx.read(playerPath(who.uid));
- if(now-me.seen>=30000){me.seen=now;tx.write(playerPath(me.id),me);}
+ if(heartbeat){
+  meta.seen[seat]=now;
+  me.seen=now;tx.write(playerPath(me.id),me);
+ }
  if(b.op==='stamp'){
   ensure(Number.isInteger(b.index)&&stamps[b.index]&&meta.expiresAt>now,'スタンプを選んでください。');
   ensure(!blocked(me,await tx.read(playerPath(other)))&&!meta.settled,'送信できません。');
@@ -103,12 +157,20 @@ async function game(tx,engine,who,b,now){
   meta.stamps[seat]={at:now,index:b.index};
   tx.write(path,meta);
  }
- ensure(b.op==='get'||b.op==='stamp'||actions.has(b.op),'操作を確認してください。',400);
- const room=actions.has(b.op)?await engine[b.op](b,who):await engine.get(code,who);
- if(room.phase==='finished'&&!meta.settled){await recordScore(tx,meta,room);tx.write(path,meta);}
+ ensure(b.op==='get'||b.op==='endIdle'||b.op==='stamp'||actions.has(b.op),'操作を確認してください。',400);
+ let room=actions.has(b.op)?await engine[b.op](b,who):await engine.get(code,who);
+ if(b.op==='endIdle')room=await endIdle(tx,room,meta,who,b,now,key);
+ if(room.revision!==meta.revision&&['move','externalCondition2750'].includes(b.op))meta.progressAt=now;
+ if(heartbeat||meta.revision!==room.revision||room.phase==='finished'&&!meta.settled){
+  meta.revision=room.revision;
+  if(room.phase==='finished')await recordScore(tx,meta,room,now);
+  tx.write(path,meta);
+ }
  const stamp=me.blocked.includes(other)?null:meta.stamps[1-seat];
  return {room:{...room,arena:{mode:meta.mode,month:meta.month,peer:other,
-  stamp:stamp&&stamp.at+12000>now?stamp:null,change:meta.changes?.[seat]||null}}};
+  idleChecked:now-(meta.progressAt??room.updatedAt)>=idleTime,
+  canEndIdle:room.phase==='playing'&&room.game.actor===1-seat&&now-(meta.progressAt??room.updatedAt)>=idleTime,
+  excluded:meta.excluded||null,stamp:stamp&&stamp.at+12000>now?stamp:null,change:meta.changes?.[seat]||null}}};
 }
 
 export function createArena({transaction,key,now=Date.now}){
@@ -117,16 +179,34 @@ export function createArena({transaction,key,now=Date.now}){
   const id=identify(user.uid),time=now(),month=season(time);
   return transaction(async tx=>{
    const engine=createDuelService({store:roomStore(tx),key,now:()=>time});
-   if(b.task==='game')return game(tx,engine,{uid:id},b.command||{},time);
+   if(b.task==='game')return game(tx,engine,{uid:id},b.command||{},time,key);
+   const path='arenaLists/queue';
+   const directory=await tx.read(path);
+   if(b.task==='status'&&typeof b.waitKey==='string'&&directory?.entries.some(x=>
+    x.id===id&&x.key===b.waitKey&&x.until>time+45000&&x.rules===ONLINE_COMPATIBILITY.rulesHash)){
+    return {unchanged:true};
+   }
    const existing=await tx.read(playerPath(id));
    const me=existing||{id,name:'プレイヤー'+id.slice(-5).toUpperCase(),friends:[],incoming:[],blocked:[],seen:0};
-   const path='arenaLists/queue';
-   const list=(await tx.read(path))?.entries||[];
+   if(b.task!=='status'&&b.requestId!==undefined){
+    ensure(typeof b.requestId==='string'&&/^[a-zA-Z0-9-]{16,80}$/.test(b.requestId),'操作IDを確認してください。',400);
+    ensure(!me.recent?.includes(b.requestId),'処理済みの操作です。広場を更新してください。');
+    me.recent=[...(me.recent||[]),b.requestId].slice(-16);
+   }
+   const list=directory?.entries||[];
    let entries=list.filter(x=>x.until>time&&x.rules===ONLINE_COMPATIBILITY.rulesHash);
    let dirty=entries.length!==list.length;
    const ticket=entries.find(x=>x.id===id);
    const forget=player=>{entries=entries.filter(x=>x.id!==player);dirty=true;};
-   let current=await active(tx,id,time);
+   // Pairing writes both players' last match in the same transaction.
+   // A passive check need not fetch a separate session for an empty lobby.
+   const passive=b.task==='status';
+   const last=passive&&me.last?await tx.read(roomPath(me.last)):null;
+   if(me.history?.some(x=>x.expiresAt<=time)){
+    me.history=me.history.filter(x=>x.expiresAt>time);tx.write(playerPath(id),me);
+   }
+   if(passive&&me.last&&(!last||last.expiresAt<=time)){delete me.last;tx.write(playerPath(id),me);}
+   let current=passive?(statusFor(last,time)?me.last:null):await active(tx,id,time);
    const readPeer=async tag=>{
     ensure(validId(tag)&&tag!==id,'プレイヤーを確認してください。',400);
     const peer=await tx.read(playerPath(tag));
@@ -139,7 +219,7 @@ export function createArena({transaction,key,now=Date.now}){
    };
    const lastOpponent=async code=>{
     const data=await tx.read('arenaMatches/'+roomCode(code));
-    ensure(data?.ids.includes(id),'対戦した相手を確認してください。',403);
+    ensure(data?.expiresAt>time&&data.ids.includes(id),'対戦した相手を確認してください。',403);
     return readPeer(data.ids.find(x=>x!==id));
    };
    const visible=x=>x.id!==id&&!me.blocked.includes(x.id)&&!x.hidden.includes(id)&&(!x.target||x.target===id);
@@ -163,6 +243,7 @@ export function createArena({transaction,key,now=Date.now}){
     forget(found.id);
    };
    if(['host','join','random','ranked','invite','rematch'].includes(b.task)){
+    ensure(!(me.pauseUntil>time),'放置で対戦が中断されました。1分後にもう一度お試しください。');
     ensure(!await tx.privateMatch(user.uid),'コード対戦を終了してから参加してください。');
     ensure(!current&&!ticket,'すでに対戦中または待機中です。');
    }
@@ -212,7 +293,13 @@ export function createArena({transaction,key,now=Date.now}){
      ensure(!blocked(me,peer)&&!await active(tx,peer.id,time),'現在招待できません。');
      const reciprocal=entries.find(x=>x.id===peer.id&&x.target===id);
      if(reciprocal)await enter(reciprocal);
-     else addTicket(b.task,peer.id);
+     else{
+      const recent=(me.invites||[]).filter(x=>time-x.at<60000);
+      ensure(recent.length<5&&!recent.some(x=>x.peer===peer.id&&time-x.at<30000),
+       '同じ相手への招待は30秒に1回、合計で1分に5回までです。');
+      me.invites=[...recent,{peer:peer.id,at:time}];
+      addTicket(b.task,peer.id);
+     }
      break;
     }
     case 'decline':{
@@ -248,9 +335,9 @@ export function createArena({transaction,key,now=Date.now}){
      ensure(b.code||known,'対戦した相手かフレンドを選んでください。',403);
      if(b.task==='report'){
       ensure(Number.isInteger(b.index)&&reportTypes[b.index],'通報の理由を選んでください。',400);
-      const doc='arenaReports/'+id+'-'+other+'-'+Math.floor(time/86400000);
+      const doc='arenaReports/'+id+'-'+other+'-'+dayOf(time);
       ensure(!await tx.read(doc),'本日すでに通報を受け付けました。');
-      tx.write(doc,{by:id,against:other,name:peer.name,reason:reportTypes[b.index],code:b.code||null,at:time,expiresAt:time+90*86400000});
+      tx.write(doc,{status:'open',by:id,against:other,name:peer.name,reason:reportTypes[b.index],code:b.code?roomCode(b.code):null,at:time,expiresAt:time+90*86400000});
      }else if(b.task==='block'||b.task==='remove'){
       if(b.task==='block'){
        ensure(me.blocked.length<100,'ブロックの上限に達しました。');
@@ -264,6 +351,8 @@ export function createArena({transaction,key,now=Date.now}){
      else{
       ensure(!blocked(me,peer),'申請を送れません。');
       if(b.task==='request'){
+       ensure(!me.sentTo?.some(x=>x.id===other&&time-x.at<60000),'同じ相手への再申請は1分後にできます。');
+       me.sentTo=[...(me.sentTo||[]).filter(x=>time-x.at<60000),{id:other,at:time}].slice(-30);
        ensure(b.code&&(await tx.read(roomPath(b.code)))?.phase==='finished','対戦終了後に申請できます。');
        ensure(!me.friends.includes(other)&&!peer.incoming.includes(id),'登録または申請済みです。');
        ensure(peer.incoming.length<30,'相手の申請がいっぱいです。');
@@ -298,16 +387,28 @@ export function createArena({transaction,key,now=Date.now}){
    if(ticket&&entries.includes(ticket)&&(ticket.until-time<60000||dirty)){
     ticket.until=time+ticketTTL;ticket.hidden=me.blocked;dirty=true;
    }
-   if(dirty)tx.write(path,{entries});
+   // One bounded anonymous count for the lobby. Never return presence IDs.
+   const present=Object.entries(directory?.seen||{}).filter(([,at])=>at>time-ticketTTL);
+   const seen=Object.fromEntries(present);
+   if(!current&&(!seen[id]||time-seen[id]>=45000)){
+    delete seen[id];
+    seen[id]=time;
+    dirty=true;
+   }
+   if(current&&seen[id]){delete seen[id];dirty=true;}
+   if(dirty)tx.write(path,{entries,seen:Object.fromEntries(Object.entries(seen).slice(-500))});
    if(me.deck&&!entries.some(x=>x.id===id)){delete me.deck;tx.write(playerPath(id),me);}
-   if(!existing||time-me.seen>=30000||b.task!=='status'){
+   if(!existing||time-me.seen>=45000||b.task!=='status'){
     me.seen=time;
     tx.write(playerPath(id),me);
    }
    const own=entries.find(x=>x.id===id);
    const others=entries.filter(visible);
    const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format});
-   const lobby={me:ref(me),month,current,waiting:own?summary(own):null,
+   const lobby={me:ref(me),month,current,
+    online:Math.min(500,Object.keys(seen).length),
+    publicWaiting:others.filter(x=>!x.target).length,
+    waiting:own?summary(own):null,
     rooms:others.filter(x=>x.mode==='host').map(summary),
     invitations:others.filter(x=>x.target===id).map(summary),
     counts:others.filter(x=>x.mode==='random'||x.mode==='ranked').map(({format,mode,style})=>({format,mode,style})),
@@ -321,6 +422,8 @@ export function createArena({transaction,key,now=Date.now}){
      const p=await readPeer(id);
      return {...ref(p),online:me.friends.includes(id)&&time-p.seen<90000};
     }));
+    lobby.history=(me.history||[]).filter(x=>x.expiresAt>time&&!me.blocked.includes(x.peer))
+     .map(x=>({...x,friend:me.friends.includes(x.peer)}));
     lobby.friends=await people(me.friends);
     lobby.incoming=await people(me.incoming);
     lobby.blocked=await people(me.blocked);

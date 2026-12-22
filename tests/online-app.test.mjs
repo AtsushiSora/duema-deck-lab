@@ -735,3 +735,30 @@ test('arena: deck sharing requires confirmation and login changes clear the lobb
  await h.setUser(null);
  assert.equal(h.read('arena.state.data'),null);
 });
+
+test('arena history sends a friend request for an earlier match and the idle action needs confirmation',async()=>{
+ const {arena,call,game,advance,lobby}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
+ await h.login();
+ await h.click('arena-open');
+ await h.click('arena-host');
+ const ticket=h.read('arena.state.data.waiting.key');
+ const code=(await call(2,'join',{deck:arenaDeck,ticket})).lobby.current;
+ await h.click('arena-status');await h.click('arena-enter');
+ const first=await game(2,code);
+ if(first.game.actor===first.seat){
+  advance(181000);
+  await h.read('onlineClient.refresh()');
+  await h.click('online-menu');await h.click('arena-idle');
+  assert.match(h.dialog.innerHTML,/未決着/);
+  await h.click('arena-idle-confirm',{arg:String(first.revision)});
+ }else{
+  await game(2,code,'resign',{revision:first.revision});
+  await h.read('onlineClient.refresh()');
+ }
+ assert.equal(h.read('onlineState.room.phase'),'finished');
+ await h.click('online-back');await h.click('arena-tab',{arg:'friends'});
+ assert.match(h.root.innerHTML,/arena-history-request/);
+ await h.click('arena-history-request',{arg:code});
+ assert.equal((await lobby(2,'friends')).incoming.length,1);
+ h.read('onlineClient.dispose()');
+});

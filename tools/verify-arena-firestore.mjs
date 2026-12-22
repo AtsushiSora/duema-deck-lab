@@ -6,6 +6,7 @@ import {getFirestore} from 'firebase-admin/firestore';
 import {createArena} from '../server/arena.mjs';
 import {arenaHandler} from '../server/arena-auth.mjs';
 import {arenaMaintenance} from '../server/arena-maintenance.mjs';
+import {manageReports} from './arena-reports.mjs';
 import {arenaStore} from '../server/arena-store.mjs';
 import {PRESETS} from '../dist/decks.js';
 
@@ -29,11 +30,11 @@ try{
  }
  const hostRoom=await call(1,'host',{style:'any',deck});
  const ticket=hostRoom.lobby.waiting.key;
- const joins=await Promise.allSettled([2,3].map(n=>call(n,'join',{ticket,deck})));
+ const joins=await Promise.allSettled(Array.from({length:12},(_,i)=>i+20).map(n=>call(n,'join',{ticket,deck})));
  for(const j of joins)if(j.status==='rejected'&&j.reason.code!=='arena/request')throw j.reason;
  const accepted=joins.filter(j=>j.status==='fulfilled');
  assert.equal(accepted.length,1);
- const other=joins[0].status==='fulfilled'?2:3;
+ const other=joins.findIndex(j=>j.status==='fulfilled')+20;
  const code=accepted[0].value.lobby.current;
  assert.equal((await call(1)).lobby.current,code);
  const first=await game(1,code);
@@ -64,6 +65,16 @@ try{
  await call(4,'report',{code:ranked,index:0});
  const report=(await db.collection('arenaReports').limit(1).get()).docs[0];
  assert.ok(report.get('expiresAt').toMillis()>Date.now());
+ const rid=report.id;
+ assert.equal((await manageReports(db,['list']))[0].status,'open');
+ assert.deepEqual(await manageReports(db,['list',rid]),[]);
+ for(const state of ['reviewing','closed']){
+  await manageReports(db,['set',rid,state]);
+  assert.equal((await manageReports(db,['show',rid])).status,state);
+ }
+ await assert.rejects(manageReports(db,['set',rid,'ban']));
+ await assert.rejects(manageReports(db,['show',rid],Date.now()+92*86400000));
+ console.log('PASS report review lifecycle and expiry');
  await call(4,'block',{code:ranked});
  assert.equal((await rank()).lobby.top.length,1);
  console.log('PASS concurrent result replay, single settlement, ranked query, report and block');
@@ -86,7 +97,7 @@ try{
  assert.equal((await call(8)).lobby.rooms.length,0);
  offset=7*3600000;
  assert.equal((await call(1)).lobby.finished,undefined);
- await assert.rejects(call(1,'rematch',{code}),/対戦終了後/);
+ await assert.rejects(call(1,'rematch',{code}),/対戦した相手/);
  console.log('PASS expired listings, finished game visibility and rematch cutoff without TTL');
  // Synthetic expired entries stay in the demo database. Check that a normal
  // status call starts a bounded sweep, without exposing an admin HTTP action.

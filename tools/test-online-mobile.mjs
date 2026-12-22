@@ -20,6 +20,7 @@ const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const useWebKit=process.argv.includes('--webkit');
 // In recovery mode the phone loses a committed move's response and the
 // desktop misses the next few changes. No real network failure is needed.
+const useArena=process.argv.includes('--arena');
 const recovery=process.argv.includes('--recovery');
 const domainPublic=process.env.DOMAIN_PUBLIC;
 const edition=domainPublic&&JSON.parse(readFileSync(resolve(domainPublic,'release.json'))).friendVersion;
@@ -69,7 +70,8 @@ try{
   const local=line.toString().trim().split(' ').at(-1);
   const origin=domainPublic?'https://duema-deck-lab.com':local;
   assert.match(local,/^http:\/\/127\.0\.0\.1:\d+$/);
-  const handler=createDuelHandler({service,origin:domainPublic?undefined:origin,verifyToken:async uid=>{
+  const arena=useArena?(await import('../tests/arena-fixture.mjs')).setup().arena:undefined;
+  const handler=createDuelHandler({service,arena,origin:domainPublic?undefined:origin,verifyToken:async uid=>{
     assert(['host','guest'].includes(uid));
     return {uid,name:uid,firebase:{sign_in_provider:'google.com'}};
   }});
@@ -116,7 +118,8 @@ try{
             return route.abort('connectionclosed');
           }
         }
-        client.room=JSON.parse(body).room;
+        const reply=JSON.parse(body);
+        if(!reply.unchanged)client.room=reply.room;
       }
       return route.fulfill({body,status:response.status,headers:Object.fromEntries(response.headers)});
     });
@@ -129,6 +132,30 @@ try{
     await notice.waitFor();
     assert.match(await notice.locator('..').innerText(),/ナイトラッシュ.*ジャデンカ/);
   }
+  if(useArena){
+    const action=(c,key,arg)=>c.page.locator((key==='tab'?'.ar-tabs ':'')+'[data-action="arena-'+key+'"]'+(arg?'[data-arg="'+arg+'"]':'')+':visible');
+    for(const c of clients)await action(c,'open').click();
+    for(const width of [320,375,430,1024]){
+      await host.page.setViewportSize({width,height:720});
+      for(const tab of ['random','cpu','friends','rank','rooms']){
+        await action(host,'tab',tab).click();
+        await host.page.locator('.arena .ar-head button:enabled').first().waitFor();
+        assert(await host.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
+          [...document.querySelectorAll('.arena .ar-btn')].every(b=>b.getBoundingClientRect().right<=innerWidth+1)),width+' '+tab);
+      }
+    }
+    await host.page.setViewportSize({width:375,height:667});
+    await action(host,'host').tap();
+    await host.page.locator('.ar-wait').waitFor();
+    await action(guest,'status').tap();
+    await action(guest,'join').tap();
+    await guest.page.locator('.online-match').waitFor();
+    await action(host,'enter').tap();
+    await host.page.locator('.online-match').waitFor();
+    assert.equal(host.room.code,guest.room.code);
+    assert.deepEqual(errors,[]);
+    console.log('PASS local arena layout, room, notification and two players');
+  }else{
   await button(host,'create').tap();
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);
@@ -242,6 +269,7 @@ try{
   }
   assert.deepEqual(errors,[]);
   console.log(recovery?'Passed 375×667 and 1280×800 including lost response and missed changes.':'Passed 375×667 and 390×844.','Join, hidden zones, charge, inspect, reload, payment, summon, draw. Writes:',version);
+  }
 }catch(error){
   for(const c of clients)console.log(c.uid,(await c.page.locator('body').innerText()).slice(0,275));
   console.log(errors.slice(0,4),ops);

@@ -76,6 +76,8 @@ test('mutual friends, presence, invitation, report, block, unblock and rematch',
  const invite=(await lobby(1)).invitations[0];
  await assert.rejects(call(3,'join',{ticket:invite.key,deck}));
  await call(1,'decline',{ticket:invite.key});
+ await assert.rejects(call(2,'rematch',{code}),/30秒/);
+ advance(30000);
  await call(2,'rematch',{code});
  const rematch=(await lobby(1)).invitations[0];
  const next=(await call(1,'join',{ticket:rematch.key,deck})).lobby.current;

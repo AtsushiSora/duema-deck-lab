@@ -1,47 +1,63 @@
 // The queue survives changes of screen. It never sends an in-game action
 // or discards a local CPU game just because a match has been found.
-export function arenaController({send,refresh,notify,visible,timer=setTimeout,cancel=clearTimeout}){
- let identity=null,epoch=0,handle,request=0;
+export function arenaController({send,refresh,notify,visible,timer=setTimeout,cancel=clearTimeout,now=Date.now}){
+ let failures=0,polling=0,uncertain=false,nextFull=0,detailUntil=0,identity=null,epoch=0,handle,request=0;
  const state={open:false,tab:'rooms',style:'any',data:null,busy:false,error:''};
  const emit=()=>refresh(state);
  const clear=()=>{cancel(handle);handle=null;};
  function schedule(){
   clear();
   if(!identity||!visible()||!state.open&&!state.data?.waiting)return;
-  const delay=state.error?12000:state.data?.waiting?5000:20000;
+  const delay=state.error?Math.min(60000,5000*2**failures):state.data?.waiting?5000:30000;
   handle=timer(()=>void update('status',{},true),delay);
  }
  function reset(uid){
   if(identity===uid)return;
-  clear();identity=uid;epoch++;
+  clear();failures=polling=0;uncertain=false;detailUntil=0;identity=uid;epoch++;
   Object.assign(state,{open:false,data:null,busy:false,error:'',style:'any',tab:'rooms'});
   emit();
  }
  async function update(task='status',args={},silent=false){
-  if(!identity||state.busy)return null;
+  if(!identity||state.busy||silent&&polling)return null;
+  // After a lost mutation reply, reconcile first. Never automatically replay it.
+  if(uncertain&&task!=='status'){notify('前の操作を確認しています。確認後にもう一度お試しください。');await update();return null;}
   clear();
   const version=epoch,n=++request;
+  polling=silent?n:0;
   const before=silent?JSON.stringify([state.data,state.error]):null;
   if(!silent){state.busy=true;state.error='';emit();}
   try{
-   const response=await send(task,{tab:state.tab,style:state.style,...args});
+   const tab=state.tab;
+   const retain=silent&&task==='status'&&state.data?.month===new Date(now()+9*3600000).toISOString().slice(0,7)&&state.data&&!state.error&&now()<detailUntil&&['rank','friends','cpu'].includes(tab);
+   const waitKey=silent&&!uncertain&&task==='status'&&!state.error&&now()<nextFull&&state.data?.waiting?.key;
+   const response=await send(task,{tab:retain?'rooms':tab,style:state.style,...(waitKey?{waitKey}:{}),...args});
    if(epoch!==version||request!==n)return null;
+   failures=0;uncertain=false;
+   if(response.unchanged&&waitKey)return response;
+   nextFull=now()+30000;
    const old=state.data;
    state.data=response.lobby;
+   if(retain&&old.month===state.data.month&&old.me?.id===state.data.me?.id){
+    const keys={rank:['top','score'],friends:['friends','incoming','blocked','history'],cpu:['decks','shared']}[tab];
+    for(const key of keys)state.data[key]=old[key];
+    if(old.requests!==state.data.requests)detailUntil=0;
+   }else detailUntil=retain?0:now()+(tab==='rank'?120000:60000);
    state.error='';
-   if(old?.waiting&&state.data.current)notify('対戦相手が決まりました！');
+   if(state.data.current&&old?.current!==state.data.current&&task==='status')notify(old?.waiting?'対戦相手が決まりました！「対戦へ」で移動できます。':'進行中の対戦に戻れます。');
    else if(old?.waiting&&!state.data.waiting&&task==='status')notify('待機が終了しました。');
-   else if(old&&state.data.invitations.some(x=>!old.invitations.some(y=>y.key===x.key)))notify('対戦の招待が届きました。');
+   else if(old&&state.data.invitations.some(x=>!old.invitations.some(y=>y.key===x.key)))notify('対戦の招待が届きました。広場で確認できます。');
    return response;
   }catch(e){
    if(epoch===version&&request===n){
-    state.error=e.code==='request/schema'?'対戦広場はサーバー更新後に使えます。コード対戦は利用できます。':e.message||'通信を確認してください。';
+    failures=Math.min(failures+1,4);
+    if(task!=='status'&&(!e.status||e.status>=500))uncertain=true;
+    state.error=uncertain?'操作の反映を確認中です。通信が戻ると自動で確認します。':e.code==='request/schema'?'対戦広場はサーバー更新後に使えます。コード対戦は利用できます。':e.message||'通信を確認してください。';
     if(!silent)notify(state.error);
    }
    return null;
   }finally{
    if(epoch===version&&request===n){
-    state.busy=false;
+    polling=0;state.busy=false;
     if(!silent||before!==JSON.stringify([state.data,state.error]))emit();
     schedule();
    }
@@ -50,8 +66,10 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
  return {state,reset,update,
   open(){state.open=true;return update();},
   tab(value){if(!state.busy){state.tab=value;return update();}},
-  close(){request++;state.open=false;state.busy=false;state.error='';state.data=null;clear();emit();},
-  entered(){clear();request++;state.busy=false;state.data=null;state.open=false;state.error='';emit();},
-  visibility(){clear();if(identity&&visible()&&(state.open||state.data?.waiting))void update('status',{},true);}
+  close(){polling=0;request++;state.open=false;state.busy=false;state.error='';state.data=null;clear();emit();},
+  entered(){polling=0;clear();request++;state.busy=false;state.data=null;state.open=false;state.error='';emit();},
+  visibility(){clear();nextFull=0;
+   if(!visible()&&polling){request++;polling=0;}
+   if(identity&&visible()&&(state.open||state.data?.waiting))void update('status',{},true);}
  };
 }
