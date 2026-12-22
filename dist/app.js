@@ -1,4 +1,5 @@
-import {createSimulationStore} from './simulation-progress.js?v=0.722.105-resume';
+import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.105-pool';
+import {createSimulationStore} from './simulation-progress.js?v=0.722.105-pool';
 import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.105';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
 import {battleGuideSettingsHTML} from './battle-guide-settings.js';
@@ -827,7 +828,10 @@ function restoreSimulation(){
  if(error)toast(error);
  if(!run)return;
  const completed=run.games.length,total=run.count*run.opponents.length;
- const current=run.opponents[Math.floor(Math.min(completed,total-1)/run.count)].name;
+ const finished=new Set(run.games.map((g,i)=>g.simulationIndex??i));
+ let next=0;
+ while(finished.has(next))next++;
+ const current=run.opponents[Math.floor(Math.min(next,total-1)/run.count)].name;
  running={...run,total,current,completed,savedCount:completed,paused:true,stats:completed?aggregate(run.games):null};
 }
 function saveSimulation(){
@@ -905,7 +909,8 @@ function runSimulationWorker(){
  if(!saveSimulation())return;
  refreshSimulationUI();
  try{
-  const instance=new Worker(new URL('./worker.js?v=0.722.105-resume',import.meta.url),{type:'module'});
+  const lanes=simulationLanes(r.total-r.completed,globalThis.navigator);
+  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.105-pool',import.meta.url),{type:'module'}),lanes,aggregate);
   worker=instance;
   instance.onmessage=({data})=>{
    if(worker!==instance||running!==r)return;

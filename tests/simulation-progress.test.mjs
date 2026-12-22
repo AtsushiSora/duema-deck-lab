@@ -49,3 +49,15 @@ test('stale tabs and quota errors cannot overwrite or delete newer progress',()=
  assert.deepEqual(restore(storage),{run});
  assert.equal(store(null).save(run),'unavailable');
 });
+test('out-of-order checkpoints retain the real slot, while duplicate and impossible numbers are rejected',()=>{
+ const r=fixture();
+ r.games=[{...r.games[2],simulationIndex:2},r.games[0]];
+ r.games[1].simulationIndex=0;
+ const storage=memory();store(storage).save(r);
+ assert.deepEqual(restore(storage),{run:r});
+ for(const index of [2,4,0.5,-1]){
+  r.games[1].simulationIndex=index;
+  storage.setItem(SIMULATION_KEY,JSON.stringify({...versions,...r}));
+  assert.ok(restore(storage).error);
+ }
+});

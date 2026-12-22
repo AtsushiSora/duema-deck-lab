@@ -412,3 +412,31 @@ test('automatic simulation can retry a full checkpoint when history storage fail
  assert.equal(h.read('memory.has(SIMULATION_KEY)'),false);
  assert.equal(h.read('saved.history.length'),1);
 });
+
+test('automatic simulation resumes out-of-order parallel games on a single worker after reload',async()=>{
+ const h=durableSimulation();
+ h.read(`globalThis.navigator={hardwareConcurrency:6};
+ const poolMembers=[];
+ globalThis.Worker=class{
+  constructor(){poolMembers.push(this)}
+  postMessage(data){this.data=data}
+  terminate(){this.stopped=true}
+ };
+ function reply(i){
+  const w=poolMembers[i],index=w.data.index;
+  const game={...simulationSlot(running,index),winner:0,version:ENGINE_VERSION,aiVersion:AI_VERSION,actions:30,turns:5,metrics:[{earlyPlayed:{}},{}]};
+  w.onmessage({data:{index,game}});
+ }`);
+ await h.change('match-count','5');
+ await h.click('start-match');
+ assert.equal(h.read('poolMembers.length'),2);
+ h.read('reply(1);reply(1)');
+ await h.click('pause-run');
+ assert.equal(h.read('poolMembers.every(w=>w.stopped)'),true);
+ const checkpoint=h.read('memory.get(SIMULATION_KEY)');
+ const next=durableSimulation();
+ next.read('memory.set(SIMULATION_KEY,'+JSON.stringify(checkpoint)+');restoreSimulation();view="home";render()');
+ assert.match(next.root.innerHTML,/一時停止中 2 \/ 5戦/);
+ await next.click('resume-run');
+ assert.equal(next.read('worker.data.played.map(g=>g.simulationIndex).join()'),'1,2');
+});

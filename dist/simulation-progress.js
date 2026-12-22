@@ -37,7 +37,11 @@ export function createSimulationStore(storage,versions){
       !Number.isInteger(seed)||seed<0||seed>0xffffffff||!['first','second','random'].includes(first)||
       !Number.isInteger(count)||count<1||count>50||!Array.isArray(opponents)||!opponents.length||
       !Array.isArray(games)||games.length>count*opponents.length||validate(deck,opponents))throw Error();
-   for(const [index,game] of games.entries()){
+   const seen=new Set();
+   for(const [offset,game] of games.entries()){
+    const index=game.simulationIndex===undefined?offset:game.simulationIndex;
+    if(!Number.isInteger(index)||index<0||index>=count*opponents.length||seen.has(index))throw Error();
+    seen.add(index);
     const slot=simulationSlot(data,index);
     if(game.seed!==slot.seed||game.first!==slot.first||game.version!==versions.engine||game.aiVersion!==versions.ai||
        ![0,1,null].includes(game.winner)||!Number.isSafeInteger(game.actions)||!Number.isSafeInteger(game.turns)||
