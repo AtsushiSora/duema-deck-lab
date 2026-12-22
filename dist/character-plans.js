@@ -608,5 +608,125 @@ export const CHARACTER_PLANS=Object.freeze({
     "races": [
       "アーマード"
     ]
+  },
+  "lab-flare": {
+    "style": "pressure",
+    "setup": [
+      "dm01-100",
+      "dm14-061",
+      "dm07-051"
+    ],
+    "bridge": [
+      "dm05-049",
+      "dm01-098",
+      "dm14-033"
+    ],
+    "engine": [
+      "dm06-098",
+      "dm19-062"
+    ],
+    "races": [
+      "ヒューマノイド"
+    ]
+  },
+  "lab-tide": {
+    "style": "evolve",
+    "setup": [
+      "dm01-084",
+      "dm01-083",
+      "dm01-080"
+    ],
+    "bridge": [
+      "dm01-050",
+      "dm36-049",
+      "dm06-085"
+    ],
+    "engine": [
+      "dm02-024",
+      "dm02-s02"
+    ],
+    "races": [
+      "リキッド・ピープル"
+    ]
+  },
+  "lab-dusk": {
+    "style": "grave",
+    "setup": [
+      "dmr01-056",
+      "dm01-094",
+      "dm07-046"
+    ],
+    "bridge": [
+      "dm16-044",
+      "dm04-029",
+      "dm08-047"
+    ],
+    "engine": [
+      "dm01-s06",
+      "dm02-029"
+    ],
+    "races": [
+      "デスパペット"
+    ]
+  },
+  "lab-grove": {
+    "style": "ramp",
+    "setup": [
+      "dm01-069",
+      "dm06-110",
+      "dm01-106"
+    ],
+    "bridge": [
+      "dm17-019",
+      "dm02-019",
+      "dm06-066"
+    ],
+    "engine": [
+      "dm02-033",
+      "dmr09-009"
+    ],
+    "races": [
+      "ビーストフォーク"
+    ]
+  },
+  "lab-dawn": {
+    "style": "gate",
+    "setup": [
+      "dm01-076",
+      "dmx05-010",
+      "dm04-037"
+    ],
+    "bridge": [
+      "dm04-024",
+      "dm16-007",
+      "dm05-006"
+    ],
+    "engine": [
+      "dm04-001",
+      "dm05-s01"
+    ],
+    "races": [
+      "エンジェル・コマンド"
+    ]
+  },
+  "lab-crown": {
+    "style": "dragon",
+    "setup": [
+      "dmx11-012",
+      "dmbd16-011",
+      "dm06-062"
+    ],
+    "bridge": [
+      "dmbd16-009",
+      "dm38-003",
+      "dmc39-004"
+    ],
+    "engine": [
+      "sp-003",
+      "dm06-s08"
+    ],
+    "races": [
+      "アーマード・ドラゴン"
+    ]
   }
 });

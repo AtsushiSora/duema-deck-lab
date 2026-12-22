@@ -1,3 +1,7 @@
+import * as endurance from '../dist/endurance.js';
+import {offlineDecks} from '../dist/offline-decks.js';
+import {resolveStarter25Decks} from '../dist/starter25.js';
+import {resolveChampions,isOriginalChampion} from '../dist/champions.js';
 import * as appFeatures from './app-features-fixture.mjs';
 import * as characterRoster from '../dist/character-roster.js';
 import * as extraCharacters from '../dist/character-challenge.js';
@@ -31,7 +35,7 @@ const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).rep
 function harness(){
  const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},fields={},workers=[],writes=[],listeners={},timers=new Map();let timerSerial=0;
  class FakeWorker{constructor(){workers.push(this);}postMessage(v){this.job=v;}terminate(){this.stopped=true;}emit(v){this.onmessage({data:v});}}
- const ctx=vm.createContext({...appFeatures,...characterRoster,...extraCharacters,...tournament,...challenges,...progress,...info,...manual,...environment,...updates,...insights,...e,createCatalogue,createCardArt,battleCard:e.card,PRESETS,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:registry,fixtureSources:sources,fixtureData:data,structuredClone,crypto:globalThis.crypto,Date,URL,Intl,TextDecoder,TextEncoder,Worker:FakeWorker,console,
+ const ctx=vm.createContext({...appFeatures,...endurance,offlineDecks,isOriginalChampion,...characterRoster,...extraCharacters,...tournament,...challenges,...progress,...info,...manual,...environment,...updates,...insights,...e,createCatalogue,createCardArt,battleCard:e.card,PRESETS,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:registry,fixtureSources:sources,fixtureData:data,structuredClone,crypto:globalThis.crypto,Date,URL,Intl,TextDecoder,TextEncoder,Worker:FakeWorker,console,
  localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},setTimeout:(fn,delay)=>{timers.set(++timerSerial,{fn,delay});return timerSerial;},clearTimeout:id=>timers.delete(id),setInterval:()=>1,clearInterval(){},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}}});
  vm.runInContext(app,ctx);const read=c=>vm.runInContext(c,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;environmentDecks=fixtureSources;saved={decks:[{...structuredClone(PRESETS[0]),id:'mine',name:'自分'}],friends:[],history:[],selected:'mine'};loadTournamentSources=async()=>{};render=()=>{};scheduleAI=()=>{};");
  return {read,root,dialog,toast,fields,workers,writes,timers,change:async(id,value)=>listeners.change({target:{id,value,matches:()=>false}}),click:async(action,extra={})=>{const b={dataset:{action,...extra},closest:()=>null};await listeners.click({target:{closest:()=>b}});}};
@@ -234,4 +238,32 @@ test('draw app strongest CPU counts winnerless outcomes once without awarding vi
  const cpu=await import(new URL(engine,new URL('../dist/',import.meta.url)));
  if(cpu!==e)cpu.setCards(data.cards);
  for(const kind of ['draw','mutual-loss','unresolved']){const h=harness();h.read(`beginManualBattle(saved.decks[0],environmentDecks[0],{strongestCPU:{key:'test-outcome'}});endWithoutWinner(battle.state,'${kind}','理由');recordManualOutcome();recordManualOutcome();`);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].wins"),0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].losses"),kind==='mutual-loss'?1:0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].draws"),kind==='draw'?1:0);assert.equal(h.read('battle.strongestRecorded'),true);}
+});
+
+test('endurance uses distinct CPU lists, locks the original forty and consumes each result once',async()=>{
+ const h=harness(),load=async name=>JSON.parse(await readFile(new URL('../dist/'+name+'-decks.json',import.meta.url),'utf8'));
+ const decks=[challenges.resolveHeroDecks(await load('hero'),registry),challenges.resolveRivalDecks(await load('rival'),registry),
+  extraCharacters.resolveCharacterDecks(await load('character'),registry),resolveStarter25Decks(registry),resolveChampions(await load('champion'),registry)];
+ h.read('(items)=>{[heroDecks,rivalDecks,characterDecks,starterDecks,champions]=items}')(decks);
+ h.read(`view='endurance';const memory=new Map();localStorage.getItem=k=>memory.get(k);localStorage.setItem=(k,v)=>memory.set(k,v);
+ render=()=>{if(view==='manual')checkpointEndurance()};renderEndurance=()=>{};`);
+ await h.click('endurance-play');
+ assert.equal(h.read('view'),'manual',h.toast.textContent);
+ const count=h.read('book.run.pool.length');
+ assert.ok(count>=100,'CPU lists: '+count);
+ assert.equal(h.read('new Set(book.run.pool.map(deckSignature)).size'),count);
+ assert.ok(h.read('book.run.pool.every(o=>deckSignature(o)!==deckSignature(myDeck())&&characterAvailable(o))'));
+ const first=h.read('deckSignature(battle.decks[0])'),other=h.read('deckSignature(battle.decks[1])');
+ h.read('saved.decks[0].cards=[];book=readBook(localStorage);battle=null;view="endurance"');
+ await h.click('endurance-play');
+ assert.equal(h.read('deckSignature(battle.decks[0])'),first);
+ assert.equal(h.read('deckSignature(battle.decks[1])'),other);
+ h.read('battle.state.winner=0;render();render()');
+ assert.equal(h.read('book.run.wins'),1);
+ await h.click('endurance-next');
+ assert.equal(h.read('deckSignature(battle.decks[0])'),first);
+ assert.notEqual(h.read('deckSignature(battle.decks[1])'),other);
+ h.read('battle.state.winner=1;render()');
+ assert.equal(h.read('book.run'),null);
+ assert.equal(h.read('readBook(localStorage).best.wins'),1);
 });

@@ -1,10 +1,12 @@
+import {offlineDecks} from './offline-decks.js?v=0.722.111';
+import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent} from './endurance.js?v=0.722.111';
 import {arenaController} from './arena-client.js';
 import {arenaPanel,arenaBanner,arenaTools,arenaPerson,arenaReport} from './arena-ui.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js';
-import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.110';
-import {createSimulationStore} from './simulation-progress.js?v=0.722.110';
-import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.110';
+import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.111';
+import {createSimulationStore} from './simulation-progress.js?v=0.722.111';
+import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.111';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
 import {battleGuideSettingsHTML} from './battle-guide-settings.js';
 import {observeBoardOverview,toggleBoardOverview} from './battle-board-overview.js';
@@ -24,15 +26,15 @@ import {externalConditionSettings2750} from './external-condition-settings2750.j
 import {nextPractice,replayTarget,replayReview,riskHTML,pairHTML,shareImage,practiceSummary} from './deck-review.js?v=0.722.105';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
 import {QR_ABILITIES2713,QR_ABILITY_SOURCE,qrAbilityReading2713,validQrAbilityReading2713} from './qr-ability2713.js';
-import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.110';
+import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.111';
 import {cardPrinting,cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDeckArt} from './card-printings.js';
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
 import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.29';
-import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.110';
+import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.111';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.110';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.111';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.42';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -50,7 +52,7 @@ import {PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS} from './p
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.110';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.111';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterChallengeHTML} from './character-challenge.js';
@@ -61,7 +63,7 @@ import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?
 import {shieldCards} from './shield-state.js';
 import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.42';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.110';
+import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.111';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
@@ -71,7 +73,7 @@ import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} fro
 import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.110';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.110';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.111';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {findMatchingDeck,prepareDeckCopy} from './deck-copy.js';
@@ -256,11 +258,13 @@ function toast(text){$('#toast').textContent=text;$('#toast').classList.add('sho
 function showDialog(title,html,footer=''){historyImportPreview=null;historyFileRequest=null;pendingPracticeStart=null;playmat.apply();onlineDialog=null;onlineResignConfirmation=null;logCardReturnActive=false;dialog.classList?.remove('screenshot-report-dialog');detailsDialogToken=null;manualLogDialogOpen=false;cancelTournamentAutoAdvance();aiPlayback?.suspend();starterPickerRole=null;environmentPickerRole=null;dialog.innerHTML=`<div class="dialog-head"><h2>${esc(title)}</h2><button class="icon-btn" data-action="close-dialog" aria-label="閉じる">${icon('close')}</button></div><div class="dialog-content">${html}</div>${footer?`<div class="dialog-actions">${footer}</div>`:''}`;if(!dialog.open)dialog.showModal();applyTextSize(dialog,displayPreferences.textSize);}
 function closeDialog(){historyImportPreview=null;historyFileRequest=null;pendingPracticeStart=null;manualQrPending2713=null;artworkPicker=null;if(logCardReturnActive){returnToManualLog();return;}const clearOnline=!!(onlineDialog||onlineResignConfirmation);onlineDialog=null;onlineResignConfirmation=null;detailsDialogToken=null;manualLogDialogOpen=false;accountDialog=null;accountImportPreview=null;deckDeletion=null;starterPickerRole=null;environmentPickerRole=null;dialog.close();if(clearOnline)dialog.innerHTML='';aiPlayback?.start();syncTournamentAutoAdvance();}
 function navItem(v,label){return `<button class="nav-btn ${view===v||(view==='deck'&&v==='decks'||view==='editor'&&v===(editRole==='opponent'?'battle':'decks'))||(v==='analysis'&&view==='replay')||(v==='battle'&&['manual','online','challenge'].includes(view))?'active':''}" data-action="nav" data-view="${v}">${icon(v)}<span>${label}</span></button>`;}
-function navigationParent(){return view==='deck'?deckReturnView:view==='editor'?editorReturnView:({home:'home',decks:'home',duel:'home',records:'home',account:'home',battle:'duel',challenge:'duel',strongest:'duel',tournament:'duel',online:'duel',analysis:'records',history:'records',replay:replayParent(),manual:'battle',beginner:'duel',practice:'battle'}[view]||'home');}
-function navigationTitle(){return ({home:'デュエマデッキラボ',decks:'マイデッキ',duel:'対戦する',records:'戦績・分析',account:'アカウント',battle:mode==='spectate'?'CPU同士を観戦':mode==='manual'?'CPUと手動対戦':'自動シミュレーション',editor:'デッキを編集',deck:'デッキの内容',challenge:'レジェンドデュエル',strongest:'最強CPU戦',tournament:'トーナメント',online:'友達と対戦',analysis:'自動対戦の分析',history:'自動対戦の履歴',manual:'対戦中',beginner:'チュートリアル',practice:'盤面から練習',replay:'対戦リプレイ'}[view]||'デッキラボ');}
+function navigationParent(){return view==='deck'?deckReturnView:view==='editor'?editorReturnView:({home:'home',decks:'home',duel:'home',records:'home',account:'home',battle:'duel',challenge:'duel',endurance:'duel',offline:'duel',strongest:'duel',tournament:'duel',online:'duel',analysis:'records',history:'records',replay:replayParent(),manual:'battle',beginner:'duel',practice:'battle'}[view]||'home');}
+function navigationTitle(){return ({home:'デュエマデッキラボ',decks:'マイデッキ',duel:'対戦する',records:'戦績・分析',account:'アカウント',battle:mode==='spectate'?'CPU同士を観戦':mode==='manual'?'CPUと手動対戦':'自動シミュレーション',editor:'デッキを編集',deck:'デッキの内容',challenge:'レジェンドデュエル',endurance:'百人組手',offline:'大会・新弾デッキ',strongest:'最強CPU戦',tournament:'トーナメント',online:'友達と対戦',analysis:'自動対戦の分析',history:'自動対戦の履歴',manual:'対戦中',beginner:'チュートリアル',practice:'盤面から練習',replay:'対戦リプレイ'}[view]||'デッキラボ');}
 // Official card art stays unmirrored; the illustration moves to the side its face suits.
-const PAGE_THEMES={decks:'collection',deck:'collection',editor:'collection',duel:'duel',battle:'battle',records:'records',analysis:'records',history:'history',account:'account',tournament:'tournament',challenge:'challenge',strongest:'battle',online:'online',manual:'battle',beginner:'battle',practice:'battle',replay:'records'};
+const PAGE_THEMES={decks:'collection',deck:'collection',editor:'collection',duel:'duel',battle:'battle',records:'records',analysis:'records',history:'history',account:'account',tournament:'tournament',challenge:'challenge',endurance:'battle',offline:'battle',strongest:'battle',online:'online',manual:'battle',beginner:'battle',practice:'battle',replay:'records'};
 const PAGE_CREATURES={
+ endurance:{id:'dm06-s08',crop:'60 150 480 360',side:'right'},
+ offline:{id:'dm26rp4-DM1',crop:'50 140 510 400',side:'right'},
  duel:{id:'dm23rp4-OR2',crop:'95 150 450 390',side:'right'},
  collection:{id:'dmr21-l01',crop:'30 155 450 390',side:'right'},
  battle:{id:'dmc27-004',crop:'100 145 500 410',side:'right'},
@@ -382,7 +386,129 @@ function manualRecordTotals(){
  return {...counts,total:decided+counts.draws+counts.unresolved,decided};
 }
 function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${releaseBannerHTML()}${saved.lastMatch?`<div class="last-match-entry"><button class="resume-entry" data-action="last-match"><span>${icon('refresh',20)}</span><span><strong>前回の条件で対戦</strong><small>デッキ・相手・対戦方法を呼び出す</small></span></button><button class="last-match-delete" type="button" data-action="delete-last-match" aria-label="前回の対戦条件を削除" title="前回の対戦条件を削除">${icon('close',20)}</button></div>`:''}${draft?`<button class="resume-entry" data-action="resume-editor-draft"><span>${icon('edit',20)}</span><span><strong>編集中のデッキを再開</strong><small>${esc(draft.deck.name)} · ${sum(draft.deck)}枚</small></span>${icon('chevron',16)}</button>`:''}${resume?`<button class="resume-entry" data-action="nav" data-view="manual"><span>${icon('play',20)}</span><span><strong>${battle.state.phase==='rematch'?'再試合へ':'中断した対戦を再開'}</strong><small>${esc(deckTitle(battle.decks[0]))} vs ${esc(deckTitle(battle.decks[1]))}</small></span>${icon('chevron',16)}</button>`:''}${cup&&!cup.champion?`<button class="resume-entry" data-action="tournament-open"><span>${icon('battle',20)}</span><span><strong>トーナメントの続きから</strong><small>${cup.size}デッキ · ${cup.mode==='cpu'?'すべてCPU':'自分も参加'}</small></span>${icon('chevron',16)}</button>`:''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・友達と遊ぶ',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section><div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${homeIntro}`);}
-function renderDuelHub(){shell(`${pageHead('遊び方を選ぶ','今日はどんな対戦をする？','','PLAY')}<section class="duel-mode-grid" aria-label="対戦方法">${routeCard({title:'CPUと手動で対戦',note:'カードと行動を自分で選んで遊ぶ',iconName:'battle',action:'prepare-match',target:'manual',primary:true,creature:'manualMenu'})}${routeCard({title:'CPU同士を観戦',note:'2つのデッキの対戦を盤面で見る',iconName:'eye',action:'prepare-match',target:'spectate',creature:'analysisMenu'})}${routeCard({title:'自動シミュレーション',note:'CPU同士で比較する',iconName:'bolt',action:'prepare-match',target:'auto',creature:'battle'})}${routeCard({title:'最強CPU戦',note:'',iconName:'bolt',target:'strongest',creature:'strongest'})}${routeCard({title:'トーナメント',note:'4〜32デッキで開催',iconName:'shield',action:'tournament-open',creature:'tournament'})}${routeCard({title:'レジェンドデュエル',note:'4世代・36人の切り札とボスに挑戦',iconName:'spark',target:'challenge',creature:'challenge'})}${routeCard({title:'友達と対戦',note:'対戦広場・ルームコードで遊ぶ',iconName:'account',target:'online',creature:'online'})}${routeCard({title:'チュートリアル',note:'火・光の専用デッキで、マナから一つずつ覚える',iconName:'help',target:'beginner',primary:true,creature:'manualMenu'})}</section>${battle?.state.winner===null?'<button class="btn full mt16" data-action="nav" data-view="manual">中断した対戦を再開</button>':''}${activeTournament()&&!activeTournament().champion?'<button class="btn full mt16" data-action="tournament-open">トーナメントの続きから</button>':''}`);}
+let offlineCategory='event',book={},bookError='',enduranceBusy=false;
+try{book=readBook(appLocalStorage());}catch{bookError='百人組手の記録が読み込めません。端末の保存設定を確認してください。';}
+function chooseOfflineDeck(d){
+ return `<section class="panel circuit-deck"><div><small>自分のデッキ</small><h3>${esc(deckTitle(d)||'未選択')}</h3></div><button class="btn" data-action="select-my-deck">デッキを選ぶ</button></section>`;
+}
+function renderOffline(){
+ const d=myDeck(),event=offlineCategory==='event',list=offlineDecks.filter(x=>!!x.source===event);
+ const reason=d?matchBlockReason(d,[list[0]]):'自分のデッキを登録してください。';
+ const tiles=list.map(o=>`<article class="panel circuit-tile">
+  <div class="circuit-cover">${miniDeck(o)}<div><small>${esc(o.source||'DM26-RP4 ・ 収録カード'+o.cards.filter(x=>x.id.startsWith('dm26rp4-')).reduce((n,x)=>n+x.count,0)+'枚')}</small><h3>${esc(o.name)}</h3></div></div>
+  <p>${esc(o.plan)}</p>
+  <div class="circuit-actions"><button class="btn" data-action="offline-list" data-id="${o.id}">40枚を見る</button><button class="btn primary" data-action="offline-play" data-id="${o.id}" ${reason?'disabled':''}>挑む</button></div>
+ </article>`).join('');
+ shell(`${pageHead('大会・新弾','デッキを選んで、CPUに挑もう。','','DECK MATCH')}
+ ${chooseOfflineDeck(d)}
+ <div class="challenge-tabs" role="group" aria-label="対戦相手の種類">${[['event','大会デッキ'],['new','新弾デッキ']].map(([key,label])=>`<button class="btn" data-action="offline-tab" data-id="${key}" aria-pressed="${offlineCategory===key}">${label}</button>`).join('')}</div>
+ <p class="small">${event?'2026年12月20日までの大会入賞・公式解説リスト。収録番号はアプリ内の同名カードを使用。':'「邪神 vs 邪神Ⅲ」の新カードを軸にしたデッキラボ独自の構築。'} オリジナル限定。</p>
+ ${reason?notice(esc(reason),'amber'):''}<section class="circuit-grid">${tiles}</section>`);
+}
+function endurancePool(d){
+ // Only curated decks: never include a user's unpublished decks or imported friends.
+ const pool=new Map(),mine=deckSignature(d);
+ for(const group of ['offline','environment','starter','character','champion']){
+  for(const o of group==='offline'?offlineDecks:tournamentCandidates(group)){
+   if(!sameDeckFormat(d,o)||(group==='offline'&&matchBlockReason(d,[o])))continue;
+   const id=deckSignature(o);
+   if(id!==mine&&!pool.has(id))pool.set(id,displayDeck(o));
+  }
+ }
+ return [...pool.values()];
+}
+function enduranceReason(d){
+ if(!d)return 'まずは自分のデッキを登録してください。';
+ if(deckFormat(d)!=='original')return 'オリジナルのデッキを選んでください。';
+ return matchBlockReason(d,[d]);
+}
+function renderEndurance(){
+ const {run,best,last}=book,d=run?.deck||myDeck(),reason=bookError||enduranceReason(d);
+ const rival=run&&nextOpponent(run);
+ shell(`${pageHead('百人組手','自分のデッキを固定して、負けるまで連戦。','','SURVIVAL')}
+ <section class="panel circuit-score">
+ <div><small>${run?'現在の記録':'自己ベスト'}</small><strong>${run?.wins??best?.wins??0}<span> 連勝</span></strong><p>${esc(run?.deck.name||best?.name||'最初の1勝を目指そう')}</p></div>
+ ${run?`<div><small>自己ベスト</small><b>${best?.wins||0} 連勝</b></div>`:''}
+ </section>
+ ${run?`<section class="panel circuit-tile"><div class="circuit-cover">${miniDeck(rival)}<div><small>第${run.wins+1}戦 ・ ${run.checkpoint?'対戦中':'次の相手'}</small><h3>${esc(rival.name)}</h3></div></div>
+ <p>挑戦開始時の構成で続行します。元のデッキを編集しても構成は変わりません。</p></section>`:chooseOfflineDeck(d)}
+ ${reason?notice(esc(reason),'amber'):''}
+ <button class="btn primary full mt16" data-action="endurance-play" ${reason||enduranceBusy?'disabled':''}>${enduranceBusy?'相手を準備中…':run?(run.checkpoint?'中断した試合を再開':`第${run.wins+1}戦に進む`):'このデッキで挑戦する'}</button>
+ ${run?'<button class="btn ghost full mt16" data-action="endurance-retire">挑戦を終了する</button>':''}
+ <section class="panel circuit-rules"><h3>組手のルール</h3><p>オリジナル限定。先攻・後攻は毎試合ランダム。大会・新弾・解放済みのレジェンドなどから、同じ構成が一巡するまで重複しないように選びます。</p>
+ <p>100勝を超えても続行。引き分けは同じ相手と再試合、両者敗北は終了です。対戦中の進行と自己ベストはこの端末に自動保存します。</p></section>
+ ${last?`<section class="panel"><small>前回の記録 ・ ${last.retired?'途中終了':'敗北'}</small><h3>${last.wins}連勝　${esc(last.name)}</h3><p class="small">最後の相手　${esc(last.opponent)}</p></section>`:''}`);
+}
+function storeRun(next){
+ try{book=saveBook(appLocalStorage(),book,next);return true;}
+ catch(e){toast(e.message);return false;}
+}
+function checkpointEndurance(){
+ manualUI.offline=!!battle.offline;
+ const tag=battle.endurance;
+ if(!tag){manualUI.endurance=null;return;}
+ const status=gameOutcome(battle.state);
+ if(!battle.enduranceResult){
+  const updated=updateRun(book,battle,status,encodeBattleData);
+  if(updated!==book&&!storeRun(updated)){
+   manualUI.endurance={...tag,error:true};return;
+  }
+  if(status)battle.enduranceResult={wins:tag.wins+Number(battle.state.winner===0),
+   ended:battle.state.winner===1||status==='mutual-loss',best:book.best?.wins||0,
+   next:book.run?nextOpponent(book.run).name:''};
+ }
+ manualUI.endurance=battle.enduranceResult||tag;
+}
+async function playEndurance(){
+ if(enduranceBusy||bookError)return;
+ enduranceBusy=true;
+ try{
+  if(!book.run){
+   const d=myDeck(),reason=enduranceReason(d);if(reason)throw Error(reason);
+   renderEndurance();
+   const fixed=clone(displayDeck(d));
+   await loadTournamentSources();
+   if(view!=='endurance'||myDeck()?.id!==fixed.id||deckSignature(myDeck())!==deckSignature(fixed))return;
+   if(!storeRun(startRun(book,fixed,endurancePool(fixed),uid())))return;
+  }
+  const run=book.run,o=nextOpponent(run);
+  const reason=matchBlockReason(run.deck,[o]);if(reason)throw Error(reason);
+  if(run.checkpoint){
+   const next=decodeBattleData(run.checkpoint);
+   validateBattleResume(next,ENGINE_VERSION,getLegalActions);
+   if(next.endurance?.id!==run.id||next.endurance.attempt!==run.attempt||next.manualGame!==run.game||
+    gameFinished(next.state)||deckSignature(next.decks[0])!==deckSignature(run.deck)||deckSignature(next.decks[1])!==deckSignature(o))
+     throw Error('保存された試合を確認できません。');
+   aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battle=next;battleUndo=[];selectedHand=null;
+   manualUI=newBattleUI();view='manual';render();window.scrollTo(0,0);scheduleAI();
+  }else{
+   beginManualBattle(run.deck,o,{endurance:{id:run.id,attempt:run.attempt,wins:run.wins},firstPlayer:randomSeed()%2});
+   if(battle?.endurance&&!manualUI.endurance?.error)toast('第'+(run.wins+1)+'戦　対 '+o.name);
+  }
+ }finally{
+  enduranceBusy=false;
+  if(view==='endurance')renderEndurance();
+ }
+}
+function offlineAction(action,id){
+ const opponent=offlineDecks.find(o=>o.id===id);
+ if(action==='endurance-retry'){render();return;}
+ if(action==='offline-tab'){offlineCategory=id;render();}
+ if(action==='offline-list'&&opponent)showDialog(opponent.name,`<p class="small">${esc(opponent.source||'DM26-RP4 デッキラボ独自構築')} ${opponent.url?`<a href="${esc(opponent.url)}" target="_blank" rel="noopener noreferrer">出典を見る ↗</a>`:''}</p>`+opponent.cards.map(c=>`<div class="deck-list-row"><span class="grow">${esc(card(c.id).name)}</span><strong>${c.count}枚</strong></div>`).join(''));
+ if(action==='offline-play'&&opponent){
+  const d=myDeck(),reason=enduranceReason(d)||matchBlockReason(d,[opponent]);if(reason)throw Error(reason);
+  beginManualBattle(d,opponent,{offline:true});
+ }
+ if(action==='endurance-play'&&view==='endurance')return playEndurance();
+ if(action==='endurance-next'&&view==='manual'&&battle?.enduranceResult&&book.run?.id===battle.endurance.id&&book.run.attempt===battle.endurance.attempt+1)return playEndurance();
+ if(action==='endurance-retire'&&book.run)showDialog('百人組手を終了しますか？',`<p>${book.run.wins}連勝で記録を確定します。終了するとこの挑戦は再開できません。</p>`,'<button class="btn" data-action="close-dialog">キャンセル</button><button class="btn primary" data-action="endurance-stop">終了する</button>');
+ if(action==='endurance-stop'&&book.run&&storeRun(finishRun(book,true))){
+  if(battle?.endurance){clearTimeout(battleTimer);aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battle=null;}
+  closeDialog();render();
+ }
+}
+
+function renderDuelHub(){shell(`${pageHead('遊び方を選ぶ','今日はどんな対戦をする？','','PLAY')}<section class="duel-mode-grid" aria-label="対戦方法">${routeCard({title:'CPUと手動で対戦',note:'カードと行動を自分で選んで遊ぶ',iconName:'battle',action:'prepare-match',target:'manual',primary:true,creature:'manualMenu'})}${routeCard({title:'CPU同士を観戦',note:'2つのデッキの対戦を盤面で見る',iconName:'eye',action:'prepare-match',target:'spectate',creature:'analysisMenu'})}${routeCard({title:'自動シミュレーション',note:'CPU同士で比較する',iconName:'bolt',action:'prepare-match',target:'auto',creature:'battle'})}${routeCard({title:'百人組手',note:book.run?book.run.wins+'連勝中 ・ 続きから':'デッキ固定で連勝に挑む',iconName:'battle',target:'endurance',creature:'endurance'})}${routeCard({title:'大会・新弾デッキ',note:'入賞構築と新カードを攻略',iconName:'decks',target:'offline',creature:'offline'})}${routeCard({title:'最強CPU戦',note:'',iconName:'bolt',target:'strongest',creature:'strongest'})}${routeCard({title:'トーナメント',note:'4〜32デッキで開催',iconName:'shield',action:'tournament-open',creature:'tournament'})}${routeCard({title:'レジェンドデュエル',note:'五文明編を含む42人に挑戦',iconName:'spark',target:'challenge',creature:'challenge'})}${routeCard({title:'友達と対戦',note:'対戦広場・ルームコードで遊ぶ',iconName:'account',target:'online',creature:'online'})}${routeCard({title:'チュートリアル',note:'火・光の専用デッキで、マナから一つずつ覚える',iconName:'help',target:'beginner',primary:true,creature:'manualMenu'})}</section>${battle?.state.winner===null?'<button class="btn full mt16" data-action="nav" data-view="manual">中断した対戦を再開</button>':''}${activeTournament()&&!activeTournament().champion?'<button class="btn full mt16" data-action="tournament-open">トーナメントの続きから</button>':''}`);}
 function renderRecords(){const manual=manualRecordTotals(),automatic=saved.history.reduce((n,r)=>n+(r.stats?.total||0),0);shell(`${pageHead('戦績・分析','対戦の記録から、次の一手を考えよう。','','YOUR RECORDS')}${historyBackupHTML(saved)}<section class="panel records-manual"><small>保存された手動対戦の戦績</small><div class="records-score"><strong>${manual.wins}<small>勝</small></strong><strong>${manual.losses}<small>敗</small></strong></div><p class="small">全${manual.total}戦 · 引き分け ${manual.draws}戦 · 未決着 ${manual.unresolved}戦</p><p class="small">勝率 ${manual.decided?Math.round(manual.wins/manual.decided*100)+'%（勝敗のついた'+manual.decided+'戦）':'—'}</p></section><section class="records-links" aria-label="自動対戦の記録">${routeCard({title:'自動対戦の分析',note:'勝率・相性・改良前後の比較',iconName:'analysis',target:'analysis',creature:'analysisMenu'})}${routeCard({title:'自動対戦の履歴',note:'保存中 '+fmt(automatic)+'戦 · '+saved.history.length+'件',iconName:'history',target:'history',creature:'history'})}</section>`);}
 async function weeklyCPU(slug,fromGuide=false){
  const origin=view,deckId=deckViewId;
@@ -446,7 +572,7 @@ function runStrongestBuilder(job){
   else if(data.type==='done'){if(!validStrongestBuild(data.build,job.target,job.learning)){receive({type:'error',message:'構築したデッキの対応状況を確認できませんでした'});return;}strongestWorker?.terminate();strongestWorker=null;job.status='done';saved.strongestCPUBuilds=[data.build,...(saved.strongestCPUBuilds||[]).filter(x=>x.key!==job.key)].slice(0,6);persist();render();}
   else if(data.type==='error'){strongestWorker?.terminate();strongestWorker=null;job.status='error';job.error=data.message||'構築できませんでした。再構築してください。';render();}
  };
- try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.110',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
+ try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.111',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
 }
 function startStrongestBattle(){
  const d=myDeck(),build=d&&strongestBuildFor(d);if(!d||!build||validateDeck(d).length){toast('デッキの内容を確認してから、専用対策デッキを構築してください');render();return;}
@@ -659,7 +785,7 @@ function tournamentCandidates(source='all',own=null){
  return [...unique.values()];
 }
 async function randomBattleAfterResult(){
- if(!battle||!gameFinished(battle.state)||battle.tournamentId)return;
+ if(!battle||!gameFinished(battle.state)||battle.endurance||battle.tournamentId)return;
  const old=battle;await loadTournamentSources();if(battle!==old)return;
  const pool=tournamentCandidates(),different=pool.filter(d=>deckSignature(d)!==deckSignature(old.decks[1])),choices=different.length?different:pool;if(!choices.length){toast('対戦可能な相手デッキがありません');return;}
  const o=choices[randomSeed()%choices.length],reason=matchBlockReason(old.decks[0],[o]);if(reason){toast(reason);return;}
@@ -792,7 +918,7 @@ function advanceLocalTournament(){
  const t=activeTournament();if(!t||t.champion||tournamentWorker)return;const observed=tournamentSpectatorCheckpoint();if(observed){startTournamentSpectatorMatch(t.id,observed.matchId);return;}if(tournamentCheckpoint()){startTournamentHumanMatch();return;}
  const round=currentTournamentRound(t),jobs=round.filter(m=>m.winner===null&&!m.players.includes('human')).map(m=>({...m,decks:m.players.map(id=>t.players.find(p=>p.id===id).deck)}));
  if(!jobs.length){startTournamentHumanMatch();return;}
- const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.110',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
+ const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.111',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
  const fail=message=>{if(tournamentWorker!==instance)return;stopTournamentWorker();toast('CPU対戦を進められませんでした：'+message);};
  instance.onmessage=({data})=>{if(tournamentWorker!==instance||activeTournament()?.id!==owner)return;
   if(data.type==='result'){try{const current=activeTournament(),m=current.rounds.flat().find(m=>m.id===data.matchId);if(!m||!([0,1].includes(data.winner)||data.winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(data.outcome?.kind)))throw Error('対戦結果を確認してください');saved.localTournament=recordTournamentMatch(current,m.id,data.winner===null?null:m.players[data.winner],data.reason,data.outcome);persist();if(view==='tournament')render();}catch(e){fail(e.message);}}
@@ -914,7 +1040,7 @@ function runSimulationWorker(){
  refreshSimulationUI();
  try{
   const lanes=simulationLanes(r.total-r.completed,globalThis.navigator);
-  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.110',import.meta.url),{type:'module'}),lanes,aggregate);
+  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.111',import.meta.url),{type:'module'}),lanes,aggregate);
   worker=instance;
   instance.onmessage=({data})=>{
    if(worker!==instance||running!==r)return;
@@ -1085,32 +1211,32 @@ function requestBeginnerStart(id,deck='fire',cpu='easy'){
 }
 function showPracticeGoal(){if(!battle?.practiceScenario)return;if(battle.practiceScenario.beginner){const m=beginnerModel(battle);showDialog(m.title,`<p>${esc(m.instruction)}</p>${m.free?`<p class="mt16">相手：${esc(m.cpuLabel)}</p>`:''}<p class="mt16">${esc(m.complete?m.reason:'矢印の近くにある説明に沿って操作しましょう。「ヒント」で詳しい考え方や手順も確認できます。')}</p><p class="small mt16">矢印と短い説明は最初から表示します。詳しい考え方や手順は「ヒント」で確認できます。マナ・墓地は押すとカードを確認できます。練習は通常の戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">もう一度</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);return;}const x=battle.practiceScenario;showDialog(x.title,`<p>${esc(x.goal)}</p><p class="small mt16">ヒント・待ったが使えます。練習結果は戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">はじめからやり直す</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);}
 function startPracticeScenario(id,deck='fire',cpu='easy'){const prepared=isBeginnerLesson(id)?createBeginnerBattle(id,{deck,cpu,seed:id==='beginner-free'?randomSeed():2831}):createPracticeBattle(id);beginnerFeedback='';beginnerHint={context:null,level:0};closeDialog();beginManualBattle(...prepared.decks,{practice:true,preparedPractice:prepared,firstPlayer:prepared.state.first});showPracticeGoal();}
-function beginManualBattle(d,o,{practice=false,challengeId=null,select=false,tournamentId=null,tournamentMatchId=null,firstPlayer=null,seed=randomSeed(),spectator=false,tournamentExhibition=false,strongestCPU=null,preparedPractice=null}={}){
+function beginManualBattle(d,o,{endurance=null,offline=false,practice=false,challengeId=null,select=false,tournamentId=null,tournamentMatchId=null,firstPlayer=null,seed=randomSeed(),spectator=false,tournamentExhibition=false,strongestCPU=null,preparedPractice=null}={}){
  if(!characterAvailable(o)){toast('このボスはまだ解放されていません。世代内の通常キャラ全員に勝利してください');return;}
  cancelTournamentAutoAdvance();
  if(!sameDeckFormat(d,o)){toast('同じフォーマットのデッキを選んでください');return;}
  d=displayDeck(d);o=displayDeck(o);
  const game=uid(),state=preparedPractice?.state||createGame([d,o],{seed,first:firstPlayer??(first==='random'?seed%2:first==='second'?1:0),...(challengeId?{challenge:challengeOptions(o)}:{})});
  if(strongestCPU){arrangeStrongestCPU(state);state.strongestCPU={key:strongestCPU.key,version:STRONGEST_BUILD_VERSION,learningRevision:strongestCPU.learningRevision||0,orderAdjusted:true};}
- battle={state,decks:clone([d,o]),...(strongestCPU?{strongestCPU:clone(strongestCPU)}:{}),practice:spectator?false:practice,spectator,manualGame:game,...(preparedPractice?{practiceScenario:clone(preparedPractice.scenario)}:{}),...(tournamentId?{tournamentId,tournamentMatchId,tournamentExhibition}:{}),...(challengeId?{challengeId,challengeGame:game}:{})};
+ battle={state,decks:clone([d,o]),...(endurance?{endurance}:{}),...(offline?{offline}:{}),...(strongestCPU?{strongestCPU:clone(strongestCPU)}:{}),practice:spectator?false:practice,spectator,manualGame:game,...(preparedPractice?{practiceScenario:clone(preparedPractice.scenario)}:{}),...(tournamentId?{tournamentId,tournamentMatchId,tournamentExhibition}:{}),...(challengeId?{challengeId,challengeGame:game}:{})};
  if(select){saved.selected=d.id;persist();}
  aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battleUndo=[];selectedHand=null;manualUI=newBattleUI();view='manual';render();window.scrollTo(0,0);scheduleAI();
 }
 function startBattle(){const d=matchDeck(),o=selectedOpponent();if(!o){toast('相手を選択してください');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}try{beginManualBattle(d,o,{practice:mode==='manual'&&practice,spectator:mode==='spectate'});rememberMatchSetup(d,o);}catch(e){toast(e.message);}}
 function rematchManualBattle(){
- if(!battle||!gameFinished(battle.state))return;
+ if(!battle||battle.endurance||!gameFinished(battle.state))return;
  if(battle.practiceScenario){startPracticeScenario(battle.practiceScenario.id,battle.practiceScenario.deck||'fire',battle.practiceScenario.cpu||'normal');return;}
  recordManualOutcome();
  const {decks,practice,challengeId,tournamentId,tournamentMatchId,spectator,tournamentExhibition,strongestCPU,state}=battle;
- beginManualBattle(...decks,{practice,challengeId,tournamentId,tournamentMatchId,spectator,tournamentExhibition,strongestCPU,firstPlayer:state.first});
+ beginManualBattle(...decks,{offline:battle.offline,practice,challengeId,tournamentId,tournamentMatchId,spectator,tournamentExhibition,strongestCPU,firstPlayer:state.first});
 }
 function retryManualBattle(d){
- if(!battle||!gameFinished(battle.state)||!d||battle.tournamentId)return;
+ if(!battle||!gameFinished(battle.state)||!d||battle.endurance||battle.tournamentId)return;
  const o=battle.decks[1],reason=matchBlockReason(d,[o]);if(reason){toast(reason);return;}
- const options={practice:battle.practice,spectator:!!battle.spectator,challengeId:battle.challengeId||null,select:true};closeDialog();beginManualBattle(d,o,options);
+ const options={offline:battle.offline,practice:battle.practice,spectator:!!battle.spectator,challengeId:battle.challengeId||null,select:true};closeDialog();beginManualBattle(d,o,options);
 }
 function showRetryDecks(){
- if(!battle||!gameFinished(battle.state)||battle.tournamentId)return;
+ if(!battle||!gameFinished(battle.state)||battle.endurance||battle.tournamentId)return;
  const o=battle.decks[1];showDialog('デッキを変えて挑戦',`<p class="small">相手：${esc(deckTitle(o))}</p><p class="small mt8">デッキを選ぶと、同じ相手との対戦を始めます。</p><div class="mt16">${saved.decks.map(d=>{const reason=matchBlockReason(d,[o]),r=manualResultSummary(saved.manualResults,{...battle,decks:[d,o]},registry,saved.heroProgress);return `<button class="opponent full retry-deck" data-action="manual-retry-deck" data-id="${esc(d.id)}" ${reason?'disabled':''}>${miniDeck(d)}<span class="grow"><strong>${esc(deckTitle(d))}</strong><small>${sum(d)}枚${d.id===battle.decks[0].id?' · 今回使用':''}</small><small>${reason?esc(reason):r.deckWins+'勝 '+r.deckLosses+'敗 · このデッキで挑戦'}</small></span>${icon('chevron',15)}</button>`;}).join('')||'<p class="small">マイデッキを登録すると選べます。</p>'}</div>`);
 }
 const evolutionLayers=c=>[...(c.under||[]),...(c.godLinks||[]),...(c.psychicLinks||[])].flatMap(x=>[x,...evolutionLayers(x)]);
@@ -1121,7 +1247,7 @@ async function loadChallengeDecks(){
 }
 function renderHeroChallenge(){
  syncCharacterUnlocks();if(!CHARACTER_ERAS.some(e=>e.id===challengeGroup))challengeGroup=characterEra(battle?.challengeId)?.id||'shobu';const d=myDeck(),opponents=[...heroDecks,...rivalDecks,...characterDecks],reason=d?matchBlockReason(d,[opponents[0]]):'まずは自分のデッキを登録してください。';
- shell(`${pageHead('レジェンド<span class="route-nowrap">デュエル</span>','世代ごとの仲間やライバルに勝利し、決戦の相手を解放しよう。','','LEGEND DUEL')}<section class="panel"><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></section><div class="challenge-tabs character-era-tabs" role="group" aria-label="世代を選ぶ">${CHARACTER_ERAS.map(e=>'<button class="btn" data-action="challenge-tab" data-group="'+e.id+'" aria-pressed="'+(challengeGroup===e.id)+'">'+e.label+'</button>').join('')}</div>${characterChallengeHTML(opponents,challengeGroup,{progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">キャラクターの種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button>`);
+ shell(`${pageHead('レジェンド<span class="route-nowrap">デュエル</span>','世代ごとの仲間やライバルに勝利し、決戦の相手を解放しよう。','','LEGEND DUEL')}<section class="panel"><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></section><div class="challenge-tabs character-era-tabs" role="group" aria-label="世代を選ぶ">${CHARACTER_ERAS.map(e=>'<button class="btn" data-action="challenge-tab" data-group="'+e.id+'" aria-pressed="'+(challengeGroup===e.id)+'">'+e.label+'</button>').join('')}</div>${characterChallengeHTML(opponents,challengeGroup,{progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編の6人はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button>`);
 }
 function startHeroChallenge(id){const d=myDeck(),o=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(!d||!o)return;if(!characterAvailable(o)){toast('このボスはまだ解放されていません');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}challengeGroup=characterEra(o.hero.id).id;beginManualBattle(d,o,{challengeId:o.hero.id});}
 function recordManualOutcome(){
@@ -1140,7 +1266,7 @@ function renderManual(){
  if(manualZoomDragging){manualZoomRenderQueued=true;return;}
  if(!battle){view='battle';render();return;}
  const previousTrackSelection=captureBattleTrackSelection(root),tabletopScroll=captureTabletopScroll(root);manualUI.tabletop=tabletopView;manualUI.guide=guideView;manualUI.guideHelp=guideHelpVisible;
- const s=battle.state,beginner=beginnerModel(battle);manualUI.beginnerPractice=beginner;beginnerHint=beginnerHintState(beginner,beginnerHint);if(beginner?.complete&&!beginnerProgress.includes(beginner.id))beginnerProgress=saveBeginnerCompletion(appLocalStorage(),beginnerProgress,beginner.id);recordManualOutcome();if(battle.strongestCPU&&s.winner===0)prepareStrongestBuild(battle.decks[0]);manualUI.strongestPreparing=!!battle.strongestCPU&&strongestPreparing(battle.decks[0]);manualUI.strongestImproved=!!battle.strongestCPU&&(strongestBuildFor(battle.decks[0])?.learningRevision||0)>(battle.strongestCPU.learningRevision||0);manualUI.strongestCPU=!!battle.strongestCPU;manualUI.strongestRecord=battle.strongestCPU?(saved.strongestCPUResults||{})[battle.strongestCPU.key]||{wins:0,losses:0}:null;checkpointTournamentBattle();manualUI.tournament=!!battle.tournamentId;manualUI.tournamentExhibition=!!battle.tournamentExhibition;const tournamentInfo=tournamentWatchContext();manualUI.tournamentTitle=tournamentInfo?.title||'';manualUI.tournamentNextMatch=!!tournamentInfo?.nextMatchId&&!battle.tournamentExhibition;manualUI.tournamentAwaitingHuman=!!tournamentInfo?.awaitingHuman;manualUI.tournamentChampion=tournamentInfo?.championName||'';manualUI.tournamentAutoWatch=saved.tournamentAutoWatch===true;manualUI.spectator=!!battle.spectator;const playback=ensureAIPlayback();manualUI.aiPlayback=playback.snapshot();manualUI.aiSpeed=manualUI.aiPlayback.speed;manualUI.fast=manualUI.aiSpeed==='fast';manualUI.hand=selectedHand;const wasMobile=manualUI.mobile,wasLandscape=manualUI.landscape;Object.assign(manualUI,manualLayout(window));if(tabletopView)manualUI.mobile=true;const layoutChanged=wasMobile!==undefined&&(wasMobile!==manualUI.mobile||wasLandscape!==manualUI.landscape);if(wasMobile===false&&manualUI.mobile&&selectedHand&&!s.decision)manualUI.mobilePanel='card';
+ const s=battle.state,beginner=beginnerModel(battle);manualUI.beginnerPractice=beginner;beginnerHint=beginnerHintState(beginner,beginnerHint);if(beginner?.complete&&!beginnerProgress.includes(beginner.id))beginnerProgress=saveBeginnerCompletion(appLocalStorage(),beginnerProgress,beginner.id);recordManualOutcome();if(battle.strongestCPU&&s.winner===0)prepareStrongestBuild(battle.decks[0]);manualUI.strongestPreparing=!!battle.strongestCPU&&strongestPreparing(battle.decks[0]);manualUI.strongestImproved=!!battle.strongestCPU&&(strongestBuildFor(battle.decks[0])?.learningRevision||0)>(battle.strongestCPU.learningRevision||0);manualUI.strongestCPU=!!battle.strongestCPU;manualUI.strongestRecord=battle.strongestCPU?(saved.strongestCPUResults||{})[battle.strongestCPU.key]||{wins:0,losses:0}:null;checkpointEndurance();checkpointTournamentBattle();manualUI.tournament=!!battle.tournamentId;manualUI.tournamentExhibition=!!battle.tournamentExhibition;const tournamentInfo=tournamentWatchContext();manualUI.tournamentTitle=tournamentInfo?.title||'';manualUI.tournamentNextMatch=!!tournamentInfo?.nextMatchId&&!battle.tournamentExhibition;manualUI.tournamentAwaitingHuman=!!tournamentInfo?.awaitingHuman;manualUI.tournamentChampion=tournamentInfo?.championName||'';manualUI.tournamentAutoWatch=saved.tournamentAutoWatch===true;manualUI.spectator=!!battle.spectator;const playback=ensureAIPlayback();manualUI.aiPlayback=playback.snapshot();manualUI.aiSpeed=manualUI.aiPlayback.speed;manualUI.fast=manualUI.aiSpeed==='fast';manualUI.hand=selectedHand;const wasMobile=manualUI.mobile,wasLandscape=manualUI.landscape;Object.assign(manualUI,manualLayout(window));if(tabletopView)manualUI.mobile=true;const layoutChanged=wasMobile!==undefined&&(wasMobile!==manualUI.mobile||wasLandscape!==manualUI.landscape);if(wasMobile===false&&manualUI.mobile&&selectedHand&&!s.decision)manualUI.mobilePanel='card';
  const short=(window.visualViewport?.height||window.innerHeight)<620;manualUI.handPageSize=short?4:6;manualUI.choicePageSize=short?2:4;
  battle.visual=updateBoardFeedback(battle.visual,s);manualUI.feedback=battle.visual.feedback;manualUI.feedbackAge=manualUI.feedback?Date.now()-manualUI.feedback.at:0;
  manualUI.resultStats=gameFinished(s)&&!battle.spectator&&!battle.strongestCPU&&!battle.practiceScenario?{...manualResultSummary(saved.manualResults,battle,registry,saved.heroProgress),review:nextPractice(s)+(battle.decks[1]?.weeklyAdvice?'　この相手への対策　'+battle.decks[1].weeklyAdvice:''),opponentName:deckTitle(battle.decks[1]),deckName:deckTitle(battle.decks[0])}:null;
@@ -1211,7 +1337,7 @@ function showManualField(player,page=0){if(!battle||![0,1].includes(player))retu
 function showManualMethods(kind,page=0){if(!battle)return;const m=manualModel(battle.state,manualUI),actions=m.actions.filter(a=>a.player===0&&(kind==='attack'?a.kind==='attack'&&a.uid===m.attacker:kind==='hyper'?a.kind==='hyper':(a.kind==='play'&&['mana','grave','deck','extra','battle'].includes(a.origin))||(a.kind==='mugenStart'&&a.uid!==manualUI.hand)||a.kind==='pandora'&&a.origin!=='hand'||a.kind==='hyper'||a.kind==='crossGear'||a.g2721StayBurst)),pane=pageWindow(actions,page,manualUI.choicePageSize||4),action=kind==='attack'?'manual-target-list':kind==='hyper'?'manual-hyper-methods':'manual-extra-methods';showDialog(kind==='attack'?'攻撃先を選ぶ':kind==='hyper'?'ハイパー化するクリーチャーを選ぶ':'場・山札・マナ・墓地などから使う',`<div class="stack">${pane.items.map(a=>`<button class="btn" data-action="battle-step" data-index="${a.id}">${esc(a.label)}</button>`).join('')||'<p class="small">選べる行動はありません。</p>'}</div>`,`<button class="btn" data-action="${action}" data-page="${pane.index-1}" ${pane.index===0?'disabled':''}>前へ</button><span>${pane.index+1} / ${pane.pages}</span><button class="btn" data-action="${action}" data-page="${pane.index+1}" ${pane.index+1>=pane.pages?'disabled':''}>次へ</button><button class="btn primary" data-action="close-dialog">盤面に戻る</button>`);}
 function showManualTop(){const x=battle&&peekDeckTop(battle.state,0);if(x)showCard(x.cardId);}
 function battleGuideMenuHTML(){return battleGuideSettingsHTML({information:centralCommentary,operation:nextPromptEnabled,operationAvailable:!(view==='manual'&&battle?.spectator)});}
-function showManualOptions(){if(!battle)return;const conditions=externalConditionStatus2750(battle.state,0).length&&!gameFinished(battle.state)?'<button class="btn full mt16" data-action="manual-conditions">場外の状況を更新</button>':'';if(battle.spectator){const playback=ensureAIPlayback().snapshot();showDialog('観戦メニュー',`${conditions}<button class="btn full mt16" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn full mt16" data-action="display-settings">表示設定</button><button class="btn full mt16" data-action="battle-report">不具合報告用に保存</button><p class="small">CPU 1：${esc(deckTitle(battle.decks[0]))}<br>CPU 2：${esc(deckTitle(battle.decks[1]))}</p><div class="ai-speed-options mt16">${Object.entries(AI_SPEEDS).map(([key,v])=>`<button class="btn" data-action="manual-ai-speed" data-speed="${key}" aria-pressed="${manualUI.aiSpeed===key}">${v.label}</button>`).join('')}</div><button class="btn full mt16" data-action="manual-ai-pause">${ensureAIPlayback().snapshot().paused?'観戦を再開':'観戦を一時停止'}</button><button class="btn full mt16" data-action="manual-ai-next" ${playback.hasNext&&!playback.thinking?'':'disabled'}>次の行動へ</button><button class="btn full mt16" data-action="manual-log">対戦ログ</button>${battle.tournamentId?'<button class="btn full mt16" data-action="tournament-auto-watch" aria-pressed="'+(saved.tournamentAutoWatch===true)+'">連続観戦 '+(saved.tournamentAutoWatch===true?'ON':'OFF')+'</button><button class="btn full mt16" data-action="tournament-return">途中経過を保存してトーナメント表へ</button>':''}`,`<button class="btn" data-action="close-dialog">観戦に戻る</button><button class="btn primary" data-action="leave-battle">観戦を終了</button>`);return;}const m=manualModel(battle.state,manualUI);showDialog('対戦メニュー',`<div class="stack">${battle.practiceScenario?'<button class="btn" data-action="practice-goal">練習のお題・やり直す</button>':''}${conditions}<button class="btn" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn" data-action="display-settings">表示設定</button>${peekDeckTop(battle.state,0)?'<button class="btn" data-action="manual-peek-top">山札の上を見る</button>':''}<button class="btn" data-action="manual-help">${icon('help',17)}今の操作を確認</button><button class="btn" data-action="manual-speed">${icon('bolt',17)}AIの速さ：${aiSpeedLabel(manualUI.aiSpeed)}</button><div class="ai-speed-options" aria-label="AIの速さ">${Object.entries(AI_SPEEDS).map(([key,value])=>`<button class="btn" data-action="manual-ai-speed" data-speed="${key}" aria-pressed="${manualUI.aiSpeed===key}">${value.label}</button>`).join('')}</div><div class="row"><button class="btn" data-action="manual-ai-pause">${ensureAIPlayback().snapshot().paused?'AIを再開':'AIを一時停止'}</button><button class="btn" data-action="manual-ai-next" ${ensureAIPlayback().snapshot().hasNext?'':'disabled'}>次へ</button></div>${m.human&&!battle.state.decision&&battle.state.phase==='main'?'<button class="btn" data-action="manual-extra-methods">場・山札・マナ・墓地などから使う</button>':''}${battle.practice&&battle.state.winner===null?`<button class="btn" data-action="battle-hint" ${m.human?'':'disabled'}>${icon('spark',17)}次の一手のヒント</button><button class="btn" data-action="undo-battle" ${battleUndo.length?'':'disabled'}>${icon('history',17)}待った（1つ戻す）</button>`:''}<button class="btn" data-action="manual-field" data-player="0">自分の場を拡大</button><button class="btn" data-action="manual-field" data-player="1">相手の場を拡大</button><button class="btn" data-action="battle-report">${icon('download',17)}不具合報告用に保存</button><button class="btn" data-action="check-update">更新を確認</button><button class="btn" data-action="manual-log">${icon('history',17)}対戦ログを見る</button></div>`,`<button class="btn" data-action="close-dialog">対戦に戻る</button><button class="btn primary" data-action="leave-battle">対戦を終了</button>`);}
+function showManualOptions(){if(!battle)return;const conditions=externalConditionStatus2750(battle.state,0).length&&!gameFinished(battle.state)?'<button class="btn full mt16" data-action="manual-conditions">場外の状況を更新</button>':'';if(battle.spectator){const playback=ensureAIPlayback().snapshot();showDialog('観戦メニュー',`${conditions}<button class="btn full mt16" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn full mt16" data-action="display-settings">表示設定</button><button class="btn full mt16" data-action="battle-report">不具合報告用に保存</button><p class="small">CPU 1：${esc(deckTitle(battle.decks[0]))}<br>CPU 2：${esc(deckTitle(battle.decks[1]))}</p><div class="ai-speed-options mt16">${Object.entries(AI_SPEEDS).map(([key,v])=>`<button class="btn" data-action="manual-ai-speed" data-speed="${key}" aria-pressed="${manualUI.aiSpeed===key}">${v.label}</button>`).join('')}</div><button class="btn full mt16" data-action="manual-ai-pause">${ensureAIPlayback().snapshot().paused?'観戦を再開':'観戦を一時停止'}</button><button class="btn full mt16" data-action="manual-ai-next" ${playback.hasNext&&!playback.thinking?'':'disabled'}>次の行動へ</button><button class="btn full mt16" data-action="manual-log">対戦ログ</button>${battle.tournamentId?'<button class="btn full mt16" data-action="tournament-auto-watch" aria-pressed="'+(saved.tournamentAutoWatch===true)+'">連続観戦 '+(saved.tournamentAutoWatch===true?'ON':'OFF')+'</button><button class="btn full mt16" data-action="tournament-return">途中経過を保存してトーナメント表へ</button>':''}`,`<button class="btn" data-action="close-dialog">観戦に戻る</button><button class="btn primary" data-action="leave-battle">観戦を終了</button>`);return;}const m=manualModel(battle.state,manualUI);showDialog('対戦メニュー',`<div class="stack">${battle.endurance?`<p>百人組手　${battle.endurance.wins}連勝<br>相手　${esc(battle.decks[1].name)}</p>`:''}${battle.practiceScenario?'<button class="btn" data-action="practice-goal">練習のお題・やり直す</button>':''}${conditions}<button class="btn" data-action="battle-layout-picker">対戦画面のレイアウト</button>${battleGuideMenuHTML()}${manaOrientationSettingsHTML(manaOrientation)}<button class="btn" data-action="display-settings">表示設定</button>${peekDeckTop(battle.state,0)?'<button class="btn" data-action="manual-peek-top">山札の上を見る</button>':''}<button class="btn" data-action="manual-help">${icon('help',17)}今の操作を確認</button><button class="btn" data-action="manual-speed">${icon('bolt',17)}AIの速さ：${aiSpeedLabel(manualUI.aiSpeed)}</button><div class="ai-speed-options" aria-label="AIの速さ">${Object.entries(AI_SPEEDS).map(([key,value])=>`<button class="btn" data-action="manual-ai-speed" data-speed="${key}" aria-pressed="${manualUI.aiSpeed===key}">${value.label}</button>`).join('')}</div><div class="row"><button class="btn" data-action="manual-ai-pause">${ensureAIPlayback().snapshot().paused?'AIを再開':'AIを一時停止'}</button><button class="btn" data-action="manual-ai-next" ${ensureAIPlayback().snapshot().hasNext?'':'disabled'}>次へ</button></div>${m.human&&!battle.state.decision&&battle.state.phase==='main'?'<button class="btn" data-action="manual-extra-methods">場・山札・マナ・墓地などから使う</button>':''}${battle.practice&&battle.state.winner===null?`<button class="btn" data-action="battle-hint" ${m.human?'':'disabled'}>${icon('spark',17)}次の一手のヒント</button><button class="btn" data-action="undo-battle" ${battleUndo.length?'':'disabled'}>${icon('history',17)}待った（1つ戻す）</button>`:''}<button class="btn" data-action="manual-field" data-player="0">自分の場を拡大</button><button class="btn" data-action="manual-field" data-player="1">相手の場を拡大</button><button class="btn" data-action="battle-report">${icon('download',17)}不具合報告用に保存</button><button class="btn" data-action="check-update">更新を確認</button><button class="btn" data-action="manual-log">${icon('history',17)}対戦ログを見る</button></div>`,`<button class="btn" data-action="close-dialog">対戦に戻る</button><button class="btn primary" data-action="${battle.endurance&&gameFinished(battle.state)?'end-battle':'leave-battle'}">${battle.endurance?(gameFinished(battle.state)?'組手に戻る':'組手を中断'):'対戦を終了'}</button>`);}
 function ensureAIPlayback(){
  if(!battle)return null;
  if(aiPlayback&&aiPlaybackBattle===battle)return aiPlayback;
@@ -1315,7 +1441,7 @@ function renderReplay(){
  pause();
  seek(replayIndex);
 }
-function render(){if(!['manual','online'].includes(view))boardOverviewState=observeBoardOverview(boardOverviewState,null);if(edit&&view!=='editor')flushEditorDraft();if(view==='home')renderHome();else if(view==='duel')renderDuelHub();else if(view==='records')renderRecords();else if(view==='tournament')renderLocalTournament();else if(view==='deck')renderSavedDeck();else if(view==='account')renderAccount();else if(view==='online')renderOnline();else if(view==='editor')renderEditor();else if(view==='challenge')renderHeroChallenge();else if(view==='strongest')renderStrongestCPU();else if(view==='beginner')renderBeginnerPractice();else if(view==='practice')renderPracticeScenarios();else if(view==='battle')renderMatch();else if(view==='analysis')renderAnalysis();else if(view==='history')renderHistory();else if(view==='manual')renderManual();else if(view==='replay')renderReplay();else renderDecks();applyTextSize(root,displayPreferences.textSize);if(view!=='online')nextActionDrag.sync(view==='manual'?manualNextActionPrompt?.owner:null);}
+function render(){if(!['manual','online'].includes(view))boardOverviewState=observeBoardOverview(boardOverviewState,null);if(edit&&view!=='editor')flushEditorDraft();if(view==='home')renderHome();else if(view==='duel')renderDuelHub();else if(view==='endurance')renderEndurance();else if(view==='offline')renderOffline();else if(view==='records')renderRecords();else if(view==='tournament')renderLocalTournament();else if(view==='deck')renderSavedDeck();else if(view==='account')renderAccount();else if(view==='online')renderOnline();else if(view==='editor')renderEditor();else if(view==='challenge')renderHeroChallenge();else if(view==='strongest')renderStrongestCPU();else if(view==='beginner')renderBeginnerPractice();else if(view==='practice')renderPracticeScenarios();else if(view==='battle')renderMatch();else if(view==='analysis')renderAnalysis();else if(view==='history')renderHistory();else if(view==='manual')renderManual();else if(view==='replay')renderReplay();else renderDecks();applyTextSize(root,displayPreferences.textSize);if(view!=='online')nextActionDrag.sync(view==='manual'?manualNextActionPrompt?.owner:null);}
 function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\s・･「」『』《》ー\-―_!！?？。、,:：/\\()（）]/g,'');}
 function showOCRPicker(index){showDialog('カード名を修正',`<input id="ocr-card-search" class="field" placeholder="カード名を検索" data-index="${index}" aria-label="修正するカード名を検索"><div id="ocr-search-results" class="mt16">カード名の一部を入力してください。</div>`);$('#ocr-card-search').focus();}
 function parseOCR(text){return parseCandidates(text,cards.filter(c=>!c.deckSelectionError));}
@@ -1500,7 +1626,7 @@ function shareDeck(d){if(!d)return;const url=sharedURL(d);showDialog('デッキ�
   catch{output.textContent='QRコードを作れませんでした。下の共有リンクをお使いください。';}
  },{once:true});
 }
-function selectDeckDialog(){const savedOnly=view==='strongest';showDialog(savedOnly?'自分のデッキを選択':'使用するデッキ',(savedOnly||view==='battle'&&matchFormat()===ADVANCE?'':environmentEntryHTML('mine')+starter25EntryHTML('mine'))+`<h3 class="${savedOnly?'':'mt24 '}mb16">保存したマイデッキ</h3>`+saved.decks.filter(d=>savedOnly?deckFormat(d)===ORIGINAL:view!=='battle'||matchesFormat(d)).map(d=>`<button class="opponent ${saved.selected===d.id?'active':''}" data-action="pick-my-deck" data-id="${esc(d.id)}">${miniDeck(d)}<div class="grow"><h3>${esc(deckTitle(d))}</h3>${tournamentByline(d)}<small>${sum(d)}枚</small></div>${icon('chevron',15)}</button>`).join('')+(savedOnly&&!saved.decks.length?'<p>保存したデッキがありません。マイデッキでデッキを作成してください。</p>':''));}
+function selectDeckDialog(){const savedOnly=view==='strongest'||view==='endurance'||view==='offline';showDialog(savedOnly?'自分のデッキを選択':'使用するデッキ',(savedOnly||view==='battle'&&matchFormat()===ADVANCE?'':environmentEntryHTML('mine')+starter25EntryHTML('mine'))+`<h3 class="${savedOnly?'':'mt24 '}mb16">保存したマイデッキ</h3>`+saved.decks.filter(d=>savedOnly?deckFormat(d)===ORIGINAL:view!=='battle'||matchesFormat(d)).map(d=>`<button class="opponent ${saved.selected===d.id?'active':''}" data-action="pick-my-deck" data-id="${esc(d.id)}">${miniDeck(d)}<div class="grow"><h3>${esc(deckTitle(d))}</h3>${tournamentByline(d)}<small>${sum(d)}枚</small></div>${icon('chevron',15)}</button>`).join('')+(savedOnly&&!saved.decks.length?'<p>保存したデッキがありません。マイデッキでデッキを作成してください。</p>':''));}
 
 let arena=null;
 function updateArenaBanner(){
@@ -1794,7 +1920,8 @@ document.addEventListener('click',async event=>{
  if(['online-rematch','online-create','online-join','online-cancel','online-move','online-primary','online-number-submit','online-pay-mana','online-confirm-move','online-condition-update'].includes(action)&&!onlineActionContextMatches(el))return;
  const d=allDecks().find(x=>x.id===id),r=saved.history.find(x=>x.id===id),a=Number(el.dataset.index);
  try{
- if(action.startsWith('arena-'))await arenaAction(action.slice(6),el.dataset.arg||'');
+ if(action.startsWith('offline-')||action.startsWith('endurance-'))await offlineAction(action,id);
+ else if(action.startsWith('arena-'))await arenaAction(action.slice(6),el.dataset.arg||'');
  else if(action==='close-dialog')closeDialog();
  else if(action==='install-help')showDialog('ホーム画面に追加','<p>iPhoneではSafariの共有メニューから「ホーム画面に追加」を選びます。AndroidではChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</p><p class="small">追加前に「デッキ管理」でバックアップを保存してください。アプリを開いたときに保存内容が別になる場合があります。対戦には通信環境を用意してください。</p><p><a href="https://support.apple.com/ja-jp/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">iPhoneの手順</a>　<a href="https://support.google.com/chrome/answer/6204307?co=GENIE.Platform%3DAndroid&amp;hl=ja" target="_blank" rel="noopener">Androidの手順</a></p>');
  else if(action==='deck-backup')backupDecks();
@@ -2280,8 +2407,12 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-zone-card'){if(!battle||view!=='manual')return;const owner=Number(el.dataset.player),zone=el.dataset.zone,content=manualZoneCardView(battle.state,owner,zone,el.dataset.uid,{art});if(content)showDialog(content.title,content.html,content.actions);}
  else if(action==='manual-zone-choice'){if(!battle||view!=='manual')return;if(el.dataset.context&&el.dataset.context!==manualModel(battle.state,manualUI).context)return;const a=getLegalActions(battle.state).find(a=>a.id===Number(el.dataset.index));if(a&&a.player===0&&(!el.dataset.sourceUid||a.uid===el.dataset.sourceUid&&a.origin===el.dataset.sourceZone)){closeDialog();await humanAction(a.id);}}
  else if(action==='zone-detail'){if(battle?.spectator){showSpectatorZone(Number(el.dataset.player),el.dataset.zone);return;}const owner=Number(el.dataset.player),p=battle.state.players[owner],zone=el.dataset.zone,d=battle.state.decision;const inspectHand=d?.player===0&&['g13_Murder','g37DarkMasters'].includes(d.task?.op);const shownHand=zone==='hand'&&owner===1?(inspectHand?p.hand:visibleOpponentHand(battle.state,0)):[];if(!['mana','grave','extra','seals','abyss'].includes(zone)&&!shownHand.length)return;const labels={hand:'確認中の相手の手札',mana:'マナゾーン',grave:'墓地',extra:'超次元ゾーン',seals:'封印',abyss:'深淵ゾーン'};if(zone==='grave'&&!battle.state.decision){showDialog((owner?'相手':'自分')+'の墓地',graveZoneHTML(battle.state,owner,{art}));return;}if(zone==='mana'&&!p.mana.some(c=>boardChoice(battle.state,manualUI,owner,zone,c.uid))){const rows=p.mana,ready=rows.filter(x=>!x.tapped).reduce((n,x)=>n+manaValueAt(battle.state,owner,x),0),total=rows.reduce((n,x)=>n+manaValue(battleCard(x)),0);showDialog((owner?'相手':'自分')+'のマナゾーン',`<p class="mana-zone-summary">使用可能 <strong>${ready}</strong> / 合計 ${total}マナ · ${rows.length}枚</p><p class="small">未使用は縦向き、使用済みは横向きで表示します。</p>${manaSummonHTML(battle.state,owner,{art})}${rows.length?manaZoneHTML(rows,{art,owner,state:battle.state}):'<p>カードはありません。</p>'}`);return;}const rows=zone==='hand'?shownHand:p[zone]||[];showDialog(labels[zone],rows.map(c=>{const a=boardChoice(battle.state,manualUI,owner,zone,c.uid),hidden=zone==='seals'||c.faceDown&&owner===1;return `<div class="deck-detail-row">${hidden?'':art(c.cardId,{artId:c.artId})}<div class="grow"><strong>${esc(hidden?(zone==='seals'?'裏向きの封印':'裏向きのマナ'):c.faceDown?'裏向き：'+battleCard(c.cardId).name:card(c).name)}</strong><div class="small">${hidden?'中身は非公開です':card(c).civ}${zone==='mana'?' / '+(c.tapped?'使用済み':'使用可能'):''}</div></div>${a?`<button class="btn primary sm" data-action="manual-zone-choice" data-index="${a.id}">選ぶ</button>`:''}</div>`;}).join('')||'<p class="small">カードはありません。</p>');}
+ else if(action==='leave-battle'&&battle?.endurance){
+  checkpointEndurance();
+  if(!manualUI.endurance?.error)showDialog('百人組手を中断しますか？','<p>ここまでの進行を保存しました。同じデッキで再開できます。</p>','<button class="btn" data-action="close-dialog">対戦を続ける</button><button class="btn primary" data-action="end-battle">中断する</button>');
+ }
  else if(action==='leave-battle')showDialog(battle?.spectator?'観戦を終了しますか？':'対戦を終了しますか？',battle?.tournamentId?'<p class="small">途中経過を保存してトーナメント表へ戻ります。</p>':'<p class="small">現在の対戦は保存されません。</p>',`<button class="btn" data-action="close-dialog">${battle?.spectator?'観戦を続ける':'対戦を続ける'}</button><button class="btn primary" data-action="end-battle">終了する</button>`);
- else if(action==='end-battle'){const returnView=battle?.strongestCPU?'strongest':battle?.tournamentId?'tournament':battle?.challengeId?'challenge':'battle';clearTimeout(battleTimer);aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battle=null;closeDialog();view=returnView;render();}
+ else if(action==='end-battle'){const returnView=battle?.endurance?'endurance':battle?.offline?'offline':battle?.strongestCPU?'strongest':battle?.tournamentId?'tournament':battle?.challengeId?'challenge':'battle';clearTimeout(battleTimer);aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battle=null;closeDialog();view=returnView;render();}
  else if(action==='battle-rematch')rematchManualBattle();
  else if(action==='battle-again')retryManualBattle(battle?.decks[0]);
  else if(action==='manual-change-deck')showRetryDecks();
@@ -2343,7 +2474,7 @@ dialog.addEventListener('close',()=>{if(logCardReturnActive){returnToManualLog()
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 window.addEventListener('pagehide',()=>flushEditorDraft());
 window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK||running?.saveFailed||(battle&&!gameFinished(battle.state))){e.preventDefault();e.returnValue='';}});
-async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}const resumed=restoreUpdatedSession();restoreSimulation();initPlaytime();if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();render();if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
+async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest','offline','endurance'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}const resumed=restoreUpdatedSession();restoreSimulation();initPlaytime();if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();render();if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
  if(location.hash.startsWith('#add=')){
   const params=new URLSearchParams(location.hash.slice(1).replaceAll('+','%2B'));
   const key=params.get('add');
