@@ -484,7 +484,7 @@ import {UTILITY109_DECKS} from './fixtures/utility109.mjs';
 import {UTILITY108_DECKS} from './fixtures/utility108.mjs';
 import {UTILITY107_DECKS} from './fixtures/utility107.mjs';
 import {UTILITY106_DECKS} from './fixtures/utility106.mjs';
-import {PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS} from '../dist/photo-october-decks.js';
+import {PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS} from '../tools/fixtures/photo-october-decks.js';
 import {resolveChampions} from '../dist/champions.js';
 import {PHOTO_REVISED_TWO} from './fixtures/photo-revised-two.mjs';
 import {PHOTO_REVISED_THREE} from './fixtures/photo-revised-three.mjs';

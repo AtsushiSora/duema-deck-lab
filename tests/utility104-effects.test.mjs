@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{e,data,details,snapshot,setup,give,inst,act,cast,drain,GEN,GG}from'./target-fixture.mjs';import{createCatalogue}from'../dist/catalogue.js';import{PHOTO_OCTOBER_DECKS}from'../dist/photo-october-decks.js';
+import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';import{e,data,details,snapshot,setup,give,inst,act,cast,drain,GEN,GG}from'./target-fixture.mjs';import{createCatalogue}from'../dist/catalogue.js';import{PHOTO_OCTOBER_DECKS}from'../tools/fixtures/photo-october-decks.js';
 const AS='dm26rp3-040',AL='dm26rp3-035',BR='dmrp17-092',DI='dm26rp3-042',N='dm01-108',F='dm01-097',DH='dm01-027',AP='dmrp22-042',TW='dmbd16-008',JU='sp-009';
 const m=JSON.parse(fs.readFileSync(new URL('../tools/support-phase-104.json',import.meta.url))),registry=createCatalogue(snapshot,data.cards,details),truth=JSON.parse(fs.readFileSync(new URL('../tools/fixtures/photo-october-slots.json',import.meta.url)));
 const rows=s=>e.getLegalActions(s).map(a=>({...a,...(a.kind==='extended'?s.decision.choices[a.choice]:{})}));

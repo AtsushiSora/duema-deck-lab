@@ -6,19 +6,19 @@ import {createCatalogue} from '../dist/catalogue.js';
 import {resolveChampions,isOriginalChampion} from '../dist/champions.js';
 import {resolveStarter25Decks} from '../dist/starter25.js';
 import {resolveEnvironmentDecks} from '../dist/environment.js';
-import {PHOTO_RECENT_DECKS} from '../dist/photo-october-decks.js';
+import {PHOTO_RECENT_DECKS} from '../tools/fixtures/photo-october-decks.js';
 import {recordManualResult} from '../dist/opponent-progress.js';
-import {librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches} from '../dist/deck-library.js';
+import {libraryCategories,librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches} from '../dist/deck-library.js';
 import {opponents} from '../dist/weekly-practice.js';
 const registry=createCatalogue(snapshot,data.cards,details);
 const signature=d=>JSON.stringify(registry.resolveRows(d.cards).sort((a,b)=>a.id.localeCompare(b.id)));
 const champions=resolveChampions(JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url))),registry).records.filter(r=>r.playable&&isOriginalChampion(r));
 const saved={decks:[{...PRESETS[0],id:'same',favorite:true}],friends:[{...PRESETS[0],id:'same'}]};
-const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter25Decks(registry),beginner:PRESETS,characters:[],champions,samples:PHOTO_RECENT_DECKS,saved,signature};
+const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter25Decks(registry),beginner:PRESETS,characters:[],champions,saved,signature};
 const groups=librarySources(args);
 const index=libraryIndex(groups,signature);
 test('the library preserves official lists and annotates exactly matching weekly results',()=>{
- assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,8,38,25,0,3,5,1,1]);
+ assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,8,38,25,0,3,1,1]);
  for(const d of Object.values(groups).flat()){
   assert.equal(d.cards.reduce((s,r)=>s+r.count,0),40);
   assert.deepEqual(registry.validate(d),[],d.name);
@@ -32,8 +32,10 @@ test('the library preserves official lists and annotates exactly matching weekly
   assert.equal(signature(d),signature(row));
   assert.equal(d.weeklyAdvice,row.counter);
  }
- assert.ok(groups.sample.every(d=>!/[画像（）]/.test(d.name)));
- assert.ok(PHOTO_RECENT_DECKS.every(d=>d.name.startsWith('画像の')));
+ assert.equal(libraryCategories.some(([id])=>id==='sample'),false);
+ assert.equal('sample' in groups,false);
+ const removed=PHOTO_RECENT_DECKS.map(d=>d.id);
+ assert.equal(libraryIndex(groups,signature,removed).some(r=>r.aliases.some(id=>removed.includes(id))),false);
 });
 test('public copies share one favorite and event provenance, private copies stay separate',()=>{
  const shared=index.filter(r=>r.groups.includes('environment')&&r.groups.includes('champion'));

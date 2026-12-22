@@ -8,14 +8,10 @@ import {manualResultSummary} from './opponent-progress.js';
 export const libraryCategories=[
  ['all','すべて'],['favorite','お気に入り'],['mine','マイデッキ'],['environment','環境デッキ'],
  ['new','新弾デッキ'],['media','動画・記事の紹介デッキ'],['champion','歴代優勝デッキ'],['starter','25の王道デッキ'],
- ['character','レジェンドデッキ'],['beginner','初心者向け'],['sample','構築例'],['friends','登録した相手']
+ ['character','レジェンドデッキ'],['beginner','初心者向け'],['friends','登録した相手']
 ];
-export function cleanSample(deck){
- return {...deck,name:deck.name.replace(/^画像の/,'').split('（')[0],description:'デッキラボの構築例'};
-}
-
 // Compare resolved cards, not deck names. A ranking belongs to one particular list.
-export function librarySources({environment,champions,starter,characters,beginner,samples,saved,signature}){
+export function librarySources({environment,champions,starter,characters,beginner,saved,signature}){
  const events=offlineDecks.filter(d=>d.source).concat(environment);
  const byRecipe=new Map(events.map(d=>[signature(d),d]));
  for(const row of opponents){
@@ -25,7 +21,7 @@ export function librarySources({environment,champions,starter,characters,beginne
  }
  return {environment:[...byRecipe.values()],new:offlineDecks.filter(d=>!d.source),media:mediaDecks,
   champion:champions.map(r=>({...r.deck,year:r.year})),starter,character:characters,
-  beginner,sample:samples.map(cleanSample),mine:saved.decks,friends:saved.friends};
+  beginner,mine:saved.decks,friends:saved.friends};
 }
 
 export function libraryIndex(groups,signature,stars=[]){
@@ -44,7 +40,7 @@ export function libraryIndex(groups,signature,stars=[]){
   if(deck.hero)entry.challengeId=deck.hero.id;
   if(deck.historicalId&&!entry.deck.historicalId)entry.deck={...entry.deck,...deck};
   const t=deck.tournament, event=t?shortEvent(t.event):deck.event;
-  const year=deck.year||environmentYear(deck)||(['new','starter','sample'].includes(group)?2026:null);
+  const year=deck.year||environmentYear(deck)||(['new','starter'].includes(group)?2026:null);
   if(year&&!entry.years.includes(year))entry.years.push(year);
   if(event&&!entry.events.includes(event))entry.events.push(event);
   const label=t?[event,t.result,t.player+'選手'].join(' ・ '):deck.source||deck.product?.officialName||
