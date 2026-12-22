@@ -94,9 +94,9 @@ test('battle menu combines distinct environment lists, filters by event and keep
  const h=harness();
  await h.click('nav',{view:'duel'});
  assert.match(h.root.innerHTML,/data-view="online"[^>]*>[\s\S]*?<strong>オンライン対戦<\/strong>/);
- assert.match(h.root.innerHTML,/デッキ別対戦/);
+ assert.match(h.root.innerHTML,/大会・新弾デッキ/);
  await h.click('nav',{view:'offline'});
- assert.equal(h.read('navigationTitle()'),'デッキ別対戦');
+ assert.equal(h.read('navigationTitle()'),'大会・新弾デッキ');
  const ids=()=>[...h.root.innerHTML.matchAll(/data-action="offline-play" data-id="([^"]+)"/g)].map(m=>m[1]);
  const expected=[...offlineDecks.filter(o=>o.source).map(o=>o.id),...environment.ENVIRONMENT_LISTS.map(o=>o.id)];
  assert.deepEqual(ids(),expected);
@@ -579,4 +579,42 @@ test('new sets and starters are available in random, tournament and streak pools
  }
  assert.equal(h.read('pools[2].some(d=>d.id==="private"||deckSignature(d)===deckSignature(own))'),false);
  assert.equal(h.read("tournamentCandidates('environment').length"),36);
+});
+
+test('media decks filter by provenance, open sources and start CPU games independently of event lists',async()=>{
+ const h=harness();
+ h.read("view='offline';render();renderManual=()=>{}");
+ await h.click('offline-tab',{id:'media'});
+ const results=()=>h.read("libraryRows(pageLibrary).list.map(r=>r.id)");
+ assert.equal(results().length,8);
+ assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
+ await h.change('offline-media','video');
+ assert.equal(results().length,4);
+ for(const id of results()){
+  await h.click('offline-list',{id});
+  assert.match(h.dialog.innerHTML,/href="https:\/\/www\.youtube\.com\/watch\?v=[\w-]+"/);
+  assert.match(h.dialog.innerHTML,/href="https:\/\/dmwiki\.net\/DM2[45]-SD[12]"/);
+  assert.match(h.dialog.innerHTML,/製品の標準構成/);
+  await h.click('library-back');
+ }
+ await h.change('offline-media','web');
+ assert.equal(results().length,4);
+ for(const id of results()){
+  await h.click('offline-list',{id});
+  assert.match(h.dialog.innerHTML,/href="https:\/\/(tcg-portal\.jp|note\.com)\//);
+  assert.doesNotMatch(h.dialog.innerHTML,/youtube\.com/);
+  await h.click('library-back');
+ }
+ await h.change('offline-media','');
+ assert.equal(h.read("tournamentCandidates('media').length"),8);
+ for(const id of results()){
+  await h.click('offline-play',{id});
+  assert.equal(h.read("battle.decks[1].id"),id);
+  assert.equal(h.read("battle.decks[0].id"),'own');
+  assert.equal(h.read("battle.offline"),true);
+  h.read("battle=null;view='offline';render()");
+ }
+ await h.click('offline-tab',{id:'environment'});
+ assert.equal(results().length,36);
+ assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
 });

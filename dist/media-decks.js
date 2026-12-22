@@ -1,0 +1,108 @@
+// Locally verified 40-card snapshots. Video entries use the named retail
+// product list, not inferred changes from individual plays in the video.
+export const mediaDecks=[
+ {
+   "id": "media-rush",
+   "name": "クゥオーン速攻",
+   "year": 2026,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "TCG PORTAL ・ なっとう2",
+   "url": "https://tcg-portal.jp/duelmasters/decks/cmxu4oe1r0003lb08eyfrqdwe",
+   "plan": "ウミ＝アリミやノロンで手札を入れ替え、墓地に4種のセルをそろえてゲルドを狙います。",
+   "mediaType": "web",
+   "cards":[{"id":"dm26rp4-SPR3","count":4},{"id":"dm26rp4-SPR5","count":4},{"id":"dm26rp4-SPR4","count":4},{"id":"dm26rp4-SPR2","count":4},{"id":"dm26rp4-058","count":4},{"id":"dm24rp3-011","count":4},{"id":"dm26rp2-019","count":4},{"id":"dmbd10-017","count":2},{"id":"dm26rp4-S003","count":3},{"id":"dmrp03-036","count":1},{"id":"dm26rp1-072","count":3},{"id":"dm26ex1-N017","count":3}]
+ },
+ {
+   "id": "media-geld",
+   "name": "クゥオーン・ゲルド（月面型）",
+   "year": 2026,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "TCG PORTAL ・ まる",
+   "url": "https://tcg-portal.jp/duelmasters/decks/cmxj1pb8a0001i907pc3qujd5",
+   "plan": "「久遠の本質の月面」でセルを捨てながら手札を増やし、足りない種類を探します。",
+   "mediaType": "web",
+   "cards":[{"id":"dm26rp4-058","count":4},{"id":"dm26rp4-SPR5","count":4},{"id":"dm26rp4-SPR2","count":4},{"id":"dm26rp4-SPR4","count":4},{"id":"dm26rp4-SPR3","count":4},{"id":"dm26rp4-032","count":4},{"id":"dm24rp3-011","count":4},{"id":"dm26rp3-016","count":4},{"id":"dmex18-012","count":4},{"id":"dm26rp4-SPR1","count":2},{"id":"dmrp03-036","count":1},{"id":"dmr18-035","count":1}]
+ },
+ {
+   "id": "media-aby",
+   "name": "黒緑アビス（アビスガルド型）",
+   "year": 2026,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "TCG PORTAL ・ 新川楽",
+   "url": "https://tcg-portal.jp/duelmasters/decks/cmujtecoq0001l904zzk9lml6",
+   "plan": "マナを伸ばしてテレスコで手札を攻め、アビスガルドで相手の場を崩しながら攻撃します。",
+   "mediaType": "web",
+   "cards":[{"id":"dmsd17-014","count":4},{"id":"dm26rp4-069","count":4},{"id":"dm23sp1-011","count":4},{"id":"dm23rp2-005","count":4},{"id":"dm23rp3-S05","count":4},{"id":"dm26rp4-006","count":4},{"id":"dm26ex1-N004","count":4},{"id":"dm23rp3-OR1","count":4},{"id":"dm22rp2-S5","count":3},{"id":"dm25rp3-S03","count":2},{"id":"dm26rp4-DM1","count":2},{"id":"dm23ex1-004","count":1}]
+ },
+ {
+   "id": "media-gem",
+   "name": "ジェミニアス＆ドルファディロム",
+   "year": 2026,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "note ・ MAITO／輳真舞斗",
+   "url": "https://note.com/maito_souma/n/n963c3aa6b172",
+   "plan": "ジェミニアスで盤面と手札を削り、ドルファディロムで単色の呪文による反撃を封じます。",
+   "mediaType": "web",
+   "cards":[{"id":"dm25rp2-072","count":4},{"id":"dm24ex4-068","count":4},{"id":"dmex17-103","count":4},{"id":"dm25rp3-068","count":2},{"id":"dmd27-003","count":1},{"id":"dm24ex2-026","count":1},{"id":"dmbd21-013","count":4},{"id":"dm24ex4-061","count":4},{"id":"dmrp17-010","count":4},{"id":"dm24rp3-S07","count":2},{"id":"dm23ex2-016","count":3},{"id":"dm24ex4-014","count":4},{"id":"dmrp17-km2","count":3}]
+ },
+ {
+   "id": "media-dm25-sd1",
+   "name": "技の王道（アビス）",
+   "year": 2025,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "YouTube ・ 技の王道 vs 力の王道",
+   "url": "https://dmwiki.net/DM25-SD1",
+   "plan": "「邪侵入」で墓地から仲間を出し、アビスベル＝ジャシン帝で後続を展開します。",
+   "mediaType": "video",
+   "videoURL": "https://www.youtube.com/watch?v=w3xf0-HOx44",
+   "productCode": "DM25-SD1",
+   "cards":[{"id":"dmr09-021","count":3},{"id":"dm22rp1-1B","count":4},{"id":"dm22rp2-OR2","count":4},{"id":"dm22ex2-S04","count":2},{"id":"dm22rp2-S5","count":2},{"id":"dm23sp1-008","count":2},{"id":"dm23rp4-017","count":3},{"id":"dm22rp2-016","count":4},{"id":"dm23ex1-037","count":4},{"id":"dm22rp1-017","count":4},{"id":"dm22sd1-004","count":4},{"id":"dm22sd1-010","count":2},{"id":"dm22ex2-047","count":2}]
+ },
+ {
+   "id": "media-dm25-sd2",
+   "name": "力の王道（火自然侵略）",
+   "year": 2025,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "YouTube ・ 技の王道 vs 力の王道",
+   "url": "https://dmwiki.net/DM25-SD2",
+   "plan": "進化設計図で侵略先を集め、ターボ.鬼やバトライ.鬼の攻撃からレッドゾーンにつなげます。",
+   "mediaType": "video",
+   "videoURL": "https://www.youtube.com/watch?v=w3xf0-HOx44",
+   "productCode": "DM25-SD2",
+   "cards":[{"id":"dm22ex1-011","count":4},{"id":"dmr17-l02","count":4},{"id":"dmex17-013","count":1},{"id":"dmbd03-007","count":4},{"id":"dmsd21-012","count":4},{"id":"dmsd21-013","count":4},{"id":"dmsd21-014","count":4},{"id":"dm14-040","count":4},{"id":"dm36-070","count":3},{"id":"dmrp19-094","count":4},{"id":"dmsd20-016","count":4}]
+ },
+ {
+   "id": "media-dm24-sd1",
+   "name": "攻めの王道（赤単速攻）",
+   "year": 2024,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "YouTube ・ 攻めの王道 vs 守りの王道",
+   "url": "https://dmwiki.net/DM24-SD1",
+   "plan": "小型を横に並べ、我我我ガイアール・ブランドを軽く出して一気に攻めます。",
+   "mediaType": "video",
+   "videoURL": "https://www.youtube.com/watch?v=hTdx3OYOXeQ",
+   "productCode": "DM24-SD1",
+   "cards":[{"id":"dmrp18-km2","count":4},{"id":"dmrp02-m02","count":2},{"id":"dmrp06-m01","count":1},{"id":"dm22rp1-006","count":4},{"id":"dmrp07-008","count":4},{"id":"dmrp01-024","count":2},{"id":"dm22rp2-043","count":4},{"id":"dmrp18-083","count":4},{"id":"dmrp01-084","count":4},{"id":"dmrp19-084","count":3},{"id":"dmrp18-085","count":4},{"id":"dm01-100","count":4}]
+ },
+ {
+   "id": "media-dm24-sd2",
+   "name": "守りの王道（巨大天門）",
+   "year": 2024,
+   "category": "動画・記事",
+   "format": "original",
+   "source": "YouTube ・ 攻めの王道 vs 守りの王道",
+   "url": "https://dmwiki.net/DM24-SD2",
+   "plan": "巨大設計図で大型を手札に集め、ヘブンズ・ゲートからウェルキウスで守りを固めます。",
+   "mediaType": "video",
+   "videoURL": "https://www.youtube.com/watch?v=hTdx3OYOXeQ",
+   "productCode": "DM24-SD2",
+   "cards":[{"id":"dmrp09-s03","count":4},{"id":"dmex16-021","count":2},{"id":"dmrp05-002","count":4},{"id":"dmr18-012","count":4},{"id":"dmbd09-009","count":2},{"id":"dm16-007","count":4},{"id":"dm23rp2-045","count":4},{"id":"dm23rp1-070","count":4},{"id":"dmr05-110","count":4},{"id":"dmex16-072","count":4},{"id":"dm22ex1-062","count":4}]
+ },
+];

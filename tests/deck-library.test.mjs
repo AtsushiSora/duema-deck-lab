@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {PRESETS,data,details,snapshot} from './target-fixture.mjs';
+import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
 import {createCatalogue} from '../dist/catalogue.js';
 import {resolveChampions,isOriginalChampion} from '../dist/champions.js';
 import {resolveStarter25Decks} from '../dist/starter25.js';
@@ -18,7 +18,7 @@ const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter
 const groups=librarySources(args);
 const index=libraryIndex(groups,signature);
 test('the library preserves official lists and annotates exactly matching weekly results',()=>{
- assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,38,25,0,3,5,1,1]);
+ assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,8,38,25,0,3,5,1,1]);
  for(const d of Object.values(groups).flat()){
   assert.equal(d.cards.reduce((s,r)=>s+r.count,0),40);
   assert.deepEqual(registry.validate(d),[],d.name);
@@ -59,4 +59,17 @@ test('filters and rate follow the selected forty, preserve draws and reflect cha
  const item={...row,profile,score};
  assert.ok(libraryMatches(item,{record:'behind',color:profile.colors[0],year:'2026',level:profile.level,style:profile.style}));
  for(const filters of [{record:'unplayed'},{year:'2000'},{level:'other'},{style:'other'},{color:'other'}])assert.ok(!libraryMatches(item,filters));
+});
+
+test('each reviewed media recipe is playable and distinct from the original catalog',()=>{
+ const media=index.filter(r=>r.groups.includes('media'));
+ assert.equal(media.length,8);
+ for(const row of media){
+  assert.deepEqual(row.groups,['media']);
+  assert.equal(row.deck.format,'original');
+  assert.deepEqual(e.validateDeck(row.deck),[]);
+  assert.ok(row.sources.every(s=>s.url.startsWith('https://')));
+  assert.equal(row.sources.length,row.mediaType==='video'?2:1);
+  assert.equal(row.deck.tournament,undefined);
+ }
 });

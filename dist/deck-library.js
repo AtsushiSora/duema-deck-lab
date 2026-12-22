@@ -1,3 +1,4 @@
+import {mediaDecks} from './media-decks.js?v=0.722.113';
 import {offlineDecks} from './offline-decks.js?v=0.722.113';
 import {opponents,period} from './weekly-practice.js?v=0.722.104';
 import {environmentYear} from './environment.js';
@@ -6,7 +7,7 @@ import {manualResultSummary} from './opponent-progress.js';
 
 export const libraryCategories=[
  ['all','すべて'],['favorite','お気に入り'],['mine','マイデッキ'],['environment','環境デッキ'],
- ['new','新弾デッキ'],['champion','歴代優勝デッキ'],['starter','25の王道デッキ'],
+ ['new','新弾デッキ'],['media','動画・記事の紹介デッキ'],['champion','歴代優勝デッキ'],['starter','25の王道デッキ'],
  ['character','レジェンドデッキ'],['beginner','初心者向け'],['sample','構築例'],['friends','登録した相手']
 ];
 export function cleanSample(deck){
@@ -22,7 +23,7 @@ export function librarySources({environment,champions,starter,characters,beginne
   const deck=existing||{id:'weekly-'+row.slug,format:'original',cards:row.cards,name:row.name,event:'週間集計 '+period,source:'オリジナルCS入賞数順'};
   byRecipe.set(key,{...deck,weekly:row.slug,weeklyAdvice:row.counter,weeklyStyle:row.style,weeklyRank:row.rank,weeklyPeriod:period});
  }
- return {environment:[...byRecipe.values()],new:offlineDecks.filter(d=>!d.source),
+ return {environment:[...byRecipe.values()],new:offlineDecks.filter(d=>!d.source),media:mediaDecks,
   champion:champions.map(r=>({...r.deck,year:r.year})),starter,character:characters,
   beginner,sample:samples.map(cleanSample),mine:saved.decks,friends:saved.friends};
 }
@@ -49,7 +50,11 @@ export function libraryIndex(groups,signature,stars=[]){
   const label=t?[event,t.result,t.player+'選手'].join(' ・ '):deck.source||deck.product?.officialName||
    (group==='new'?'DM26-RP4 ・ デッキラボ独自構築':deck.hero?.name);
   const url=t?.source||deck.url||deck.product?.source;
-  if(label&&!entry.sources.some(s=>s.label===label&&s.url===url))entry.sources.push({label,url});
+  if(group==='media'){
+   entry.mediaType=deck.mediaType;
+   if(deck.videoURL)entry.sources.push({label:deck.source,url:deck.videoURL,link:'動画を見る'});
+   entry.sources.push({label:deck.videoURL?deck.productCode+' ・ 製品の標準構成':deck.source,url,link:deck.videoURL?'収録枚数を見る':'紹介ページを見る'});
+  }else if(label&&!entry.sources.some(s=>s.label===label&&s.url===url))entry.sources.push({label,url});
  }
  return [...index.values()];
 }
@@ -69,10 +74,10 @@ export const libraryStyles=Object.keys(patterns);
 function strategy(deck){
  const name=deck.name||'',plan=deck.plan||'';
  if(/コントロール|ハンデス/.test(name))return 'コントロール';
- if(/ループ|フィオナアカシック/.test(name))return 'コンボ';
+ if(/ループ|フィオナアカシック|クゥオーン・ゲルド/.test(name))return 'コンボ';
  if(/墓地ソース/.test(name)||/墓地の/.test(plan))return '墓地利用';
  if(/天門|ヘブンズ・ゲート|シールド防衛|ブロッカー/.test(name)||/シールドを増やして守る/.test(plan))return '守備';
- if(/速攻|赤単我我我/.test(name)||/速攻/.test(plan))return '速攻';
+ if(/速攻|赤単我我我|火自然侵略/.test(name)||/速攻/.test(plan))return '速攻';
  return null;
 }
 export function libraryProfile(deck,lookup){
@@ -105,6 +110,7 @@ export function libraryScore(entry,mine,results,registry){
 }
 export function libraryMatches(row,filters){
  const {profile,score}=row,{color,year,level,style,record}=filters;
+ if(filters.media&&filters.media!==row.mediaType)return false;
  if(color&&!profile.colors.includes(color)||year&&!row.years.includes(Number(year))||
   level&&level!==profile.level||style&&style!==profile.style)return false;
  if(record==='behind')return score.losses>score.wins;
