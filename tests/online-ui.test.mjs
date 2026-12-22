@@ -38,6 +38,7 @@ test('an equipped weapon identifies its host and a released Dragheart requests t
 test('lobby chooses one shared deck before create or join and removes the AI shortcut',()=>{
  const state={room:null,busy:false,connected:true},decks=[{id:'mine',name:'自分のデッキ'},{id:'bad',name:'未対応'}],before=structuredClone({state,decks});
  const html=onlineScreenHTML(state,{user:{name:'友達 & 自分'},decks,selectedDeckId:'mine',valid:d=>d.id==='mine'});
+ for(const lobby of [html,onlineScreenHTML(state,{user:null})])assert.match(lobby,/<h1>オンライン対戦<\/h1>/);
  assert.doesNotMatch(html,/AI対戦へ|data-view="battle"/);assert.match(html,/友達 &amp; 自分/);
  assert.equal((html.match(/id="online-deck"/g)||[]).length,1);
  assert.ok(html.indexOf('id="online-deck"')<html.indexOf('data-action="online-create"'));

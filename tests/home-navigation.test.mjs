@@ -1,3 +1,4 @@
+import {offlineDecks} from '../dist/offline-decks.js';
 import {adviceHTML,comparisonHTML} from '../dist/deck-advice-ui.js';
 import {replayControls} from './replay-controls-fixture.mjs';
 import {createPlaymatController,createPlaymatStore} from '../dist/playmat.js';
@@ -34,7 +35,7 @@ const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.jso
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false}={}){
  const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},listeners={},writes=[],errors=[],fields={};
- const ctx=vm.createContext({adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
+ const ctx=vm.createContext({offlineDecks,adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
  vm.runInContext(app,ctx);const read=s=>vm.runInContext(s,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved={decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'own',name:'自分の40枚'}],friends:[],history:[],selected:'own'};initAccount=async()=>{};initOnline=async()=>{};scheduleAI=()=>{};render()");
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
@@ -88,6 +89,52 @@ test('every battle mode including tournament and new-set decks has bundled creat
    assert.ok(image,mode.match(/<strong>(.*?)<\/strong>/)?.[1]);
    assert.ok(files.has(image[1]),'Missing battle menu art: '+image[1]);
  }
+});
+test('battle menu combines distinct environment lists, filters by event and keeps lab decks separate',async()=>{
+ const h=harness();
+ await h.click('nav',{view:'duel'});
+ assert.match(h.root.innerHTML,/data-view="online"[^>]*>[\s\S]*?<strong>オンライン対戦<\/strong>/);
+ assert.match(h.root.innerHTML,/環境・新弾デッキ/);
+ await h.click('nav',{view:'offline'});
+ assert.equal(h.read('navigationTitle()'),'環境・新弾デッキ');
+ const ids=()=>[...h.root.innerHTML.matchAll(/data-action="offline-play" data-id="([^"]+)"/g)].map(m=>m[1]);
+ const expected=[...offlineDecks.filter(o=>o.source).map(o=>o.id),...environment.ENVIRONMENT_LISTS.map(o=>o.id)];
+ assert.deepEqual(ids(),expected);
+ assert.equal(h.read('new Set(offlineOpponents().map(deckSignature)).size'),expected.length);
+ assert.doesNotMatch(h.root.innerHTML,/data-action="offline-play"[^>]*disabled/);
+ assert.match(h.root.innerHTML,/すべての大会（36件）/);
+ await h.change('offline-event','DMGP2026-2nd');
+ assert.equal(ids().length,9);
+ await h.click('offline-tab',{id:'new'});
+ assert.deepEqual(ids(),offlineDecks.filter(o=>!o.source).map(o=>o.id));
+ assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
+ await h.click('offline-tab',{id:'environment'});
+ assert.equal(ids().length,9);
+ await h.change('offline-event','');
+ const o=h.read('environmentDecks.find(o=>o.historicalId)');
+ await h.click('offline-list',{id:o.id});
+ assert.ok(h.dialog.innerHTML.includes(o.tournament.source));
+ assert.equal([...h.dialog.innerHTML.matchAll(/<strong>(\d+)枚<\/strong>/g)].reduce((n,m)=>n+Number(m[1]),0),40);
+ h.read('closeDialog();renderManual=()=>{}');
+ await h.click('offline-play',{id:o.id});
+ assert.equal(h.read('battle.offline'),true);
+ assert.equal(h.read('battle.decks[1].historicalId'),o.historicalId);
+ assert.equal(h.read('battle.decks[0].id'),'own');
+ assert.equal(h.read('saved.decks.length'),1);
+});
+test('all offline CPU opponents can start a match without replacing my deck',async()=>{
+ const h=harness();
+ h.read('renderManual=()=>{}');
+ for(const category of ['environment','new']){
+  h.read(`offlineCategory='${category}'`);
+  for(const opponent of h.read('offlineOpponents()')){
+   h.read(`view='offline';battle=null;offlineAction('offline-play','${opponent.id}')`);
+   assert.equal(h.read('view'),'manual');
+   assert.equal(h.read('battle.decks[1].id'),opponent.id);
+   assert.equal(h.read('battle.decks[0].id'),'own');
+  }
+ }
+ assert.equal(h.read('saved.decks.length'),1);
 });
 test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと手動で対戦/);const modes=[...h.root.innerHTML.matchAll(/<button[^>]*class="route-card ([^"]*)"[^>]*data-(?:view|mode)="([^"]*)"/g)];assert.equal(modes.at(-1)[2],'beginner');assert.match(modes.at(-1)[1],/route-primary/);assert.match(h.root.innerHTML,/チュートリアル/);assert.ok(!h.root.innerHTML.includes('初心者練習'));assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
 test('header menu reaches each major destination, closes on navigation and gives each child a meaningful parent',async()=>{const h=harness();for(const view of ['decks','duel','records','account','home']){await h.click('app-menu');assert.ok(h.dialog.open);await h.click('nav',{view});assert.equal(h.read('view'),view);assert.equal(h.dialog.open,false);assert.ok(!h.root.innerHTML.includes('bottom-nav'));}h.read("view='battle';render()");assert.equal(h.read('navigationParent()'),'duel');h.read("view='history';render()");assert.equal(h.read('navigationParent()'),'records');h.read("view='editor';editorReturnView='deck'");assert.equal(h.read('navigationParent()'),'deck');});
