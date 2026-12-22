@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {PRESETS,data,details,snapshot} from './target-fixture.mjs';
+import {createCatalogue} from '../dist/catalogue.js';
+import {resolveChampions,isOriginalChampion} from '../dist/champions.js';
+import {resolveStarter25Decks} from '../dist/starter25.js';
+import {resolveEnvironmentDecks} from '../dist/environment.js';
+import {PHOTO_RECENT_DECKS} from '../dist/photo-october-decks.js';
+import {recordManualResult} from '../dist/opponent-progress.js';
+import {librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches} from '../dist/deck-library.js';
+import {opponents} from '../dist/weekly-practice.js';
+const registry=createCatalogue(snapshot,data.cards,details);
+const signature=d=>JSON.stringify(registry.resolveRows(d.cards).sort((a,b)=>a.id.localeCompare(b.id)));
+const champions=resolveChampions(JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url))),registry).records.filter(r=>r.playable&&isOriginalChampion(r));
+const saved={decks:[{...PRESETS[0],id:'same',favorite:true}],friends:[{...PRESETS[0],id:'same'}]};
+const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter25Decks(registry),beginner:PRESETS,characters:[],champions,samples:PHOTO_RECENT_DECKS,saved,signature};
+const groups=librarySources(args);
+const index=libraryIndex(groups,signature);
+test('the library preserves official lists and annotates exactly matching weekly results',()=>{
+ assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,38,25,0,3,5,1,1]);
+ for(const d of Object.values(groups).flat()){
+  assert.equal(d.cards.reduce((s,r)=>s+r.count,0),40);
+  assert.deepEqual(registry.validate(d),[],d.name);
+  assert.equal(registry.coverage(d).unsupported,0);
+  const profile=libraryProfile(d,registry.get);
+  assert.ok(profile.plan&&profile.risk&&profile.colors.length,d.name);
+ }
+ assert.equal(groups.environment.filter(d=>d.weekly).length,opponents.length);
+ for(const row of opponents){
+  const d=groups.environment.find(d=>d.weekly===row.slug);
+  assert.equal(signature(d),signature(row));
+  assert.equal(d.weeklyAdvice,row.counter);
+ }
+ assert.ok(groups.sample.every(d=>!/[画像（）]/.test(d.name)));
+ assert.ok(PHOTO_RECENT_DECKS.every(d=>d.name.startsWith('画像の')));
+});
+test('public copies share one favorite and event provenance, private copies stay separate',()=>{
+ const shared=index.filter(r=>r.groups.includes('environment')&&r.groups.includes('champion'));
+ assert.equal(shared.length,2);
+ for(const row of shared){
+  assert.ok(row.deck.historicalId);
+  assert.ok(row.sources.every(s=>s.url.startsWith('https://')));
+  assert.ok(libraryIndex(groups,signature,[row.aliases.at(-1)]).find(x=>x.id===row.id).favorite);
+ }
+ assert.equal(index.filter(r=>r.collection).length,2);
+ assert.deepEqual(index.filter(r=>r.favorite).map(r=>r.id),['mine:same']);
+});
+test('filters and rate follow the selected forty, preserve draws and reflect changes',()=>{
+ const row=index[0],mine=PRESETS[0];
+ let results={};
+ for(const [i,winner] of [0,1,1,null].entries()){
+  results=recordManualResult(results,{manualGame:'g'+i,decks:[mine,row.deck],state:{winner,draw:winner===null}},registry);
+ }
+ const score=libraryScore(row,{...mine,id:'clone'},results,registry);
+ assert.deepEqual(score,{wins:1,losses:2,draws:1,games:4,rate:33});
+ assert.equal(libraryScore(row,PRESETS[1],results,registry).games,0);
+ const profile=libraryProfile(row.deck,registry.get);
+ const item={...row,profile,score};
+ assert.ok(libraryMatches(item,{record:'behind',color:profile.colors[0],year:'2026',level:profile.level,style:profile.style}));
+ for(const filters of [{record:'unplayed'},{year:'2000'},{level:'other'},{style:'other'},{color:'other'}])assert.ok(!libraryMatches(item,filters));
+});

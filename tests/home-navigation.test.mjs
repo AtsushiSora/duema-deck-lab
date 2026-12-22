@@ -94,9 +94,9 @@ test('battle menu combines distinct environment lists, filters by event and keep
  const h=harness();
  await h.click('nav',{view:'duel'});
  assert.match(h.root.innerHTML,/data-view="online"[^>]*>[\s\S]*?<strong>オンライン対戦<\/strong>/);
- assert.match(h.root.innerHTML,/環境・新弾デッキ/);
+ assert.match(h.root.innerHTML,/デッキ別対戦/);
  await h.click('nav',{view:'offline'});
- assert.equal(h.read('navigationTitle()'),'環境・新弾デッキ');
+ assert.equal(h.read('navigationTitle()'),'デッキ別対戦');
  const ids=()=>[...h.root.innerHTML.matchAll(/data-action="offline-play" data-id="([^"]+)"/g)].map(m=>m[1]);
  const expected=[...offlineDecks.filter(o=>o.source).map(o=>o.id),...environment.ENVIRONMENT_LISTS.map(o=>o.id)];
  assert.deepEqual(ids(),expected);
@@ -136,7 +136,7 @@ test('all offline CPU opponents can start a match without replacing my deck',asy
  }
  assert.equal(h.read('saved.decks.length'),1);
 });
-test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと手動で対戦/);const modes=[...h.root.innerHTML.matchAll(/<button[^>]*class="route-card ([^"]*)"[^>]*data-(?:view|mode)="([^"]*)"/g)];assert.equal(modes.at(-1)[2],'beginner');assert.match(modes.at(-1)[1],/route-primary/);assert.match(h.root.innerHTML,/チュートリアル/);assert.ok(!h.root.innerHTML.includes('初心者練習'));assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
+test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと対戦/);const modes=[...h.root.innerHTML.matchAll(/<button[^>]*class="route-card ([^"]*)"[^>]*data-(?:view|mode)="([^"]*)"/g)];assert.equal(modes.at(-1)[2],'beginner');assert.match(modes.at(-1)[1],/route-primary/);assert.match(h.root.innerHTML,/チュートリアル/);assert.ok(!h.root.innerHTML.includes('初心者練習'));assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
 test('header menu reaches each major destination, closes on navigation and gives each child a meaningful parent',async()=>{const h=harness();for(const view of ['decks','duel','records','account','home']){await h.click('app-menu');assert.ok(h.dialog.open);await h.click('nav',{view});assert.equal(h.read('view'),view);assert.equal(h.dialog.open,false);assert.ok(!h.root.innerHTML.includes('bottom-nav'));}h.read("view='battle';render()");assert.equal(h.read('navigationParent()'),'duel');h.read("view='history';render()");assert.equal(h.read('navigationParent()'),'records');h.read("view='editor';editorReturnView='deck'");assert.equal(h.read('navigationParent()'),'deck');});
 test('empty users can choose a deck source and still reach all-CPU tournaments through the battle hub',async()=>{const h=harness({empty:true});await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/tournament-open/);await h.click('prepare-match',{mode:'manual'});assert.match(h.root.innerHTML,/使うデッキを選ぶ/);assert.ok(/data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));await h.click('select-my-deck');assert.match(h.dialog.innerHTML,/choose-environment/);assert.match(h.dialog.innerHTML,/choose-starter25/);});
 test('opponent selection first offers categories then saved decks, preserving marks, selection and the original forty-card deck',async()=>{const h=harness();h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'friend',name:'相手ドラゴン'}];view='battle';render()");await h.click('choose-opponent');for(const action of ['random-opponent','opponent-saved','choose-environment','choose-champions','choose-starter25'])assert.match(h.dialog.innerHTML,new RegExp('data-action="'+action+'"'));assert.ok(!h.dialog.innerHTML.includes('data-action="pick-opponent"'));const before=h.read('JSON.stringify(saved.decks)');await h.click('opponent-saved');assert.match(h.dialog.innerHTML,/id="opponent-search"/);await h.click('pick-opponent',{id:'friend'});assert.equal(h.read('selectedOpponent().id'),'friend');assert.equal(h.dialog.open,false);assert.equal(h.read('JSON.stringify(saved.decks)'),before);assert.ok(!/data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));});
@@ -509,4 +509,74 @@ test('automatic simulation resumes out-of-order parallel games on a single worke
  assert.match(next.root.innerHTML,/一時停止中 2 \/ 5戦/);
  await next.click('resume-run');
  assert.equal(next.read('worker.data.played.map(g=>g.simulationIndex).join()'),'1,2');
+});
+
+test('library category, search, event, stars and edit preserve the user and the source',async()=>{
+ const h=harness();
+ h.read("location.hostname='duema-deck-lab.com';starterDecks=resolveStarter25Decks(registry);view='offline';render()");
+ assert.match(h.root.innerHTML,/デッキライブラリ/);
+ await h.change('offline-category','starter');
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),25);
+ h.fields['#offline-query']={value:'No.15'};await h.click('library-search');
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),1);
+ const id=h.read('libraryRows(pageLibrary).list[0].id');
+ await h.click('library-star',{id});
+ assert.equal(h.read('saved.libraryStars[0]'),id);
+ await h.click('offline-tab',{id:'favorite'});
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),1);
+ await h.click('offline-list',{id});
+ assert.match(h.dialog.innerHTML,/duema-deck-lab\.com\/cards\//);
+ assert.match(h.dialog.innerHTML,/duema-deck-lab\.com\/decks\/list/);
+ assert.match(h.dialog.innerHTML,/弱点の目安/);
+ await h.click('library-back');await h.click('library-random');
+ await h.click('library-edit',{id});
+ assert.equal(h.read('view'),'editor');
+ assert.equal(h.read('edit.templateId'),id);
+ assert.equal(h.read('saved.decks.length'),1);
+ assert.equal(h.read('edit.cards===starterDecks[14].cards'),false);
+});
+test('library picks both sides for all three match modes and retains the selected format',async()=>{
+ for(const mode of ['manual','auto','spectate']){
+  const h=harness();
+  h.read(`view='battle';mode='${mode}';render()`);
+  await h.click('select-my-deck');await h.click('library-open',{id:'mine'});
+  await h.click('library-tab',{id:'new'});
+  const id=h.read('libraryRows(libraryModal).list[0].id');
+  await h.click('library-mine',{id});
+  assert.equal(h.read('myDeck().templateId'),id);
+  assert.equal(h.read('saved.decks.length'),2);
+  await h.click('choose-opponent');await h.click('library-open',{id:'opponent'});
+  await h.change('library-category','beginner');
+  await h.click('library-random');
+  assert.equal(h.read('mode'),mode);
+  assert.ok(h.read('PRESETS.some(d=>deckSignature(d)===deckSignature(selectedOpponent()))'));
+  assert.equal(h.read('saved.friends.length'),0);
+  assert.equal(h.read('matchBlockReason(myDeck(),[selectedOpponent()])'),'');
+ }
+});
+test('champion list deduplicates shared records, preserves historical limits and filters on actual results',async()=>{
+ const h=harness();h.read("view='offline';render()");
+ await h.change('offline-category','champion');
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),38);
+ h.read("const playedRow=libraryRows(pageLibrary).list.find(r=>r.groups.includes('environment'));saved.manualResults=recordManualResult({}, {manualGame:'loss',decks:[myDeck(),playedRow.deck],state:{winner:1}},registry)");
+ await h.change('offline-record','behind');
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),1);
+ assert.match(h.root.innerHTML,/再挑戦/);
+ const id=h.read('playedRow.id');
+ await h.click('offline-list',{id});assert.match(h.dialog.innerHTML,/環境デッキ ・ 歴代優勝デッキ/);
+ await h.click('library-mine',{id});
+ assert.equal(h.read('myDeck().historicalId'),h.read('playedRow.deck.historicalId'));
+ assert.equal(h.read('view'),'offline');
+ assert.equal(h.read('libraryRows(pageLibrary).list.length'),0);
+});
+test('new sets and starters are available in random, tournament and streak pools without adding private decks to streaks',()=>{
+ const h=harness();
+ h.read("starterDecks=resolveStarter25Decks(registry);const own=myDeck();saved.friends=[{...structuredClone(PRESETS[1]),name:'私用',id:'private'}];const pools=[randomOpponentCandidates().map(x=>x.deck),tournamentCandidates(),endurancePool(own)]");
+ for(const pool of h.read('pools')){
+  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,5);
+  assert.equal(pool.filter(d=>d.product).length,25);
+  assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
+ }
+ assert.equal(h.read('pools[2].some(d=>d.id==="private"||deckSignature(d)===deckSignature(own))'),false);
+ assert.equal(h.read("tournamentCandidates('environment').length"),36);
 });

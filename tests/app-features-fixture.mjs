@@ -53,3 +53,5 @@ export * from '../dist/simulation-batch.js';
 
 export * from '../dist/arena-ui.js';
 export * from '../dist/arena-client.js';
+
+export * from '../dist/deck-library.js';
