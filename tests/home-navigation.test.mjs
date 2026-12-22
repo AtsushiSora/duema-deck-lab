@@ -240,3 +240,65 @@ test('manual totals retain draws and unfinished games without double counting ch
  h.read("saved.manualResults={normal:{draws:1}};saved.heroProgress={};renderRecords()");
  assert.match(h.root.innerHTML,/勝率 —/);
 });
+
+function autoSimulation(opponents=1){
+ const h=harness();
+ h.read(`saved.friends=Array.from({length:${opponents}},(_,i)=>({...structuredClone(PRESETS[1]),id:'cpu'+i,name:'CPU'+i}));selectedOpp='cpu0';mode='auto';view='battle';
+ globalThis.Worker=class{postMessage(data){this.data=data} terminate(){}};
+ render()`);
+ return h;
+}
+function simulationOptions(h){
+ const select=h.root.innerHTML.match(/<select [^>]*id="match-count"[^>]*>(.*?)<\/select>/)[1];
+ return [...select.matchAll(/<option value="(\d+)"/g)].map(m=>Number(m[1]));
+}
+test('automatic simulation defaults to ten, offers short runs and launches the selected count',async()=>{
+ const h=autoSimulation();
+ assert.deepEqual(simulationOptions(h),[1,2,5,10,20,50]);
+ assert.match(h.root.innerHTML,/value="10" selected>10回/);
+ assert.match(h.root.innerHTML,/10回シミュレーション/);
+ await h.change('match-count','1');
+ assert.match(h.root.innerHTML,/value="1" selected>1回/);
+ await h.click('start-match');
+ assert.equal(h.read('worker.data.count'),1);
+ assert.equal(h.read('running.total'),1);
+ assert.equal(h.read('saved.lastMatch.count'),1);
+});
+test('all opponents show the full workload and no oversized selection survives a change',async()=>{
+ const h=autoSimulation(3);
+ await h.change('match-count','50');
+ await h.change('all-opponents',true);
+ assert.deepEqual(simulationOptions(h),[1,2,5,10]);
+ assert.match(h.root.innerHTML,/合計30回シミュレーション/);
+ await h.click('start-match');
+ assert.equal(h.read('worker.data.count'),10);
+ assert.equal(h.read('running.total'),30);
+});
+test('restoring an old long simulation previews and launches a short run without rewriting its saved settings',async()=>{
+ const h=autoSimulation();
+ h.read("rememberMatchSetup(saved.decks[0],saved.friends[0]);saved.lastMatch.count=3000;view='home';render()");
+ await h.click('last-match');
+ assert.match(h.dialog.innerHTML,/10戦/);
+ await h.click('prepare-last-match');
+ assert.equal(h.read('saved.lastMatch.count'),3000);
+ assert.match(h.root.innerHTML,/10回シミュレーション/);
+ await h.click('start-match');
+ assert.equal(h.read('worker.data.count'),10);
+});
+test('short historical comparisons retain their seed and count, oversized ones become editable fresh runs',async()=>{
+ for(const n of [20,100,500,1000,3000]){
+  const h=autoSimulation();
+  h.read(`saved.history=[{id:'prior',count:${n},first:'second',seed:18,results:[{opponent:saved.friends[0]}]}];comparisonId='prior';render()`);
+  assert.equal(/id="match-count" disabled/.test(h.root.innerHTML),n===20);
+  if(n>50){
+   assert.match(h.root.innerHTML,/前回との勝率比較は行いません/);
+   await h.change('match-count','5');
+  }
+  await h.click('start-match');
+  assert.equal(h.read('worker.data.count'),n===20?20:5);
+  assert.equal(h.read('worker.data.seed'),18);
+  assert.equal(h.read('worker.data.first'),'second');
+  assert.equal(h.read('running.baseline'),n===20?'prior':null);
+  assert.equal(h.read('saved.history[0].count'),n);
+ }
+});
