@@ -27,5 +27,13 @@ test('production worker retains batch progress, opponent offsets and aggregation
    assert.deepEqual(result.games.map(x=>[x.first,x.seed]),Array.from({length:count},(_,i)=>[i%2,(seed+Math.imul(i+1,2654435761)+Math.imul(oi,2246822519))>>>0]));
    const last=result.games.at(-1),expected=e.runSummary(e.runGame([fire,opponents[oi]],{seed:last.seed,first:last.first}));assert.deepEqual(last,expected);
   }
+  // Resume at an opponent boundary, partway into the second pairing, and just before final aggregation.
+  const expected=structuredClone(done[0].results);
+  for(const completed of [count,count*2-1,total]){
+   messages.length=0;
+   await self.onmessage({data:{cards:data.cards,deck:fire,opponents,count,first:'random',seed,played:games.slice(0,completed)}});
+   assert.deepEqual(messages.filter(x=>x.type==='progress'),progress.slice(completed));
+   assert.deepEqual(messages.at(-1),{type:'done',results:expected});
+  }
  }finally{delete globalThis.self;delete globalThis.postMessage;}
 });

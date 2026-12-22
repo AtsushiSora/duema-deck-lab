@@ -1,0 +1,54 @@
+// Only complete games are durable. The same index always selects the same seat and seed.
+export function simulationSlot({count,first,seed},index){
+ const i=index%count,opponent=Math.floor(index/count);
+ return {
+  first:first==='random'?i%2:first==='second'?1:0,
+  seed:(seed+Math.imul(i+1,2654435761)+Math.imul(opponent,2246822519))>>>0
+ };
+}
+
+export const SIMULATION_KEY='duema-simulation-v1';
+export function createSimulationStore(storage,versions){
+ let previous=null;
+ function write(value){
+  try{
+   if(!storage)return 'unavailable';
+   if(storage.getItem(SIMULATION_KEY)!==previous)return 'changed';
+   if(value===null)storage.removeItem(SIMULATION_KEY);
+   else storage.setItem(SIMULATION_KEY,value);
+   previous=value;
+   return 'saved';
+  }catch{return 'unavailable';}
+ }
+ function save({id,deck,opponents,count,seed,first,baseline,games}){
+  try{
+   return write(JSON.stringify({...versions,id,deck,opponents,count,seed,first,baseline,games}));
+  }catch{return 'unavailable';}
+ }
+ function restore(history,validate){
+  try{previous=storage?.getItem(SIMULATION_KEY)??null;}catch{return {error:'自動保存を利用できません。'};}
+  if(previous===null)return {};
+  try{
+   const data=JSON.parse(previous);
+   const {id,deck,opponents,count,seed,first,baseline,games}=data;
+   if(history.some(h=>h.id===id)){write(null);return {};}
+   if(Object.keys(versions).some(k=>versions[k]!==data[k]))throw Error();
+   if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id)||typeof id!=='string'||(baseline!=null&&typeof baseline!=='string')||
+      !Number.isInteger(seed)||seed<0||seed>0xffffffff||!['first','second','random'].includes(first)||
+      !Number.isInteger(count)||count<1||count>50||!Array.isArray(opponents)||!opponents.length||
+      !Array.isArray(games)||games.length>count*opponents.length||validate(deck,opponents))throw Error();
+   for(const [index,game] of games.entries()){
+    const slot=simulationSlot(data,index);
+    if(game.seed!==slot.seed||game.first!==slot.first||game.version!==versions.engine||game.aiVersion!==versions.ai||
+       ![0,1,null].includes(game.winner)||!Number.isSafeInteger(game.actions)||!Number.isSafeInteger(game.turns)||
+       !Array.isArray(game.metrics)||game.metrics.length!==2||
+       game.metrics.some(m=>!m||Object.keys(m.earlyPlayed||{}).some(key=>key in Object.prototype)))throw Error();
+   }
+   return {run:{id,deck,opponents,count,seed,first,baseline,games}};
+  }catch{
+   write(null);
+   return {error:'中断データが破損しているか、現在の対戦ルールと異なるため再開できません。'};
+  }
+ }
+ return {save,restore,clear:()=>write(null)};
+}

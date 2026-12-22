@@ -47,3 +47,5 @@ export * from '../dist/guide-link.js';
 
 export * from '../dist/tournament-deck-names.js';
 export * from '../dist/deck-review.js';
+
+export * from '../dist/simulation-progress.js';

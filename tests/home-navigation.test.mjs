@@ -302,3 +302,113 @@ test('short historical comparisons retain their seed and count, oversized ones b
   assert.equal(h.read('saved.history[0].count'),n);
  }
 });
+
+function durableSimulation(){
+ const h=autoSimulation();
+ h.read(`const memory=new Map();
+ localStorage={setItem:(k,v)=>memory.set(k,v),getItem:k=>memory.get(k)??null,removeItem:k=>memory.delete(k)};
+ function completeOne(){
+  const game={...simulationSlot(running,running.completed),winner:0,version:ENGINE_VERSION,aiVersion:AI_VERSION,actions:30,turns:5,metrics:[{earlyPlayed:{}},{}]};
+  worker.onmessage({data:{type:'progress',current:'CPU0',completed:running.completed+1,total:running.total,stats:{wins:running.completed+1,losses:0,rate:1},game}});
+ }
+ function completeBatch(){
+  const games=running.games;
+  worker.onmessage({data:{type:'done',results:[{opponent:running.opponents[0],games,stats:aggregate(games)}]}});
+ }`);
+ return h;
+}
+test('automatic simulation restores the original decks and completed games after a fresh load, without interrupting an editor',async()=>{
+ const h=durableSimulation();
+ await h.change('match-count','2');
+ await h.click('start-match');
+ h.read("completeOne()");
+ const snapshot=h.read('memory.get(SIMULATION_KEY)');
+ assert.equal(JSON.parse(snapshot).games.length,1);
+ const next=durableSimulation();
+ next.read(`memory.set(SIMULATION_KEY,${JSON.stringify(snapshot)});saved.decks[0].name='編集中のデッキ';saved.friends=[];restoreSimulation();view='home';render()`);
+ assert.equal(next.read('running.paused'),true);
+ assert.match(next.root.innerHTML,/一時停止中 1 \/ 2戦/);
+ await next.click('resume-run');
+ assert.equal(next.read('view'),'home');
+ assert.equal(next.read('worker.data.played.length'),1);
+ assert.equal(next.read('worker.data.deck.name'),'自分の40枚');
+ assert.equal(next.read('worker.data.opponents[0].id'),'cpu0');
+ next.read("startEdit(saved.decks[0]);edit.name='まだ保存していない変更'");
+ const before=next.root.innerHTML;
+ next.read("completeOne();completeBatch()");
+ assert.equal(next.root.innerHTML,before);
+ assert.equal(next.read('view'),'editor');
+ assert.equal(next.read('edit.name'),'まだ保存していない変更');
+ assert.equal(next.read('memory.has(SIMULATION_KEY)'),false);
+ assert.equal(next.read('saved.history.length'),1);
+ assert.equal(next.read('saved.history[0].stats.wins'),2);
+ assert.equal(next.read('saved.history[0].results[0].samples.length'),2);
+ assert.match(next.read('simulationStrip()'),/結果を見る/);
+ next.read('render()');
+ await next.click('nav',{view:'analysis'});
+ assert.match(next.dialog.innerHTML,/下書き/);
+});
+test('automatic simulation pause rejects stale messages and a confirmed stop removes only the checkpoint',async()=>{
+ const h=durableSimulation();
+ await h.change('match-count','1');
+ await h.click('start-match');
+ h.read("completeOne();completeBatch();view='battle';render()");
+ const prior=h.read('saved.history[0].id');
+ await h.change('match-count','2');
+ await h.click('start-match');
+ h.read("completeOne();const old=worker");
+ await h.click('pause-run');
+ assert.equal(h.read('worker'),null);
+ assert.equal(h.read('running.paused'),true);
+ await h.click('resume-run');
+ h.read("old.onmessage({data:{type:'done',results:[]}})");
+ assert.equal(h.read('running.completed'),1);
+ await h.click('cancel-run');
+ assert.equal(h.read('memory.has(SIMULATION_KEY)'),true);
+ await h.click('discard-run',{id:h.read('running.id')});
+ assert.equal(h.read('memory.has(SIMULATION_KEY)'),false);
+ assert.equal(h.read('saved.history[0].id'),prior);
+ assert.equal(h.read('worker'),null);
+});
+test('automatic simulation worker errors and storage failures retain resumable progress',async()=>{
+ const h=durableSimulation();
+ await h.click('start-match');
+ h.read("completeOne();worker.onerror()");
+ assert.equal(h.read('running.paused'),true);
+ await h.click('resume-run');
+ h.read("const write=localStorage.setItem;localStorage.setItem=()=>{throw Error('quota')};completeOne()");
+ assert.match(h.root.innerHTML,/未保存/);
+ assert.equal(h.read('JSON.parse(memory.get(SIMULATION_KEY)).games.length'),1);
+ h.read("localStorage.setItem=write");
+ await h.click('pause-run');
+ assert.equal(h.read('JSON.parse(memory.get(SIMULATION_KEY)).games.length'),2);
+});
+test('automatic simulation finishes in the background and never posts the same result twice',async()=>{
+ const h=durableSimulation();
+ await h.change('match-count','1');
+ await h.click('start-match');
+ await h.click('nav',{view:'home'});
+ h.read("const instance=worker;completeOne();completeBatch();instance.onmessage({data:{type:'done',results:[]}})");
+ assert.equal(h.read('view'),'home');
+ assert.equal(h.read('saved.history.length'),1);
+ assert.equal(h.read('running'),null);
+ h.read('render()');
+ await h.click('nav',{view:'analysis'});
+ assert.match(h.root.innerHTML,/シミュレーション完了/);
+ assert.equal(h.read('simulationResult'),null);
+});
+test('automatic simulation can retry a full checkpoint when history storage fails',async()=>{
+ const h=durableSimulation();
+ await h.change('match-count','1');
+ await h.click('start-match');
+ h.read("completeOne();const write=localStorage.setItem;localStorage.setItem=(k,v)=>{if(k===key)throw Error('quota');write(k,v)};completeBatch()");
+ assert.match(h.root.innerHTML,/結果を保存する/);
+ assert.equal(h.read('saved.history.length'),0);
+ assert.equal(h.read('JSON.parse(memory.get(SIMULATION_KEY)).games.length'),1);
+ h.read('localStorage.setItem=write');
+ await h.click('resume-run');
+ assert.equal(h.read('worker.data.played.length'),1);
+ h.read('completeBatch()');
+ assert.equal(h.read('memory.has(SIMULATION_KEY)'),false);
+ assert.equal(h.read('saved.history.length'),1);
+});
