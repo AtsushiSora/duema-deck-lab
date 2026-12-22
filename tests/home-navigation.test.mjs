@@ -1,3 +1,4 @@
+import {adviceHTML,comparisonHTML} from '../dist/deck-advice-ui.js';
 import {replayControls} from './replay-controls-fixture.mjs';
 import {createPlaymatController,createPlaymatStore} from '../dist/playmat.js';
 import * as championLibrary from '../dist/champions.js';
@@ -25,6 +26,7 @@ import {createCardArt} from '../dist/card-art.js';
 import {prepareDeckCopy} from '../dist/deck-copy.js';
 // Node treats the CPU builder's versioned engine as a separate module from target-fixture's engine.
 const appHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+const intro=appHTML.match(/<section class="home-intro"[^>]*>.*?<\/section>/s)?.[0];
 const engineURL=JSON.parse(appHTML.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports['./engine.js'];
 const cpuEngine=await import(new URL(engineURL,new URL('../dist/',import.meta.url)));
 if(cpuEngine!==e)cpuEngine.setCards(data.cards);
@@ -32,10 +34,18 @@ const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.jso
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false}={}){
  const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},listeners={},writes=[],errors=[],fields={};
- const ctx=vm.createContext({createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
+ const ctx=vm.createContext({adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
  vm.runInContext(app,ctx);const read=s=>vm.runInContext(s,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved={decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'own',name:'自分の40枚'}],friends:[],history:[],selected:'own'};initAccount=async()=>{};initOnline=async()=>{};scheduleAI=()=>{};render()");
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
+test('startup introduction survives the handoff to the rendered home only',async()=>{
+ const h=harness();
+ assert.ok(intro);
+ assert.ok(h.root.innerHTML.includes(intro));
+ assert.ok(!h.root.innerHTML.includes('class="boot"'));
+ await h.click('nav',{view:'duel'});
+ assert.ok(!h.root.innerHTML.includes(intro));
+});
 test('fresh entry is the four-action home with no persistent bottom navigation or sidebar and no saved-data changes',()=>{const h=harness();assert.equal(h.read('view'),'home');for(const target of ['duel','decks','records','account'])assert.match(h.root.innerHTML,new RegExp('data-view="'+target+'"'));assert.ok(!h.root.innerHTML.includes('class="bottom-nav"'));assert.ok(!h.root.innerHTML.includes('class="sidebar"'));assert.equal(h.writes.length,0);assert.match(h.root.innerHTML,/メニューを開く/);});
 test('home help follows the live counts and reports include only card information and the app version',async()=>{
  const h=harness();
@@ -288,7 +298,7 @@ test('restoring an old long simulation previews and launches a short run without
 test('short historical comparisons retain their seed and count, oversized ones become editable fresh runs',async()=>{
  for(const n of [20,100,500,1000,3000]){
   const h=autoSimulation();
-  h.read(`saved.history=[{id:'prior',count:${n},first:'second',seed:18,results:[{opponent:saved.friends[0]}]}];comparisonId='prior';render()`);
+  h.read(`saved.history=[{id:'prior',version:ENGINE_VERSION,aiVersion:AI_VERSION,rules:RULE_VERSION,count:${n},first:'second',seed:18,results:[{opponent:saved.friends[0]}]}];comparisonId='prior';render()`);
   assert.equal(/id="match-count" disabled/.test(h.root.innerHTML),n===20);
   if(n>50){
    assert.match(h.root.innerHTML,/前回との勝率比較は行いません/);

@@ -17,6 +17,18 @@
   color: #092f30;
   text-align: center;
 }
+/* Safari can reveal the area beyond the small viewport under its toolbar.
+   The app reuses the intro on Home after replacing this loading element. */
+.boot[aria-busy="true"] { min-height: 100dvh; }
+:root:has(#app > .boot[aria-busy="true"]) {
+  background: #fcfefd;
+  overscroll-behavior-y: none;
+}
+.boot[aria-busy="true"] + .home-intro { display: none; }
+@media (scripting: none) {
+  .boot[aria-busy="true"] { display: none; }
+  .boot[aria-busy="true"] + .home-intro { display: block; }
+}
 .boot-content { position: relative; z-index: 1; width: min(100%, 520px); }
 .boot-art {
   position: relative;
