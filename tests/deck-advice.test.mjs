@@ -101,3 +101,31 @@ test('results show the card pair, a small-sample caution and only the public gui
  assert.match(adviceHTML(r,{...cfg,busy:true}),/advice-save" disabled/);
  assert.equal(guideURL('battle','dm06-110',null,cfg.hostname),'');
 });
+
+test('reviews show public finishing plays, per-game counts and no retail link in manual games',()=>{
+ const r=run(),s=e.createGame([r.deck,r.results[0].opponent],{seed:9});
+ const id=PRESETS[1].cards[0].id;
+ s.winner=1;s.reason='決着';
+ s.log=[{type:'draw',cardId:id,text:'hidden draw',player:1,round:2},
+  {type:'attack',cardId:id,player:1,round:4},{type:'finish',cardId:id,player:1,round:4}];
+ s.metrics[1].played[id]=3;
+ const sample=e.runSummary(s);
+ assert.deepEqual(sample.moments,[{type:'finish',round:4,player:1,id}]);
+ r.results[0].samples=[sample];r.manual=true;
+ const html=adviceHTML(r,{registry:reg,esc:String,art:()=>'',hostname:'duema-deck-lab.com'});
+ assert.match(html,/4ターン目 ・ 相手の決着/);
+ assert.match(html,/1戦中1戦/);
+ assert.match(html,/review-save/);
+ assert.doesNotMatch(html,/hidden draw|購入先|advice-save/);
+});
+
+test('observed early attacks prioritize legal defensive suggestions, not an assumed loss cause',()=>{
+ const r=run();
+ r.results[0].samples=[{winner:1,moments:[{type:'attack',player:1,round:3}]}];
+ const pick=deckAdvice(r,reg)[0];
+ assert.equal(pick.kind,'guard');
+ assert.match(pick.reason,/4ターン目までに攻撃/);
+ assert.deepEqual(reg.validate(swap(r.deck,pick)),[]);
+ r.results[0].samples[0].moments[0].player=0;
+ assert.ok(deckAdvice(r,reg).every(x=>!x.reason.includes('4ターン目までに攻撃')));
+});

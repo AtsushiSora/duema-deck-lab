@@ -1,3 +1,4 @@
+import {deckAdvice,swapDeck} from '../dist/deck-advice.js';
 import {offlineDecks} from '../dist/offline-decks.js';
 import {adviceHTML,comparisonHTML} from '../dist/deck-advice-ui.js';
 import {replayControls} from './replay-controls-fixture.mjs';
@@ -35,7 +36,7 @@ const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.jso
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false}={}){
  const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},listeners={},writes=[],errors=[],fields={};
- const ctx=vm.createContext({offlineDecks,adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
+ const ctx=vm.createContext({offlineDecks,deckAdvice,swapDeck,adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
  vm.runInContext(app,ctx);const read=s=>vm.runInContext(s,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved={decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'own',name:'自分の40枚'}],friends:[],history:[],selected:'own'};initAccount=async()=>{};initOnline=async()=>{};scheduleAI=()=>{};render()");
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
@@ -577,7 +578,7 @@ test('new sets and starters are available in random, tournament and streak pools
   assert.equal(pool.filter(d=>d.product).length,25);
   assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
  }
- assert.equal(h.read('pools[2].some(d=>d.id==="private"||deckSignature(d)===deckSignature(own))'),false);
+ assert.equal(h.read('pools[2].some(d=>d.id==="private")'),false);
  assert.equal(h.read("tournamentCandidates('environment').length"),36);
  assert.equal(h.read("tournamentSources.some(([id])=>id==='sample')"),false);
  assert.equal(h.read("pools.flat().some(d=>d.id.startsWith('photo-october'))"),false);
@@ -588,7 +589,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
  h.read("view='offline';render();renderManual=()=>{}");
  await h.click('offline-tab',{id:'media'});
  const results=()=>h.read("libraryRows(pageLibrary).list.map(r=>r.id)");
- assert.equal(results().length,8);
+ assert.equal(results().length,30);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
  await h.change('offline-media','video');
  assert.equal(results().length,4);
@@ -600,7 +601,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   await h.click('library-back');
  }
  await h.change('offline-media','web');
- assert.equal(results().length,4);
+ assert.equal(results().length,26);
  for(const id of results()){
   await h.click('offline-list',{id});
   assert.match(h.dialog.innerHTML,/href="https:\/\/(tcg-portal\.jp|note\.com)\//);
@@ -608,7 +609,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   await h.click('library-back');
  }
  await h.change('offline-media','');
- assert.equal(h.read("tournamentCandidates('media').length"),8);
+ assert.equal(h.read("tournamentCandidates('media').length"),30);
  for(const id of results()){
   await h.click('offline-play',{id});
   assert.equal(h.read("battle.decks[1].id"),id);
@@ -619,4 +620,31 @@ test('media decks filter by provenance, open sources and start CPU games indepen
  await h.click('offline-tab',{id:'environment'});
  assert.equal(results().length,36);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
+});
+
+test('library view and ordering controls retain the category while switching to compact and back',async()=>{
+ const h=harness();h.read("view='offline';render()");
+ await h.click('offline-tab',{id:'media'});
+ await h.change('offline-layout','compact');await h.change('offline-sort','new');
+ assert.match(h.root.innerHTML,/circuit-grid library-compact/);
+ assert.doesNotMatch(h.root.innerHTML,/class="mini-deck"/);
+ assert.equal(h.read('offlineCategory'),'media');
+ await h.change('offline-layout','image');
+ assert.match(h.root.innerHTML,/class="mini-deck"/);
+});
+
+test('manual review saves a separate deck without changing the selected deck or the streak snapshot',async()=>{
+ const h=harness();
+ h.read(`view='manual';const original=myDeck(),enemy=PRESETS[1];
+ battle={manualGame:'finished',decks:[original,enemy],state:createGame([original,enemy],{seed:42})};
+ battle.state.winner=1;battle.state.reason='ダイレクトアタック';
+ book={run:{deck:structuredClone(original),wins:5}}`);
+ const before=h.read('JSON.stringify([book,battle,saved.selected])');
+ h.root.innerHTML=h.read("manualScreenHTML(battle.state,{...newManualUI(),reviewAvailable:true},{art:()=>'',icon:()=>'',displayCard:card})");
+ await h.click('postgame-review');
+ assert.match(h.dialog.innerHTML,/決着までの流れ/);
+ assert.match(h.dialog.innerHTML,/review-save/);
+ await h.click('review-save',{id:'finished',index:'0'});
+ assert.equal(h.read('JSON.stringify([book,battle,saved.selected])'),before);
+ assert.ok(h.read('saved.decks.some(d=>d.name.includes("改良版"))'));
 });

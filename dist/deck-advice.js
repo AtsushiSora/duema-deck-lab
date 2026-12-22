@@ -91,7 +91,9 @@ function matchup(run,registry){
  // Use the opponent's deck composition, never an inferred cause of defeat.
  const worst=run.results.reduce((a,b)=>b.stats.losses>a.stats.losses?b:a);
  const rows=describeDeck(worst.opponent,registry);
- return {name:worst.opponent.name,low:count(rows,x=>x.low),creatures:count(rows,x=>x.creature)};
+ const attacks=(worst.samples||[]).filter(g=>g.winner===1&&g.moments?.some(e=>
+  e.player===1&&e.type==='attack'&&e.round<=4));
+ return {name:worst.opponent.name,earlyPressure:attacks.length,low:count(rows,x=>x.low),creatures:count(rows,x=>x.creature)};
 }
 function optionsFor(kind,rows,p,registry,run){
  const candidates=[],cuts=requiredCuts(rows,run.deck);
@@ -164,7 +166,7 @@ export function deckAdvice(run,registry){
  if(!run?.results?.length||!run.stats?.total||!valid(run.deck,registry)||run.results.some(x=>!x.stats||registry.validate(x.opponent).length))return [];
  const rows=describeDeck(run.deck,registry),p=profile(rows),foe=matchup(run,registry);
  const restricted=requiredCuts(rows,run.deck).length>0;
- const order=foe.low>=10&&(p.triggers<6||run.stats.losses>run.stats.wins)?['guard','early','support']:['early','guard','support'];
+ const order=foe.earlyPressure||foe.low>=10&&(p.triggers<6||run.stats.losses>run.stats.wins)?['guard','early','support']:['early','guard','support'];
  if(p.empty<.15&&run.stats.earlyCreatures>=run.stats.total*.7){
   order.splice(order.indexOf('early'),1);
   order.push('early');
@@ -174,8 +176,18 @@ export function deckAdvice(run,registry){
   if(kind==='guard'&&!foe.creatures)continue;
   const candidates=optionsFor(kind,rows,p,registry,run).filter(x=>!list.some(y=>y.add.id===x.add.id));
   candidates.sort((a,b)=>Number(list.some(y=>y.out.id===a.out.id))-Number(list.some(y=>y.out.id===b.out.id)));
+  if(kind==='guard'&&foe.earlyPressure){
+   // Favor stopping the whole attack step or a group, subject to the same
+   // color, legality and copy checks used for every other candidate.
+   const wide=x=>['dmr09-021','dm01-015','dmr17-023'].includes(x.add.id);
+   candidates.sort((a,b)=>Number(wide(b))-Number(wide(a)));
+  }
   const best=candidates.find(x=>swapDeck(run.deck,x.add.id,x.out.id,registry));
-  if(best)list.push({...best,...explain(best,p,foe,run.stats,restricted)});
+  if(best){
+   const idea={...best,...explain(best,p,foe,run.stats,restricted)};
+   if(kind==='guard'&&foe.earlyPressure)idea.reason='敗戦例で相手が4ターン目までに攻撃しています。早い攻めへの備えです。'+idea.reason;
+   list.push(idea);
+  }
  }
  return list;
 }

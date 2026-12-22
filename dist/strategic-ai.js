@@ -4,6 +4,111 @@ import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.j
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
 import {heroCardRole} from './hero-draw.js?v=0.722.59';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
+// Archetype, early play, payoff, partner, and optional distinguishing cards.
+// Match the submitted list, so a renamed copy retains its strategy. Never use
+// the order of the draw pile, shield identities or an opposing deck.
+const recipes=[
+ ['tempo','dmsd20-016','dmsd21-001','dmrp19-s05','dm22ex1-086'], // デアリデモニオ
+ ['guard','dm24rp2-S10','dmr09-s04','dmrp04m-010'], // 4Cギリガザミ
+ ['rush','promoy24-061','dm25rp3-DM1','dm25rp3-005'], // デアリバイク
+ ['rush','dm24rp3-012','dmex12-s03','dm26ex1-N002'], // 赤零ジョーカーズ
+ ['tempo','dm25rp4-050','dm25rp4-012','dm25rp2-DM1'], // 創世竜系
+ ['rush','dm24ex1-051','dm25rp3-DM1','dm26rp1-S009'], // リースバイク
+ ['ramp','dm26ex3-007','dm26ex3-057','dmex17-021','dmr17-006'], // アナカラー生徒会組
+ ['guard','dm24rp3-S02','dm24rp1-S02','dm26rp1-S001'], // 白緑ザゼゼーン・ウィリデ系
+ ['combo','dm24bd5-006','dmex12-s16','dm23ex2-009'], // フィオナアカシック
+ ['tempo','dmsd20-016','dmsd21-001','dmrp19-s05','dm26ex2-035'], // デアリデモニオ（GP型）
+ ['tempo','dm25rp3-006','dm24bd1-001','dm25rp4-DM1'], // 4Cドギラゴン王道／刈
+ ['tempo','dmsd17-014','dm26ex2-051','dm26rp2-DM001'], // アトム革命チェンジ
+ ['tempo','dm24rp1-035','dm29-s02','dm26rp1-S011'], // バイケン
+ ['ramp','dmx11-012','dm25rp4-DM1','dm25sp2-014','dm26rp1-S002'], // ドギラゴン王道
+ ['guard','dmrp22-027','dm25rp1-S06','dm23rp3-S03'], // 光水闇邪眼帝
+ ['ramp','dmx11-012','dm25rp4-DM1','dm25sp2-014','dmex17-021'], // ドギラゴン王道
+ ['guard','dm24rp3-S02','dm24rp1-S02','dm26rp2-S002','dmrp17-025'], // 白緑ウィリデ
+ ['combo','dm25rp1-047','dm25rp2-S07','dm25rp4-050'], // 光水自然ゴルギーオージャー
+ ['grave','dmex14-019','dmd09-001','dm22ex1-007'], // 墓地ソース
+ ['guard','dm25rp4-050','dm25rp2-DM1','dm25bd2-014','dm23ex3-S07'], // 4色アルファディオス
+ ['combo','dmsd20-015','dm25rp2-S07','dmrp03-s03'], // ゴルギーオージャー・シャコガイル
+ ['guard','dm23rp4-S02','dm23rp3-S03','dm24ex1-028'], // 青黒COMPLEX
+ ['guard','dmbd10-010','dm16-007','dmrp18-s09'], // 4色天門
+ ['combo','dm23rp4-003','dm23ex3-S09','dm29-017'], // 水晶ゴスペル
+ ['rush','dm23rp2-059','dm23rp3-OR2','dm23rp3-006','dm23ex1-074'], // 赤青マジック
+ ['ramp','dm14-069','dm23rp3-OR1','dm23rp2-005'], // 黒緑アビス
+ ['combo','dmrp08-005','dmrp08-s04','dmrp08-072','dmbd08-b-004'], // 水魔導具
+ ['tempo','dm23rp4-030','dm23rp4-S07','dm23rp3-007','dm24ex1-007'], // 青緑ジャイアント
+ ['ramp','dmbd10-010','dmrp17-s07','dmr13-016'], // 5色ザーディクリカ
+ ['tempo','dmbd10-010','dmrp22-2B','dm25rp4-050'], // 水闇自然ジャオウガ
+ ['combo','dm14-040','dmex16-077','dmex16-076'], // 闇自然ケンジ・キングダム
+ ['grave','dmrp08-072','dm22ex1-008','dmrp04m-014'], // 水闇魔導具
+ ['rush','dm24ex1-051','dm26rp1-S009','dmrp11-007'], // 4色バンデ
+ ['ramp','dmsd17-014','dm24ex2-DM02','dm24bd4-001'], // 水闇自然バロム
+ ['ramp','dmex06-011','dm24rp3-S10','dmbd10-010'], // 水闇自然マルル
+ ['combo','dmex12-023','dmrp21-1A','dmsd20-008'], // 光水ライオネル.Star
+ ['grave','dm26rp4-058','dm26rp4-S004','dm11-043'], // 水闇ナイトラッシュ
+ ['rush','dm26rp4-066','dm26rp4-050','dm26rp4-010'], // 火闇アビス速攻
+ ['tempo','dm22sd1-005','dm26rp4-011','dm26rp4-069'], // 闇自然ワニュウ
+ ['guard','dm26rp4-007','dm26rp4-070','dm26rp4-021'], // 光闇シールド防衛
+ ['ramp','dm06-062','dm26rp4-S005','dm06-110'], // 火自然ボルシャック
+ ['grave','dm26rp4-058','dm26rp4-SPR3','dmbd10-017'], // クゥオーン速攻
+ ['grave','dm26rp4-058','dm26rp4-SPR3','dm26rp4-SPR5','dm26rp4-032'], // クゥオーン・ゲルド（月面型）
+ ['ramp','dmsd17-014','dm23rp3-OR1','dm23rp2-005','dm26rp4-069'], // 黒緑アビス（アビスガルド型）
+ ['guard','dm24ex2-026','dm24ex4-014','dmrp17-km2'], // ジェミニアス＆ドルファディロム
+ ['grave','dm22rp2-016','dm22rp1-1B','dm22rp1-017'], // 技の王道（アビス）
+ ['rush','dm14-040','dmr17-l02','dmsd21-013'], // 力の王道（火自然侵略）
+ ['rush','dm01-100','dmrp18-km2','dmrp01-084'], // 攻めの王道（赤単速攻）
+ ['guard','dmr05-110','dm16-007','dmrp09-s03','dmex16-021'], // 守りの王道（巨大天門）
+ ['rush','dmrp01-084','dmrp08-s07','dmrp01-024'], // 赤単"B-我"ライザ
+ ['rush','dm01-100','dmrp18-km2','dmex16-068'], // 赤単我我我フォース型
+ ['tempo','dmrp19-083','dm24rp1-003','dm09-032'], // 赤単連続バトル
+ ['guard','dm26ex4-089','dm16-007','dmrp18-s09'], // 4cディスペクター天門
+ ['guard','dmr05-110','dm16-007','dm24ex4-012'], // ラストジャッジ天門
+ ['guard','dmr05-110','dm25rp2-DM1','dmrp09-s03'], // アルファディオス天門
+ ['guard','dm23rp4-055','dm23rp2-OR01','dm23rp4-005'], // 白黒メカ
+ ['guard','dm23ex3-012','dm16-007','dmex12-s04'], // 青白天門
+ ['combo','dmr01-078','dm12-007','dm23ex2-009'], // オリジナルダーツ
+ ['tempo','dm23rp4-030','dm23rp4-S07','dm23rp3-007','dm25rp2-012'], // ジャイアント
+ ['tempo','dmrp17-025','dm23rp4-S07','dm23rp3-007','dm25rp4-050'], // トリーヴァジャイアント
+ ['ramp','dmx11-012','dm23rp4-OR2','dm26ex3-070'], // リースボルシャック娘
+ ['ramp','dm23rp2-040','dmr13-016','dm23rp4-010'], // 赤白ボルシャック
+ ['ramp','dmx11-012','dm23rp4-OR2','dm25bd1-007','dm26rp1-S007'], // リースバクテラス
+ ['tempo','dm25rp1-034','dm24ex1-015','dm25rp2-012'], // 4cスノーフェアリー(エリカッチュ入り)
+ ['rush','dm23rp2-059','dm23rp3-OR2','dm23rp3-006','dm23sd3-005'], // 赤青マジック
+ ['ramp','dm24sp2-010','dm23rp3-001','dm23ex3-002'], // ゼニス
+ ['ramp','dmex12-045','dm23ex1-007','dmex17-021'], // ハンター刃鬼
+ ['ramp','dmx11-012','dm26ex3-040','dmbd16-011'], // 5c生徒会
+ ['combo','dmrp08-005','dmrp08-s04','dmrp08-072','dm23rp3-015'], // 青魔導具
+ ['tempo','dm23ex1-058','dm23ex1-005','dm23ex1-024'], // 赤白サムライ
+ ['guard','dm24ex4-089','dm23rp3-S03','dmsd21-011'], // 青黒デスパペット
+];
+const strategies=new WeakMap();
+export function deckTactic(known){
+ if(!Array.isArray(known))return null;
+ if(strategies.has(known))return strategies.get(known);
+ const ids=new Set(known.map(r=>r.id));
+ const match=recipes.find(([, ...keys])=>keys.every(id=>ids.has(id)));
+ const tactic=match?{style:match[0],setup:match[1],payoff:match[2],partner:match[3]}:null;
+ strategies.set(known,tactic);
+ return tactic;
+}
+export function tacticalKeep(plan,hand,board,mana){
+ const weights=new Map();
+ if(!plan)return weights;
+ const {style,setup,payoff,partner}=plan;
+ const copies=new Map();
+ for(const x of hand)copies.set(x.cardId,(copies.get(x.cardId)||0)+1);
+ const live=id=>board.some(x=>!x.faceDown&&!x.sealed&&x.cardId===id);
+ const ready=id=>copies.has(id)||live(id);
+ for(const x of hand){
+  const id=x.cardId;
+  let weight=0;
+  if(id===setup&&!live(setup)&&mana<(style==='ramp'?6:4))weight=24;
+  if(id===payoff&&!live(payoff))weight=ready(partner)?28:mana>=3||style==='rush'?14:5;
+  if(id===partner&&ready(payoff)&&!live(partner))weight=18;
+  if(weight)weights.set(x.uid,weight/copies.get(id));
+ }
+ return weights;
+}
+
 export function createStrategicAI(api){
  const {card,faces,effective,power,isCreature,legal,step,rank:baseRank,observe,mark}=api;
  const cap=n=>Math.min(20,Number(n)||0);
@@ -49,7 +154,9 @@ export function createStrategicAI(api){
      ...(x.faceUp?{cardId:x.cardId,faceUp:true}:{}),...(x.shieldStack?{shieldStack:x.shieldStack.map(y=>({...unknown(y.uid),...(y.faceUp?{cardId:y.cardId,faceUp:true}:{})}))}:{} )}))};
    for(const k of ['enteredThisTurn','drawsThisTurn','blockerEnteredTurn','creatureLeftTurn','brokenThisTurn','spellsThisTurn','g26FirstEventTurn'])if(original[k]!==undefined)player[k]=original[k];
    if(original.g1219SeedEntries?.turn===out.turn)player.g1219SeedEntries=structuredClone(original.g1219SeedEntries);
-   if(i===p){const pool=ownSample(x,player.shields.flatMap(y=>[y,...y.shieldStack||[]]).filter(y=>y.faceUp));if(x.deckTop){const j=pool.indexOf(x.deckTop.cardId);if(j>=0)pool.splice(j,1);}
+   if(i===p){
+    player.tactic=hero(s,p)?null:deckTactic(x.knownDeck);
+    const pool=ownSample(x,player.shields.flatMap(y=>[y,...y.shieldStack||[]]).filter(y=>y.faceUp));if(x.deckTop){const j=pool.indexOf(x.deckTop.cardId);if(j>=0)pool.splice(j,1);}
     player.deck=player.deck.map((y,j)=>({...y,cardId:pool[j]||y.cardId}));
     if(x.deckTop&&player.deck.length)player.deck[0]=structuredClone(x.deckTop);
    }
@@ -68,6 +175,17 @@ export function createStrategicAI(api){
  function comboPlan(s,p){
   const keep=new Map(),own=s.players[p];let equity=0;
   if(hero(s,p)||!own)return {keep,equity};
+  const plan=own.tactic||deckTactic(own.knownDeck);
+  if(plan){
+   for(const [uid,weight] of tacticalKeep(plan,own.hand,own.battle,own.mana.length))keep.set(uid,weight);
+   const live=own.battle.filter(x=>!x.sealed&&!x.faceDown);
+   if(live.some(x=>x.cardId===plan.payoff))equity+=8;
+   if(plan.style==='rush')equity+=Math.min(4,live.length)*3;
+   if(plan.style==='guard')equity+=Math.min(2,live.filter(x=>!x.tapped&&effective(x,s).blocker).length)*5;
+   if(plan.style==='ramp')equity+=Math.min(6,own.mana.length)*2;
+   if(plan.style==='grave')equity+=Math.min(5,own.grave.length)*2;
+   if(plan.style==='combo'&&keep.size>1)equity+=4;
+  }
   const hand=own.hand.map(x=>({x,c:card(x),faces:faces(card(x))}));
   const retain=(rows,amount)=>{for(const {x}of rows)keep.set(x.uid,(keep.get(x.uid)||0)+amount/rows.length);};
   const gates=hand.filter(r=>r.faces.some(f=>f.effect==='heavensGate'));
@@ -383,9 +501,10 @@ export function createStrategicAI(api){
   // A ready New World can cast the known extra-turn spell at this turn's end.
   // Do not give away shield cards before that line; a visible win still comes first.
   if(!hero(s,p)&&!lethal&&worldPayoff(s,p)){const end=rows.find(r=>r.a.kind==='endTurn');if(end)return end.a;}
+  const posture=hero(s,p)?null:deckTactic(s.players[p].knownDeck)?.style;
   const defensiveHero=['hakuoh','kira'].includes(hero(s,p))||['gate','gods'].includes(legendProfile(hero(s,p))?.style);
   const reserve=new Set();let counterView=null,counterGuards=[];
-  if(!lethal&&me.shields.length<=2){
+  if(!lethal&&(me.shields.length<=2||posture==='guard')){
    // Estimate only the visible counterattack after untapping. Existing attack
    // locks still apply, so this does not invent threats from a hidden hand.
    const future={...ctx,active:1-p,turn:ctx.turn+1,players:ctx.players.map((own,i)=>({...own,battle:own.battle.map(x=>i===1-p&&api.canUntap(x)?{...x,tapped:false}:x)}))};
@@ -405,6 +524,10 @@ export function createStrategicAI(api){
    if(a.target==='player'){
     if(them.shields.length===0&&protectedPlayer)return {...r,value:-10};
     score=28+Math.min(them.shields.length,damage(c))*7+(c.unblockable?10:0);
+    if(!lethal&&them.shields.length){
+     if(posture==='rush'&&damage(c)>0)score+=9;
+     if(posture==='guard'&&c.blocker&&them.battle.length&&!c.samuraiEndUntap&&!c.flare)score-=48;
+    }
     if(them.shields.length&&damage(c)>0&&!c.noShieldBreak&&(c.g597TriggerLock?.tapped||c.g597TriggerLock?.ownBreak))score+=8;
     if(them.shields.length===0)score+=150;
     if(lethal)score+=120+damage(c)*3;
@@ -432,6 +555,7 @@ export function createStrategicAI(api){
      const after={...counterView,players:counterView.players.map((own,i)=>i===1-p&&removes?{...own,battle:own.battle.filter(z=>z.uid!==y.uid)}:own)};
      if(!removes||visibleThreat(after,1-p,me.shields.length,counterGuards.filter(uid=>uid!==a.uid))!==false)score-=90;
     }
+    if(!lethal&&wins&&r.value>0&&['tempo','guard'].includes(posture))score+=12;
     if(lethal)score-=100;
    }
    return {...r,value:score};

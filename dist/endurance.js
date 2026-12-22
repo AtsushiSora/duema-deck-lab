@@ -1,26 +1,24 @@
 // A run keeps its own deck snapshots. Edits, imports and other matches cannot
 // change the player or reroll the next opponent. No remote writes.
 export const enduranceKey='duema-endurance-v1';
-export function opponentOrder(size,previous=-1,random=Math.random){
- if(!Number.isInteger(size)||size<2)throw Error('異なる構成の相手が2人以上必要です。');
- const order=Array.from({length:size},(_,i)=>i);
- for(let i=size-1;i>0;i--){
-  const j=Math.floor(random()*(i+1));
-  [order[i],order[j]]=[order[j],order[i]];
- }
- if(order[0]===previous)[order[0],order[1]]=[order[1],order[0]];
- return order;
+// Draw independently with replacement. Persist the chosen slot before the game starts.
+function drawOpponent(pool,random){
+ if(!pool.length)throw Error('対戦できる相手がいません。');
+ return Math.floor(random()*pool.length);
 }
 export function startRun(book,deck,opponents,id,random=Math.random){
  if(book.run)throw Error('進行中の連勝チャレンジがあります。');
  return {...book,run:{id,deck:structuredClone(deck),pool:structuredClone(opponents),
-  order:opponentOrder(opponents.length,-1,random),index:0,wins:0,attempt:1}};
+  slot:drawOpponent(opponents,random),wins:0,attempt:1}};
 }
-export const nextOpponent=run=>run.pool[run.order[run.index]];
+export const nextOpponent=run=>run.pool[run.slot??run.order[run.index]];
 export function finishRun(book,retired=false){
  const {run}=book;
  if(!run)return book;
- return {...book,run:null,last:{wins:run.wins,name:run.deck.name,opponent:nextOpponent(run).name,retired}};
+ const last={wins:run.wins,name:run.deck.name,opponent:nextOpponent(run).name,retired,ended:Date.now()};
+ const previous=book.records||(book.last?[book.last]:[]);
+ const records=[last,...previous].sort((a,b)=>b.wins-a.wins).slice(0,10);
+ return {...book,run:null,last,records};
 }
 export function updateRun(book,battle,outcome,encode,random=Math.random){
  const {run}=book, tag=battle.endurance;
@@ -34,13 +32,10 @@ export function updateRun(book,battle,outcome,encode,random=Math.random){
  if(battle.state.winner===1||outcome==='mutual-loss')return finishRun(book);
  const next={...run,attempt:run.attempt+1};
  delete next.game;delete next.actions;delete next.checkpoint;
- if(battle.state.winner===0){
-  next.wins++;
-  next.index++;
-  if(next.index===run.order.length){
-   next.order=opponentOrder(run.pool.length,run.order[run.index],random);
-   next.index=0;
-  }
+ if(battle.state.winner===0)next.wins++;
+ if(battle.state.winner===0||outcome==='draw'){
+  next.slot=drawOpponent(run.pool,random);
+  delete next.order;delete next.index;
  }
  const best=next.wins>(book.best?.wins||0)?{wins:next.wins,name:run.deck.name}:book.best;
  return {...book,run:next,best};
@@ -50,12 +45,15 @@ export function readBook(storage){
  if(!raw)return {};
  const book=JSON.parse(raw),run=book.run;
  const validWins=x=>Number.isSafeInteger(x?.wins)&&x.wins>=0;
- const invalid=run&&(!run.id||!run.deck?.cards?.length||!Array.isArray(run.pool)||run.pool.length<2||
+ const invalid=run&&(!run.id||!run.deck?.cards?.length||!Array.isArray(run.pool)||!run.pool.length||!run.pool.every(d=>d?.cards?.length)||
+    (run.slot!==undefined?(!Number.isInteger(run.slot)||!run.pool[run.slot]):(
     !Array.isArray(run.order)||run.order.length!==run.pool.length||new Set(run.order).size!==run.pool.length||
     !run.order.every(i=>Number.isInteger(i)&&run.pool[i]?.cards?.length)||
-    !Number.isInteger(run.index)||!nextOpponent(run)||!validWins(run)||
+    !Number.isInteger(run.index)||!nextOpponent(run)))||!validWins(run)||
     !Number.isSafeInteger(run.attempt)||run.attempt<=run.wins||!!run.game!==!!run.checkpoint);
- if(invalid||book.best&&!validWins(book.best)||book.last&&!validWins(book.last))
+ const invalidRecords=book.records!==undefined&&(!Array.isArray(book.records)||book.records.length>10||
+  book.records.some(x=>!validWins(x)||typeof x.name!=='string'||typeof x.opponent!=='string'));
+ if(invalidRecords||invalid||book.best&&!validWins(book.best)||book.last&&!validWins(book.last))
   throw Error('連勝チャレンジの保存記録を読み込めません。');
  return book;
 }

@@ -3,7 +3,7 @@ import {offlineDecks} from './offline-decks.js?v=0.722.113';
 import {opponents,period} from './weekly-practice.js?v=0.722.104';
 import {environmentYear} from './environment.js';
 import {shortEvent} from './tournament-deck-names.js';
-import {manualResultSummary} from './opponent-progress.js';
+import {manualResultSummary,isOpponentDefeated} from './opponent-progress.js';
 
 export const libraryCategories=[
  ['all','すべて'],['favorite','お気に入り'],['mine','マイデッキ'],['environment','環境デッキ'],
@@ -31,7 +31,7 @@ export function libraryIndex(groups,signature,stars=[]){
   // Named user copies remain independently editable, even with identical cards.
   const id=collection?group+':'+deck.id:deck.id;
   const key=collection?id:signature(deck);
-  if(!index.has(key))index.set(key,{id,deck,collection,groups:[],aliases:[],years:[],events:[],sources:[],favorite:false});
+  if(!index.has(key))index.set(key,{id,deck,collection,signature:key,groups:[],aliases:[],years:[],events:[],sources:[],favorite:false});
   const entry=index.get(key);
   if(!entry.groups.includes(group))entry.groups.push(group);
   entry.aliases.push(deck.id);
@@ -48,8 +48,9 @@ export function libraryIndex(groups,signature,stars=[]){
   const url=t?.source||deck.url||deck.product?.source;
   if(group==='media'){
    entry.mediaType=deck.mediaType;
-   if(deck.videoURL)entry.sources.push({label:deck.source,url:deck.videoURL,link:'動画を見る'});
-   entry.sources.push({label:deck.videoURL?deck.productCode+' ・ 製品の標準構成':deck.source,url,link:deck.videoURL?'収録枚数を見る':'紹介ページを見る'});
+   const credit=deck.source+' ・ '+(deck.published?deck.published+' 公開':deck.updated+' 更新');
+   if(deck.videoURL)entry.sources.push({label:credit,url:deck.videoURL,link:'動画を見る'});
+   entry.sources.push({label:deck.videoURL?deck.productCode+' ・ 製品の標準構成':credit,url,link:deck.videoURL?'収録枚数を見る':'紹介ページを見る'});
   }else if(label&&!entry.sources.some(s=>s.label===label&&s.url===url))entry.sources.push({label,url});
  }
  return [...index.values()];
@@ -113,4 +114,57 @@ export function libraryMatches(row,filters){
  if(record==='played')return score.games>0;
  if(record==='unplayed')return !score.games;
  return true;
+}
+
+const recentKey='duema-library-recent-v1';
+export function recentOpponents(storage){
+ try{
+  const keys=JSON.parse(storage?.getItem(recentKey)||'[]');
+  return Array.isArray(keys)?keys.filter(x=>typeof x==='string').slice(0,3):[];
+ }catch{return [];}
+}
+export function rememberOpponent(storage,key){
+ try{storage?.setItem(recentKey,JSON.stringify([key,...recentOpponents(storage).filter(k=>k!==key)].slice(0,3)));}catch{}
+}
+function eventPlace(row){
+ const result=row.deck.tournament?.result||row.deck.source||'';
+ if(row.groups.includes('champion'))return 1;
+ if(!row.groups.includes('environment'))return Infinity;
+ const match=result.normalize("NFKC").match(/([0-9]+)位|(?:ベスト|TOP)\s*([0-9]+)/i);
+ return result.includes('準優勝')?2:result.includes('優勝')?1:match?Number(match[1]||match[2]):Infinity;
+}
+export function sortLibrary(list,order){
+ const value=row=>{
+  if(order==='wins')return -(row.score.rate??-1);
+  if(order==='place')return eventPlace(row);
+  if(order==='new')return -(row.deck.added||0);
+  return row.recent<0?Infinity:row.recent;
+ };
+ return list.sort((a,b)=>value(a)-value(b)||(order==='wins'?b.score.games-a.score.games:0));
+}
+
+// Progress spans all of the player's decks, while the win rate is per matchup.
+export function conquestStatus(row,saved,registry){
+ if(isOpponentDefeated(row.deck,saved.defeatedDecks,registry,saved.heroProgress))return '勝利済み';
+ let played=false;
+ for(const challengeId of [null,...(row.challengeId?[row.challengeId]:[])]){
+  const result=manualResultSummary(saved.manualResults,{decks:[null,row.deck],challengeId},registry,saved.heroProgress);
+  if(result.wins)return '勝利済み';
+  if(result.games)played=true;
+ }
+ return played?'挑戦中':'未対戦';
+}
+export function conquestProgress(rows,complete=false){
+ const groups=new Map();
+ for(const row of rows){
+  if(row.collection)continue;
+  for(const group of ['all',...row.groups]){
+   if(!groups.has(group))groups.set(group,{total:0,wins:0});
+   const value=groups.get(group);
+   value.total++;
+   if(row.status==='勝利済み')value.wins++;
+  }
+ }
+ const all=groups.get('all');
+ return {groups,title:complete&&all&&all.total===all.wins?'全デッキ制覇者':''};
 }

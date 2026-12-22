@@ -1,4 +1,4 @@
-import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.110';
+import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.113';
 import {simulationSlot} from './simulation-progress.js?v=0.722.107';
 import {simulationBatch} from './simulation-batch.js?v=0.722.107';
 

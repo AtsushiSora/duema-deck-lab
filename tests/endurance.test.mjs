@@ -26,14 +26,15 @@ test('event and lab decks have legal, supported lists and identifiable sources',
   else assert.ok(d.cards.filter(c=>c.id.startsWith('dm26rp4-')).reduce((n,c)=>n+c.count,0)>=12);
  }
 });
-test('streaks continue past 100 with no repeat within a cycle or across the boundary',()=>{
- let book=start(),previous,seen=new Set();
+test('every game can repeat a deck, including game 101, and uses one independent draw',()=>{
+ let draws=0;
+ const random=()=>{draws++;return draws<=103?0:.999999;};
+ let book=startRun({},PRESETS[0],offlineDecks,'challenge',random);
  for(let i=0;i<105;i++){
-  const rival=nextOpponent(book.run).id,b=match(book);
-  if(i%offlineDecks.length===0)seen.clear();
-  assert.ok(!seen.has(rival));assert.notEqual(rival,previous);
-  previous=rival;seen.add(rival);
-  book=record(book,b);b.state.winner=0;book=record(book,b);
+  assert.equal(nextOpponent(book.run).id,offlineDecks[i<103?0:offlineDecks.length-1].id);
+  const b=match(book);
+  book=record(book,b);b.state.winner=0;book=updateRun(book,b,'win',encodeBattleData,random);
+  assert.equal(draws,i+2);
   assert.equal(book.run.wins,i+1);assert.equal(book.best.wins,i+1);
   assert.equal(record(book,b),book);
  }
@@ -43,14 +44,16 @@ test('streaks continue past 100 with no repeat within a cycle or across the boun
  assert.equal(book.last.retired,false);assert.equal(book.best.wins,105);
  assert.equal(record(book,final),book);
 });
-test('draws and forced rematches retain the opponent, defeat and retirement end the run',()=>{
+test('draws reroll and forced rematches retain the opponent, defeat and retirement end the run',()=>{
  let book=start();
- const rival=nextOpponent(book.run);
+ let rival=nextOpponent(book.run);
  assert.throws(()=>startRun(book,PRESETS[1],offlineDecks,'replace'));
  for(const outcome of ['draw','rematch','unresolved','mutual-loss']){
   const b=match(book);
   book=record(book,b);
-  book=updateRun(book,b,outcome,encodeBattleData);
+  const slot=book.run.slot===0?1:0;
+  book=updateRun(book,b,outcome,encodeBattleData,()=>slot/offlineDecks.length);
+  if(outcome==='draw'){assert.notEqual(nextOpponent(book.run),rival);rival=nextOpponent(book.run);}
   if(outcome==='mutual-loss')assert.equal(book.run,null);
   else{assert.equal(nextOpponent(book.run),rival);assert.equal(book.run.wins,0);}
  }
@@ -72,7 +75,7 @@ test('the current hand and actions survive storage, stale tabs and failed writes
  assert.throws(()=>saveBook(storage,book,finishRun(book,true)),/別の画面/);
  assert.throws(()=>saveBook({...storage,setItem(){throw Error();}},saved,finishRun(saved,true)),/空き容量/);
  assert.deepEqual(readBook(storage),restored);
- restored.run.order.fill(0);raw=JSON.stringify(restored);
+ restored.run.slot=restored.run.pool.length;raw=JSON.stringify(restored);
  assert.throws(()=>readBook(storage),/保存記録/);
 });
 test('endurance results offer the next game only after a win, with no deck swap buttons',()=>{
@@ -85,4 +88,16 @@ test('endurance results offer the next game only after a win, with no deck swap 
   assert.equal(html.includes('endurance-next'),winner===0);
   assert.doesNotMatch(html,/manual-change-deck|manual-random-opponent|battle-again/);
  }
+});
+
+test('old cycles resume at the saved opponent, then switch to independent draws and keep ten best results',()=>{
+ const old=start();delete old.run.slot;old.run.index=4;old.run.order=offlineDecks.map((_,i)=>i);
+ let book=readBook({getItem:()=>JSON.stringify(old)});
+ assert.equal(nextOpponent(book.run).id,offlineDecks[4].id);
+ const b=match(book);b.state.winner=0;
+ book=updateRun(book,b,'win',encodeBattleData,()=>0);
+ assert.equal(nextOpponent(book.run).id,offlineDecks[0].id);
+ assert.equal(book.run.order,undefined);
+ for(let i=0;i<12;i++)book=finishRun({...book,run:{...old.run,wins:i}},true);
+ assert.deepEqual(book.records.map(r=>r.wins),[11,10,9,8,7,6,5,4,3,2]);
 });

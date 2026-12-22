@@ -32,7 +32,10 @@ export function createSimulationStore(storage,versions){
    const data=JSON.parse(previous);
    const {id,deck,opponents,count,seed,first,baseline,games}=data;
    if(history.some(h=>h.id===id)){write(null);return {};}
-   if(Object.keys(versions).some(k=>versions[k]!==data[k]))throw Error();
+   // Only the tactics changed. Offer the exact same schedule, without
+   // blending statistics from two CPU versions or rewriting it on load.
+   const restart=data.ai==='2.3.452'&&versions.ai==='2.3.453';
+   if(Object.keys(versions).some(k=>!(restart&&k==='ai')&&versions[k]!==data[k]))throw Error();
    if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id)||typeof id!=='string'||(baseline!=null&&typeof baseline!=='string')||
       !Number.isInteger(seed)||seed<0||seed>0xffffffff||!['first','second','random'].includes(first)||
       !Number.isInteger(count)||count<1||count>50||!Array.isArray(opponents)||!opponents.length||
@@ -43,11 +46,12 @@ export function createSimulationStore(storage,versions){
     if(!Number.isInteger(index)||index<0||index>=count*opponents.length||seen.has(index))throw Error();
     seen.add(index);
     const slot=simulationSlot(data,index);
-    if(game.seed!==slot.seed||game.first!==slot.first||game.version!==versions.engine||game.aiVersion!==versions.ai||
+    if(game.seed!==slot.seed||game.first!==slot.first||game.version!==versions.engine||game.aiVersion!==data.ai||
        ![0,1,null].includes(game.winner)||!Number.isSafeInteger(game.actions)||!Number.isSafeInteger(game.turns)||
        !Array.isArray(game.metrics)||game.metrics.length!==2||
        game.metrics.some(m=>!m||Object.keys(m.earlyPlayed||{}).some(key=>key in Object.prototype)))throw Error();
    }
+   if(restart)return {run:{id,deck,opponents,count,seed,first,baseline:null,games:[],previousGames:games.length}};
    return {run:{id,deck,opponents,count,seed,first,baseline,games}};
   }catch{
    write(null);

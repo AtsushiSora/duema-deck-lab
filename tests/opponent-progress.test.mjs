@@ -25,16 +25,16 @@ const rivals=challenge.resolveRivalDecks(JSON.parse(await readFile(new URL('../d
 const won=d=>({state:{winner:0},decks:[PRESETS[0],d]});
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false}={}){
- const listeners={},errors=[],writes=[],root={innerHTML:''},dialog={innerHTML:'',open:false,addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}};
+ const listeners={},errors=[],writes=[],recent=[],root={innerHTML:''},dialog={innerHTML:'',open:false,addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}};
  const registry=createCatalogue(snapshot,data.cards,details);
  const context=vm.createContext({...appFeatures,...characterRoster,...extraCharacters,...championLibrary,...opponentProgress,APP_VERSION,createCardArt,...e,...manual,...cardInfo,...environment,battleCard:e.card,PRESETS,createCatalogue,prepareDeckCopy,...challenge,resolveStarter25Decks,starter25Matches,fixtureRegistry:registry,fixtureSaved:{decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'original',name:'元のデッキ',category:'自分'}],friends:[],history:[],selected:'original'},fixtureData:data,
   console:{error:e=>errors.push(e)},structuredClone,btoa,atob,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,Intl,Date,
-  localStorage:{getItem:()=>null,setItem:(key,value)=>writes.push(JSON.parse(value))},setTimeout:()=>1,clearTimeout(){},clearInterval(){},setInterval:()=>1,
+  localStorage:{getItem:()=>null,setItem:(key,value)=>(key==='duema-library-recent-v1'?recent:writes).push(JSON.parse(value))},setTimeout:()=>1,clearTimeout(){},clearInterval(){},setInterval:()=>1,
   document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,f)=>listeners[name]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin:'https://example.test'},history:{replaceState(){}}});
  vm.runInContext(app,context);
  vm.runInContext("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved=fixtureSaved;view='battle';render();",context);
  const read=code=>vm.runInContext(code,context);
- return {root,dialog,writes,read,click:async(action,extra={})=>{if(await routeToAction({action,extra,getHTML:()=>dialog.open?dialog.innerHTML:root.innerHTML,fire:(action,extra)=>listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}})}))return;
+ return {root,dialog,writes,recent,read,click:async(action,extra={})=>{if(await routeToAction({action,extra,getHTML:()=>dialog.open?dialog.innerHTML:root.innerHTML,fire:(action,extra)=>listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}})}))return;
   const html=dialog.open?dialog.innerHTML:root.innerHTML;
   const buttons=[...html.matchAll(/<button\b([^>]*)>[\s\S]*?<\/button>/g)].map(m=>m[1]);
   assert.ok(buttons.some(attrs=>attrs.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>attrs.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(attrs)),`visible enabled button: ${action} ${JSON.stringify(extra)}`);
@@ -74,6 +74,7 @@ test('app completion hook saves ordinary manual wins once using the started oppo
  h.read('battle.state.winner=1;recordManualOutcome();recordManualOutcome()');assert.equal(h.writes.length,1);
  h.read('battle={state:{winner:0},decks:structuredClone(battle.decks)};recordManualOutcome()');assert.equal(h.writes.length,2);
  h.read('recordManualOutcome()');assert.equal(h.writes.length,2);
+ assert.equal(h.recent.length,2);
  assert.ok(h.read('isOpponentDefeated(environmentDecks[0],saved.defeatedDecks,registry)'));
  h.read('saved=JSON.parse(JSON.stringify(saved));battle=null;showOpponentPicker()');assert.ok(!h.dialog.innerHTML.includes('✓ 撃破済み'));
  h.read("showEnvironmentPicker('opponent')");assert.equal((h.dialog.innerHTML.match(/✓ 撃破済み/g)||[]).length,1);

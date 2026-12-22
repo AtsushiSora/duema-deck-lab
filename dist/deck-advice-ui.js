@@ -3,12 +3,47 @@ import {guideURL} from './guide-link.js';
 import {deckCardArt} from './card-printings.js';
 
 const labels={early:'初手',guard:'防御',support:'展開'};
+// Samples in old automatic results are capped by outcome. Never extrapolate
+// percentages from them, or mistake a frequently used card for a cause.
+export function matchReviewHTML(run,registry,esc){
+ const labels={attack:'攻撃',block:'ブロック',break:'ブレイク',trigger:'トリガー',finish:'決着'};
+ const opponent=[...(run.results||[])].sort((a,b)=>(b.stats?.losses||0)-(a.stats?.losses||0))[0];
+ const samples=opponent?.samples;
+ if(!Array.isArray(samples)||!samples.length)return '';
+ const losses=samples.filter(g=>g.winner===1);
+ const games=losses.length?losses:samples;
+ const sample=games.find(g=>g.moments?.length)||games[0];
+ const uses=new Map();
+ for(const game of games){
+  const played=Object.keys(game.metrics?.[1]?.played||{});
+  for(const id of new Set([...played,...(game.moments||[]).filter(e=>e.player===1).map(e=>e.id)])){
+   if(registry.get(id))uses.set(id,(uses.get(id)||0)+1);
+  }
+ }
+ const key=[...uses].sort((a,b)=>b[1]-a[1])[0];
+ const finish=(sample.moments||[]).find(e=>e.player===1&&e.type==='finish');
+ const id=finish&&uses.has(finish.id)?finish.id:key?.[0];
+ const card=id&&registry.get(id);
+ const events=(sample.moments||[]).filter(e=>labels[e.type]&&registry.get(e.id)).map(e=>
+  `<li>${Number.isInteger(e.round)?e.round+'ターン目 ・ ':''}${e.player===1?'相手':'自分'}の${labels[e.type]}　${esc(registry.get(e.id).name)}</li>`);
+ const reason=sample.reason?`<p>${esc(sample.reason)}</p>`:'';
+ if(!events.length&&!card&&!reason)return '';
+ const note=card?.type==='spell'?'呪文を使われる前に、手札を減らす動きや展開の速度を見直しましょう。':
+  sample.metrics?.[1]?.earlyPlayed?.[id]?'序盤から登場したカードです。軽い除去やブロッカーを初手に残せるか確認しましょう。':
+  finish?'決着に関わったカードです。直前のターンに攻撃を止める手段があったか振り返りましょう。':
+  'このカードが場に出る前に、除去や防御札を用意できるか確認しましょう。';
+ return `<section class="panel deck-advice"><div class="advice-head"><h2>決着までの流れ</h2><small>${run.manual?'この対戦':losses.length?'敗戦例':'対戦例'}</small></div>
+  <small>対 ${esc(opponent.opponent.name)}</small>${events.length?'<ol>'+events.join('')+'</ol>':''}${reason}
+  ${card?`<h3>相手のキーカード候補</h3><p>《${esc(card.name)}》</p><small>${losses.length?'敗戦':'対戦'}サンプル${games.length}戦中${uses.get(id)}戦で確認</small><p>${esc(note)}</p>`:''}
+  </section>`;
+}
 export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy}){
  const ideas=deckAdvice(run,registry);
  const n=(run.stats.wins||0)+(run.stats.losses||0);
  const trust=n<20?'参考':n<50?'比較の目安':'比較向き';
+ const review=matchReviewHTML(run,registry,esc);
  const header='<div class="advice-head"><h2>デッキ改善アドバイス</h2><small>勝敗あり '+n+'戦 · '+trust+'</small></div>';
- if(!ideas.length)return '<section class="panel deck-advice">'+header+'<p>今の構成と使用制限に合う入れ替え案がありません。「初手・マナ・相性」でデッキを確認できます。</p></section>';
+ if(!ideas.length)return review+'<section class="panel deck-advice">'+header+'<p>今の構成と使用制限に合う入れ替え案がありません。</p></section>';
  const tile=(x,delta)=>{
   const artId=delta<0?deckCardArt(run.deck,x.id,x.count-1):null;
   return `<button type="button" class="swap-card" data-action="card-detail" data-id="${esc(x.id)}"${artId?' data-art-id="'+esc(artId)+'"':''}>
@@ -17,17 +52,17 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy}){
  };
  const option=(idea,i)=>{
   const {title,add,cuts,amount,context,reason,cut,trade}=idea;
-  const href=guideURL('analysis',add.id,null,hostname);
+  const href=!run.manual&&guideURL('analysis',add.id,null,hostname);
   return `<article id="advice-${i}" class="advice-choice" ${i?'hidden':''}>
     <h3>${title}</h3><p>${esc(context)}</p>
     <div class="swap-pair"><div>${cuts.map(x=>tile(x,-x.amount)).join('')}</div><span aria-hidden="true">→</span>${tile(add,amount)}</div>
     <dl><dt>追加理由</dt><dd>${esc(reason)}</dd><dt>外す理由</dt><dd>${esc(cut)}</dd><dt>注意点</dt><dd>${esc(trade)}</dd></dl>
-    <button class="btn primary full" data-action="advice-save" ${busy?'disabled':''} data-id="${esc(run.id)}" data-index="${i}">改良版を別に保存</button>
-    <small>元のデッキは残ります。${busy?'実行中の自動対戦が終わると保存できます。':canCompare?'保存後に同じ条件で比較できます。':'前回と条件が異なるため、新しい対戦として試せます。'}</small>
+    <button class="btn primary full" data-action="${run.manual?'review-save':'advice-save'}" ${busy?'disabled':''} data-id="${esc(run.id)}" data-index="${i}">改良版を別に保存</button>
+    <small>元のデッキは残ります。${busy?'実行中の自動対戦が終わると保存できます。':run.manual?'挑戦中のデッキは変わりません。':canCompare?'保存後に同じ条件で比較できます。':'前回と条件が異なるため、新しい対戦として試せます。'}</small>
     ${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">追加カードの詳細・購入先を見る ↗</a>`:''}
    </article>`;
  };
- return `<section class="panel deck-advice" aria-label="デッキ改善アドバイス">${header}
+ return review+`<section class="panel deck-advice" aria-label="デッキ改善アドバイス">${header}
    <p class="advice-note">${n<20?'まだ試合数が少ないため、参考案です。':''}構成と対戦記録から選んだ候補です。1案ずつ試せます。</p>
    ${ideas.length>1?`<div class="advice-options" role="group" aria-label="改善の目的">${ideas.map((x,i)=>`<button data-action="advice-select" data-index="${i}" aria-controls="advice-${i}" aria-pressed="${!i}">${labels[x.kind]}</button>`).join('')}</div>`:''}
    ${ideas.map(option).join('')}</section>`;
@@ -36,8 +71,10 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy}){
 export function comparisonHTML(before,after,registry){
  const rows=comparisonRows(before,after,registry);
  const delta=(after.stats.rate-before.stats.rate)*100;
- const measured=[before,after].every(r=>r.stats.wins+r.stats.losses>0);
+ const counts=[before,after].map(r=>r.stats.wins+r.stats.losses);
+ const measured=counts.every(n=>n>0);
+ rows.push(['勝敗がついた対戦',...counts.map(n=>n+'戦')]);
  return `<table class="advice-compare"><thead><tr><th scope="col">指標</th><th scope="col">改良前</th><th scope="col">改良後</th></tr></thead>
   <tbody>${rows.map(([name,left,right])=>`<tr><th scope="row">${name}</th><td>${left}</td><td>${right}</td></tr>`).join('')}</tbody></table>
-  <p class="small mt8">${measured?'勝率差は'+(delta>0?'+':'')+delta.toFixed(1)+'ポイント。':'勝敗のついた試合がないため勝率差は算出できません。'}「展開」は自分の3ターン目までにクリーチャーが場に出た対戦の割合です。初手は山札から5枚引く場合の計算値です。対戦結果にはばらつきがあります。</p>`;
+  <p class="small mt8">${measured?'勝率差は'+(delta>0?'+':'')+delta.toFixed(1)+'ポイント。':'勝敗のついた試合がないため勝率差は算出できません。'}${measured&&Math.min(...counts)<20?'試合数が少ないため、差は参考値です。':''}「展開」は自分の3ターン目までにクリーチャーが場に出た対戦の割合です。初手は山札から5枚引く場合の計算値です。対戦結果にはばらつきがあります。</p>`;
 }

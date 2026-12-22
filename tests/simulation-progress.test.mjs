@@ -61,3 +61,18 @@ test('out-of-order checkpoints retain the real slot, while duplicate and impossi
   assert.ok(restore(storage).error);
  }
 });
+
+test('previous AI checkpoint stays intact until the user restarts the identical schedule',()=>{
+ const storage=memory(),old={...versions,ai:'2.3.452'},current={...versions,ai:'2.3.453'};
+ const prior=fixture();prior.baseline='previous';
+ for(const game of prior.games)game.aiVersion=old.ai;
+ createSimulationStore(storage,old).save(prior);
+ const raw=storage.getItem(SIMULATION_KEY);
+ const next=createSimulationStore(storage,current);
+ const {run}=next.restore([],()=>false);
+ assert.equal(storage.getItem(SIMULATION_KEY),raw);
+ assert.deepEqual(run,{...prior,baseline:null,games:[],previousGames:3});
+ assert.deepEqual(simulationSlot(run,2),simulationSlot(prior,2));
+ assert.equal(next.save(run),'saved');
+ assert.deepEqual(next.restore([],()=>false).run,{...prior,baseline:null,games:[]});
+});
