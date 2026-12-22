@@ -17,7 +17,9 @@
 .library-tile .circuit-cover{gap:8px}
 .library-tile .circuit-cover>div:not(.mini-deck){flex:1;overflow-wrap:anywhere}
 .library-tile .circuit-cover small{font-size:12px;line-height:1.45;display:block;margin:0 0 4px}
-.library-tile .circuit-cover .mini-deck{min-width:76px;flex-basis:76px}
+/* Scale all three cards and their overlap with the space reserved for the fan. */
+.library-tile .circuit-cover .mini-deck{flex:0 0 clamp(76px,26%,100px);min-width:0;align-items:center}
+.library-tile .mini-deck .art-card{flex:0 0 40%;min-width:0;height:auto;margin-right:-15%}
 .library-detail{overflow-wrap:anywhere}
 .library-detail p{margin:9px 0;line-height:1.55}
 .library-link{display:inline-block;color:#9ad3ff;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
