@@ -9,7 +9,7 @@ import * as extraCharacters from '../dist/character-challenge.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
 import * as progress from '../dist/opponent-progress.js';
 import * as tournament from '../dist/local-tournament.js';
@@ -74,6 +74,19 @@ test('the home guide opens separately on the public app hosts and stays out of p
  for(const host of ['duema-deck-lab.netlify.app','duema-deck-lab.com.example.org']){
    h.read("location.origin='https://"+host+"';renderHome()");
    assert.doesNotMatch(h.root.innerHTML,/home-supplies-link/);
+ }
+});
+test('every battle mode including tournament and new-set decks has bundled creature art',async()=>{
+ const h=harness();
+ await h.click('nav',{view:'duel'});
+ const grid=h.root.innerHTML.match(/<section class="duel-mode-grid"[^>]*>([\s\S]*?)<\/section>/)[1];
+ const modes=grid.match(/<button\b[\s\S]*?<\/button>/g);
+ assert.ok(modes.some(mode=>mode.includes('data-view="offline"')));
+ const files=new Set(await readdir(new URL('../dist/assets/page-creatures/',import.meta.url)));
+ for(const mode of modes){
+   const image=mode.match(/<image href="assets\/page-creatures\/([^"/]+\.jpg)"/);
+   assert.ok(image,mode.match(/<strong>(.*?)<\/strong>/)?.[1]);
+   assert.ok(files.has(image[1]),'Missing battle menu art: '+image[1]);
  }
 });
 test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと手動で対戦/);const modes=[...h.root.innerHTML.matchAll(/<button[^>]*class="route-card ([^"]*)"[^>]*data-(?:view|mode)="([^"]*)"/g)];assert.equal(modes.at(-1)[2],'beginner');assert.match(modes.at(-1)[1],/route-primary/);assert.match(h.root.innerHTML,/チュートリアル/);assert.ok(!h.root.innerHTML.includes('初心者練習'));assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
