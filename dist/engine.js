@@ -1066,7 +1066,8 @@ function manaBottomOrders2709(s,event){return [s.active,1-s.active].flatMap(p=>{
 function withManaEvent2709(s,event,fn){const prior=manaEvents2709.get(s);manaEvents2709.set(s,event);let complete=false;try{const result=fn();complete=true;return result;}finally{if(prior)manaEvents2709.set(s,prior);else manaEvents2709.delete(s);if(complete&&!prior&&!event.deferOrder){const orders=manaBottomOrders2709(s,event);if(orders.length)extra.put(s,...orders);}}}
 function manaDepartureRules2709(s,row,host){if(row.replacement||row.to!=='mana')return [];const p=row.toOwnerMana?(host.cardOwner??row.player):row.player,bottom=manaBottomSources2709(s,p);return bottom.length||tigerGame2710(s)?[...bottom,...(s.active===p?s.players[1-p].battle.flatMap(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).ningyo?[{source:x.cardId,owner:1-p,to:'grave'}]:[]):[])]:[];}
 function manaBottomSources2709(s,p){const event=manaEvents2709.get(s)||manaEvent2709(s);return s.active===p&&event.counts[p]>0?(event.freezeSources?event.sources:manaEvent2709(s).sources)[1-p].map(r=>({...r,owner:1-p,to:'deckBottom2430'})):[];}
-function deferManaRedirect2709(s,p){return tigerGame2710(s)&&manaEvents2709.has(s)||manaBottomSources2709(s,p).length>0;}
+// AI observations expose zone counts only. Scan cards only during a live mana event.
+function deferManaRedirect2709(s,p){return manaEvents2709.has(s)&&tigerGame2710(s)||manaBottomSources2709(s,p).length>0;}
 function withManaChecked2709(cards,fn){const fresh=cards.filter(x=>!manaChecked2709.has(x));for(const x of fresh)manaChecked2709.add(x);try{return fn();}finally{for(const x of fresh)manaChecked2709.delete(x);}}
 function manaArrival2709(s,p,cards){
  const bottom=manaBottomSources2709(s,p);if(!bottom.length&&!tigerGame2710(s))return cards;

@@ -11,7 +11,7 @@ import * as extraCharacters from '../dist/character-challenge.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
-import {readFile,readdir} from 'node:fs/promises';
+import {readFile,access} from 'node:fs/promises';
 import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
 import * as progress from '../dist/opponent-progress.js';
 import * as tournament from '../dist/local-tournament.js';
@@ -84,11 +84,14 @@ test('every battle mode including tournament and new-set decks has bundled creat
  const grid=h.root.innerHTML.match(/<section class="duel-mode-grid"[^>]*>([\s\S]*?)<\/section>/)[1];
  const modes=grid.match(/<button\b[\s\S]*?<\/button>/g);
  assert.ok(modes.some(mode=>mode.includes('data-view="offline"')));
- const files=new Set(await readdir(new URL('../dist/assets/page-creatures/',import.meta.url)));
+ const offline=h.read('PAGE_CREATURES.offline');
+ assert.equal(offline.id,'dm26rp4-011');
+ assert.ok(h.read("Object.entries(PAGE_CREATURES).every(([key,art])=>key==='offline'||art.id!==PAGE_CREATURES.offline.id)"));
  for(const mode of modes){
-   const image=mode.match(/<image href="assets\/page-creatures\/([^"/]+\.jpg)"/);
+   const image=mode.match(/<image href="(assets\/(?:page-creatures|card-previews)\/[\w-]+\.jpg)"/);
    assert.ok(image,mode.match(/<strong>(.*?)<\/strong>/)?.[1]);
-   assert.ok(files.has(image[1]),'Missing battle menu art: '+image[1]);
+   if(mode.includes('data-view="offline"'))assert.equal(image[1],'assets/card-previews/'+offline.id+'.jpg');
+   await access(new URL('../dist/'+image[1],import.meta.url));
  }
 });
 test('battle menu combines distinct environment lists, filters by event and keeps lab decks separate',async()=>{
