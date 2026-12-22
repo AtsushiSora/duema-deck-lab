@@ -13,7 +13,7 @@ try{
  const stranger=env.authenticatedContext('stranger',{firebase:{sign_in_provider:'google.com'}}).firestore();
  const guest=env.unauthenticatedContext().firestore();
  const pass=env.authenticatedContext('local-user-6',{firebase:{sign_in_provider:'password'}}).firestore();
- const groups=['arenaPlayers','arenaLists','arenaRooms','arenaMatches','arenaSessions','arenaReports','arenaDecks','arenaSeasons/'+new Date(Date.now()+9*3600000).toISOString().slice(0,7)+'/scores'];
+ const groups=['arenaMaintenance','arenaPlayers','arenaLists','arenaRooms','arenaMatches','arenaSessions','arenaReports','arenaDecks','arenaSeasons/'+new Date(Date.now()+9*3600000).toISOString().slice(0,7)+'/scores'];
  let denied=0;
  for(const client of [guest,db,pass]){
   for(const group of groups){

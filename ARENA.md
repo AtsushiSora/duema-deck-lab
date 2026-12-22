@@ -5,17 +5,17 @@
 ## 公開前の準備
 
 - 既存の /api/duel を経由する。独自ドメインの中継先は引き続き Netlify。画面のみ更新した場合、旧サーバーでは広場を利用できない。
-- Netlify Functions 専用環境変数 DUEL_ARENA_SERVICE_ACCOUNT に、既存 Firebase プロジェクト duema-deck-lab のサーバー用サービスアカウント JSON を設定する。Firestore の読み書きに必要な権限に限定する。秘密鍵はブラウザ、リポジトリ、チャットに置かない。未設定時は広場が準備中と応答し、コード対戦は従来どおり利用できる。
+- 公開時に Netlify Functions 専用環境変数 DUEL_ARENA_SERVICE_ACCOUNT に専用サービスアカウント decklab-arena@duema-deck-lab.iam.gserviceaccount.com の鍵 JSON を設定する。サーバーではプロジェクト、メールアドレス、クライアント ID、鍵の形式を検査する。アカウントを再作成した場合は ID の再確認が必要。秘密鍵はブラウザ、リポジトリ、チャットに置かない。未設定時は広場が準備中と応答し、コード対戦は従来どおり利用できる。
 - DUEL_STATE_KEY は対戦保存と広場内のプレイヤー識別に使う。既存値を維持する。変更する場合は保存済みの対戦と識別子の移行を計画する。
-- Firestore は既存ルールの末尾で広場の全データをブラウザから直接読み書きできないようにしている。この制限を維持する。Spark プランでは課金を伴う TTL 削除を設定しない。対戦の有効期間は作成から6時間。期限を過ぎると進行中の対戦や前回の結果から外れ、再戦を開始できない。保存済みデータは自動では消えない。
+- Firestore は既存ルールの末尾で広場の全データをブラウザから直接読み書きできないようにしている。この制限を維持する。Spark プランでは課金を伴う TTL 削除を設定しない。対戦の有効期間は作成から6時間。期限を過ぎると進行中の対戦や前回の結果から外れ、再戦を開始できない。物理削除は下記の条件で少しずつ行う。
 - リリース時は広場で利用するデータと保持期間をプライバシー案内に反映し、通報を確認する担当者を決める。arenaReports の payload に通報者と対象者の広場内ID、対象名、理由、時刻、対戦からの通報ならルームコードを記録する。通報だけで自動処罰しない。
 - テスト環境で別の Google アカウントを使い、スマホとPCで募集、CPU待機、通知、再接続、投了後の戦績、フレンド、ブロック、旧コード対戦を確認する。Firestore の使用量と書き込み競合を監視する。
 
 ## Firebase と無料枠
 
-- Firebase Admin SDK Service Agent とは別に広場専用のサービスアカウントを用意する。サーバー SDK の権限は [Firestore の IAM](https://firebase.google.com/docs/firestore/security/iam?hl=ja) で決まる。読み書き用の候補 roles/datastore.user は他のコレクションにもアクセスできるため、対象データベースと権限の範囲を確認してから付与する。所有者や編集者の権限は不要。秘密鍵はサーバー環境変数を登録する段階まで発行しない。
+- 広場専用のサービスアカウント decklab-arena は作成済み。サーバー SDK の権限は [Firestore の IAM](https://firebase.google.com/docs/firestore/security/iam?hl=ja) で決まる。権限付与の承認後、roles/datastore.user に[データベースの条件](https://firebase.google.com/docs/firestore/manage-databases#configure-database-access-conditions) `resource.name == "projects/duema-deck-lab/databases/(default)"` を指定する。既定データベース内では保存デッキや既存対戦にも権限が及ぶ。所有者や編集者の権限は不要。秘密鍵はサーバー環境変数を登録する段階まで発行しない。
 - [Firestore の無料枠](https://firebase.google.com/docs/firestore/quotas?hl=ja) は1日あたり読み取り5万件、書き込み2万件、削除2万件。既存のアカウント同期やコード対戦も合算する。フレンド一覧の更新は人数に応じて読み取りが増える。公開初日はテスターの人数を絞り、管理画面の「Firestore → 使用状況」で確認する。
-- Spark での期限切れデータの整理は公開前に運用担当と頻度を決める。対象は arenaRooms、arenaSessions、arenaMatches（作成から6時間）と arenaReports（90日）のみ。各コレクションの expiresAt が現在以前の文書を少量ずつ抽出し、処理直前に再度期限を確認する。特にセッションは次の対戦で新しい内容に置き換わる。デッキ、プロフィール、戦績、既存コード対戦は対象外。下記の検証ツールは本番の削除処理を行わない。
+- ログイン済みで募集中・対戦中ではないユーザーの広場の状態確認時に、全サーバー共通の arenaMaintenance/expiry で整理を10分に1回までに制限する。対象は arenaRooms、arenaSessions、arenaMatches（作成から6時間）と arenaReports（90日）のみ。期限切れの expiresAt がある文書を各8件、合計32件まで同一トランザクションで読み取り、更新時刻が一致する場合だけ削除する。1日144回なら最大4,608件。利用がない間は整理せず、失敗時は広場の応答を維持して次回に持ち越す。期限直後の削除は保証しない。デッキ、プロフィール、戦績、既存コード対戦は対象外。
 
 ## 仕様
 
@@ -49,4 +49,4 @@ FIRESTORE_EMULATOR_HOST=127.0.0.1:18963 node tools/verify-arena-firestore.mjs &&
 FIRESTORE_EMULATOR_HOST=127.0.0.1:18963 node firebase/verify-arena-rules.mjs
 ```
 
-4. 同時参加、対戦操作、レートの重複防止、既存ルームとの競合、期限、アクセス制御を確認する。終了時はエミュレータを停止する。再実行時は新しい空のインスタンスを使う。
+4. 同時参加、対戦操作、レートの重複防止、既存ルームとの競合、期限、アクセス制御を確認する。整理テストでは期限切れ40件のうち32件を削除し、残りのうち更新したセッション1件を保護して次回に7件を削除する。終了時はエミュレータを停止する。再実行時は新しい空のインスタンスを使う。

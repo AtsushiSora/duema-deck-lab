@@ -4,6 +4,8 @@ import {randomBytes,randomUUID} from 'node:crypto';
 import {initializeApp,deleteApp} from 'firebase-admin/app';
 import {getFirestore} from 'firebase-admin/firestore';
 import {createArena} from '../server/arena.mjs';
+import {arenaHandler} from '../server/arena-auth.mjs';
+import {arenaMaintenance} from '../server/arena-maintenance.mjs';
 import {arenaStore} from '../server/arena-store.mjs';
 import {PRESETS} from '../dist/decks.js';
 
@@ -17,7 +19,8 @@ const app=initializeApp({projectId},'arena-local-check');
 const db=getFirestore(app);
 const deck={...PRESETS[0],name:'private-deck'};
 let offset=0;
-const arena=createArena({transaction:arenaStore(db),key:randomBytes(32).toString('base64'),now:()=>Date.now()+offset});
+const key=randomBytes(32).toString('base64');
+const arena=createArena({transaction:arenaStore(db),key,now:()=>Date.now()+offset});
 const call=(n,task='status',args={})=>arena({task,...args},{uid:'local-user-'+n,name:'private-user'});
 const game=async(n,code,op='get',extra={})=>(await call(n,'game',{command:{op,code,requestId:randomUUID(),...extra}})).room;
 try{
@@ -85,6 +88,37 @@ try{
  assert.equal((await call(1)).lobby.finished,undefined);
  await assert.rejects(call(1,'rematch',{code}),/対戦終了後/);
  console.log('PASS expired listings, finished game visibility and rematch cutoff without TTL');
+ // Synthetic expired entries stay in the demo database. Check that a normal
+ // status call starts a bounded sweep, without exposing an admin HTTP action.
+ const scopes=['arenaRooms','arenaSessions','arenaMatches','arenaReports'];
+ const protectedDocs=['arenaPlayers/test','arenaLists/test','arenaDecks/test',
+  'arenaSeasons/2000-01/scores/test','deckLabAccounts/test','duelRooms/test','duelSessions/test'];
+ const seed=db.batch(),past=new Date(Date.now()-3600000),future=new Date(Date.now()+3600000);
+ for(const collection of scopes){
+  for(let n=0;n<10;n++)seed.set(db.doc(collection+'/past-'+n),{expiresAt:past});
+  seed.set(db.doc(collection+'/future'),{expiresAt:future});
+  seed.set(db.doc(collection+'/undated'),{payload:'{}'});
+ }
+ for(const path of protectedDocs)seed.set(db.doc(path),{expiresAt:past});
+ await seed.commit();
+ const remaining=async()=>Promise.all(scopes.map(async name=>
+  (await db.collection(name).where('expiresAt','<=',new Date()).get()).size));
+ const status=arenaHandler(key,'local-fixture',async()=>db);
+ const result=await status({task:'status'},{uid:'cleanup-check'});
+ assert.ok(result.lobby.me.id);
+ assert.deepEqual(await remaining(),[2,2,2,2]);
+ assert.equal(await arenaMaintenance(db)(),0,'a second instance honors the shared interval');
+ assert.deepEqual(await remaining(),[2,2,2,2]);
+ const [renew]=await db.collection('arenaSessions').where('expiresAt','<=',new Date()).limit(1).get().then(s=>s.docs);
+ await renew.ref.set({expiresAt:future});
+ const next=arenaMaintenance(db,{now:()=>Date.now()+11*60000});
+ assert.equal(await next(),7);
+ assert.ok((await renew.ref.get()).exists);
+ assert.deepEqual(await remaining(),[0,0,0,0]);
+ for(const path of protectedDocs.concat(scopes.flatMap(n=>[n+'/future',n+'/undated']))){
+  assert.ok((await db.doc(path).get()).exists,path);
+ }
+ console.log('PASS bounded sweep, shared cooldown, session renewal and protected collections');
 }finally{
  await db.terminate();
  await deleteApp(app);
