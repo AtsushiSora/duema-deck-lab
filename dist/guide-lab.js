@@ -32,7 +32,7 @@ export function describeStats(s){
 // Both lineups use identical seed schedules and alternate who starts.
 export function pairedRuns({decks,opponents,cards,seed,count=10,progress,signal}){
  return new Promise((resolve,reject)=>{
-  const worker=new Worker(new URL('./worker.js?v=0.722.105',import.meta.url),{type:'module'});
+  const worker=new Worker(new URL('./worker.js?v=0.722.106',import.meta.url),{type:'module'});
   const runs=[];
   const stop=()=>{worker.terminate();signal.removeEventListener('abort',cancel)};
   const cancel=()=>{stop();reject(new DOMException('中止','AbortError'))};

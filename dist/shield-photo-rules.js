@@ -3,7 +3,11 @@ import {policyLook} from './champion-zone-policy.js';
 export function createShieldPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const armored=c=>String(c.race).includes('アーマード'),dragon=c=>String(c.race).includes('ドラゴン'),ad=c=>String(c.race).includes('アーマード・ドラゴン');
- const shields=(s,p)=>Array.isArray(s.players[p].shields)?s.players[p].shields.flatMap(api.shieldCards):(s.players[p].publicShields||[]);
+ const shields=(s,p)=>{
+  const own=s.players[p];
+  if(!Array.isArray(own.shields))return own.publicShields||[];
+  return own.shields.some(x=>x.shieldStack?.length||x.g2766ShieldPacket)?own.shields.flatMap(api.shieldCards):own.shields;
+ };
  // A fortified castle continues to exist until the shield's S-triggers finish (rule304.3).
  const fallingCastles1970=(s,p)=>(s.g1968CastleFalls||[]).filter(r=>r.p===p).flatMap(r=>(s.players[p].g34Holding||[]).filter(x=>x.uid===r.uid&&x.g1968Fortified));
  const up=(s,p)=>[...shields(s,p),...fallingCastles1970(s,p)].filter(x=>x.faceUp);

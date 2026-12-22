@@ -305,3 +305,38 @@ test('selected printings survive server decks and encryption but only visible ph
  assert.deepEqual(opponent.game.players[0].mana.find(x=>x.uid===hidden.uid),{uid:hidden.uid,hidden:true,tapped:false});assert.equal(opponent.game.players[0].hand.length,0);
  raw=h.raw(waiting.code);const battleCard=raw.game.players[0].battle.find(x=>x.uid===visible.uid);battleCard.sealed=true;entry.doc=sealRoom(raw,key);assert.equal((await h.service.get(waiting.code,guest,guest.uid)).game.players[0].battle.find(x=>x.uid===visible.uid).artId,undefined);
 });
+
+for(const seat of [0,1])test('Extra EX Life keeps both choices after rejoin and hides their faces from both seats '+seat,async()=>{
+ const {projectRoom}=await import('../server/duel-core.mjs');
+ const {give,setup:position,act}=await import('./target-fixture.mjs');
+ const h=setup(),{code}=await h.start(),room=h.raw(code);
+ const s=room.game=position(),actor=seat?guest:host,other=seat?host:guest;
+ s.turn=6;s.active=seat;
+ give(s,seat,'battle',['dmrp14-006']);
+ give(s,seat,'hand',['dm26rp3-S007']);
+ give(s,seat,'shields',['dm01-108']);
+ const hidden=give(s,seat,'deck',['dm23ex2-019','dmrp18-025','dm16-007','dm01-108']).slice(0,3);
+ act(s,'play',a=>a.cardId==='dm26rp3-S007');
+ const local=e.getLegalActions(s);
+ assert.deepEqual(s.decision.choices.map(c=>c.value),[hidden[0].uid,hidden[1].uid,null]);
+ h.rooms.get(code).doc=sealRoom(room,key);
+ const restored=h.raw(code);
+ const view=user=>projectRoom(restored,user,room.updatedAt);
+ assert.deepEqual(view(actor).game.actions.map(a=>a.id),local.map(a=>a.id));
+ assert.deepEqual(view(other).game.actions,[]);
+ for(const user of [actor,other])for(const x of hidden)assert.equal(JSON.stringify(view(user)).includes(x.cardId),false);
+ const chosen=local.find(a=>s.decision.choices[a.choice].value===hidden[1].uid);
+ e.step(s,chosen);
+ const move={code,revision:room.revision,actionId:chosen.id,requestId:requestId('exlife')};
+ await h.service.move(move,actor,actor.uid);
+ await h.service.move(move,actor,actor.uid);
+ const after=h.raw(code);
+ assert.equal(after.revision,room.revision+1);
+ assert.deepEqual(after.game.players[seat].shields,s.players[seat].shields);
+ for(const user of [actor,other]){
+  const visible=projectRoom(after,user,after.updatedAt);
+  assert.deepEqual(visible.game.players[seat].shieldGroups.map(x=>x.cardCount),[1,1,2]);
+  assert.equal(visible.game.players[seat].deckCount,1);
+  for(const x of hidden)assert.equal(JSON.stringify(visible).includes(x.cardId),false);
+ }
+});

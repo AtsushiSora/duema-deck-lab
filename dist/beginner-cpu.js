@@ -25,7 +25,9 @@ export function chooseBeginnerCPU(s,player=1){
   if(s.decision.task?.op==='ninjaResolve'&&own.deck.length<=2&&
      own.hand.some(x=>x.uid===s.decision.task.uid&&card(x).effect==='tensaiLoot'))return chooseAI(s);
   // Respect optional stops throughout the shield resolution, even for ordinary triggers.
-  if(s.decision.task?.op==='g20Select'&&s.decision.task.origin==='hand'&&own.deck.length<=6)return chooseAI(s);
+  if(s.decision.task?.op==='g71_Plus'&&s.decision.task.optional&&own.deck.length<=(s.decision.task.n??1))return chooseAI(s);
+  if(s.decision.task?.origin==='hand'&&(s.decision.task.op==='g20Select'||s.decision.task.op==='execute'&&s.decision.task.deploy)&&
+     (own.deck.length<=6||own.battle.some(x=>!x.sealed&&!x.faceDown&&card(x).nacht)))return chooseAI(s);
   if(s.decision.task?.op==='g27_RaidPick'&&own.deck.length===1)return chooseAI(s);
   if(s.decision.task?.op==='g34_GraveSpell594'||s.triggers?.player===player||c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
  }
