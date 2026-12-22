@@ -12,7 +12,7 @@ export function opponentOrder(size,previous=-1,random=Math.random){
  return order;
 }
 export function startRun(book,deck,opponents,id,random=Math.random){
- if(book.run)throw Error('進行中の百人組手があります。');
+ if(book.run)throw Error('進行中の連勝チャレンジがあります。');
  return {...book,run:{id,deck:structuredClone(deck),pool:structuredClone(opponents),
   order:opponentOrder(opponents.length,-1,random),index:0,wins:0,attempt:1}};
 }
@@ -56,16 +56,16 @@ export function readBook(storage){
     !Number.isInteger(run.index)||!nextOpponent(run)||!validWins(run)||
     !Number.isSafeInteger(run.attempt)||run.attempt<=run.wins||!!run.game!==!!run.checkpoint);
  if(invalid||book.best&&!validWins(book.best)||book.last&&!validWins(book.last))
-  throw Error('百人組手の保存記録を読み込めません。');
+  throw Error('連勝チャレンジの保存記録を読み込めません。');
  return book;
 }
 export function saveBook(storage,book,next){
  if(book===next)return book;
  if(!storage)throw Error('端末の保存機能を有効にしてください。');
  if(JSON.parse(storage.getItem(enduranceKey)||'{}').revision!==book.revision)
-  throw Error('別の画面で百人組手が進みました。再読み込みしてください。');
+  throw Error('別の画面で連勝チャレンジが進みました。再読み込みしてください。');
  const updated={...next,revision:crypto.randomUUID()};
  try{storage.setItem(enduranceKey,JSON.stringify(updated));}
- catch{throw Error('百人組手を保存できません。端末の空き容量を確認してください。');}
+ catch{throw Error('連勝チャレンジを保存できません。端末の空き容量を確認してください。');}
  return updated;
 }
