@@ -1,0 +1,53 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {arenaController} from '../dist/arena-client.js';
+import {arenaPanel,arenaBanner,arenaTools,arenaStamp} from '../dist/arena-ui.js';
+
+function client(){
+ const requests=[],notifications=[],timers=new Map();
+ let i=0,visible=true,renders=0;
+ const hub=arenaController({
+  timer:(cb,delay)=>{timers.set(++i,{cb,delay});return i;},cancel:id=>timers.delete(id),
+  visible:()=>visible,notify:x=>notifications.push(x),refresh:()=>renders++,
+  send:task=>new Promise((resolve,reject)=>requests.push({task,resolve,reject}))
+ });
+ hub.reset('first');
+ return {hub,notifications,requests,timers,renders:()=>renders,
+  visible:v=>{visible=v;hub.visibility();},
+  reply:async(data={},index=0)=>{
+   requests.splice(index,1)[0].resolve({lobby:{invitations:[],...data}});
+   await new Promise(resolve=>setImmediate(resolve));
+  }};
+}
+test('waiting refresh pauses while hidden, resumes on return and surfaces a match without navigating',async()=>{
+ const c=client(),waiting={key:'only'};
+ void c.hub.open();await c.reply({waiting});
+ const first=[...c.timers.values()][0];assert.equal(first.delay,5000);
+ const views=c.renders();
+ first.cb();await c.reply({waiting});assert.equal(c.renders(),views);
+ c.visible(false);assert.equal(c.timers.size,0);
+ c.visible(true);await c.reply({current:'ABCDE'});
+ assert.match(c.notifications[0],/対戦相手/);
+ assert.match(arenaBanner(c.hub.state.data),/arena-enter/);
+ c.hub.entered();assert.equal(c.timers.size,0);
+ assert.equal(c.hub.state.data,null);
+});
+test('stale polls cannot undo cancellation or expose a previous account',async()=>{
+ const c=client(),waiting={key:'ticket'};
+ void c.hub.open();await c.reply({waiting});
+ void c.hub.update('status',{},true);void c.hub.update('cancel',{ticket:waiting.key});
+ await c.reply({waiting:null},1);await c.reply({waiting});
+ assert.equal(c.hub.state.data.waiting,null);
+ void c.hub.update('status',{},true);c.hub.reset('next');
+ await c.reply({current:'old'});
+ assert.equal(c.hub.state.data,null);assert.equal(c.timers.size,0);
+ assert.deepEqual(c.notifications,[]);
+});
+test('public aliases render as text, mismatched formats disable entry and stamps are fixed choices',()=>{
+ const data={me:{name:'<script>'},invitations:[],rooms:[{name:'<img>',mode:'host',key:'k',style:'any',format:'advance'}]};
+ const html=arenaPanel({tab:'rooms',data},'original',true);
+ assert.doesNotMatch(html,/<img>|<script>/);
+ assert.match(html,/data-action="arena-join"[^>]*disabled/);
+ assert.doesNotMatch(arenaTools({arena:{mode:'random'},phase:'playing'}),/textarea|input/);
+ assert.match(arenaStamp({arena:{stamp:{index:1}}}),/ありがとう/);
+});

@@ -6,7 +6,7 @@ const needsUserAction=e=>['room/version','room/schema','room/integrity'].include
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
 export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
- let rulesReady,unconfirmedOp=null;
+ let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
   return rulesReady??=(async()=>{
    const {metadata,edition}=friendSource();
@@ -28,7 +28,7 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
  }
  function syncWatch(){
   const room=state.room;
-  if(!active||!identity||typeof watchRoom!=='function'||!room||![0,1].includes(room.seat)||!['waiting','playing'].includes(room.phase)||state.retry?.automatic===false){stopWatching();return;}
+  if(arenaCode||!active||!identity||typeof watchRoom!=='function'||!room||![0,1].includes(room.seat)||!['waiting','playing'].includes(room.phase)||state.retry?.automatic===false){stopWatching();return;}
   if(live?.uid===identity&&live.code===room.code)return;
   stopWatching();const scope={uid:identity,code:room.code,ready:false,pending:false,revision:room.revision,stop:null,failed:false};live=scope;
   const current=()=>live===scope&&active&&identity===scope.uid&&state.room?.code===scope.code;
@@ -48,19 +48,23 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
    if(typeof stop==='function'){if(current()&&!scope.failed)scope.stop=stop;else stop();}else if(current())live=null;
   }catch{failed();}
  }
- async function request(body,code){
-  const ownController=new AbortController();controller=ownController;const limit=timer(()=>ownController.abort(),timeout);
+ async function request(body,code,lobby=false){
+  // Keep lobby heartbeats independent of the board's cancellation scope.
+  if(arenaCode&&!lobby)body={op:'arena',task:'game',command:body||{op:'get',code:arenaCode}};
+  const generation=epoch,account=identity;
+  const ownController=new AbortController();if(!lobby)controller=ownController;const limit=timer(()=>ownController.abort(),timeout);
   try{
    const rules=friendSource?await roomRules():ONLINE_COMPATIBILITY;
    if(ownController.signal.aborted)throw new DOMException('Aborted','AbortError');
    const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
+   if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
    const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
    let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status,missingReply:r.ok});}
    if(!r.ok)throw Object.assign(Error(data?.message||'対戦サーバーに接続できません。'),{code:data?.error,status:r.status});
    if(r.headers.get('x-duema-rules')!==rules.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
-   return data.room;
+   return lobby?data:data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
  }
  async function run(body,code,{notified=false}={}){
@@ -97,11 +101,24 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
  }
- function reset(){unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ function reset(){arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;
   // A move selected on a disconnected board must never reach a newer revision.
   if('revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;}return run({op,requestId:crypto.randomUUID(),...body});};
- return{setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number)=>mutation('move',{code:state.room?.code,revision:state.room?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
+ async function arena(task,details={}){
+  if(!identity)throw Error('ログインしてください。');
+  const account=identity;
+  const response=await request({...details,op:'arena',task},null,true);
+  if(account!==identity)throw new DOMException('Aborted','AbortError');
+  return response;
+ }
+ function openArena(code){
+  if(!identity||state.busy||!/^([0-9A-F]{16})$/.test(code))return null;
+  epoch++;controller?.abort();cancel(handle);stopWatching();reading=false;reset();
+  verifiedRules=false;arenaCode=code;active=true;
+  return refresh();
+ }
+ return{arena,openArena,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number)=>mutation('move',{code:state.room?.code,revision:state.room?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
 }

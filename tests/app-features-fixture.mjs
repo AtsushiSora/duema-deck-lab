@@ -50,3 +50,6 @@ export * from '../dist/deck-review.js';
 
 export * from '../dist/simulation-progress.js';
 export * from '../dist/simulation-batch.js';
+
+export * from '../dist/arena-ui.js';
+export * from '../dist/arena-client.js';

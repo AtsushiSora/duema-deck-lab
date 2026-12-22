@@ -1,0 +1,54 @@
+.lab-app .arena{
+ --ar-line:#ffffff22;--ar-bright:#b4f2ca;
+ color:#f1f8f3;background:radial-gradient(ellipse at 100% 0%,#21483888,transparent 62%),#0d1d18;
+ border:1px solid #61977866;border-radius:18px;padding:clamp(12px,3vw,22px);
+ margin:12px 0 16px;min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.55
+}
+.arena .ar-head,.ar-entry,.ar-id,.ar-actions,.ar-row,.ar-tabs,.ar-segment,.ar-finish{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.arena .ar-head>div,.ar-entry>div,.ar-id span,.ar-row>div:first-child{flex:1;min-width:0}
+.arena h2,.arena h3,.arena p{color:inherit;margin:0}
+.arena h2{font-size:19px;line-height:1.4}
+.arena h3{font-size:15px;margin:19px 0 8px}
+.arena .ar-head small,.ar-entry small{font-size:10px;letter-spacing:.18em;font-weight:800;color:var(--ar-bright)}
+.arena .ar-note,.ar-entry p,.ar-row small,.ar-id{font-size:13px;color:#b8cfc3;margin:6px 0}
+.ar-btn{
+ display:inline-flex;align-items:center;justify-content:center;appearance:none;cursor:pointer;
+ min-height:42px;padding:8px 12px;line-height:1.4;border:1px solid #a1dfbd42;border-radius:11px;
+ font:inherit;font-weight:700;font-size:13px;color:#e2f6ea;background:#1a352c;touch-action:manipulation
+}
+.ar-btn:focus-visible{outline:3px solid #ffe191;outline-offset:2px}
+.ar-btn:disabled{opacity:.55;cursor:default}
+.ar-btn:hover:not(:disabled){border-color:#8ddbb1}
+.ar-btn.ar-main,.ar-btn[aria-pressed=true]{background:linear-gradient(110deg,#bcf3cc,#88dfbb);color:#082b20;border-color:#c9f2d3}
+.arena>.ar-main{width:100%;font-size:15px;margin-top:10px;min-height:48px}
+.ar-id{padding:6px 0;border-bottom:1px solid var(--ar-line)}
+.ar-id button{border-color:transparent;background:transparent;color:var(--ar-bright)}
+.ar-row{border-top:1px solid var(--ar-line);justify-content:space-between;padding:12px 0}
+.ar-row>div:first-child{min-width:min(100%,105px)}
+.ar-row small{display:block;margin:2px 0}
+.ar-row .ar-actions{gap:5px}
+.ar-row .ar-btn{padding:7px 10px}
+.ar-tabs,.ar-segment{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:#061411;padding:4px;border-radius:12px;margin:14px 0}
+.ar-tabs button,.ar-segment button{font-size:clamp(11px,3.1vw,14px);background:none;padding:5px 0;border:0;color:#b8cfc3}
+.ar-segment{grid-template-columns:repeat(3,1fr);background:none;gap:6px;padding:0;margin:12px 0 4px}
+.ar-segment button{border:1px solid var(--ar-line)}
+.ar-segment button[aria-pressed=true]{color:var(--ar-bright);border-color:#80dcb6;background:#2f6d5055}
+.ar-wait,.ar-rank{padding:14px;margin:12px 0;border-radius:14px;border:1px solid #71cea85a;background:linear-gradient(125deg,#254a38,#102d2b)}
+.ar-wait>strong{display:block;margin-bottom:6px}
+.ar-wait i{display:inline-block;height:9px;width:9px;margin:0 9px 1px 0;background:#84fac3;border-radius:50%;box-shadow:0 0 12px #69f9a6}
+.ar-rank{border-color:#e6c58b65;background:linear-gradient(115deg,#39331e,#20241f);color:#ffe3a5}
+.ar-rank>strong,.ar-count b{display:block;font-size:29px;font-variant-numeric:tabular-nums}
+.ar-count{text-align:center;padding:10px 0;color:var(--ar-bright)}
+.ar-count b{display:inline}
+.arena em{font-style:normal;font-size:13px;border:1px solid currentColor;border-radius:22px;padding:2px 8px;vertical-align:middle}
+.ar-error{padding:9px;color:#ffc1ac;background:#492620;border-radius:10px}
+.ar-finish{justify-content:center;margin:9px 0}
+.ar-finish strong{width:100%;text-align:center}
+.ar-stamp,.ar-banner{position:fixed;left:50%;transform:translateX(-50%);text-align:center;max-width:94vw;width:max-content;z-index:130}
+.ar-stamp{top:calc(56px + env(safe-area-inset-top));background:#e6ffef;color:#142f26;border-radius:22px;padding:8px 18px;box-shadow:0 6px 24px #0004;pointer-events:none;font-weight:700;animation:ar-hide .2s 4s forwards}
+@keyframes ar-hide{to{visibility:hidden;opacity:0}}
+.ar-banner{bottom:calc(15px + env(safe-area-inset-bottom))}
+.manual-playing .ar-banner{bottom:auto;top:calc(52px + env(safe-area-inset-top))}
+.ar-banner button{min-height:36px;border-radius:24px;box-shadow:0 4px 14px #0005;padding:5px 14px}
+@media(min-width:700px){.ar-banner,.manual-playing .ar-banner{left:auto;right:20px;transform:none}.ar-row{padding:14px 3px}}
+@media(max-width:370px){.arena .ar-tabs{grid-template-columns: .78fr 1.35fr .8fr 1.35fr .8fr}.ar-head .ar-btn{font-size:12px;padding:6px}.arena h2{font-size:16px}}
