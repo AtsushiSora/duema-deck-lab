@@ -33,7 +33,7 @@ import {createStrategicAI} from './strategic-ai.js?v=0.722.105';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.449';
+export const AI_VERSION='2.3.450';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -10507,11 +10507,32 @@ function aiCreatureAttack(s,p,x,y,attacker,enemy){
  return {ap,bp,beforeBattle,safe,boosted:!!boost};
 }
 // Mandatory deck consumption on entry. A top-card move isn't a Shako draw.
+const lateSpellEffects={
+ madoBarred:{op:'Draw',n:2},madoGyap:{op:'Draw',n:1},
+ // Taking a card into hand isn't a draw and cannot activate Shako.
+ madoGon:{op:'Mill',n:1}
+};
 const lateEntryEffects={
- goodEvil:{op:'Draw',n:3},draw2:{op:'Draw',n:2},golgyBig:{op:'Mill',n:1}
+ tensaiLoot:{op:'Draw',n:2},magicDraw:{op:'Draw',n:1},
+ wellkius:{op:'Draw',n:1},goodEvil:{op:'Draw',n:3},draw2:{op:'Draw',n:2},golgyBig:{op:'Mill',n:1}
 };
 export function risksLastCardsOnEntry(c,count){
  return c?.type==='creature'&&count<=lateEntryEffects[c.effect]?.n;
+}
+// Costs shared by more than one permanent. Only inspect visible bodies and
+// the deck count. Never use the identity of a future draw to justify a play.
+export function risksBoardDepletion(v,p,c,s=v){
+ if(c?.type!=='creature'||c.evolution)return false;
+ const own=v.players[p],left=own.deckCount??own.deck.length;
+ const current=flag=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&card(x)[flag]&&effectiveCard(x,v)[flag]&&isCreature(v,x)).length;
+ let cost=0;
+ if(c.g4Vogen)cost=13*(1+current('g4Vogen'));
+ if((Number(c.power)>=12000||c.power==='∞')&&(c.nacht||own.battle.some(x=>!x.faceDown&&!x.sealed&&card(x).nacht))){
+  const self=c.nacht&&!selfTriggersStopped(v,p)&&!extra.muteEntry(v,p)&&
+   !v.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&effectiveCard(x,v).g1275Brakkio&&isCreature(v,x));
+  cost+=2*(current('nacht')+Number(!!self));
+ }
+ return cost>0&&cost>=left&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss');
 }
 export function rankHeuristicActions(s){
  if(externalFactInput2742(s)||extra.six.conditions2750.needs(s))return [];
@@ -10717,6 +10738,19 @@ export function rankHeuristicActions(s){
   // A raid attachment is optional, and is not a draw for Shako.
   if(a.kind==='extended'&&s.decision?.task?.op==='g27_RaidPick'&&me.deckCount===1&&
      s.decision.choices[a.choice].value!=null&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss'))return -1000;
+  if(a.kind==='play'&&risksBoardDepletion(v,p,c,s))return -1000;
+  if(a.kind==='play'&&c?.type==='spell'&&me.deckCount<=lateSpellEffects[c.effect]?.n&&
+     !spellIgnored(v,c)&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
+   const danger=entryExhaustion236(c,null,{entry:false,defs:[lateSpellEffects[c.effect]]});
+   if(danger!==null)return danger;
+  }
+  if(a.kind==='extended'&&s.decision.task?.op==='ninjaResolve'&&s.decision.choices[a.choice].value==='strike'){
+   const x=me.hand.find(y=>y.uid===s.decision.task.uid),body=x&&card(x);
+   if(body?.effect==='tensaiLoot'&&me.deckCount<=2&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
+    const danger=entryExhaustion236(body,x,{defs:[lateEntryEffects[body.effect]]});
+    if(danger!==null)return danger;
+   }
+  }
   if(a.kind==='play'&&risksLastCardsOnEntry(c,me.deckCount)&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
    const x=me[a.origin||'hand']?.find(x=>x.uid===a.uid);
    const danger=entryExhaustion236(c,x,{defs:[lateEntryEffects[c.effect]]});

@@ -153,16 +153,25 @@ export function createStrategicAI(api){
  }
  function decisionChoice(s,rows){
   const task=s.decision?.task,p=rows[0]?.a.player;
-  if(s.decision?.type==='leaveReplace'&&s.players[p]?.deck.length===1){
+  if(s.decision?.type==='leaveReplace'&&s.players[p]){
    const own=s.players[p],uid=s.decision.uid;
    const dying=own.battle.find(x=>x.uid===uid);
    const replaceToMana=rows.find(({a})=>a.kind==='g47Replace'&&
     a.choice.replacement==='dokkoi'&&a.choice.to==='mana');
-   // With one card in the library, replaying the same vanilla summon cannot
-   // turn Aqua Teacher's optional draw into progress.
-   if(replaceToMana&&dying&&card(dying).g47Vanilla&&power(dying,false,s)<=0&&
-      own.battle.some(x=>effective(x,s).g47Teacher)&&
-      !own.battle.some(x=>effective(x,s).shako))return replaceToMana.a;
+   // Returning a zero-cost, zero-power body to hand can repeat the exact
+   // main phase forever. Preserve the loop only while Teacher can draw.
+   if(replaceToMana&&dying&&card(dying).g47Vanilla&&power(dying,false,s)<=0){
+    const active=flag=>own.battle.some(x=>!x.faceDown&&!x.sealed&&effective(x,s)[flag]&&isCreature(s,x));
+    if(!active('g47Teacher')||own.deck.length<=1&&!active('shako'))return replaceToMana.a;
+    // Also stop if draws were repeatedly skipped, replaced or prevented.
+    // Use only public events this turn and the count of actual draws.
+    let returns=0;
+    for(let i=s.log.length-1;i>=0&&s.log[i].turn===s.turn;i--){
+     const event=s.log[i];
+     if(event.player===p&&event.type==='g47Replace'&&event.cardId===dying.cardId)returns++;
+    }
+    if(returns>=(own.drawsThisTurn||0)+2)return replaceToMana.a;
+   }
   }
   const defense=defenseChoice(s,rows,p);if(defense)return defense;
   const removal=removalChoice(s,rows,p);if(removal)return removal;
@@ -340,7 +349,9 @@ export function createStrategicAI(api){
    pressure(s,p)+entryBattleTempo(s,p)-(own.shields.length<danger?18:0)-(own.deck.length<=3?(4-own.deck.length)*16:0);
  }
  function candidates(s,ranked=rank(s)){
-  const rows=ranked.filter(r=>!r.a.cardId||card(r.a.cardId)?.type!=='unknown');
+  // A high projected board score cannot redeem a known forced loss.
+  const rows=ranked.filter(r=>(r.a.kind!=='play'||r.value>-1000)&&
+   (!r.a.cardId||card(r.a.cardId)?.type!=='unknown'));
   if(s.phase==='charge')return rows;
   const out=[],seen=new Set();
   const add=r=>{if(r&&!seen.has(key(r.a))){out.push(r);seen.add(key(r.a));}};

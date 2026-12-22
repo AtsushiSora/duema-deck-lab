@@ -5294,6 +5294,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_HiryutoSummon2523':api.grSummon(s,t.p,{g2523Uid:t.target,g2523Serial:t.serial});break;
  case'g34_HiryutoRest2523':{
+  if(!own.gr?.length)break;
   const remaining=t.refs.filter(r=>own.gr?.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&(x.incarnation||0)===r.incarnation)),ordered=(t.ordered||[]).filter(uid=>remaining.some(r=>r.uid===uid)),left=remaining.filter(r=>!ordered.includes(r.uid));
   if(left.length<=1){const ids=[...ordered,...left.map(r=>r.uid)],cards=ids.map(uid=>own.gr.find(x=>x.uid===uid));own.gr=[...own.gr.filter(x=>!ids.includes(x.uid)),...cards];break;}
   choice(s,{...t,ordered},'残りのカードを超GRの下に置く順序を選ぶ',left.map(r=>{const x=own.gr.find(x=>x.uid===r.uid);return opt(card(x).name,r.uid,0,x.cardId);}));break;
@@ -11274,7 +11275,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_TornadoPaid2116':{
   // The returned GR card goes back to GR by rule before this continuation.
-  const paid=s.players[t.returned.owner].hand.some(x=>x.uid===t.returned.uid)||s.players[t.returned.owner].gr.some(x=>x.uid===t.returned.uid);
+  const paid=s.players[t.returned.owner].hand.some(x=>x.uid===t.returned.uid)||s.players[t.returned.owner].gr?.some(x=>x.uid===t.returned.uid);
   if(t.master){if(paid)put(s,{...t,op:'g34_SmanCast2116',ref:{uid:t.uid,serial:t.serial,face:0}});break;}
   if(t.g2405Dandari){const n=(t.total==='∞'?Infinity:t.total||0)+(paid?(t.g2405Cost==='∞'?Infinity:t.g2405Cost):0),total=n===Infinity?'∞':n,attempts=(t.attempts||0)+1;put(s,{...t,op:attempts<t.limit?'g34_Tornado2116':'g34_DandariCast2405',total,attempts,done:(t.done||0)+(paid?1:0)});break;}
   const done=(t.done||0)+(paid?1:0),attempts=(t.attempts||0)+1;
@@ -12326,6 +12327,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_OrderGR1450':{
+  if(!own.gr?.length)break;
   const ids=t.ids||own.gr.slice(0,3).map(x=>({uid:x.uid,serial:x.zoneSerial||0})),selected=t.selected||[],left=ids.filter(r=>!selected.includes(r.uid)&&own.gr.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
   if(left.length<=1){const order=[...selected,...left.map(r=>r.uid)],byId=new Map(own.gr.map(x=>[x.uid,x]));own.gr=[...order.map(id=>byId.get(id)).filter(Boolean),...own.gr.filter(x=>!order.includes(x.uid))];break;}
   choice(s,{...t,ids,selected},'超GRの上から置く順序を選ぶ',left.map(r=>{const x=own.gr.find(y=>y.uid===r.uid);return opt(card(x).name,x.uid,0,x.cardId);}));break;
@@ -12404,7 +12406,7 @@ export function createSixPhotoRules(api){
    (y.powerModifiers??=[]).push({fixedPower:t.value,expires:'end',who:s.active});break;
  case'g34_CountGR1464':{
   const n=t.difference?Math.max(0,creatures(s,1-t.p).length-creatures(s,t.p).length):countDraw(s,t.p,{zone:'battle',filter:t.filter});
-  start(s,t,Array.from({length:Math.min(n,s.players[t.p].gr.length)},()=>({op:'AuraGr1353',tapped:!!t.tapped})));break;
+  start(s,t,Array.from({length:Math.min(n,s.players[t.p].gr?.length??0)},()=>({op:'AuraGr1353',tapped:!!t.tapped})));break;
  }
  case'g34_TapPerGR1464':{
   const n=countDraw(s,t.p,{zone:'battle',filter:{creature:true,g1428Gr:true}});
