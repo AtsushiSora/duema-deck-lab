@@ -7,9 +7,15 @@
 - 既存の /api/duel を経由する。独自ドメインの中継先は引き続き Netlify。画面のみ更新した場合、旧サーバーでは広場を利用できない。
 - Netlify Functions 専用環境変数 DUEL_ARENA_SERVICE_ACCOUNT に、既存 Firebase プロジェクト duema-deck-lab のサーバー用サービスアカウント JSON を設定する。Firestore の読み書きに必要な権限に限定する。秘密鍵はブラウザ、リポジトリ、チャットに置かない。未設定時は広場が準備中と応答し、コード対戦は従来どおり利用できる。
 - DUEL_STATE_KEY は対戦保存と広場内のプレイヤー識別に使う。既存値を維持する。変更する場合は保存済みの対戦と識別子の移行を計画する。
-- Firestore は既存ルールの末尾で広場の全データをブラウザから直接読み書きできないようにしている。この制限を維持する。運用時は arenaRooms、arenaSessions、arenaMatches、arenaReports の expiresAt に TTL を設定して期限後の削除を行う。期限による利用制限と物理削除は別の処理。対戦は作成から6時間、通報の削除目安は90日。期限を過ぎた対戦でレートを変更しない。
+- Firestore は既存ルールの末尾で広場の全データをブラウザから直接読み書きできないようにしている。この制限を維持する。Spark プランでは課金を伴う TTL 削除を設定しない。対戦の有効期間は作成から6時間。期限を過ぎると進行中の対戦や前回の結果から外れ、再戦を開始できない。保存済みデータは自動では消えない。
 - リリース時は広場で利用するデータと保持期間をプライバシー案内に反映し、通報を確認する担当者を決める。arenaReports の payload に通報者と対象者の広場内ID、対象名、理由、時刻、対戦からの通報ならルームコードを記録する。通報だけで自動処罰しない。
 - テスト環境で別の Google アカウントを使い、スマホとPCで募集、CPU待機、通知、再接続、投了後の戦績、フレンド、ブロック、旧コード対戦を確認する。Firestore の使用量と書き込み競合を監視する。
+
+## Firebase と無料枠
+
+- Firebase Admin SDK Service Agent とは別に広場専用のサービスアカウントを用意する。サーバー SDK の権限は [Firestore の IAM](https://firebase.google.com/docs/firestore/security/iam?hl=ja) で決まる。読み書き用の候補 roles/datastore.user は他のコレクションにもアクセスできるため、対象データベースと権限の範囲を確認してから付与する。所有者や編集者の権限は不要。秘密鍵はサーバー環境変数を登録する段階まで発行しない。
+- [Firestore の無料枠](https://firebase.google.com/docs/firestore/quotas?hl=ja) は1日あたり読み取り5万件、書き込み2万件、削除2万件。既存のアカウント同期やコード対戦も合算する。フレンド一覧の更新は人数に応じて読み取りが増える。公開初日はテスターの人数を絞り、管理画面の「Firestore → 使用状況」で確認する。
+- Spark での期限切れデータの整理は公開前に運用担当と頻度を決める。対象は arenaRooms、arenaSessions、arenaMatches（作成から6時間）と arenaReports（90日）のみ。各コレクションの expiresAt が現在以前の文書を少量ずつ抽出し、処理直前に再度期限を確認する。特にセッションは次の対戦で新しい内容に置き換わる。デッキ、プロフィール、戦績、既存コード対戦は対象外。下記の検証ツールは本番の削除処理を行わない。
 
 ## 仕様
 
@@ -25,3 +31,22 @@
 node --test tests/arena*.test.mjs tests/online-*.test.mjs tests/deck-lab-cache.test.mjs
 
 広場のテストは実際の対戦処理とサーバーの保存アダプターを使い、Firestore の読み書き、Google 認証、HTTP 通信をローカルで模擬する。
+
+### Firestore エミュレータでの結合確認
+
+1. ルートの依存関係を準備する。ルール確認用 SDK は別フォルダに入れる。
+2. [公式エミュレータ](https://firebase.google.com/docs/emulator-suite/connect_firestore?hl=ja) を空の状態で起動する。確認時は Firestore 1.23.0 と Java 25 を使用した。テスト専用プロジェクト demo-decklab-arena に限定する。
+
+```sh
+npm install --prefix firebase --ignore-scripts --no-save --package-lock=false @firebase/rules-unit-testing@5.0.2 firebase@12.19.0
+java -jar /path/to/cloud-firestore-emulator-v1.23.0.jar --host 127.0.0.1 --port 18963 --project_id demo-decklab-arena --rules dist/firestore.rules --single_project_mode true
+```
+
+3. 別のターミナルでルートから次の2件を順番に実行する。テスト専用の仮データは1件目で作成する。実アカウントや本番用の鍵は使用しない。
+
+```sh
+FIRESTORE_EMULATOR_HOST=127.0.0.1:18963 node tools/verify-arena-firestore.mjs &&
+FIRESTORE_EMULATOR_HOST=127.0.0.1:18963 node firebase/verify-arena-rules.mjs
+```
+
+4. 同時参加、対戦操作、レートの重複防止、既存ルームとの競合、期限、アクセス制御を確認する。終了時はエミュレータを停止する。再実行時は新しい空のインスタンスを使う。
