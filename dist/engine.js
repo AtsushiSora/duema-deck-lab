@@ -28,12 +28,12 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.39';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
-import {createExtendedRules} from './extended-rules.js?v=0.722.106';
+import {createExtendedRules} from './extended-rules.js?v=0.722.107';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.105';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.451';
+export const AI_VERSION='2.3.452';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -10549,11 +10549,13 @@ function aiCreatureAttack(s,p,x,y,attacker,enemy){
 }
 // Mandatory deck consumption on entry. A top-card move isn't a Shako draw.
 const lateSpellEffects={
+ madoDraw:{op:'Draw',n:1},madoJaw:{op:'Mill',n:3},
  madoBarred:{op:'Draw',n:2},madoGyap:{op:'Draw',n:1},
  // Taking a card into hand isn't a draw and cannot activate Shako.
  madoGon:{op:'Mill',n:1}
 };
 const lateEntryEffects={
+ madoVoga:{op:'Mill',n:4},madoGride:{op:'Mill',n:3},
  tensaiLoot:{op:'Draw',n:2},magicDraw:{op:'Draw',n:1},
  wellkius:{op:'Draw',n:1},goodEvil:{op:'Draw',n:3},draw2:{op:'Draw',n:2},golgyBig:{op:'Mill',n:1}
 };
@@ -10608,6 +10610,30 @@ export function rankHeuristicActions(s){
   const defs=overrides??(c.effect==='draw2'?[{op:'Draw',n:2}]:c.effect==='magicDraw'?[{op:'Draw',n:1}]:c.effect==='ramp1'?[{op:'Ramp',n:1}]:c.g34Tasks||[]);
   for(const d of defs){if(d.optional||!['Draw','Mill','Ramp','ShieldTop','Refill261'].includes(d.op))break;if(d.owner==='opponent')continue;const hand=me.hand.length-(entry&&x&&me.hand.some(y=>y.uid===x.uid)?1:0),n=d.op==='Refill261'?(hand<=d.max?Math.max(0,d.n-hand):0):(d.n||1);if(!n)continue;remaining-=n;if(remaining<=0)return ['Draw','Refill261'].includes(d.op)&&living(me.battle).some(y=>effectiveCard(y,v).shako)&&!extra.seed.noLose(v,1-p,'replacementWin')?1000:-1000;}
   if(budget)budget.remaining=remaining;return null;
+ };
+ // Darkness commits to both modes before picking a creature. Never budget
+ // the same grave card twice, and count a pending end-step mill only once.
+ const revivalCost=x=>{
+  const body=card(x),budget={remaining:me.deckCount},forced=lateEntryEffects[body.effect];
+  const risk=entryExhaustion236(body,x,{budget,defs:forced?[forced]:body.g34Tasks||[]});
+  if(risk!=null)return risk>0?-Infinity:Infinity;
+  return me.deckCount-budget.remaining;
+ };
+ const vogenCount=()=>living(me.battle).filter(x=>effectiveCard(x,v).g4Vogen).length;
+ const revivalFits=(needed,first=null)=>{
+  const endCost=13*vogenCount();
+  const cost=x=>revivalCost(x)-(card(x).g4Vogen?endCost:0);
+  let left=me.deckCount-endCost;
+  if(first){
+   left-=cost(first);
+   if(--needed===0||left<=0)return left>0;
+  }
+  const costs=me.grave.filter(x=>{
+   const body=card(x);
+   return x!==first&&body.type==='creature'&&civilizations(body).includes('闇')&&costValue(body)<=4&&
+    canEnterCreature(s,p,body,{origin:'grave',execution:false});
+  }).map(cost).sort((a,b)=>a-b);
+  return costs.length>=needed&&costs.slice(0,needed).reduce((a,b)=>a+b,0)<left;
  };
  // The target has to be chosen before Super Hand can destroy it and mill its cost.
  const superHandTargets=()=>{
@@ -10812,6 +10838,33 @@ export function rankHeuristicActions(s){
   // Gate selects all blockers up front. Momo's optional end-step deployment
   // also pays EX Life even though no mana is spent.
   const task=a.kind==='extended'&&s.decision?.task;
+  if(task&&task.p===p){
+   const value=s.decision.choices?.[a.choice]?.value;
+   if(task.op==='g4_Gate'&&value?.origin==='battle'&&c?.g4Vogen){
+    // On the opponent's turn, allow for our next draw. Once an end-step
+    // effect has already triggered, moving the source cannot cancel it.
+    const remaining=vogenCount()-task.selected.filter(y=>y.origin==='battle'&&card(y.cardId).g4Vogen).length;
+    if(remaining>0&&effectiveCard(find(p,value.uid),v).g4Vogen&&
+       me.deckCount<=13*remaining+(v.active===p?0:1)&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss'))return 80;
+   }
+   if(task.op==='s6Modes'&&task.family==='darkness'&&value===1&&
+      !extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')&&!revivalFits(1+task.selected.filter(mode=>mode===1).length))return -1000;
+   if(task.op==='s6DarkRevive'&&value&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
+    const x=me.grave.find(y=>y.uid===value);
+    const next=s.extTasks?.[0];
+    const again=next?.op==='s6Mode'&&next.p===p&&next.source===task.source&&next.mode===1;
+    if(x&&!revivalFits(again?2:1,x))return -1000;
+   }
+   if(value&&me.deckCount<=2&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
+    // COMPLEX moves a card without drawing. New World still draws, so
+    // Shako can replace the loss even when the draw cannot be replaced.
+    if(task.op==='g32_AddTop')return -1000;
+    if(['optionalDrawOne','g9Karaku','g32_DrawChoice','g4_Store'].includes(task.op)){
+     const shako=living(me.battle).some(y=>effectiveCard(y,v).shako)&&!extra.seed.noLose(v,1-p,'replacementWin');
+     return shako?1000:-1000;
+    }
+   }
+  }
   if(c?.type==='creature'&&task?.origin==='hand'&&
      (task.op==='g20Select'||task.op==='execute'&&task.deploy)&&
      !extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){

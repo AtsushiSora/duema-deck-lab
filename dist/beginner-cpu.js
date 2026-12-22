@@ -19,6 +19,11 @@ export function chooseBeginnerCPU(s,player=1){
  if(s.decision?.type==='entryOrder'&&own.deck.length===4&&actions.some(a=>a.cardId==='dm23rp3-014'))return chooseAI(s);
  if(s.decision?.type==='extended'){
   const source=s.decision.task?.source,c=source&&card(source);
+  // These prompts can spend the last card or commit to several forced moves.
+  const t=s.decision.task;
+  if(t?.op==='g4_Gate'||t?.op==='s6DarkRevive'||t?.op==='s6Modes'||
+     (own.deck.length<=3&&['g32_AddTop','g32_DrawChoice','g9Karaku','g4_Store','optionalDrawOne'].includes(t?.op)))
+   return chooseAI(s)??actions[0];
   // The first optional Teacher choice is zero, which can replay the
   // same free summon with no change to the board or either hand.
   if(s.decision.task?.op==='g34_Draw'&&c?.g47Teacher)return chooseAI(s);

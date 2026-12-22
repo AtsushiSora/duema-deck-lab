@@ -9,7 +9,7 @@ const panels = {
   rules: ['engine','game-outcomes','mana-payment','printed-mana','turn-count'],
   cards: ['environment-effects','champion-effects','night-rush-colors','twin-g-strike','mana-drive-boundaries','shield-choice-guidance','trigger-exhaustion'],
   interactions: ['ex-life-decisions','registered-interaction-review','grave-interactions','kenji-interactions','travel-interactions','champion-policy-integration','twinpact-judge'],
-  cpu: ['league-decisions','ai-creature-attack','ai-defense-allocation','ai-endgame','ai-battle-choices','conditional-attack-ai','shield-deck-safety'],
+  cpu: ['duel-late-choices','league-decisions','ai-creature-attack','ai-defense-allocation','ai-endgame','ai-battle-choices','conditional-attack-ai','shield-deck-safety'],
   online: ['online-server','online-client','online-live','friend-edition']
 };
 const threshold=95;

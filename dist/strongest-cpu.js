@@ -1,5 +1,5 @@
-import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.106';
-import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.106';
+import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.107';
+import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.107';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.105';
 export const STRONGEST_BUILD_VERSION=4;
 const finite=n=>Number.isFinite(Number(n))?Number(n):30;

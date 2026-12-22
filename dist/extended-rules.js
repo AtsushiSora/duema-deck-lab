@@ -68,7 +68,7 @@ import {createChampionRules} from './champion-rules.js?v=0.722.33-tabletop-20261
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.38';
 import {createRecommendedRules} from './recommended-rules.js?v=0.722.42';
 import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.105';
-import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.106';
+import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.107';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.722.39';
 import {createPhoenixRules} from './phoenix-rules.js?v=0.722.42';
 import {createBolshackRules} from './bolshack-rules.js?v=0.722.38';
@@ -79,7 +79,7 @@ import {createVirideRules} from './viride-rules.js';
 import {createHachiRules} from './hachi-rules.js?v=0.722.33-tabletop-20261130';
 import {createAbyssRules} from './abyss-rules.js?v=0.722.42';
 import {createRedzoneRules} from './redzone-rules.js?v=0.722.42';
-import {createMadoRules} from './mado-rules.js?v=0.722.39';
+import {createMadoRules} from './mado-rules.js?v=0.722.59';
 import {createGirlsRules} from './girls-rules.js?v=0.722.42';
 import {createMaruruRules} from './maruru-rules.js?v=0.722.38';
 import {createGraveRules} from './grave-rules.js?v=0.722.33-tabletop-20261130';
