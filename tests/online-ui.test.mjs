@@ -46,17 +46,23 @@ test('lobby chooses one shared deck before create or join and removes the AI sho
  assert.match(html,/<option value="bad"[^>]*disabled/);
  assert.match(html,/<label for="online-code">/);assert.match(html,/<details class="online-help"><summary>/);
  assert.ok(html.indexOf('data-action="online-resume"')>html.indexOf('data-action="online-join"'));
+ assert.match(html,/id="online-friend">/);
+ assert.match(html,/友達と対戦/);
+ assert.match(html,/ランダム対戦/);
+ assert.match(html,/data-action="online-random"/);
+ assert.doesNotMatch(html,/対戦広場|ルームを作る|ランクマッチ|arena-tab|arena-host|人数を見る/);
  assert.deepEqual({state,decks},before);
 });
 test('an invitation preserves the escaped code and places joining before room creation',()=>{
  const html=onlineScreenHTML({room:null},{user:{name:'自分'},decks:[{id:'d',name:'deck'}],selectedDeckId:'d',code:'A1B2"<code>'});
+ assert.match(html,/id="online-friend" open/);
  assert.match(html,/招待されたルームに参加/);assert.match(html,/value="A1B2&quot;&lt;code&gt;"/);
  assert.ok(html.indexOf('data-action="online-join"')<html.indexOf('data-action="online-create"'));
 });
 test('lobby blocks creation and joining when no playable deck exists or a request is pending',()=>{
  for(const [busy,decks,valid] of [[false,[],()=>true],[false,[{id:'bad',name:'未対応'}],()=>false],[true,[{id:'d',name:'deck'}],()=>true]]){
   const html=onlineScreenHTML({room:null,busy},{user:{name:'自分'},decks,valid});
-  for(const action of ['online-create','online-join'])assert.match(html,new RegExp(`data-action="${action}" disabled`));
+  for(const action of ['online-create','online-join','online-random'])assert.match(html,new RegExp(`data-action="${action}" disabled`));
   if(!busy)assert.match(html,/data-view="decks"/);
  }
  const html=onlineScreenHTML({room:null},{user:null});assert.match(html,/まずはGoogleでログイン/);assert.match(html,/data-view="account"/);assert.doesNotMatch(html,/data-action="online-(create|join)"/);

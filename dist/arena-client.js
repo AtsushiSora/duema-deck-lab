@@ -37,7 +37,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    const response=await send(task,{tab:retain?'rooms':tab,style:state.style,...(waitKey?{waitKey}:{}),...args});
    if(epoch!==version||request!==n)return null;
    if(!(response?.unchanged&&waitKey)&&!Array.isArray(response?.lobby?.invitations)){
-    throw Error('募集状況を確認できません。更新してください。');
+    throw Error('対戦状況を確認できません。更新してください。');
    }
    failures=0;uncertain=false;
    if(response.unchanged&&waitKey)return response;
@@ -52,13 +52,13 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    state.error='';
    if(state.data.current&&old?.current!==state.data.current&&task==='status')notify(old?.waiting?'対戦相手が決まりました！「対戦へ」で移動できます。':'進行中の対戦に戻れます。');
    else if(old?.waiting&&!state.data.waiting&&task==='status')notify('待機が終了しました。');
-   else if(old&&state.data.invitations.some(x=>!old.invitations.some(y=>y.key===x.key)))notify('対戦の招待が届きました。広場で確認できます。');
+   else if(old&&state.data.invitations.some(x=>!old.invitations.some(y=>y.key===x.key)))notify('対戦の招待が届きました。オンライン対戦から確認できます。');
    return response;
   }catch(e){
    if(epoch===version&&request===n){
     failures=Math.min(failures+1,4);
     if(task!=='status'&&(!e.status||e.status>=500))uncertain=true;
-    state.error=uncertain?'操作の反映を確認中です。通信が戻ると自動で確認します。':e.code==='request/schema'?'対戦広場はサーバー更新後に使えます。コード対戦は利用できます。':e.message||'通信を確認してください。';
+    state.error=uncertain?'操作の反映を確認中です。通信が戻ると自動で確認します。':e.code==='request/schema'?'ランダム対戦はサーバー更新後に使えます。友達と対戦は利用できます。':e.message||'通信を確認してください。';
     if(!silent)notify(state.error);
    }
    return null;

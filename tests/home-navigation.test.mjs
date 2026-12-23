@@ -661,7 +661,12 @@ test('CPU rank entry uses a valid opponent, records a result once and keeps the 
  assert.equal(h.read('career.points'),25);assert.equal(h.read('career.games.length'),1);
  assert.match(h.root.innerHTML,/初勝利/);
  h.read("view='home';render()");assert.match(h.root.innerHTML,/最近使ったデッキ/);
- await h.click('lab-new');assert.equal(h.read('offlineCategory'),'new');
+ assert.doesNotMatch(h.root.innerHTML,/lab-new|journey-home|arena-peek|人数を見る|data-view="endurance"/);
+ h.read("career.recent=[];saved.lastMatch=null;render()");
+ assert.doesNotMatch(h.root.innerHTML,/lab-strip|journey-home/);
+ await h.click('nav',{view:'duel'});
+ assert.match(h.root.innerHTML,/連勝チャレンジ/);
+ assert.match(h.root.innerHTML,/大会・新弾デッキ/);
 });
 test('local deck organizer persists folders and same-group order while keeping favorites pinned',async()=>{
  const h=harness();h.read("saved.decks.push({...structuredClone(PRESETS[1]),id:'two',name:'水デッキ'});view='decks';render()");

@@ -685,10 +685,9 @@ test('a rematch confirms the deck, gets a fresh code and keeps only public count
 test('arena: real app waits during a CPU game, enters only on tap, sends stamps and rematches',async()=>{
  const {arena,call,game}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
  await h.login();
- await h.click('arena-open');
- await h.click('arena-tab',{arg:'random'});
- await h.click('arena-style',{arg:'beginner'});
- await h.click('arena-random');
+ await h.click('online-random');
+ assert.equal(h.read('arena.state.data.waiting.style'),'any');
+ assert.doesNotMatch(h.root.innerHTML,/online-create|online-random|arena-tab|arena-host/);
  assert.match(h.root.innerHTML,/CPU戦で待つ/);
  await h.click('arena-cpu');
  assert.equal(h.read('view'),'manual');
@@ -711,10 +710,11 @@ test('arena: real app waits during a CPU game, enters only on tap, sends stamps 
  await h.click('arena-rematch',{arg:code});
  assert.equal(h.read('arena.state.data.waiting.mode'),'rematch');
  await h.click('arena-cancel',{arg:h.read('arena.state.data.waiting.key')});
+ assert.match(h.root.innerHTML,/online-random/);
+ await h.click('arena-open');
  await h.click('arena-result');
  assert.equal(h.read('onlineState.room.code'),code);
  await h.click('online-back');
- await h.click('arena-close');
  assert.match(h.root.innerHTML,/online-create/);
 });
 test('arena: deck sharing requires confirmation and login changes clear the lobby',async()=>{
@@ -727,8 +727,7 @@ test('arena: deck sharing requires confirmation and login changes clear the lobb
  assert.equal((await lobby(2,'cpu')).decks.length,1);
  await h.click('arena-unpublish');
  assert.equal((await lobby(2,'cpu')).decks.length,0);
- await h.click('arena-tab',{arg:'rank'});
- assert.match(h.root.innerHTML,/1500/);
+ assert.doesNotMatch(h.root.innerHTML,/ランクマッチ|募集する/);
  await h.click('arena-tab',{arg:'friends'});
  assert.match(h.root.innerHTML,/フレンド申請/);
  await h.setUser(null);
@@ -738,10 +737,8 @@ test('arena: deck sharing requires confirmation and login changes clear the lobb
 test('arena history sends a friend request for an earlier match and the idle action needs confirmation',async()=>{
  const {arena,call,game,advance,lobby}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
  await h.login();
- await h.click('arena-open');
- await h.click('arena-host');
- const ticket=h.read('arena.state.data.waiting.key');
- const code=(await call(2,'join',{deck:arenaDeck,ticket})).lobby.current;
+ await h.click('online-random');
+ const code=(await call(2,'random',{style:'any',deck:arenaDeck})).lobby.current;
  await h.click('arena-status');await h.click('arena-enter');
  const first=await game(2,code);
  if(first.game.actor===first.seat){
@@ -749,15 +746,42 @@ test('arena history sends a friend request for an earlier match and the idle act
   await h.read('onlineClient.refresh()');
   await h.click('online-menu');await h.click('arena-idle');
   assert.match(h.dialog.innerHTML,/未決着/);
-  await h.click('arena-idle-confirm',{arg:String(first.revision)});
+  await h.click('arena-idle-confirm',{arg:code+':'+first.revision});
  }else{
   await game(2,code,'resign',{revision:first.revision});
   await h.read('onlineClient.refresh()');
  }
  assert.equal(h.read('onlineState.room.phase'),'finished');
- await h.click('online-back');await h.click('arena-tab',{arg:'friends'});
+ await h.click('online-back');await h.click('arena-open');
  assert.match(h.root.innerHTML,/arena-history-request/);
  await h.click('arena-history-request',{arg:code});
  assert.equal((await lobby(2,'friends')).incoming.length,1);
+ h.read('onlineClient.dispose()');
+});
+
+test('one press pairs with an already waiting opponent and keeps stale actions out',async()=>{
+ const {arena,call}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
+ await call(2,'random',{style:'any',deck:arenaDeck});
+ await h.login();
+ const stale=captureOnlineAction(h,'online-random');
+ await h.click('online-random');
+ assert.equal(h.read('onlineState.room.phase'),'playing');
+ assert.equal(h.read('onlineState.room.arena.mode'),'random');
+ await h.dispatch('online-random',stale);
+ assert.equal(h.read('arena.state.open'),false);
+ h.read('onlineClient.dispose()');
+});
+test('resume recovers a random queue after reload and cancellation restores both options',async()=>{
+ const {arena,call}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
+ await h.login();
+ await h.click('online-random');
+ h.read('arena.entered();arena=null;onlineClient.setActive(true);renderOnline()');
+ await h.click('online-resume');
+ assert.match(h.root.innerHTML,/対戦相手を探しています/);
+ await h.click('arena-cancel',{arg:h.read('arena.state.data.waiting.key')});
+ assert.match(h.root.innerHTML,/友達と対戦/);
+ assert.match(h.root.innerHTML,/ランダム対戦/);
+ await h.click('online-create');
+ assert.equal(h.read('onlineState.room.phase'),'waiting');
  h.read('onlineClient.dispose()');
 });

@@ -1,5 +1,5 @@
-.online-lobby-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.online-lobby{padding:28px;margin-bottom:16px}.online-lobby h2{margin:12px 0}.online-lobby label{display:grid;gap:8px;margin:16px 0}.online-lobby p{margin:16px 0;line-height:1.8}.online-lobby .row{flex-wrap:wrap}.online-room-code{font-size:clamp(22px,4vw,38px);font-weight:800;letter-spacing:.12em;margin:22px 0;overflow-wrap:anywhere}
-@media(max-width:850px){.online-lobby-grid{grid-template-columns:1fr}.online-lobby{padding:20px}}
+.online-lobby{padding:28px;margin-bottom:16px}.online-lobby h2{margin:12px 0}.online-lobby label{display:grid;gap:8px;margin:16px 0}.online-lobby p{margin:16px 0;line-height:1.8}.online-lobby .row{flex-wrap:wrap}.online-room-code{font-size:clamp(22px,4vw,38px);font-weight:800;letter-spacing:.12em;margin:22px 0;overflow-wrap:anywhere}
+@media(max-width:850px){.online-lobby{padding:20px}}
 /* Online matches share the manual board and hand primitives. Controls float above them. */
 .online-playing{overflow:hidden;overscroll-behavior:none}
 .online-playing #nl-badge-frame{display:none!important}
@@ -103,8 +103,8 @@
 /* Lobby: choose one deck, then create or join a room. */
 .theme-online .online-lobby-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding-bottom:16px;min-width:0}.online-lobby-head h1{font-size:24px}.online-lobby-head p{font-size:12px;margin-top:5px}.online-account{max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:11px}
 .online-deck-setup.online-lobby{padding:20px;margin-bottom:22px}.online-step-heading{display:flex;align-items:center;gap:9px;font-size:16px}.online-lobby .online-step-heading{margin:0 0 14px}.online-step-heading>span{display:grid;place-items:center;width:26px;height:26px;flex-shrink:0;border-radius:50%;font-size:12px;background:var(--raised);color:var(--accent);border:1px solid var(--line)}.online-deck-setup label{margin:0 0 7px;font-size:12px}.online-deck-setup>.field{width:100%;min-width:0;min-height:48px}.online-deck-setup p.small{margin:10px 0 0;line-height:1.6}.online-deck-warning{font-size:12px}
-.online-start>.online-step-heading{margin-bottom:12px}.online-start .online-lobby-grid{gap:12px;align-items:stretch}.online-room-option.online-lobby{display:flex;flex-direction:column;min-width:0;padding:20px;margin:0}.online-room-option h3{font-size:16px}.online-room-option p{margin:8px 0 16px;font-size:12px}.online-room-option label{margin:8px 0 7px;font-size:12px}.online-room-option>.field{width:100%;min-width:0;min-height:48px;margin-bottom:12px;font-size:16px;letter-spacing:.04em}.online-room-option>.btn{width:100%;min-height:48px;margin-top:auto;white-space:normal}.online-deck-setup>.btn,.online-login>.btn{min-height:48px}.online-lobby-tools{margin:18px 0 22px;display:grid;gap:14px}.online-lobby-tools>.btn{justify-self:start;min-height:44px}.online-help{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}.online-help summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent)}.online-help ul{padding-left:20px;margin:4px 0 0;line-height:1.9}.online-help li+li{margin-top:6px}.online-recent.online-lobby{padding:20px}.online-recent h2{margin:0 0 12px;font-size:15px}.online-recent ul{padding:0;margin:0;list-style:none}.online-recent li{display:flex;align-items:baseline;gap:10px;min-width:0;padding:10px 0;border-top:1px solid var(--line);font-size:12px}.online-recent li>span{flex:1;min-width:0;overflow-wrap:anywhere}.online-recent small{white-space:nowrap}
-@media(max-width:850px){.online-start .online-lobby-grid{grid-template-columns:1fr}.online-room-option.online-lobby{padding:16px}.online-deck-setup.online-lobby{padding:16px}.theme-online .online-lobby-head{gap:9px}.online-lobby-tools>.btn{width:100%}}
+.online-deck-setup>.btn,.online-login>.btn{min-height:48px}.online-lobby-tools{margin:18px 0 22px;display:grid;gap:14px}.online-lobby-tools>.btn{justify-self:start;min-height:44px}.online-help{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}.online-help summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent)}.online-help ul{padding-left:20px;margin:4px 0 0;line-height:1.9}.online-help li+li{margin-top:6px}.online-recent{padding:12px 0}.online-recent h2{margin:0 0 12px;font-size:15px}.online-recent ul{padding:0;margin:0;list-style:none}.online-recent li{display:flex;align-items:baseline;gap:10px;min-width:0;padding:10px 0;border-top:1px solid var(--line);font-size:12px}.online-recent li>span{flex:1;min-width:0;overflow-wrap:anywhere}.online-recent small{white-space:nowrap}
+@media(max-width:850px){.online-start .online-room-option.online-lobby{padding:16px}.online-deck-setup.online-lobby{padding:16px}.theme-online .online-lobby-head{gap:9px}.online-lobby-tools>.btn{width:100%}}
 
 /* Persistent result cue: reviewing it never pauses or advances the duel. */
 .online-feedback{display:flex;align-items:center;gap:8px;padding:8px 0 12px;border-bottom:1px solid var(--battle-line,#c9dfd2)}
@@ -170,3 +170,35 @@
 @media(max-height:500px) and (orientation:landscape){.online-match:not(.is-hand-collapsed){--online-hand-height:98px}.online-hand .hand-shelf-head{height:36px;min-height:36px}.online-hand .hand-shelf-head [data-action=online-hand-toggle]{min-height:36px}.online-match.is-hand-collapsed .hand-shelf-head{height:44px;min-height:44px}}
 .online-card-reason{background:#eaf5ef;color:#244d3a;border-color:#087453}
 @media(max-width:600px) and (orientation:portrait){.online-controls{max-height:calc((100% - var(--online-hand-height) - var(--online-dock-height) - env(safe-area-inset-bottom)) * .72)}}
+
+/* Two entry points, with the invitation controls inside the friend option. */
+.online-deck-setup.online-lobby{margin-bottom:14px}
+.online-deck-setup .online-step-heading label{margin:0}
+.online-deck-setup .field{min-width:0;max-width:100%;width:100%;font-size:16px}
+.online-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px;margin-bottom:18px}
+.online-choices .panel{padding:0;min-width:0;margin:0;overflow:hidden}
+.online-choice{display:flex;align-items:center;text-align:left;gap:14px;cursor:pointer;font:inherit;font-size:17px;font-weight:800;color:var(--text);width:100%;list-style:none}
+.online-choices button.online-choice,.online-friend summary{min-height:96px;padding:16px}
+.online-choice::-webkit-details-marker{display:none}
+.online-choice>svg{box-sizing:content-box;padding:10px;border-radius:14px;flex:none;background:#56d9af1f;color:#7ce5c3}
+button.online-choice>svg{background:#86b9ff21;color:#99c7ff}
+.online-choice span{flex:1;min-width:0;line-height:1.4}
+.online-choice small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:4px}
+.online-choice:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:4px}
+.online-friend summary:after{transform:rotate(135deg)}
+.online-friend[open] summary:after{transform:rotate(-45deg)}
+.online-choice:disabled{opacity:.55;cursor:default}
+.online-choice:hover:not(:disabled),.online-friend[open] summary{background-color:#89d4bf12}
+.online-choice:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+.online-friend-actions{display:grid;gap:14px;padding:16px}
+.online-friend-actions>div+div{border-top:1px solid var(--line);padding-top:14px}
+.online-join{display:grid;gap:9px;font-size:14px}
+.online-friend-actions .field,.online-friend-actions .btn{min-width:0;width:100%;min-height:46px;font-size:16px}
+.online-lobby-tools{grid-template-columns:repeat(2,minmax(0,1fr))}
+.online-lobby-tools>.btn{width:100%;white-space:normal}
+@media(max-width:700px){
+ .online-choices,.online-lobby-tools{grid-template-columns:minmax(0,1fr);gap:10px}
+ .online-choices button.online-choice,.online-friend summary{min-height:80px;padding:13px;gap:11px}
+ .online-choice>svg{padding:8px}
+}
+@media(max-width:400px){.theme-online .online-lobby-head.creature-head .page-title h1{font-size:clamp(18px,5.5vw,23px)}}
