@@ -50,6 +50,13 @@ export function legendDrawBonus(candidate,position){
   if(body&&future.some(g=>gate(g)&&recipient(f,g)&&cost(g)<=mana+1))bonus+=50;
   if(gate(f))bonus+=future.some(b=>recipient(b,f))?35:-30;
   if(plan.style==='swarm'&&body&&n<=3&&mana<=3)bonus+=8;
+  // Dual-color opponents actively find an early source for the missing color.
+  if(['lab-surf','lab-moon','lab-wood','lab-stars'].includes(position.heroId)){
+   const available=new Set([...(position.manaCards||[]),...future].flatMap(colors));
+   if(mana<4&&colors(f).some(color=>!available.has(color)))bonus+=25;
+   if(position.heroId==='lab-surf'&&mana>=2&&hand.length<=2&&candidate.id==='dm01-080')bonus+=32;
+   if(position.heroId==='lab-stars'&&battle.some(x=>x.id==='dm06-062')&&race(f,'ドラゴン')&&n<=mana+3)bonus+=24;
+  }
   const cheapFire=future.filter(b=>creature(b)&&!b.evolution&&colors(b).includes('火')).reduce((m,b)=>Math.min(m,cost(b)),99);
   if(f.g40MasterBad&&(mana>=5||cheapFire+3<=mana))bonus+=100;
   if(f.g40Gagaga&&((mana>=5&&basesFor(f,position))||cheapFire+2<=mana))bonus+=105;

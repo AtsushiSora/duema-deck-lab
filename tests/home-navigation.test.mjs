@@ -651,3 +651,32 @@ test('manual review saves a separate deck without changing the selected deck or 
  assert.equal(h.read('JSON.stringify([book,battle,saved.selected])'),before);
  assert.ok(h.read('saved.decks.some(d=>d.name.includes("改良版"))'));
 });
+
+test('CPU rank entry uses a valid opponent, records a result once and keeps the previous setup separate',async()=>{
+ const h=harness();h.read("renderManual=()=>{};view='duel';render()");
+ await h.click('lab-rank');assert.match(h.dialog.innerHTML,/ブロンズ/);
+ await h.click('lab-rank-start');assert.equal(h.read('battle.ranked'),true);
+ assert.equal(h.read('battle.practice'),false);
+ h.read("battle.state.winner=0;recordManualOutcome();recordManualOutcome();view='records';render()");
+ assert.equal(h.read('career.points'),25);assert.equal(h.read('career.games.length'),1);
+ assert.match(h.root.innerHTML,/初勝利/);
+ h.read("view='home';render()");assert.match(h.root.innerHTML,/最近使ったデッキ/);
+ await h.click('lab-new');assert.equal(h.read('offlineCategory'),'new');
+});
+test('local deck organizer persists folders and same-group order while keeping favorites pinned',async()=>{
+ const h=harness();h.read("saved.decks.push({...structuredClone(PRESETS[1]),id:'two',name:'水デッキ'});view='decks';render()");
+ await h.click('lab-organize');await h.click('lab-move',{id:'two',to:'own'});
+ assert.equal(h.read('career.order[0]'),'two');
+ await h.click('lab-file',{id:'own'});h.fields['#lab-folder-name']={value:'試作<1>'};
+ await h.click('lab-save-folder',{id:'own'});assert.match(h.dialog.innerHTML,/試作&lt;1&gt;/);
+ h.read('closeDialog()');await h.change('lab-folder','試作<1>');
+ assert.doesNotMatch(h.root.innerHTML,/水デッキ/);
+});
+test('quick start preserves first player and the opponent, never overrides an active match',async()=>{
+ const h=harness();
+ h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'cpu',name:'前回'}];mode='manual';first='second';rememberMatchSetup(saved.decks[0],saved.friends[0]);render();renderManual=()=>{}");
+ await h.click('lab-again');
+ assert.equal(h.read('battle.state.first'),1);
+ assert.equal(h.read('battle.decks[1].id'),'cpu');
+ h.read("view='home';render()");assert.doesNotMatch(h.root.innerHTML,/data-action="lab-again"/);
+});

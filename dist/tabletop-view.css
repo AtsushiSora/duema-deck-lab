@@ -236,3 +236,104 @@ body.tabletop-playing .tabletop-pile>strong{font-size:8px;line-height:12px}
 body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){height:12px;min-height:12px;line-height:10px;font-size:7px}
 body.tabletop-playing .tabletop-utility :is(.tabletop-card-back,.tabletop-grave-card)>span:not(.art-card){font-size:8px;line-height:9px;text-align:center;white-space:normal}
 @media(max-height:500px) and (orientation:landscape){body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){height:10px;min-height:10px;line-height:8px}}
+
+/* Portrait 全部 view. Keep the turn and commentary above a full-width toolbar. */
+@media (max-width:620px) and (orientation:portrait){
+ body.tabletop-playing:not(.guide-playing) .tabletop-status.is-unified{
+  height:auto;max-height:none;min-height:0;flex-direction:column;align-items:stretch;
+  gap:4px;padding:4px 6px 5px;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy:not(.is-commentary-collapse){
+  display:flex;flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-height:23px;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy strong{
+  flex:none;max-width:48%;white-space:normal;line-height:14px;font-size:11px;color:#a4f2dc;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy>span[role="status"]{
+  min-width:0;flex:1;text-align:right;font-size:11px;line-height:14px;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools{gap:4px}
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools>button,
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools .manual-mobile-dock{
+  flex:1 1 auto;max-width:none;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools .ai-playback-buttons{flex:2 1 auto;gap:4px}
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools :is(.ai-playback-buttons,.manual-mobile-dock) button{
+  flex:1 1 auto;max-width:none;width:auto;
+ }
+ body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools button:not([data-action="manual-ai-pause"]){
+  font-size:clamp(10px,2.95vw,12px);padding-inline:3px;
+ }
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .shield-tiles{justify-content:space-evenly}
+ body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .play-shields:not(:has(.shield-faceup-button)){
+  grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-auto-flow:column;
+  align-items:center;column-gap:3px;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .play-shields:not(:has(.shield-faceup-button))>.shield-tiles{
+  grid-column:2!important;grid-row:1!important;padding:2px 3px!important;scrollbar-width:none;container-type:inline-size;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .play-shields:not(:has(.shield-faceup-button)) .shield-tiles>.board-card-slot{
+  /* Reserve four 4px gaps for five shields. Extra shields remain scrollable. */
+  height:100%!important;width:auto!important;max-width:calc((100% - 16px)/5)!important;flex:0 0 auto;aspect-ratio:5/7;
+  height:min(100%,calc((100cqw - 16px)*.28))!important;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .shield-tiles .board-card-slot>.shield-tile{
+  height:100%!important;width:100%!important;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .play-shields:not(:has(.shield-faceup-button))>.zone-caption{
+  height:100%!important;max-height:none;font-size:9px;line-height:13px;
+ }
+ body.tabletop-playing:not(.guide-playing) .tabletop-battle:has(.play-empty) .tabletop-zone-heading>span{display:none}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-grave-card.is-empty>span{display:none}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-grave-card.is-empty::after{content:"—";color:#9fbbb5}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-grave-card:has(>span:only-child:not(.art-card)){
+  min-width:26px;border:none;background:transparent;
+ }
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .board-mana-summary{width:100%;font-size:10px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .board-mana-summary strong{margin-left:auto;font-size:10px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .board-mana-summary small{font-size:9px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .shield-tile-number{font-size:8px;line-height:10px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-player>strong{flex:1 1 auto;max-width:none;font-size:10px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-player>span{font-size:9px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board .tabletop-zone-heading strong{font-size:10px}
+ body.tabletop-playing:not(.guide-playing) .tabletop-board :is(.play-empty,.board-mana-empty){width:100%;justify-content:center;text-align:center;font-size:10px;line-height:14px;color:#d2e7df;text-shadow:0 1px 3px #000}
+
+ /* One count beside the cards leaves room for two-line names beneath each image. */
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands){
+  display:grid!important;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:4px;
+  padding-inline:4px;background:#09241f;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-head{
+  height:auto!important;max-height:none!important;padding:0;justify-content:center;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-head strong{text-align:center;color:#c7e8df}
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-head strong b{
+  display:block;color:#8dedd1;font-size:17px;line-height:22px;margin:0;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands):has(.hand-shelf-card:nth-child(6)) .hand-shelf-head strong::after{
+  content:"↔";display:block;color:#adcec5;line-height:12px;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-row{height:100%}
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-cards{
+  --name-height:25px;--table-hand-extra:44px;
+  gap:4px;padding:4px;justify-content:safe center;scrollbar-width:none;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-card{
+  flex:0 0 calc((100% - 16px)/5);width:auto!important;max-width:104px!important;height:100%!important;
+  background:#102e2a;border-color:#426962;border-radius:6px;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-art{
+  inset:0 0 var(--name-height);margin:auto;aspect-ratio:5/7;max-width:100%;height:calc(100% - var(--name-height));width:auto;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-card>strong{
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-break:anywhere;letter-spacing:-.025em;
+  position:absolute;inset:auto 0 0;min-height:0;height:var(--name-height);max-height:none;overflow:hidden;
+  padding:1px 1px 0;background:#102e2a;color:#f2fff9;font-size:clamp(9px,2.65vw,11px);line-height:12px;text-align:center;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-card.is-selected{
+  transform:none;box-shadow:inset 0 0 0 2px #ffd66d;
+ }
+ body.tabletop-playing.manual-playing:not(.guide-playing) .hand-shelf-card>:is(.battle-availability-badge,.battle-operation-badge){
+  bottom:calc(var(--name-height,0px) + 1px);font-size:8px;line-height:11px;padding:1px 2px;
+ }
+}

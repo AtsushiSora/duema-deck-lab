@@ -55,3 +55,4 @@ export * from '../dist/arena-ui.js';
 export * from '../dist/arena-client.js';
 
 export * from '../dist/deck-library.js';
+export * from '../dist/lab-career.js';

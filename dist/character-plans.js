@@ -728,5 +728,85 @@ export const CHARACTER_PLANS=Object.freeze({
     "races": [
       "アーマード・ドラゴン"
     ]
+  },
+  "lab-surf": {
+    "style": "swarm",
+    "setup": [
+      "dm01-100",
+      "dm07-051",
+      "dm01-083"
+    ],
+    "bridge": [
+      "dm01-080",
+      "dm05-049",
+      "dm06-064"
+    ],
+    "engine": [
+      "dm06-098",
+      "dm05-024"
+    ],
+    "races": [
+      "リキッド・ピープル"
+    ]
+  },
+  "lab-moon": {
+    "style": "evolve",
+    "setup": [
+      "dm01-084",
+      "dm01-083",
+      "dm01-094"
+    ],
+    "bridge": [
+      "dm01-080",
+      "dmr01-056",
+      "dm16-044"
+    ],
+    "engine": [
+      "dm02-024",
+      "dm02-s02"
+    ],
+    "races": [
+      "リキッド・ピープル"
+    ]
+  },
+  "lab-wood": {
+    "style": "gate",
+    "setup": [
+      "dm06-110",
+      "dmsd17-014",
+      "dm01-106"
+    ],
+    "bridge": [
+      "dm04-037",
+      "dm16-007",
+      "dm05-006"
+    ],
+    "engine": [
+      "dm05-s01",
+      "dm04-001"
+    ],
+    "races": [
+      "エンジェル・コマンド"
+    ]
+  },
+  "lab-stars": {
+    "style": "dragon",
+    "setup": [
+      "dm06-110",
+      "dm01-106",
+      "dm06-062"
+    ],
+    "bridge": [
+      "dmbd16-011",
+      "dmbd16-009",
+      "dmc39-004"
+    ],
+    "engine": [
+      "dm06-s08",
+      "dm38-003"
+    ],
+    "races": [
+      "アーマード・ドラゴン"
+    ]
   }
 });

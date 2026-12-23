@@ -1,0 +1,45 @@
+name: Weekly offline CPU games
+on:
+  schedule:
+    - cron: '17 19 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-cpu-library
+  cancel-in-progress: false
+jobs:
+  rules:
+    # Use standard hosted runners only on public repositories.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node --test tests/lab-career.test.mjs tests/legend-strategy.test.mjs tests/character-challenge.test.mjs tests/manual-leave-replacement-review.test.mjs tests/popular-deck-regression.test.mjs
+        timeout-minutes: 3
+  regression:
+    if: github.event.repository.private == false
+    needs: rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node tools/check-cpu-library.mjs --shard=${{ matrix.part }}
+        timeout-minutes: 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpu-games-${{ matrix.part }}
+          path: tmp/cpu-library/
+          retention-days: 4
