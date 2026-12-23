@@ -2,7 +2,7 @@
 // or discards a local CPU game just because a match has been found.
 export function arenaController({send,refresh,notify,visible,timer=setTimeout,cancel=clearTimeout,now=Date.now}){
  let failures=0,polling=0,uncertain=false,nextFull=0,detailUntil=0,identity=null,epoch=0,handle,request=0;
- const state={open:false,tab:'rooms',style:'any',data:null,busy:false,error:''};
+ const state={checkedAt:null,open:false,tab:'rooms',style:'any',data:null,busy:false,error:''};
  const emit=()=>refresh(state);
  const clear=()=>{cancel(handle);handle=null;};
  function schedule(){
@@ -14,7 +14,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
  function reset(uid){
   if(identity===uid)return;
   clear();failures=polling=0;uncertain=false;detailUntil=0;identity=uid;epoch++;
-  Object.assign(state,{open:false,data:null,busy:false,error:'',style:'any',tab:'rooms'});
+  Object.assign(state,{checkedAt:null,open:false,data:null,busy:false,error:'',style:'any',tab:'rooms'});
   emit();
  }
  async function update(task='status',args={},silent=false){
@@ -41,7 +41,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    }
    failures=0;uncertain=false;
    if(response.unchanged&&waitKey)return response;
-   nextFull=now()+30000;
+   state.checkedAt=now();nextFull=now()+30000;
    const old=state.data;
    state.data=response.lobby;
    if(retain&&old.month===state.data.month&&old.me?.id===state.data.me?.id){

@@ -10,9 +10,9 @@ const fresh=()=>loadCareer(null);
 const win={winner:0,deck:'own',opponent:'test',first:0,shields:2,ownTurns:7};
 const reload=value=>loadCareer({getItem:()=>JSON.stringify(value)});
 
-test('all 103 honor thresholds, tiers and stable IDs',()=>{
- assert.equal(honorList.length,103);
- for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,103);
+test('all 105 honor thresholds, tiers and stable IDs',()=>{
+ assert.equal(honorList.length,105);
+ for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,105);
  assert.deepEqual(new Set(honorList.map(h=>h.tier)),new Set(Object.keys(honorTiers)));
  for(const h of honorList){
   assert.ok(h.name&&h.rule&&h.target>0);
@@ -77,9 +77,9 @@ test('hidden descriptions stay private until earned, and a full album can be bro
   assert.ok(html.includes(h.name)&&html.includes(h.rule));
  }
  const full={...fresh(),achievements:honorList.map(h=>h.id)};
- const html=Array.from({length:13},(_,page)=>collectionHTML(full,{},{page})).join('');
+ const html=Array.from({length:Math.ceil(honorList.length/8)},(_,page)=>collectionHTML(full,{},{page})).join('');
  assert.match(html,/獲得率 100%/);
- assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,103);
+ assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,105);
  assert.equal(opponentHonorHTML('<img onerror>'),'');
 });
 

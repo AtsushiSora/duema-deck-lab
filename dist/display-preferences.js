@@ -1,6 +1,6 @@
 export const DISPLAY_PREFERENCES_KEY='duema.displayPreferences.v1';
 export const BATTLE_THEMES=[['standard','標準（白・緑）'],['blue','ブルー'],['violet','パープル'],['crimson','ボルドー'],['slate','ダーク'],['sand','ベージュ']];
-export const normalizeDisplayPreferences=value=>({textSize:['normal','large','largest'].includes(value?.textSize)?value.textSize:'normal',motion:['system','full','reduced'].includes(value?.motion)?value.motion:'system',battleTheme:BATTLE_THEMES.some(([id])=>id===value?.battleTheme)?value.battleTheme:'standard'});
+export const normalizeDisplayPreferences=value=>({textSize:['normal','large','largest'].includes(value?.textSize)?value.textSize:'normal',motion:['system','full','reduced','light'].includes(value?.motion)?value.motion:'system',battleTheme:BATTLE_THEMES.some(([id])=>id===value?.battleTheme)?value.battleTheme:'standard'});
 export function readDisplayPreferences(storage){try{return normalizeDisplayPreferences(JSON.parse(storage.getItem(DISPLAY_PREFERENCES_KEY)||'null'));}catch{return normalizeDisplayPreferences();}}
 export function saveDisplayPreferences(storage,value){try{storage.setItem(DISPLAY_PREFERENCES_KEY,JSON.stringify(normalizeDisplayPreferences(value)));return true;}catch{return false;}}
 export function applyDisplayPreferences(doc,value){const prefs=normalizeDisplayPreferences(value);doc.documentElement?.setAttribute('data-text-size',prefs.textSize);doc.documentElement?.setAttribute('data-motion',prefs.motion);doc.documentElement?.setAttribute('data-battle-theme',prefs.battleTheme);}

@@ -238,3 +238,28 @@ test('expert construction refresh preserves target keys and ordinary cached buil
  assert.equal(previous.key,strongestDeckKey(target));
  assert.ok(validStrongestBuild(buildStrongestCPU(target,PRESETS,data.cards),target));
 });
+
+test('a revealed shield response puts the Command first, without peeking at shields',()=>{
+ const s=setup();
+ s.phase='attack';s.active=1;s.strongestCPU={expert:true};
+ const [small,runner]=give(s,1,'battle',['dm01-097','dmex17-102']);
+ give(s,1,'hand',['dmr17-l02']);
+ give(s,0,'mana',['dm23rp2-015']);
+ for(const id of ['dm01-097','dm23rp2-015']){
+  give(s,0,'shields',Array(5).fill(id));
+  assert.equal(e.chooseAI(s).uid,runner.uid);
+ }
+ s.strongestCPU.expert=false;
+ assert.equal(e.chooseAI(s).uid,small.uid);
+ s.enduranceCPU=true;
+ assert.equal(e.chooseAI(s).uid,runner.uid);
+});
+
+test('a single legal action avoids planning without changing the heuristic API',()=>{
+ const s=setup();
+ s.phase='main';
+ const [only]=e.getLegalActions(s);
+ assert.equal(e.getLegalActions(s).length,1);
+ assert.deepEqual(e.analyzeAI(s),{action:only,nodes:0,fallbacks:0});
+ assert.deepEqual(e.rankHeuristicActions(s)[0].a,only);
+});

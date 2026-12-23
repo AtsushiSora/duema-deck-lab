@@ -12,13 +12,26 @@ export function startRun(book,deck,opponents,id,random=Math.random){
   slot:drawOpponent(opponents,random),wins:0,attempt:1}};
 }
 export const nextOpponent=run=>run.pool[run.slot??run.order[run.index]];
-export function finishRun(book,retired=false){
+function key(deck){
+ return JSON.stringify([deck.format||'original',deck.cards.map(c=>[c.id,c.count]).sort(([a],[b])=>a.localeCompare(b))]);
+}
+export function deckBest(book,deck){
+ if(!deck?.cards)return 0;
+ const k=key(deck);
+ return Math.max(book.deckBests?.[k]?.wins||0,book.run&&key(book.run.deck)===k?book.run.wins:0);
+}
+function remember(book,run){
+ const k=key(run.deck);
+ if(!run.wins||book.deckBests?.[k]?.wins>=run.wins)return book;
+ return {...book,deckBests:{...book.deckBests,[k]:{name:run.deck.name,wins:run.wins}}};
+}
+export function finishRun(book,retired=false,reason=''){
  const {run}=book;
  if(!run)return book;
- const last={wins:run.wins,name:run.deck.name,opponent:nextOpponent(run).name,retired,ended:Date.now()};
+ const last={wins:run.wins,name:run.deck.name,opponent:nextOpponent(run).name,...(reason?{reason}:{}),retired,ended:Date.now()};
  const previous=book.records||(book.last?[book.last]:[]);
  const records=[last,...previous].sort((a,b)=>b.wins-a.wins).slice(0,10);
- return {...book,run:null,last,records};
+ return {...remember(book,run),run:null,last,records};
 }
 export function updateRun(book,battle,outcome,encode,random=Math.random){
  const {run}=book, tag=battle.endurance;
@@ -26,23 +39,23 @@ export function updateRun(book,battle,outcome,encode,random=Math.random){
  if(!outcome){
   if(run.game&&run.game!==battle.manualGame)return book;
   if(run.game&&battle.state.actions<=run.actions)return book;
-  return {...book,run:{...run,game:battle.manualGame,actions:battle.state.actions,checkpoint:encode(battle)}};
+  return {...book,run:{...run,game:battle.manualGame,savedAt:Date.now(),actions:battle.state.actions,checkpoint:encode(battle)}};
  }
  if(run.game&&run.game!==battle.manualGame)return book;
  const result=outcome==='draw'?'引き分け':battle.state.winner===0?'勝利':'敗北';
  const entry={opponent:nextOpponent(run).name,name:run.deck.name,attempt:run.attempt,result};
  const history=Array.isArray(book.history)?book.history:[];
  book={...book,history:[entry,...history].slice(0,30)};
- if(battle.state.winner===1||outcome==='mutual-loss')return finishRun(book);
+ if(battle.state.winner===1||outcome==='mutual-loss')return finishRun(book,false,battle.state.reason||(outcome==='mutual-loss'?'両者敗北':'相手の勝利'));
  const next={...run,attempt:run.attempt+1};
- delete next.game;delete next.actions;delete next.checkpoint;
+ delete next.savedAt;delete next.game;delete next.actions;delete next.checkpoint;
  if(battle.state.winner===0)next.wins++;
  if(battle.state.winner===0||outcome==='draw'){
   next.slot=drawOpponent(run.pool,random);
   delete next.order;delete next.index;
  }
  const best=next.wins>(book.best?.wins||0)?{wins:next.wins,name:run.deck.name}:book.best;
- return {...book,run:next,best};
+ return {...remember(book,next),run:next,best};
 }
 export function readBook(storage){
  const raw=storage?.getItem(enduranceKey);

@@ -21,3 +21,29 @@ test('a human block decision stops AI execution until the human responds',()=>{c
 test('presentation timing preserves the exact seeded engine outcome across complete games',()=>{for(const seed of [7,42,91]){const decks=[PRESETS[0],PRESETS[1]],s=e.createGame(decks,{seed,first:seed%2}),expected=e.runGame(decks,{seed,first:seed%2}),h=harness(s);for(let n=0;n<15000&&s.winner===null&&s.actions<2500;n++){if(e.getLegalActions(s)[0]?.player===0){const before=h.p.capture();h.p.reset();e.step(s,e.chooseAI(s));h.p.recordHuman(before);}h.p.start();h.fire();}assert.notEqual(s.winner,null,'the clock must not stall');assert.deepEqual(s,expected,'presentation must not change a rule, draw or strategy');h.p.dispose();}});
 
 test('draw narration never reveals an identity even when an identical card is already public',()=>{const s=setup();give(s,1,'battle',['dm01-108']);give(s,1,'hand',['dm01-108']);const before=aiPublicSnapshot(s);s.log.push({turn:1,player:1,type:'draw',cardId:'dm01-108',text:e.card('dm01-108').name+'を1枚引いた'});const cue=aiResultCues(before,s)[0];assert.equal(cue.cardId,null);assert.equal(cue.text,'カードを1枚引いた');});
+
+test('an empty worker reply pauses once and permits retry without executing another move',async()=>{
+ const s=setup();s.active=1;
+ let replies=0,n=0;
+ const clock=createAIPlayback({getState:()=>s,choose:async()=>++replies===1?null:e.getLegalActions(s)[0],timer:()=>++n,cancelTimer:()=>{}});
+ clock.start();await Promise.resolve();
+ assert.ok(clock.snapshot().paused);
+ assert.equal(clock.snapshot().cue.stage,'error');
+ assert.equal(n,0);
+ clock.next();await Promise.resolve();
+ assert.equal(replies,2);
+ assert.equal(clock.snapshot().pending,1);
+ clock.dispose();
+});
+test('a repeated CPU action pauses at the boundary and never invents an outcome',()=>{
+ const s=setup();s.active=1;
+ const a=e.getLegalActions(s)[0];
+ let calls=0;
+ const clock=createAIPlayback({getState:()=>s,choose:()=>a,legal:()=>[a],execute(){calls++;s.actions++;}});
+ for(let i=0;i<26;i++)clock.next();
+ assert.equal(calls,12);
+ assert.equal(clock.snapshot().cue.stage,'error');
+ assert.equal(s.winner,null);
+ clock.next();clock.next();
+ assert.equal(calls,13);clock.dispose();
+});

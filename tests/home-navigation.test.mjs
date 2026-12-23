@@ -772,3 +772,23 @@ test('strongest record keeps legacy results, separates difficulties and ignores 
  assert.match(h.root.innerHTML,/0勝 0敗/);
  assert.match(h.root.innerHTML,/両難易度の合計　4勝 2敗/);
 });
+test('the first and hundredth streak matches keep the selected recipes on expert, then reset outside the run',()=>{
+ const h=harness();
+ h.read("renderManual=()=>{};book=startRun({},myDeck(),[PRESETS[1]],'run')");
+ for(const n of [0,99,100]){
+  h.read("book.run.wins="+n+";book.run.attempt="+(n+1)+";beginManualBattle(book.run.deck,nextOpponent(book.run),{seed:17,endurance:{id:'run',attempt:book.run.attempt,wins:book.run.wins}})");
+  assert.equal(h.read('battle.state.enduranceCPU'),true);
+  assert.ok(h.read('deckSignature(battle.decks[1])===deckSignature(PRESETS[1])&&deckSignature(battle.decks[0])===deckSignature(book.run.deck)'));
+  assert.equal(h.read('battle.strongestCPU'),undefined);
+ }
+ h.read('beginManualBattle(myDeck(),PRESETS[1])');
+ assert.equal(h.read('battle.state.enduranceCPU'),undefined);
+});
+test('manual deck chart separates recipes, skips draws, and links legal ideas to the guide only on deck screens',()=>{
+ const h=harness();
+ const chart=h.read("location.hostname='duema-deck-lab.com';opponentChart(myDeck(),[0,1,1,null].map(winner=>({winner,opponent:'練習相手',rivalRecipe:deckSignature(PRESETS[1])})),deckGroups())");
+ assert.match(chart,/33%.*1勝2敗/);
+ assert.match(chart,/対策候補/);
+ assert.match(chart,/duema-deck-lab\.com\/cards\//);
+ assert.doesNotMatch(chart,/rakuten/);
+});

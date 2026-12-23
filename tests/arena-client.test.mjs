@@ -67,3 +67,14 @@ test('ignore obsolete waiting buttons and reconcile missing replies without repe
  await c.reply({current:'joined'});await check;
  assert.equal(c.hub.state.data.current,'joined');
 });
+
+test('home shows a timestamped public count and lets active seats return without starting another match',async()=>{
+ const {homeWaiting,arenaTools}=await import('../dist/arena-ui.js');
+ assert.doesNotMatch(homeWaiting(),/0人/);
+ assert.match(homeWaiting({data:{publicWaiting:2},checkedAt:100000},101000),/2人/);
+ assert.match(homeWaiting({data:{current:'active'}}),/arena-enter/);
+ assert.match(homeWaiting({data:{waiting:{}}}),/arena-open/);
+ const menu=arenaTools({arena:{mode:'ranked'},players:[{}, {name:'<script>'}],seat:0});
+ assert.match(menu,/&lt;script&gt;/);
+ assert.doesNotMatch(menu,/<script>/);
+});

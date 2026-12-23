@@ -532,7 +532,7 @@ const heroes=resolveHeroDecks(JSON.parse(await readFile(new URL('../dist/hero-de
 
 const rivals=resolveRivalDecks(JSON.parse(await readFile(new URL('../dist/rival-decks.json',import.meta.url),'utf8')),registry);for(const d of rivals){const errors=validateDeck(d);if(errors.length)throw Error(d.name+'：'+errors.join(' / '));}console.log(`Checked ${rivals.length} rival challenge decks with forty supported cards each.`);
 
-const characters=resolveCharacterDecks(JSON.parse(await readFile(new URL('../dist/character-decks.json',import.meta.url),'utf8')),registry);for(const d of characters){const errors=validateDeck(d);if(errors.length)throw Error(d.name+'：'+errors.join(' / '));}if(heroes.length+rivals.length+characters.length!==53||CHARACTER_ERAS.flatMap(e=>e.bosses).length!==12)throw Error('キャラクター構成が一致しません');console.log('Checked 53 character decks, including 12 unlockable bosses.');
+const characters=resolveCharacterDecks(JSON.parse(await readFile(new URL('../dist/character-decks.json',import.meta.url),'utf8')),registry);for(const d of characters){const errors=validateDeck(d);if(errors.length)throw Error(d.name+'：'+errors.join(' / '));}if(heroes.length+rivals.length+characters.length!==100||CHARACTER_ERAS.flatMap(e=>e.bosses).length!==18)throw Error('キャラクター構成が一致しません');console.log('Checked 100 character decks, including 18 unlockable bosses.');
 
 if(validateDeck(PHOTO_BOLSHACK).length||registry.coverage(PHOTO_BOLSHACK).unsupported)throw Error('画像の40枚が未対応です');console.log('Checked the screenshot Bolshack deck: 40 supported copies.');
 

@@ -2,7 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.59';
+import {heroCardRole} from './hero-draw.js?v=0.722.117';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
@@ -267,8 +267,9 @@ export function createStrategicAI(api){
   const extra=legendProfile(id)?legendKeepBonus({id:x.cardId,uid:x.uid,faces:faces(c)}, legendView||legendPosition(s,p)):0;
   return champion+v/Math.max(1,copies)+extra;
  }
- function rank(s){
-  const rows=baseRank(s),p=rows[0]?.a.player;if(!rows.length)return rows;const combo=comboPlan(s,p).keep;if(!hero(s,p)&&!combo.size&&!s.players[p]?.hand.some(x=>card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
+ function rank(s,forced=false){
+  const rows=baseRank(s,forced);if(forced&&rows.length===1)return rows;
+  const p=rows[0]?.a.player;if(!rows.length)return rows;const combo=comboPlan(s,p).keep;if(!hero(s,p)&&!combo.size&&!s.players[p]?.hand.some(x=>card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
   const own=s.players[p],legendView=legendProfile(hero(s,p))?legendPosition(s,p):null,keepCache=new Map();
   const keep=x=>{if(!keepCache.has(x.uid))keepCache.set(x.uid,keepValue(s,p,x,legendView,combo));return keepCache.get(x.uid);};return rows.map(r=>{
    const a=r.a,x=own.hand.find(x=>x.uid===a.uid);let value=r.value;
@@ -282,7 +283,7 @@ export function createStrategicAI(api){
    return {...r,value};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id);
  }
- function expertSeat(s){return s.strongestCPU?.expert===true?1:null;}
+ function expertSeat(s){return s.strongestCPU?.expert===true||s.enduranceCPU===true||s.legendExpert===true?1:null;}
  function expertChoice(s,rows,p,task){
   const choice=r=>s.decision.choices[r.a.choice]?.value;
   const own=s.players[p];
@@ -578,6 +579,13 @@ export function createStrategicAI(api){
    if(a.target==='player'){
     if(them.shields.length===0&&protectedPlayer)return {...r,value:-10};
     score=28+Math.min(them.shields.length,damage(c))*7+(c.unblockable?10:0);
+    // A small break can trigger removal before a Command gets to attack.
+    // Keep an already winning route ahead of this risk estimate.
+    if(expertSeat(s)===p&&!lethal&&unique.length>1&&them.shields.length>=2&&
+       c.race?.includes('コマンド')&&me.hand.some(y=>{
+        const inv=card(y).invasion;
+        return inv?.origins?.includes('hand')&&inv.colors?.some(k=>api.colors(c).includes(k))&&damage(card(y))>damage(c);
+       })&&[...them.grave,...them.mana,...them.battle].some(y=>!y.sealed&&!y.faceDown&&faces(card(y)).some(f=>f.trigger||f.graveCreatureReduction||f.discardDeploy)))score+=16;
     // A visible discard response can change the attack order. By itself it
     // should never turn a lone triple break into a pass.
     if(expertSeat(s)===p&&unique.length>1&&c.effect==='kenjiCrymax'&&them.hand.length&&them.shields.length&&
@@ -757,7 +765,8 @@ export function createStrategicAI(api){
   });
  }
  function analyze(s){
-  const rows=rank(s);if(!rows.length)return {action:null,nodes:0,fallbacks:0};
+  const rows=rank(s,true);if(rows.length===1)return {action:rows[0].a,nodes:0,fallbacks:0};
+  if(!rows.length)return {action:null,nodes:0,fallbacks:0};
   const p=rows[0].a.player,baseline=rows[0].a;
   if(!s.decision&&s.phase==='attack')return {action:attackChoice(s,rows,p),nodes:0,fallbacks:0};
   if(s.decision)return {action:decisionChoice(s,rows),nodes:0,fallbacks:0};
@@ -773,6 +782,18 @@ export function createStrategicAI(api){
   const expert=expertSeat(s)===p,plan=expert?expertPlan(root,p):null;
   const width=expert?5:4;
   const budget=expert?Math.max(9,Math.min(96,Math.floor(1580/complexity**1.4))):Math.max(4,Math.min(hero(s,p)?80:64,Math.floor((hero(s,p)?1500:900)/complexity**1.4)));
+  // Projected root actions are stable. Match by the complete action key
+  // once, keeping the same first match as Array.find even on ties.
+  function remap(next,action){
+   if(!rootActions){
+    rootActions=new Map();
+    for(const a of legal(next)){
+     const id=key(a);
+     if(!rootActions.has(id))rootActions.set(id,a);
+    }
+   }
+   return rootActions.get(key(action));
+  }
   const expand=(state,row,origin,prior)=>{
    if(nodes>=budget)return null;nodes++;
    const next=clone(state);
@@ -781,7 +802,7 @@ export function createStrategicAI(api){
     // Child rows were ranked on this exact, unchanged projected state. Reuse
     // that action; step still validates it against the cloned position. Only
     // root rows need remapping from the live state to the public projection.
-    const a=state===root?(rootActions??=legal(next)).find(a=>key(a)===key(row.a)):row.a;
+    const a=state===root?remap(next,row.a):row.a;
     if(!a||!advance(next,a,expert?p:null)){fallbacks++;return null;}
     const score=api.readProjectedBoard(next,()=>{
      let bonus=0;

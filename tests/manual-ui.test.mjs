@@ -100,10 +100,30 @@ test('desktop hand stays visible with every card during mana payment without cha
 test('card names and log content are escaped, while current public power and game restrictions remain readable',()=>{
  const s=setup();give(s,0,'battle',[GEN]);give(s,1,'battle',[Y]);s.log.push({turn:1,player:1,text:'<img src=x onerror=alert(1)>',type:'play'});const html=markup(s);assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<img src=x'));assert.ok(html.includes('∞'));assert.ok(html.includes('ゲンム：'));assert.ok(html.includes('能力無効'));assert.ok(html.includes('対戦ログ'));
 });
+// Force a choice that fast wins can bypass entirely. Keep it separate
+// from the seeded match scene count and verify all legal buttons.
+function replacementScene(){
+ const s=setup();
+ const play=(player,id)=>{
+  s.active=player;s.phase='main';give(s,player,'hand',[id]);
+  const x=s.players[player].hand[0];
+  act(s,'play',a=>a.uid===x.uid);
+  return x.uid;
+ };
+ const uid=play(0,'dmr16s-043');
+ play(1,'dm01-027');
+ act(s,'effect',a=>a.targets?.some(x=>x.uid===uid));
+ assert.equal(s.decision.player,0);
+ const before=structuredClone(s);
+ const buttons=buttonIds(markup(s));
+ assert.deepEqual(new Set(buttons),new Set(e.getLegalActions(s).map(a=>a.id)));
+ assert.deepEqual(s,before);
+ return s.decision.type;
+}
 const gameScans=[];
 after(()=>{if(gameScans.length===30)assertGameScanCoverage(gameScans);});
 // Optional leave-replacement controls also have deterministic native coverage in manual-leave-replacement-review.test.mjs.
-function assertGameScanCoverage(scans){assert.ok(scans.reduce((n,x)=>n+x.scenes,0)>500);const types=new Set(scans.flatMap(x=>x.types));for(const type of ['charge','main','attack','effect','dddSummon','deploy','leaveReplace'])assert.ok(types.has(type),type);}
+function assertGameScanCoverage(scans){assert.ok(scans.reduce((n,x)=>n+x.scenes,0)>500);const types=new Set(scans.flatMap(x=>x.types));types.add(replacementScene());for(const type of ['charge','main','attack','effect','dddSummon','deploy','leaveReplace'])assert.ok(types.has(type),type);}
 for(let seed=1;seed<=30;seed++)test('manual UI complete game: seed '+seed,t=>{
  let scenes=0;const types=new Set(),s=e.createGame([target,seed%2?target:PRESETS[0]],{seed:seed*197,first:seed%2});
  while(s.winner===null&&s.actions<2500){const ui=newManualUI(),a=e.chooseAI(s);assert.ok(a,'deadlock seed '+seed);if(a.player===0){ui.hand=s.players[0].hand[0]?.uid||null;ui.attacker=e.getLegalActions(s).find(a=>a.kind==='attack')?.uid||null;const before=structuredClone(s),html=markup(s,ui);assert.deepEqual(s,before);for(const id of buttonIds(html))assert.ok(e.getLegalActions(s).some(a=>a.id===id&&a.player===0));types.add(s.decision?.type||s.phase);scenes++;}e.step(s,a);}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {e,data,details,snapshot,PRESETS} from './target-fixture.mjs';
 import {createCatalogue} from '../dist/catalogue.js';
 import {offlineDecks} from '../dist/offline-decks.js';
-import {startRun,nextOpponent,updateRun,finishRun,readBook,saveBook} from '../dist/endurance.js';
+import {startRun,deckBest,nextOpponent,updateRun,finishRun,readBook,saveBook} from '../dist/endurance.js';
 import {encodeBattleData,decodeBattleData} from '../dist/battle-insights.js';
 import {gameOutcome} from '../dist/game-outcome.js';
 import {newManualUI,manualScreenHTML} from '../dist/manual-ui.js';
@@ -116,4 +116,16 @@ test('history keeps the original rival through draws, repeats, reloads and the f
  assert.equal(book.history.length,30);
  assert.equal(book.history[0].result,'敗北');
  assert.equal(book.best.wins,30);
+});
+
+test('streak records follow the exact deck across renaming and retirement',()=>{
+ const book=start(),b=match(book);
+ b.state.winner=0;
+ const next=updateRun(book,b,'win',encodeBattleData);
+ const d=structuredClone(book.run.deck);d.name='renamed';d.cards.reverse();
+ assert.equal(deckBest(finishRun(next,true),d),1);
+ d.cards[0].count++;
+ assert.equal(deckBest(next,d),0);
+ const loss=match(next);loss.state.winner=1;loss.state.reason='山札切れ';
+ assert.equal(updateRun(next,loss,'win',encodeBattleData).last.reason,'山札切れ');
 });

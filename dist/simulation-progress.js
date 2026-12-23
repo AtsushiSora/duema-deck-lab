@@ -34,7 +34,7 @@ export function createSimulationStore(storage,versions){
    if(history.some(h=>h.id===id)){write(null);return {};}
    // Only the tactics changed. Offer the exact same schedule, without
    // blending statistics from two CPU versions or rewriting it on load.
-   const restart=data.ai==='2.3.452'&&versions.ai==='2.3.453'||['2.3.452','2.3.453'].includes(data.ai)&&versions.ai==='2.3.454';
+   const restart=data.ai==='2.3.452'&&versions.ai==='2.3.453'||['2.3.452','2.3.453'].includes(data.ai)&&versions.ai==='2.3.454'||['2.3.452','2.3.453','2.3.454'].includes(data.ai)&&versions.ai==='2.3.455';
    if(Object.keys(versions).some(k=>!(restart&&k==='ai')&&versions[k]!==data[k]))throw Error();
    if(!/^[a-zA-Z0-9_-]{1,80}$/.test(id)||typeof id!=='string'||(baseline!=null&&typeof baseline!=='string')||
       !Number.isInteger(seed)||seed<0||seed>0xffffffff||!['first','second','random'].includes(first)||

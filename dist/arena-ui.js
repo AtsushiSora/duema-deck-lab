@@ -81,6 +81,17 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
   (link('/terms/')?'<div class="ar-policy"><a href="'+esc(link('/terms/'))+'" target="_blank" rel="noopener">利用規約</a><a href="'+esc(link('/privacy/'))+'" target="_blank" rel="noopener">プライバシー</a></div>':''));
 }
 export const arenaEntry=()=>'<section class="panel arena ar-entry"><div><small>ONLINE</small><h2>対戦広場</h2><p>募集・ランダム・ランク戦</p></div>'+button('open','広場へ ›',{tone:'ar-main'})+'</section>';
+export function homeWaiting(state={},now=Date.now()){
+ const {data:d,busy,error,checkedAt}=state;
+ const count=d?.publicWaiting;
+ const stamp=Number.isFinite(checkedAt)?new Date(checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'';
+ const valid=stamp&&Number.isSafeInteger(count)&&count>=0;
+ const label=error?'接続を再確認してください':d?.current?'進行中の対戦あり':d?.waiting?'対戦相手を待っています':
+  valid?`対戦待ち ${count}人 ・ ${stamp} 時点`:'対戦待ち人数を確認';
+ const op=d?.current?'enter':d?.waiting?'open':'peek';
+ const recent=op==='peek'&&valid&&now-checkedAt<30000&&!error;
+ return '<strong>'+esc(label)+'</strong>'+button(recent?'open':op,busy?'確認中…':recent||op==='open'?'広場へ':op==='enter'?'対戦に戻る':valid?'更新':'人数を見る',{disabled:!!busy});
+}
 export function arenaBanner(d,failed){
  if(!d)return '';
  const ready=d.current,invites=d.invitations?.length;
@@ -95,7 +106,9 @@ export function arenaResult(room){
   button('person','ブロック・通報',{arg:room.code})+'</div>';
 }
 export function arenaTools(room){
- return '<div class="arena"><h3>'+modes[room.arena.mode]+'</h3><div class="ar-actions">'+
+ return '<div class="arena"><h3>'+modes[room.arena.mode]+'</h3>'+
+  '<div class="journey-profile"><small>対戦相手</small><strong>'+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+opponentHonorHTML(room.players?.[1-room.seat]?.honorId)+'</div>'+
+  (room.arena.canEndIdle?text('放置による中断は未決着になり、勝率やレートには影響しません。'):'')+'<div class="ar-actions">'+
   (room.arena.canEndIdle?button('idle','相手の長時間放置で中断する'):'')+
   (room.phase==='playing'?stamps.map((label,i)=>button('stamp',label,{arg:i})).join(''):'')+button('person','ブロック・通報',{arg:room.code})+'</div></div>';
 }

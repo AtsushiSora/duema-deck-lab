@@ -1,5 +1,5 @@
 // Offline comparison with fixed opponents, alternating first player and no cross-game learning.
-// node tools/benchmark-expert-cpu.mjs [--deck=0] [--start=0] [--runs=8] [--regular] [--expanded] [--retry] (replay each loss once with its own feedback)
+// node tools/benchmark-expert-cpu.mjs [--deck=0] [--start=0] [--runs=8] [--regular] [--expanded|--holdout] [--retry] (replay each loss once with its own feedback)
 import {e,PRESETS,data,snapshot,details} from '../tests/strongest-cpu-fixture.mjs';
 import {learnStrongestDefeat,buildStrongestCPU,arrangeStrongestCPU,STRONGEST_BUILD_VERSION} from '../dist/strongest-cpu.js';
 import {createCatalogue} from '../dist/catalogue.js';
@@ -16,7 +16,10 @@ const seeds=[...g.beginner,...g.environment,...g.new,...g.starter].map(d=>({name
 
 const expanded=process.argv.includes('--expanded');
 const legends=expanded?resolveCharacterDecks(JSON.parse(readFileSync(new URL('../dist/character-decks.json',import.meta.url))),registry):[];
-const ids=expanded?['lab-dahlia-1221-1','lab-dahlia-1221-2','lab-rp4-17','lab-rp4-19','lab-ember','lab-aurora']:['practice-rg','env-gp2026-grimoire','env-scs9-niigata-rose','env-magic-practice','env-water-mado-practice','lab-rp4-18'];
+// Separate opponents from the original two panels. Do not use the
+// holdout decks as seeds for the counter-deck builder.
+const holdout=process.argv.includes('--holdout');
+const ids=holdout?['lab-dahlia-1221-3','lab-dahlia-1221-4','lab-rp4-12','lab-rp4-13','lab-rp4-14','lab-rp4-20']:expanded?['lab-dahlia-1221-1','lab-dahlia-1221-2','lab-rp4-17','lab-rp4-19','lab-ember','lab-aurora']:['practice-rg','env-gp2026-grimoire','env-scs9-niigata-rose','env-magic-practice','env-water-mado-practice','lab-rp4-18'];
 const args=process.argv.slice(2);
 const option=(name,fallback)=>Number(args.find(a=>a.startsWith('--'+name+'='))?.split('=')[1]??fallback);
 const deck=option('deck',-1),start=option('start',0),runs=option('runs',8),expert=!args.includes('--regular');
@@ -27,13 +30,16 @@ for(const [i,id] of ids.entries()){
  const p=[...PRESETS,...env,...g.new,...g.environment,...legends].find(d=>d.id===id||d.hero?.id===id);
  assert.ok(p,id);
  assert.deepEqual(e.validateDeck(p),[]);
- const original=buildStrongestCPU(p,seeds,data.cards,{expert});
+ const excluded=new Set(holdout?[...g.new,...g.environment].filter(d=>ids.includes(d.id)).map(d=>fingerprint(d)):[]);
+ function fingerprint(d){return d.cards.map(c=>c.id+'='+c.count).sort().join('/');}
+ const pool=holdout?seeds.filter(d=>!excluded.has(fingerprint(d))):seeds;
+ const original=buildStrongestCPU(p,pool,data.cards,{expert});
  let build=original;
  assert.deepEqual(e.validateDeck(build.deck),[]);
  for(let j=start;j<start+runs;j++){
   build=original;
   for(let trial=0;trial<2;trial++){
-  const seed=(expanded?47011:37011)+i*100+j,first=j%2;
+  const seed=(holdout?57011:expanded?47011:37011)+i*100+j,first=j%2;
   const s=e.createGame([p,build.deck],{seed,first});
   arrangeStrongestCPU(s,expert?build.profile:null);
   s.strongestCPU={key:build.key,version:STRONGEST_BUILD_VERSION,learningRevision:build.learningRevision,expert,orderAdjusted:true};
@@ -54,7 +60,7 @@ for(const [i,id] of ids.entries()){
   const learning=learnStrongestDefeat(null,battle);
   assert.equal(learning.revision,1);
   assert.equal(learnStrongestDefeat(learning,battle),learning);
-  build=buildStrongestCPU(p,seeds,data.cards,{expert,learning,previousBuild:build});
+  build=buildStrongestCPU(p,pool,data.cards,{expert,learning,previousBuild:build});
   assert.deepEqual(e.validateDeck(build.deck),[]);
   }
  }

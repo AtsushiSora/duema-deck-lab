@@ -129,7 +129,11 @@ async function endIdle(tx,room,meta,who,b,now,key){
  s.phase='finished';s.updatedAt=now;s.revision++;delete s.drawOffer;
  tx.write(roomPath(room.code),sealRoom(s,key));
  const absent=await tx.read(playerPath(meta.ids[actor]));
- absent.pauseUntil=now+60000;
+ // Apply only after the server has confirmed an idle interruption.
+ // Do not count disconnects, stale requests or voluntary draws.
+ absent.idleStrikes=now-(absent.lastIdleAt??-Infinity)<3600000?Math.min(3,(absent.idleStrikes||0)+1):1;
+ absent.lastIdleAt=now;
+ absent.pauseUntil=now+[0,1,3,5][absent.idleStrikes]*60000;
  tx.write(playerPath(absent.id),absent);
  return projectRoom(s,who,now);
 }
@@ -246,7 +250,7 @@ export function createArena({transaction,key,now=Date.now}){
    };
    if(['host','join','random','ranked','invite','rematch'].includes(b.task)){
     me.honorId=findHonor(b.honorId)?.id||null;
-    ensure(!(me.pauseUntil>time),'放置で対戦が中断されました。1分後にもう一度お試しください。');
+    ensure(!(me.pauseUntil>time),'放置で対戦が中断されました。'+Math.ceil((me.pauseUntil-time)/60000)+'分後にもう一度お試しください。');
     ensure(!await tx.privateMatch(user.uid),'コード対戦を終了してから参加してください。');
     ensure(!current&&!ticket,'すでに対戦中または待機中です。');
    }

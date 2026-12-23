@@ -18,3 +18,17 @@ test('normal reports retain own known information and spectator reports conceal 
  const state=setup();for(const p of state.players){p.battle=[];p.mana=[];p.shields=[];p.deck=[];}give(state,0,'hand',['dm01-083']);give(state,1,'hand',['dm01-108']);state.log=[0,1].map(p=>({type:'peek',turn:1,player:p,cardId:state.players[p].hand[0].cardId,text:'確認 '+e.card(state.players[p].hand[0]).name}));
  const spectator=captureScreenshotReport({state,spectator:true},'test');assert.ok(!JSON.stringify(spectator).includes(e.card('dm01-083').name));assert.ok(!JSON.stringify(spectator).includes(e.card('dm01-108').name));
 });
+
+test('optional challenge attachment freezes counts and only revealed battlefield names',()=>{
+ const state=setup();
+ give(state,1,'battle',['dm01-108','dm01-090','dm01-083','dm01-075']);
+ const [open,hidden,down,sealed]=state.players[1].battle;
+ open.tapped=hidden.hidden=down.faceDown=sealed.sealed=true;
+ const report=captureScreenshotReport({state,endurance:{wins:7}},'test');
+ state.players[1].battle=[];
+ assert.equal(report.mode,'連勝チャレンジ');
+ assert.ok(report.board.includes(e.card(open).name+'（タップ）'));
+ for(const x of [hidden,down,sealed])assert.ok(!report.board.includes(e.card(x).name));
+ assert.ok(!screenshotReportPreviewHTML(report,{}).includes('対戦状況'));
+ assert.match(screenshotReportPreviewHTML(report,{includeBoard:true}),/相手　場 4/);
+});

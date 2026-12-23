@@ -86,6 +86,19 @@ export function careerMatch(battle,{recipe,opponent,kind,turn}){
   strongest:!!battle.strongestCPU,expert:battle.strongestCPU?.expert===true,first:s.first,turn,ownTurns:p.turns,shields:p.shields.length,winner:kind==='mutual-loss'?1:s.winner,
   early:a.some(x=>x.opening)?a.some(x=>x.opening&&x.skipped):null,low:a.length?a.some(x=>x.hand<=1):null,highlights};
 }
+// Match only decided games with the same saved recipe. Do not mix
+// editions of an opponent when a list changed under an existing name.
+export function matchups(rows){
+ const groups=new Map();
+ for(const g of rows){
+  if(g.winner!==0&&g.winner!==1)continue;
+  const key=g.rivalRecipe||g.opponent;
+  if(!groups.has(key))groups.set(key,{name:g.opponent,recipe:g.rivalRecipe,wins:0,losses:0});
+  groups.get(key)[g.winner===0?'wins':'losses']++;
+ }
+ return [...groups.values()].map(x=>({...x,total:x.wins+x.losses,rate:Math.round(100*x.wins/(x.wins+x.losses))}))
+  .sort((a,b)=>(a.wins+2)/(a.total+4)-(b.wins+2)/(b.total+4)||b.total-a.total);
+}
 export function careerSummary(rows){
  const decided=rows.filter(x=>x.winner!==null),turns=rows.map(x=>x.turn).filter(x=>Number.isInteger(x)&&x>0);
  const byName=new Map();

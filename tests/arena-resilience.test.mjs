@@ -113,3 +113,19 @@ test('same pairing has a daily rating cap and history is restricted to participa
  assert.deepEqual((await lobby(1,'friends')).history,[]);
  await assert.rejects(call(1,'request',{code}));
 });
+
+test('idle strikes require confirmed server interruptions and decay after an hour',async()=>{
+ const {game,match,advance,call}=setup();
+ const strikes=[0,0,0];
+ // Seat order is random. Five games guarantee at least three strikes
+ // for one player. After an hour both players start over.
+ for(let i=0;i<6;i++){
+  const code=await match('ranked');
+  const g=await game(1,code),actor=g.game.actor+1;
+  advance(180001);
+  await game(3-actor,code,'endIdle',{revision:g.revision});
+  const delay=i===5?1:[0,1,3,5][Math.min(3,++strikes[actor])];
+  await assert.rejects(call(actor,'host',{deck}),new RegExp(delay+'分'));
+  advance(i===4?3600001:delay*60000+1);
+ }
+});
