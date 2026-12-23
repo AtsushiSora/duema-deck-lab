@@ -21,7 +21,7 @@ import * as updates from '../dist/app-updates.js';
 import * as insights from '../dist/battle-insights.js';
 import {createCatalogue} from '../dist/catalogue.js';
 import {createCardArt} from '../dist/card-art.js';
-import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
+import {e,PRESETS,data,details,snapshot} from './strongest-cpu-fixture.mjs';
 const registry=createCatalogue(snapshot,data.cards,details),sources=environment.resolveEnvironmentDecks(registry),own=structuredClone(PRESETS[0]);
 const create=(size=8,seed=123)=>tournament.createLocalTournament({id:'cup',deck:own,opponents:Array.from({length:31},(_,i)=>({...sources[i%sources.length],name:'CPU '+i})),size,seed});
 const finish=t=>{while(!t.champion){const m=tournament.currentTournamentRound(t).find(m=>m.winner===null);t=tournament.recordTournamentMatch(t,m.id,m.players[0],'決着');}return t;};
@@ -232,11 +232,6 @@ test('draw app automated tournament records pending result and pauses without an
  assert.equal(h.read('saved.localTournament.champion'),null);assert.equal(h.read('tournamentWorker'),null);assert.equal(h.workers.length,1);assert.equal(h.read('saved.localTournament.rounds[0][0].winner'),null);assert.ok(h.read('saved.localTournament.rounds[0].some(m=>m.replays?.length===1)'));
 });
 test('draw app strongest CPU counts winnerless outcomes once without awarding victory or learning',async()=>{
- // In Node the CPU's versioned engine has its own card registry.
- const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
- const engine=JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports['./engine.js'];
- const cpu=await import(new URL(engine,new URL('../dist/',import.meta.url)));
- if(cpu!==e)cpu.setCards(data.cards);
  for(const kind of ['draw','mutual-loss','unresolved']){const h=harness();h.read(`beginManualBattle(saved.decks[0],environmentDecks[0],{strongestCPU:{key:'test-outcome'}});endWithoutWinner(battle.state,'${kind}','理由');recordManualOutcome();recordManualOutcome();`);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].wins"),0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].losses"),kind==='mutual-loss'?1:0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].draws"),kind==='draw'?1:0);assert.equal(h.read('battle.strongestRecorded'),true);}
 });
 
@@ -248,6 +243,7 @@ test('endurance samples the available lists with replacement, locks the original
  h.read(`view='endurance';const memory=new Map();localStorage.getItem=k=>memory.get(k);localStorage.setItem=(k,v)=>memory.set(k,v);
  render=()=>{if(view==='manual')checkpointEndurance()};renderEndurance=()=>{};`);
  await h.click('endurance-play');
+ assert.equal(h.read('battle?.state.enduranceCPU'),true);
  assert.equal(h.read('view'),'manual',h.toast.textContent);
  const count=h.read('book.run.pool.length');
  assert.ok(count>=100,'CPU lists: '+count);
@@ -258,11 +254,13 @@ test('endurance samples the available lists with replacement, locks the original
  const first=h.read('deckSignature(battle.decks[0])'),other=h.read('deckSignature(battle.decks[1])');
  h.read('saved.decks[0].cards=[];book=readBook(localStorage);battle=null;view="endurance"');
  await h.click('endurance-play');
+ assert.equal(h.read('battle?.state.enduranceCPU'),true);
  assert.equal(h.read('deckSignature(battle.decks[0])'),first);
  assert.equal(h.read('deckSignature(battle.decks[1])'),other);
  h.read('battle.state.winner=0;render();render()');
  assert.equal(h.read('book.run.wins'),1);
  await h.click('endurance-next');
+ assert.equal(h.read('battle?.state.enduranceCPU'),true);
  assert.equal(h.read('deckSignature(battle.decks[0])'),first);
  assert.ok(h.read('book.run.pool.some(o=>deckSignature(o)===deckSignature(battle.decks[1]))'));
  h.read('battle.state.winner=1;render()');
