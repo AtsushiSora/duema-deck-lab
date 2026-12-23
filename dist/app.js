@@ -1,8 +1,8 @@
 import {cleanProfile,playerProfileHTML,profileOptions} from './player-profile.js';
-import {applyHonors,mergeHonors} from './honor-book.js';
+import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
 import {equipHonor,equippedHonor,unlockHonors,findHonor,honorTiers,honorList} from './honor-book.js';
-import {collectionHTML} from './honor-ui.js';
+import {collectionHTML,legendRewardsHTML} from './honor-ui.js';
 import {loadCareer,storeCareer,rememberDeck,arrangeDecks,moveDeck,commonPairs,winLine,cpuRank,rankedOpponent,recordCareer,careerMatch,careerSummary,sampleHand,boardCounts} from './lab-career.js?v=0.722.117';
 import {libraryStyles,libraryCategories,librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches,rememberOpponent,recentOpponents,sortLibrary,conquestStatus,conquestProgress} from './deck-library.js?v=0.722.115';
 import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest} from './endurance.js?v=0.722.117';
@@ -41,7 +41,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.117';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.118';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -58,7 +58,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.117';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.118';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterChallengeHTML} from './character-challenge.js';
@@ -870,21 +870,7 @@ function honorFacts(hours=Math.floor(playtimeSnapshot().totalMs/3600000)){
   if(Number.isSafeInteger(r?.losses)&&r.losses>0)losses+=r.losses;
  }
  const facts={wins:totals.wins+strongest,games:totals.decided+totals.draws+strongest+losses,strongest,expert,
-  hours,streak:book.best?.wins||0,heroes:0,legends:0,bosses:0};
- for(const era of CHARACTER_ERAS){
-  const ids=[...era.normal,...era.bosses];
-  let cleared=0;
-  for(const id of ids){
-   const wins=Math.max(saved.heroProgress?.[id]?.wins||0,saved.manualResults?.['character:'+id]?.wins||0);
-   if(wins>0){
-    cleared++;
-    facts.legends+=wins;
-    if(era.bosses.includes(id))facts.bosses+=wins;
-   }
-  }
-  facts.heroes+=cleared;
-  if(cleared===ids.length)facts['era-'+era.id]=1;
- }
+  hours,streak:book.best?.wins||0,...legendHonorFacts(saved)};
  return facts;
 }
 function honorReward(next){
@@ -1874,16 +1860,20 @@ async function loadChallengeDecks(){
 }
 let legendFilter='all';
 function renderHeroChallenge(){
+ const facts=honorFacts();
+ syncHonors(facts);
  const cleared=id=>characterCleared(id,saved.heroProgress,saved.manualResults);
  const ids=e=>[...e.normal,...e.bosses],all=CHARACTER_ERAS.flatMap(ids);
  const count=e=>ids(e).filter(cleared).length;
  syncCharacterUnlocks();if(!CHARACTER_ERAS.some(e=>e.id===challengeGroup))challengeGroup=characterEra(battle?.challengeId)?.id||'shobu';const d=myDeck(),opponents=[...heroDecks,...rivalDecks,...characterDecks],reason=d?matchBlockReason(d,[opponents[0]]):'まずは自分のデッキを登録してください。';
- shell(`${pageHead('レジェンド<span class="route-nowrap">デュエル</span>','世代ごとの仲間やライバルに勝利し、決戦の相手を解放しよう。','','LEGEND DUEL')}<section class="panel"><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></section><section class="panel journey-legends"><strong>撃破 ${all.filter(cleared).length} / ${all.length}人　裏 ${all.filter(id=>saved.legendMastered?.[id]).length}人</strong>
+ shell(`${pageHead('レジェンド<span class="route-nowrap">デュエル</span>','世代ごとの仲間やライバルに勝利し、決戦の相手を解放しよう。','','LEGEND DUEL')}<section class="panel"><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></section><section class="panel journey-legends"><strong>撃破 ${all.filter(cleared).length} / ${all.length}人　裏 ${facts.mastered}人</strong>
  <progress class="journey-meter" value="${all.filter(cleared).length}" max="${all.length}" aria-label="撃破した人数"></progress>
  <p class="small">撃破した相手には、初手と山札を調整する最強CPUの「裏」で再挑戦できます。</p>
  <div class="journey-options">${[['all','全員'],['open','未撃破'],['won','撃破済み'],['expert','裏に挑戦']].map(([key,label])=>`<button class="btn" data-action="legend-filter" data-id="${key}" aria-pressed="${legendFilter===key}">${label}</button>`).join('')}</div></section>
  <label class="journey-series">シリーズを選ぶ<select id="legend-series" class="field">${CHARACTER_ERAS.map(e=>`<option value="${e.id}" ${challengeGroup===e.id?'selected':''}>${e.label}　${count(e)} / ${ids(e).length}人 撃破</option>`).join('')}</select></label>
- <div class="challenge-tabs character-era-tabs" role="group" aria-label="世代を選ぶ">${CHARACTER_ERAS.map(e=>'<button class="btn" data-action="challenge-tab" data-group="'+e.id+'" aria-pressed="'+(challengeGroup===e.id)+'">'+e.label+' '+count(e)+'/'+ids(e).length+'</button>').join('')}</div>${characterChallengeHTML(opponents,challengeGroup,{filter:legendFilter,mastered:saved.legendMastered,progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編以降の対戦相手はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button>`);
+ <div class="challenge-tabs character-era-tabs" role="group" aria-label="世代を選ぶ">${CHARACTER_ERAS.map(e=>'<button class="btn" data-action="challenge-tab" data-group="'+e.id+'" aria-pressed="'+(challengeGroup===e.id)+'">'+e.label+' '+count(e)+'/'+ids(e).length+'</button>').join('')}</div>
+ ${legendRewardsHTML(CHARACTER_ERAS.find(e=>e.id===challengeGroup),facts,career)}
+ ${characterChallengeHTML(opponents,challengeGroup,{filter:legendFilter,mastered:saved.legendMastered,progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編以降の対戦相手はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button>`);
 }
 function startHeroChallenge(id,legendExpert=false){const d=myDeck(),o=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(!d||!o)return;if(!characterAvailable(o)){toast('このボスはまだ解放されていません');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}challengeGroup=characterEra(o.hero.id).id;beginManualBattle(d,o,{challengeId:o.hero.id,legendExpert});}
 function recordManualOutcome(){

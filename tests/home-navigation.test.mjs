@@ -685,7 +685,14 @@ test('account and records share an earned title, time and all legend chapters ar
  const h=harness();
  h.read("playtimeSnapshot=()=>({totalMs:100*3600000,storageOK:true});saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));view='account';render()");
  assert.match(h.root.innerHTML,/称号コレクション/);
- assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),6);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),14);
+ assert.ok(h.read("career.achievements.includes('heroes-100')"));
+ assert.ok(h.read("career.achievements.includes('legendBosses-18')"));
+ assert.ok(!h.read("career.achievements.includes('mastered-1')"));
+ h.read("saved.legendMastered=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,true]));render()");
+ assert.ok(h.read("career.achievements.includes('mastered-100')"));
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('mastered-')).length"),21);
+ h.read("saved.legendMastered={}");
  assert.ok(h.read("career.achievements.includes('heroes-46')"));
  assert.ok(h.read("career.achievements.includes('hours-100')"));
  h.read("career={...career,achievements:['hours-100']};saved.heroProgress={};render()");

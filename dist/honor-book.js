@@ -1,3 +1,4 @@
+import {CHARACTER_ERAS} from './character-roster.js';
 // Stable IDs are the only title data used in matches. Never accept a display name from the network.
 export const honorTiers={bronze:'ブロンズ',silver:'シルバー',gold:'ゴールド',rainbow:'虹'};
 export const honorList=[];
@@ -24,11 +25,48 @@ series('legends','レジェンドデュエルで#勝',[1,5,10,25,50],
  ['伝説への挑戦者','伝説の追跡者','時代の証人','伝説を継ぐ者','伝説を超えし者'],'01123',{1:'legend'});
 series('bosses','レジェンドのボスに累計#勝',[1,5,10],['決戦の覇者','強敵キラー','最終決戦の王'],'122',{1:'boss'});
 series('streak','連勝チャレンジで#連勝',[100],['百戦無敗'],'3');
+// Keep the historical IDs, including heroes-46 and the first six era-…-1 awards.
+series('heroes','レジェンドで異なる#人に勝利',[5,10,20,30,50,60,75,90],
+ ['ライバル探し','十人抜き','世代を渡る者','時代の征服者','五十の伝説','六十の軌跡','伝説の開拓者','頂に迫る者'],'01123333',{50:'heroes-46'});
 series('heroes','レジェンド全#人に勝利',[100],['伝説の覇者'],'3');
-series('heroes','レジェンドで異なる#人に勝利',[5,10,20,30,50],
- ['ライバル探し','十人抜き','世代を渡る者','時代の征服者','五十の伝説'],'01123',{50:'heroes-46'});
-for(const [era,label,title] of [['shobu','勝舞','熱血の継承者'],['katta','勝太','切札の使い手'],['joe','ジョー','創造の達人'],['win','ウィン','深淵の攻略者'],['masters','五文明','五文明の覇者'],['duo','双星','双星の導き手']]){
- series('era-'+era,'レジェンドの'+label+'編で全員に勝利',[1],[title],'2');
+series('legendBosses','レジェンドで異なるボス#人に勝利',[5,10,18],
+ ['決戦の旅人','強敵を渡り歩く者','全ボス制覇'],'123');
+series('mastered','裏レジェンドで異なる#人に勝利',[1,5,10,25,50,75,100],
+ ['裏への第一歩','再戦の名手','限界への挑戦者','裏の実力者','裏の五十傑','極限の先駆者','裏伝説の覇者'],'1122333');
+const chapterNames={
+ shobu:['熱血の継承者','炎を継ぐ決闘王'],katta:['切札の使い手','最後の切札'],
+ joe:['創造の達人','無限の創造主'],win:['深淵の攻略者','深淵を統べる者'],
+ masters:['五文明の覇者','五文明の統率者'],duo:['双星の導き手','双星を結ぶ者'],
+ horizon:['地平線の旅人','地平の彼方へ'],aurora:['極光の騎士','極光の守護神'],
+ mirage:['夢を渡る者','幻夢の支配者'],meteor:['流星の追跡者','星を駆ける者'],
+ abyssal:['深海の探究者','海底の覇王'],lunar:['月蝕の観測者','月影の統治者'],
+ blaze:['炎舞の剣士','紅蓮の舞手'],zenith:['天頂の挑戦者','天空の覇者']
+};
+for(const {id,label,normal,bosses} of CHARACTER_ERAS){
+ const target=normal.length+bosses.length,[title,master]=chapterNames[id];
+ series('era-'+id,'レジェンドの'+label+'で全員に勝利',[target],[title],'2',{[target]:'era-'+id+'-1'});
+ series('mastered-'+id,'裏レジェンドの'+label+'で全員に勝利',[target],[master],'3',{[target]:'mastered-'+id});
+}
+export function legendHonorFacts(saved){
+ const facts={heroes:0,legends:0,bosses:0,legendBosses:0,mastered:0};
+ for(const era of CHARACTER_ERAS){
+  let cleared=0,mastered=0;
+  for(const id of [...era.normal,...era.bosses]){
+   // Both ledgers can describe the same match. Only explicit expert wins count for 裏.
+   const expert=saved.legendMastered?.[id]===true;
+   const wins=Math.max(amount(saved.heroProgress?.[id]?.wins),amount(saved.manualResults?.['character:'+id]?.wins),Number(expert));
+   if(!wins)continue;
+   cleared++;
+   if(expert)mastered++;
+   facts.legends+=wins;
+   if(era.bosses.includes(id)){facts.bosses+=wins;facts.legendBosses++;}
+  }
+  facts.heroes+=cleared;
+  facts.mastered+=mastered;
+  facts['era-'+era.id]=cleared;
+  facts['mastered-'+era.id]=mastered;
+ }
+ return facts;
 }
 series('strongest','最強CPUに#勝',[1,3,10],['対策突破','読み合いの達人','最強を超えし者'],'123',{1:'strong'});
 series('expert','最強CPUの超高難易度で#勝',[1,5,10],['極限突破','難攻不落の攻略者','超越の決闘王'],'233');
@@ -126,8 +164,9 @@ export function nextHonors(data,facts){
  return honorList.filter(h=>!h.secret&&!data.achievements.includes(h.id)&&!seen.has(h.metric)&&seen.add(h.metric))
   .map(h=>{
    const left=h.target-(progress[h.metric]||0);
-   const unit={points:'pt',games:'戦',hours:'時間',heroes:'人',streak:'連勝'}[h.metric]||'勝';
+   const unit=h.metric.startsWith('era-')||h.metric.startsWith('mastered-')?'人':
+    ({points:'pt',games:'戦',hours:'時間',heroes:'人',legendBosses:'人',mastered:'人',streak:'連勝'}[h.metric]||'勝');
    return {...h,left,unit,ratio:1-left/h.target};
-  }).filter(h=>!h.metric.startsWith('era-')&&h.left>0)
+  }).filter(h=>h.left>0&&(!(h.metric.startsWith('era-')||h.metric.startsWith('mastered-'))||h.ratio>0))
   .sort((a,b)=>b.ratio-a.ratio||a.left-b.left).slice(0,3);
 }

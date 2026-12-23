@@ -8,14 +8,16 @@ export function opponentHonorHTML(id){
  const h=findHonor(id);
  return h?'<div class="honor-rival"><span>相手の称号</span>'+honorBadge(h)+'</div>':'';
 }
-const filters={all:'すべて',owned:'獲得済み',locked:'未獲得',hidden:'隠し',...honorTiers};
+const filters={all:'すべて',owned:'獲得済み',locked:'未獲得',hidden:'隠し',...honorTiers,legend:'レジェンド',mastered:'裏レジェンド'};
 const pageSize=8;
 export function collectionHTML(data,facts,{filter='all',page=0,open=false}={}){
  if(!Object.hasOwn(filters,filter))filter='all';
  const worn=equippedHonor(data),progress=honorProgress(data,facts);
  const owned=new Set(data.achievements),has=h=>owned.has(h.id);
  const count=honorList.filter(has).length,percent=Math.floor(100*count/honorList.length);
- const matches=h=>filter==='all'||(filter==='owned'?has(h):filter==='locked'?!has(h):filter==='hidden'?h.secret:h.tier===filter);
+ const matches=h=>filter==='all'||(filter==='owned'?has(h):filter==='locked'?!has(h):filter==='hidden'?h.secret:
+  filter==='legend'?['legends','heroes','bosses','legendBosses'].includes(h.metric)||h.metric.startsWith('era-'):
+  filter==='mastered'?h.metric==='mastered'||h.metric.startsWith('mastered-'):h.tier===filter);
  const list=honorList.filter(matches).sort((a,b)=>Number(has(b))-Number(has(a))||
   (has(a)?data.achievements.indexOf(b.id)-data.achievements.indexOf(a.id):Number(a.secret)-Number(b.secret)));
  const pages=Math.max(1,Math.ceil(list.length/pageSize));
@@ -41,10 +43,10 @@ export function collectionHTML(data,facts,{filter='all',page=0,open=false}={}){
   '<summary><span class="honor-heading"><strong>称号コレクション</strong><span>'+count+' / '+honorList.length+' 種</span></span>'+
   '<span class="honor-progress"><progress max="100" value="'+percent+'" aria-label="称号獲得率"></progress>獲得率 '+percent+'%</span>'+
   '<span class="honor-current">'+(worn?honorBadge(worn):'<span>称号未装備</span>')+'<b>一覧・装備</b></span></summary>'+
-  '<div class="honor-content"><p>獲得した称号はアカウント画面から同期できます。装備した称号は次のオンライン対戦から相手に表示されます。</p>'+
+  '<div class="honor-content"><p>獲得した称号はアカウント画面から同期できます。装備した称号は自分のプロフィールに表示されます。</p>'+
   '<p>勝利条件は自分で操作するCPU戦が対象です。隠し称号は全部で'+honorList.filter(h=>h.secret).length+'種類。</p>'+
   '<div class="honor-breakdown">'+tierCounts+'</div>'+tips+history+'<div class="honor-filters" role="group" aria-label="称号の絞り込み">'+buttons+'</div>'+
-  '<div class="honor-count" role="status">'+filters[filter]+'　'+list.length+'件</div>'+
+  '<div class="honor-count" role="status">'+filters[filter]+'　'+list.filter(has).length+' / '+list.length+'種 獲得</div>'+
   (items?'<ul>'+items+'</ul>':'<p>'+(filter==='owned'?'まずはCPUとの対戦を1戦終えてみましょう。':'該当する称号はありません。')+'</p>')+
   (pages>1?'<div class="honor-pager">'+pager(page-1,'前へ')+'<span>'+ (page+1)+' / '+pages+'</span>'+pager(page+1,'次へ')+'</div>':'')+'</div></details>';
 }
@@ -60,4 +62,15 @@ function honorHistoryHTML(data){
 export function honorSyncHTML(state){
  if(!state.user)return '<p class="small">Googleログイン後、端末間で称号を同期できます。</p>';
  return '<button class="btn secondary full" data-action="honor-sync" '+(state.busy?'disabled':'')+'>'+(state.busy==='honors'?'称号を同期中…':'称号を同期')+'</button>';
+}
+
+// Use the same targets and IDs as the collection, including titles earned on a different device.
+export function legendRewardsHTML(era,facts,career){
+ const reward=(key,label)=>{
+  const h=findHonor(key),owned=career.achievements.includes(h.id);
+  const n=facts[h.metric]||0;
+  return '<div><span>'+label+'</span>'+honorBadge(h)+'<small>'+(owned?'✓ 獲得済み':'あと'+(h.target-n)+'人')+'</small></div>';
+ };
+ return '<section class="legend-rewards" aria-label="'+era.label+'の全員撃破称号">'+
+  reward('era-'+era.id+'-1','全員撃破')+reward('mastered-'+era.id,'裏制覇')+'</section>';
 }

@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {honorList,honorTiers,findHonor,unlockHonors,equipHonor,equippedHonor} from '../dist/honor-book.js';
-import {collectionHTML,opponentHonorHTML} from '../dist/honor-ui.js';
+import {CHARACTER_ERAS} from '../dist/character-roster.js';
+import {legendHonorFacts,nextHonors} from '../dist/honor-book.js';
+import {legendRewardsHTML,collectionHTML,opponentHonorHTML} from '../dist/honor-ui.js';
 import {recordCareer,loadCareer,storeCareer} from '../dist/lab-career.js';
 import {onlineScreenHTML} from '../dist/online-ui.js';
 import {setup,deck} from './arena-fixture.mjs';
@@ -10,9 +12,9 @@ const fresh=()=>loadCareer(null);
 const win={winner:0,deck:'own',opponent:'test',first:0,shields:2,ownTurns:7};
 const reload=value=>loadCareer({getItem:()=>JSON.stringify(value)});
 
-test('all 105 honor thresholds, tiers and stable IDs',()=>{
- assert.equal(honorList.length,105);
- for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,105);
+test('all 140 honor thresholds, tiers and stable IDs',()=>{
+ assert.equal(honorList.length,140);
+ for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,140);
  assert.deepEqual(new Set(honorList.map(h=>h.tier)),new Set(Object.keys(honorTiers)));
  for(const h of honorList){
   assert.ok(h.name&&h.rule&&h.target>0);
@@ -79,7 +81,7 @@ test('hidden descriptions stay private until earned, and a full album can be bro
  const full={...fresh(),achievements:honorList.map(h=>h.id)};
  const html=Array.from({length:Math.ceil(honorList.length/8)},(_,page)=>collectionHTML(full,{},{page})).join('');
  assert.match(html,/獲得率 100%/);
- assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,105);
+ assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,140);
  assert.equal(opponentHonorHTML('<img onerror>'),'');
 });
 
@@ -120,4 +122,66 @@ test('expert wins unlock the three new titles alongside existing honors, indepen
  assert.equal(data.honorStats.strongest,11);
  assert.equal(data.honorStats.expert,10);
  assert.equal(reload(equipHonor(data,'expert-10')).equipped,'expert-10');
+});
+
+test('all chapters track different opponents, including old manual wins and separate mastered flags',()=>{
+ for(const era of CHARACTER_ERAS){
+  const ids=[...era.normal,...era.bosses],boss=ids.at(-1);
+  const saved={heroProgress:{},manualResults:{},legendMastered:{unknown:true}};
+  for(const id of ids.slice(0,-1)){
+   saved.heroProgress[id]={wins:2};
+   saved.manualResults['character:'+id]={wins:4};
+  }
+  const key='era-'+era.id+'-1',extra='mastered-'+era.id;
+  let facts=legendHonorFacts(saved);
+  assert.equal(facts.heroes,ids.length-1);
+  assert.equal(facts.legends,(ids.length-1)*4);
+  assert.equal(facts.legendBosses,era.bosses.length-1);
+  assert.equal(facts.mastered,0);
+  const partial=unlockHonors(fresh(),facts);
+  assert.ok(!partial.achievements.includes(key));
+  assert.match(legendRewardsHTML(era,facts,partial),/あと1人/);
+  saved.manualResults['character:'+boss]={wins:7};
+  facts=legendHonorFacts(saved);
+  const normal=unlockHonors(partial,facts);
+  assert.ok(normal.achievements.includes(key));
+  assert.equal(facts.bosses,4*(era.bosses.length-1)+7);
+  assert.equal(facts.legendBosses,era.bosses.length);
+  assert.ok(!normal.achievements.includes(extra));
+  for(const id of ids)saved.legendMastered[id]=id!==boss;
+  assert.ok(!unlockHonors(normal,legendHonorFacts(saved)).achievements.includes(extra));
+  saved.legendMastered[boss]=true;
+  facts=legendHonorFacts(saved);
+  const complete=unlockHonors(normal,facts);
+  assert.ok(complete.achievements.includes(extra));
+  assert.equal(facts.mastered,ids.length);
+  assert.equal((legendRewardsHTML(era,facts,complete).match(/獲得済み/g)||[]).length,2);
+  assert.equal(unlockHonors(complete,facts),complete);
+ }
+});
+
+test('retroactive milestones keep old rewards and separate regular and expert collection pages',()=>{
+ const ids=CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]);
+ const old=reload({achievements:['heroes-46','era-shobu-1'],equipped:'era-shobu-1',earnedAt:{'era-shobu-1':123}});
+ assert.equal(equippedHonor(old).name,'熱血の継承者');
+ const factsAt=n=>legendHonorFacts({heroProgress:Object.fromEntries(ids.slice(0,n).map(id=>[id,{wins:100}]))});
+ for(const n of [60,75,90,100]){
+  const almost=unlockHonors(old,factsAt(n-1));
+  assert.ok(!almost.achievements.includes('heroes-'+n));
+  assert.ok(unlockHonors(old,factsAt(n)).achievements.includes('heroes-'+n));
+ }
+ const facts=factsAt(50),next=nextHonors(unlockHonors(old,facts),facts);
+ assert.ok(next.some(h=>h.id==='heroes-60'&&h.unit==='人'&&h.left===10));
+ const all=legendHonorFacts({legendMastered:Object.fromEntries(ids.map(id=>[id,true]))});
+ const full=reload(unlockHonors(old,all));
+ assert.equal(full.equipped,old.equipped);
+ assert.equal(full.earnedAt[old.equipped],123);
+ assert.equal(full.achievements.filter(id=>id==='heroes-46').length,1);
+ assert.equal(all.legendBosses,18);
+ assert.equal(all.mastered,100);
+ const pages=filter=>[0,1,2,3,4].map(page=>collectionHTML(full,all,{filter,page})).join('');
+ assert.match(pages('legend'),/伝説の覇者/);
+ assert.doesNotMatch(pages('legend'),/data-action="honor-equip" data-id="mastered-/);
+ assert.match(pages('mastered'),/裏レジェンド　21 \/ 21種 獲得/);
+ assert.doesNotMatch(pages('mastered'),/data-action="honor-equip" data-id="era-/);
 });
