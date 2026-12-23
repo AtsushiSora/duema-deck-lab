@@ -240,7 +240,7 @@ test('draw app strongest CPU counts winnerless outcomes once without awarding vi
  for(const kind of ['draw','mutual-loss','unresolved']){const h=harness();h.read(`beginManualBattle(saved.decks[0],environmentDecks[0],{strongestCPU:{key:'test-outcome'}});endWithoutWinner(battle.state,'${kind}','理由');recordManualOutcome();recordManualOutcome();`);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].wins"),0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].losses"),kind==='mutual-loss'?1:0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].draws"),kind==='draw'?1:0);assert.equal(h.read('battle.strongestRecorded'),true);}
 });
 
-test('endurance uses distinct CPU lists, locks the original forty and consumes each result once',async()=>{
+test('endurance samples the available lists with replacement, locks the original forty and consumes each result once',async()=>{
  const h=harness(),load=async name=>JSON.parse(await readFile(new URL('../dist/'+name+'-decks.json',import.meta.url),'utf8'));
  const decks=[challenges.resolveHeroDecks(await load('hero'),registry),challenges.resolveRivalDecks(await load('rival'),registry),
   extraCharacters.resolveCharacterDecks(await load('character'),registry),resolveStarter25Decks(registry),resolveChampions(await load('champion'),registry)];
@@ -252,7 +252,9 @@ test('endurance uses distinct CPU lists, locks the original forty and consumes e
  const count=h.read('book.run.pool.length');
  assert.ok(count>=100,'CPU lists: '+count);
  assert.equal(h.read('new Set(book.run.pool.map(deckSignature)).size'),count);
- assert.ok(h.read('book.run.pool.every(o=>deckSignature(o)!==deckSignature(myDeck())&&characterAvailable(o))'));
+ assert.ok(h.read('book.run.pool.every(o=>characterAvailable(o)&&!matchBlockReason(myDeck(),[o]))'));
+ // The fixture uses a starter also in the curated pool. Mirror matches are permitted.
+ assert.ok(h.read('book.run.pool.some(o=>deckSignature(o)===deckSignature(myDeck()))'));
  const first=h.read('deckSignature(battle.decks[0])'),other=h.read('deckSignature(battle.decks[1])');
  h.read('saved.decks[0].cards=[];book=readBook(localStorage);battle=null;view="endurance"');
  await h.click('endurance-play');
@@ -262,7 +264,7 @@ test('endurance uses distinct CPU lists, locks the original forty and consumes e
  assert.equal(h.read('book.run.wins'),1);
  await h.click('endurance-next');
  assert.equal(h.read('deckSignature(battle.decks[0])'),first);
- assert.notEqual(h.read('deckSignature(battle.decks[1])'),other);
+ assert.ok(h.read('book.run.pool.some(o=>deckSignature(o)===deckSignature(battle.decks[1]))'));
  h.read('battle.state.winner=1;render()');
  assert.equal(h.read('book.run'),null);
  assert.equal(h.read('readBook(localStorage).best.wins'),1);

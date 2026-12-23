@@ -808,5 +808,145 @@ export const CHARACTER_PLANS=Object.freeze({
     "races": [
       "アーマード・ドラゴン"
     ]
+  },
+  "lab-storm": {
+    "style": "swarm",
+    "setup": [
+      "dm26rp4-066",
+      "dm01-100",
+      "dm26rp4-065"
+    ],
+    "bridge": [
+      "dm26rp4-018",
+      "dm26rp4-040",
+      "dm26rp4-064"
+    ],
+    "engine": [
+      "dm26rp4-039",
+      "dm26rp4-005"
+    ],
+    "races": [
+      "アビスロイヤル"
+    ]
+  },
+  "lab-reef": {
+    "style": "control",
+    "setup": [
+      "dm26rp4-032",
+      "dm26rp4-058",
+      "dm26rp4-059"
+    ],
+    "bridge": [
+      "dm26rp4-013",
+      "dm26rp4-022",
+      "dm26rp4-031"
+    ],
+    "engine": [
+      "dm26rp4-S003",
+      "dm01-080"
+    ],
+    "races": [
+      "リキッド・ピープル"
+    ]
+  },
+  "lab-dawnwood": {
+    "style": "ramp",
+    "setup": [
+      "dm06-110",
+      "dm26rp4-043",
+      "dm26rp4-069"
+    ],
+    "bridge": [
+      "dm26rp4-052",
+      "dm01-106",
+      "dm26rp4-068"
+    ],
+    "engine": [
+      "dm26rp4-006",
+      "dm26rp4-067"
+    ],
+    "races": [
+      "ジャイアント"
+    ]
+  },
+  "lab-eclipse": {
+    "style": "gate",
+    "setup": [
+      "dm26rp4-029",
+      "dm26rp4-070",
+      "dm26rp4-046"
+    ],
+    "bridge": [
+      "dm26rp4-045",
+      "dm26rp4-012",
+      "dm26rp4-021"
+    ],
+    "engine": [
+      "dm26rp4-007",
+      "dm26rp4-002"
+    ],
+    "races": [
+      "アビスロイヤル"
+    ]
+  },
+  "lab-ember": {
+    "style": "swarm",
+    "setup": [
+      "dm01-100",
+      "dm26rp4-066",
+      "dm26rp4-065"
+    ],
+    "bridge": [
+      "dm26rp4-063",
+      "dm26rp4-062",
+      "dm26rp4-037"
+    ],
+    "engine": [
+      "dm26rp4-018",
+      "dm26rp4-005"
+    ],
+    "races": [
+      "ヒューマノイド"
+    ]
+  },
+  "lab-brook": {
+    "style": "ramp",
+    "setup": [
+      "dm06-110",
+      "dm26rp4-043",
+      "dm01-106"
+    ],
+    "bridge": [
+      "dm26rp4-032",
+      "dm26rp4-058",
+      "dm26rp4-069"
+    ],
+    "engine": [
+      "dm26rp4-006",
+      "dm26rp4-067"
+    ],
+    "races": [
+      "ジャイアント"
+    ]
+  },
+  "lab-aurora": {
+    "style": "gate",
+    "setup": [
+      "dm26rp4-029",
+      "dm26rp4-070",
+      "dm26rp4-046"
+    ],
+    "bridge": [
+      "dm26rp4-032",
+      "dm26rp4-058",
+      "dm26rp4-059"
+    ],
+    "engine": [
+      "dm26rp4-S003",
+      "dm26rp4-013"
+    ],
+    "races": [
+      "リキッド・ピープル"
+    ]
   }
 });

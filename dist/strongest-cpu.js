@@ -1,5 +1,5 @@
-import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.113';
-import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.113';
+import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.115';
+import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.115';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.113';
 export const STRONGEST_BUILD_VERSION=4;
 const finite=n=>Number.isFinite(Number(n))?Number(n):30;
@@ -316,7 +316,7 @@ const features=c=>{
  f.roles=()=>roles??=strongestCardRoles(c);f.spellHate||=!!c.g1698FlySpellLock;return f;
 };
 export function analyzeStrongestTarget(deck){
- const counts={commands:0,cheap:0,lowCostElements:0,smallMultiBody:0,fast:0,fastEntry:0,machEntry:0,spell:0,spellOnly:0,openingBoost:0,grave:0,cheat:0,large:0,body:0,discard:0,tiny:0,smallBody:0,lowCostBodies:0,lowPowerBodies:0,under4000:0,blocks:0,earlyDeployment:0,offHandEntry:0,targetRemoval:0,nonMultiBody:0,cheapSupport:0,repeatedBodies:0,repeatedLightNatureSpells:0,batchDeployment:0,gear:0,largeSupport:0,shieldBuilders:0,multiExecution:0,earlyMultiExecution:0,invasion:0,changeEntry:0,seedOnly:0,noncreatureExecution:0},costs=new Map();
+ const counts={discardDeploy:0,commands:0,cheap:0,lowCostElements:0,smallMultiBody:0,fast:0,fastEntry:0,machEntry:0,spell:0,spellOnly:0,openingBoost:0,grave:0,cheat:0,large:0,body:0,discard:0,tiny:0,smallBody:0,lowCostBodies:0,lowPowerBodies:0,under4000:0,blocks:0,earlyDeployment:0,offHandEntry:0,targetRemoval:0,nonMultiBody:0,cheapSupport:0,repeatedBodies:0,repeatedLightNatureSpells:0,batchDeployment:0,gear:0,largeSupport:0,shieldBuilders:0,multiExecution:0,earlyMultiExecution:0,invasion:0,changeEntry:0,seedOnly:0,noncreatureExecution:0},costs=new Map();
  const shieldTriggers={all:0,spell:0,creature:0},earlyReducers=[];
  let cost=0;
  for(const r of deck.cards){const f=features(card(r.id));cost+=f.cost*r.count;
@@ -324,6 +324,7 @@ export function analyzeStrongestTarget(deck){
   if(f.faces.some(face=>face.type==='gear'))counts.gear+=r.count;
   if(f.faces.some(face=>['seed','field'].includes(face.type)&&finite(face.cost)>=4))counts.largeSupport+=r.count;
   if(f.faces.some(addsShields618))counts.shieldBuilders+=r.count;
+  if(f.faces.some(face=>face.discardDeploy))counts.discardDeploy+=r.count;
   if(f.faces.some(face=>face.invasion))counts.invasion+=r.count;
   if(f.faces.some(face=>face.rev||face.invasion))counts.changeEntry+=r.count;
   const reducer=f.faces.find(face=>face.type==='creature'&&face.cost<=3&&(face.chara||face.koppi));
@@ -361,7 +362,8 @@ const learningKeys=['rush','spells','grave','cheat','large','discard'];
 const bounded=(value,max=1000)=>Number.isFinite(value)?Math.max(0,Math.min(max,value)):0;
 export function normalizeStrongestLearning(value,target){
  const key=strongestDeckKey(target),valid=value?.key===key,rows=new Set((target?.cards||[]).map(r=>r.id));
- return {key,revision:valid?Math.floor(bounded(value.revision,1000000)):0,losses:valid?Math.floor(bounded(value.losses)):0,weights:Object.fromEntries(learningKeys.map(k=>[k,valid?bounded(value.weights?.[k],2):0])),threats:valid&&Array.isArray(value.threats)?value.threats.filter(x=>rows.has(x?.id)&&bounded(x.score)>0).slice(0,12).map(x=>({id:x.id,score:bounded(x.score,100)})):[],failed:valid&&Array.isArray(value.failed)?value.failed.filter(x=>typeof x?.signature==='string'&&x.signature.length<=4000&&bounded(x.losses)>0).slice(0,8).map(x=>({signature:x.signature,losses:Math.ceil(bounded(x.losses,100))})):[],games:valid&&Array.isArray(value.games)?value.games.filter(x=>typeof x==='string'&&x.length<=128).slice(-32):[]};
+ const pressure=Object.fromEntries(['attacks','spells'].map(k=>[k,valid?bounded(value.pressure?.[k],1):0]));
+ return {key,pressure,revision:valid?Math.floor(bounded(value.revision,1000000)):0,losses:valid?Math.floor(bounded(value.losses)):0,weights:Object.fromEntries(learningKeys.map(k=>[k,valid?bounded(value.weights?.[k],2):0])),threats:valid&&Array.isArray(value.threats)?value.threats.filter(x=>rows.has(x?.id)&&bounded(x.score)>0).slice(0,12).map(x=>({id:x.id,score:bounded(x.score,100)})):[],failed:valid&&Array.isArray(value.failed)?value.failed.filter(x=>typeof x?.signature==='string'&&x.signature.length<=4000&&bounded(x.losses)>0).slice(0,8).map(x=>({signature:x.signature,losses:Math.ceil(bounded(x.losses,100))})):[],games:valid&&Array.isArray(value.games)?value.games.filter(x=>typeof x==='string'&&x.length<=128).slice(-32):[]};
 }
 // Learn only from cards actually played/attacked with and public turn counts.
 // Hidden hands, shields and deck order are never inspected or retained.
@@ -372,12 +374,29 @@ export function learnStrongestDefeat(previous,battle){
  const ids=new Map();for(const r of target.cards)for(const face of playFaces(card(r.id)))ids.set(face.id,r.id);
  const played=new Map(),attacks=new Map();for(const [id,n]of Object.entries(s.metrics?.[0]?.played||{})){const base=ids.get(id)||id;if(target.cards.some(r=>r.id===base))played.set(base,(played.get(base)||0)+bounded(n,20));}
  for(const event of s.log||[]){if(event.player!==0)continue;const id=ids.get(event.cardId)||event.cardId;if(!target.cards.some(r=>r.id===id))continue;if(event.type==='attack')attacks.set(id,(attacks.get(id)||0)+1);else if(['play','trigger','gaiaSummon','enter'].includes(event.type)&&!played.has(id))played.set(id,1);}
+ // Repeated actions in one public turn matter even if they came from a
+ // single card. Count casts once, not again for the corresponding entry.
+ const turnsSeen=new Map();
+ for(const event of s.log||[]){
+  if(event.player!==0||!Number.isSafeInteger(event.turn)||event.turn<1||!ids.has(event.cardId))continue;
+  const type=event.type==='attack'?'attacks':event.type==='play'&&
+   playFaces(card(ids.get(event.cardId))).some(c=>c.id===event.cardId&&c.type==='spell')?'spells':null;
+  if(!type)continue;
+  const row=turnsSeen.get(event.turn)||{attacks:0,spells:0};
+  row[type]++;turnsSeen.set(event.turn,row);
+ }
+ const pressure={};
+ for(const kind of ['attacks','spells']){
+  let peak=0;
+  for(const row of turnsSeen.values())peak=Math.max(peak,row[kind]);
+  pressure[kind]=Math.min(1,old.pressure[kind]*.65+Math.max(0,peak-1)*.25);
+ }
  const signals=Object.fromEntries(learningKeys.map(k=>[k,0])),threats=new Map(old.threats.map(x=>[x.id,x.score*.7]));let total=0;
  for(const id of new Set([...played.keys(),...attacks.keys()])){const score=Math.min(12,(played.get(id)||0)+(attacks.get(id)||0)*2),f=features(card(id));total+=score;threats.set(id,Math.min(100,(threats.get(id)||0)+score));if(f.body&&(f.bodyCost<=3||f.fast))signals.rush+=score;if(f.spell)signals.spells+=score;if(f.grave)signals.grave+=score;if(f.cheat)signals.cheat+=score;if(f.discard)signals.discard+=score;if(f.body&&f.bodyCost>=7)signals.large+=score;}
  const turns=s.metrics?.[0]?.turns||0;if(turns>0&&turns<=4&&(s.metrics?.[0]?.breaks||attacks.size))signals.rush+=Math.max(1,total)*.5;
  const weights=Object.fromEntries(learningKeys.map(k=>[k,Math.min(2,old.weights[k]*.65+(signals[k]/Math.max(1,total))*.7)]));
  const signature=rowsSignature(battle.strongestCPU.deck.cards),failed=old.failed.find(x=>x.signature===signature);
- return {key:old.key,revision:old.revision+1,losses:Math.min(1000,old.losses+1),weights,threats:[...threats].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12).map(([id,score])=>({id,score})),failed:[{signature,losses:Math.min(100,(failed?.losses||0)+1)},...old.failed.filter(x=>x.signature!==signature)].slice(0,8),games:[...old.games,game].slice(-32)};
+ return {key:old.key,pressure,revision:old.revision+1,losses:Math.min(1000,old.losses+1),weights,threats:[...threats].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,12).map(([id,score])=>({id,score})),failed:[{signature,losses:Math.min(100,(failed?.losses||0)+1)},...old.failed.filter(x=>x.signature!==signature)].slice(0,8),games:[...old.games,game].slice(-32)};
 }
 
 function utility(c,f,profile){
@@ -447,9 +466,29 @@ function structuralScore(rows,info,utilities,base){
  for(const race of base.races)score-=Math.max(0,(base.raceCounts.get(race)||0)-4-(races.get(race)||0))*7;
  return score;
 }
-export function buildStrongestCPU(target,seeds,implemented,{onProgress=()=>{},learning=null,previousBuild=null}={}){
+export function buildStrongestCPU(target,seeds,implemented,{expert=false,onProgress=()=>{},learning=null,previousBuild=null}={}){
  const errors=validateDeck(target);if(errors.length)throw Error(errors[0]);const feedback=normalizeStrongestLearning(learning,target),profile=analyzeStrongestTarget(target);
  for(const k of learningKeys)profile.weights[k]=Math.min(3,profile.weights[k]+feedback.weights[k]*Math.min(1.5,.5+feedback.losses*.1));
+ // Expert-only pressure: ordinary mode already counts attacks in its base feedback.
+ if(expert){
+ profile.weights.rush=Math.min(3,profile.weights.rush+feedback.pressure.attacks);
+ profile.weights.spells=Math.min(3,profile.weights.spells+feedback.pressure.spells);
+ if(feedback.pressure.attacks>=.5||feedback.pressure.spells>=.5){
+  const attacks=feedback.pressure.attacks>=feedback.pressure.spells;
+  profile.priorities=[attacks?'連続攻撃に備えて防御を強化':'呪文の連鎖を妨害',...profile.priorities].slice(0,3);
+ }
+ }
+ // Score interruptions that can be in play before the opponent's chain.
+ // Entry from a discard is still from hand, so a hand-only lock is not a counter.
+ const answers=new Map();
+ if(expert&&(profile.counts.changeEntry>=6||profile.counts.discardDeploy>=4)){
+  for(const c of implemented){
+   if(c.type!=='creature'||c.evolution||c.cost>3)continue;
+   if(c.speedAttacker&&c.opponentManaTap)answers.set(c.id,80);
+   if(c.oniBounce||c.g598UnpaidBottom)answers.set(c.id,c.untargetable?84:68);
+   else if(c.stopEntryAttack&&c.blocker&&profile.counts.fastEntry>=4)answers.set(c.id,42);
+  }
+ }
  const info=new Map(implemented.map(c=>{
   const f=features(c),attackPressure=attackPressure615(c,profile);
   // Extra copies of the conditional aura or the finishing spell compete for the same role.
@@ -457,7 +496,7 @@ export function buildStrongestCPU(target,seeds,implemented,{onProgress=()=>{},le
   const largeAlly632=f.faces.some(face=>face.type==='creature'&&finite(face.power)>=12000);
   const smallAlly632=f.faces.some(face=>face.type==='creature'&&finite(face.cost)<=3&&finite(face.power)<=5000);
   return [c.id,{...f,attackPressure,beetle632:is632&&!!c.g571Saver,horror632:is632&&!!c.trigger,largeAlly632,smallAlly632,graveRemoval631:c.supportBatch==='phase-631'&&!!c.trigger,advent630:c.supportBatch==='phase-630'&&!!c.normalCharger,noval630:c.supportBatch==='phase-630'&&!!c.superTrigger,lowCostDeployment630:f.faces.some(lowCostDeployment630),spellBoardResponse:c.supportBatch==='phase-623',redundantPressure:['phase-631','phase-632'].includes(c.supportBatch)?40:c.supportBatch==='phase-630'?46:c.invasion?0:attackPressure*.55}];
- })),utilities=new Map(implemented.map(c=>[c.id,utility(c,info.get(c.id),profile)])),failed=new Map(feedback.failed.map(x=>[x.signature,x.losses]));
+ })),utilities=new Map(implemented.map(c=>[c.id,utility(c,info.get(c.id),profile)+(answers.get(c.id)||0)])),failed=new Map(feedback.failed.map(x=>[x.signature,x.losses]));
  const scoreDeck=(rows,base)=>structuralScore(rows,info,utilities,base)-Math.min(240,(failed.get(rowsSignature(rows))||0)*80);
  if(validStrongestBuild(previousBuild,target))seeds=[{...previousBuild.deck,name:'前回の対策デッキ'},...seeds];
  const seen=new Set(),valid=[];
@@ -495,7 +534,7 @@ export function buildStrongestCPU(target,seeds,implemented,{onProgress=()=>{},le
     if(!supportCache.has(supportKey))supportCache.set(supportKey,strongestCardSupport(c,seed.rows,id=>card(id),base=>info.get(base.id).roles()));
     support={...supportCache.get(supportKey)};support.required=needsEvolution?'evolution':'rev';if((needsEvolution?support.evolutionCount:support.revCount)<6)return false;support.bonus=Math.min(16,(needsEvolution?support.evolutionCount:support.revCount)*2)+(support.joCount>=4?18:0)+(f.roles().spellLock?12*profile.weights.spells:0);seed.base.supports.set(c.id,support);}
    const modern=!!support&&(support.joCount>=4||f.roles().spellLock&&profile.weights.spells>=.3||f.roles().draw&&f.roles().removal&&profile.counts.body>=12||f.roles().sweep&&profile.counts.smallBody>=8||f.roles().shieldBurn&&profile.shieldTriggers.all>=4);
-   return (f.cost<=8||needsChange)&&(modern||trusted.has(c.id)||f.cheatHate||f.spellHate||f.spellResponse||f.graveHate||f.graveResponse&&profile.weights.grave>=.35||c.g598UnpaidBottom&&profile.weights.cheat>=.5||f.discardHate||f.entryStop||f.powerStop||(smallCreatureResponse632(c,profile)>0&&(c.g571Saver?protectedAllies.largePower>=6:smallAllies>=12)||darkControl631(c,profile)>0&&(c.gStrike||graveSupport>=6)||handDeployment630(c,profile)>0&&(c.normalCharger?echoSupport>=6&&seed.base.high>=6:cheapDeployments>=10)||drawTempo629(c,profile)>0&&(!c.ddd||echoSupport>=6&&seed.base.attackers>=16)||recoveryDefense628(c,profile)>0&&(c.ddd||seed.base.attackers>=18)||attackDefense627(c,profile)>0||removalResponse626(c,profile)>0&&(c.type==='spell'||earlyFire>=12)||entryResponse624(c,profile)>0||spellBoardResponse623(c,profile)>0&&spellSupport>=8||combatResponse622(c,profile)>0||deploymentResponse621(c,profile)>0||neoCounter620(c,profile)>0||earlyReducerRemoval(c,profile)>0||executionTax619(c,profile)>=28)&&f.colors.every(color=>(seed.base.sources.get(color)||0)>=8)||shieldPressure618(c,profile)>=28&&(!c.g204SpellWatch||spellSupport>=8)||elementRemoval617(c,profile)>=24||repeatedDeployment616(c,profile)>=28||earlyFire>=10&&f.attackPressure>=22||graveResponse614(c,profile)>=22||smallBoardResponse612(c,profile)>=22||untappedResponse611(c,profile)>=22||resourceResponse610(c,profile)>=22||tempoResponse609(c,profile)>=22||largeRemoval608(c,profile)>=22||protectsLarge608(c,profile)>=16&&protectedAllies[c.g608Protect.min?"cost":"power"]>=8||c.g607HandOnly&&profile.counts.offHandEntry>=10||f.answersSupport&&profile.counts.cheapSupport>=8||f.swarmResponse||f.openingRamp||handBoardResponse(c,profile)>=16||spellHandResponse(c,profile)>=20||f.defensiveTrigger&&profile.weights.rush>=.65||f.nonMultiRemoval&&profile.counts.nonMultiBody>=26||c.g601UnpaidDestroy&&profile.weights.cheat>=.5||c.g601OffHandMana&&Math.min(profile.weights.grave,profile.weights.cheat)>=.5||f.earlyDeploymentResponse&&profile.counts.earlyDeployment>=9||f.blockerResponse&&profile.counts.blocks>=8||f.shieldLock&&profile.shieldTriggers[f.shieldLock.type||'all']>=8)&&(!f.shieldLock?.allColors||['光','水','闇','火','自然'].every(color=>creatureColors.has(color)))&&(!c.evolution&&!c.manaEvolution&&!c.graveEvolution||seed.base.counts.has(c.id)||support?.evolutionCount>=6);}).sort((a,b)=>((utilities.get(b.id)+(seed.base.supports.get(b.id)?.bonus||0))-(utilities.get(a.id)+(seed.base.supports.get(a.id)?.bonus||0)))||a.id.localeCompare(b.id)).slice(0,28);
+   return (f.cost<=8||needsChange)&&(answers.has(c.id)||modern||trusted.has(c.id)||f.cheatHate||f.spellHate||f.spellResponse||f.graveHate||f.graveResponse&&profile.weights.grave>=.35||c.g598UnpaidBottom&&profile.weights.cheat>=.5||f.discardHate||f.entryStop||f.powerStop||(smallCreatureResponse632(c,profile)>0&&(c.g571Saver?protectedAllies.largePower>=6:smallAllies>=12)||darkControl631(c,profile)>0&&(c.gStrike||graveSupport>=6)||handDeployment630(c,profile)>0&&(c.normalCharger?echoSupport>=6&&seed.base.high>=6:cheapDeployments>=10)||drawTempo629(c,profile)>0&&(!c.ddd||echoSupport>=6&&seed.base.attackers>=16)||recoveryDefense628(c,profile)>0&&(c.ddd||seed.base.attackers>=18)||attackDefense627(c,profile)>0||removalResponse626(c,profile)>0&&(c.type==='spell'||earlyFire>=12)||entryResponse624(c,profile)>0||spellBoardResponse623(c,profile)>0&&spellSupport>=8||combatResponse622(c,profile)>0||deploymentResponse621(c,profile)>0||neoCounter620(c,profile)>0||earlyReducerRemoval(c,profile)>0||executionTax619(c,profile)>=28)&&f.colors.every(color=>(seed.base.sources.get(color)||0)>=8)||shieldPressure618(c,profile)>=28&&(!c.g204SpellWatch||spellSupport>=8)||elementRemoval617(c,profile)>=24||repeatedDeployment616(c,profile)>=28||earlyFire>=10&&f.attackPressure>=22||graveResponse614(c,profile)>=22||smallBoardResponse612(c,profile)>=22||untappedResponse611(c,profile)>=22||resourceResponse610(c,profile)>=22||tempoResponse609(c,profile)>=22||largeRemoval608(c,profile)>=22||protectsLarge608(c,profile)>=16&&protectedAllies[c.g608Protect.min?"cost":"power"]>=8||c.g607HandOnly&&profile.counts.offHandEntry>=10||f.answersSupport&&profile.counts.cheapSupport>=8||f.swarmResponse||f.openingRamp||handBoardResponse(c,profile)>=16||spellHandResponse(c,profile)>=20||f.defensiveTrigger&&profile.weights.rush>=.65||f.nonMultiRemoval&&profile.counts.nonMultiBody>=26||c.g601UnpaidDestroy&&profile.weights.cheat>=.5||c.g601OffHandMana&&Math.min(profile.weights.grave,profile.weights.cheat)>=.5||f.earlyDeploymentResponse&&profile.counts.earlyDeployment>=9||f.blockerResponse&&profile.counts.blocks>=8||f.shieldLock&&profile.shieldTriggers[f.shieldLock.type||'all']>=8)&&(!f.shieldLock?.allColors||['光','水','闇','火','自然'].every(color=>creatureColors.has(color)))&&(!c.evolution&&!c.manaEvolution&&!c.graveEvolution||seed.base.counts.has(c.id)||support?.evolutionCount>=6);}).sort((a,b)=>((utilities.get(b.id)+(seed.base.supports.get(b.id)?.bonus||0))-(utilities.get(a.id)+(seed.base.supports.get(a.id)?.bonus||0)))||a.id.localeCompare(b.id)).slice(0,28);
   let rows=seed.rows,score=seed.score;
   // Route-aware bonuses are local to this seed and require retained support.
   const routeScore=next=>scoreDeck(next,seed.base);
@@ -508,14 +547,54 @@ export function buildStrongestCPU(target,seeds,implemented,{onProgress=()=>{},le
   const repeated=failed.has(rowsSignature(rows));if(!best||best.repeated&&!repeated||best.repeated===repeated&&score>best.score)best={rows,score,repeated,baseName:seed.name};onProgress({completed:index+1,total:ranked.length});
  });
  const deck={id:'strongest-cpu',name:'最強CPU・専用対策デッキ',format:'original',cards:best.rows};if(validateDeck(deck).length)throw Error('対策デッキの40枚を確認できませんでした');
- return {version:STRONGEST_BUILD_VERSION,key:strongestDeckKey(target),learningRevision:feedback.revision,deck,profile,baseName:best.baseName,notes:profile.priorities.length?profile.priorities:['序盤の安定性と対応力を重視'],created:new Date().toISOString()};
+ return {version:STRONGEST_BUILD_VERSION,expert,key:strongestDeckKey(target),learningRevision:feedback.revision,deck,profile,baseName:best.baseName,notes:profile.priorities.length?profile.priorities:['序盤の安定性と対応力を重視'],created:new Date().toISOString()};
 }
 export function validStrongestBuild(build,target,learning){try{return (learning===undefined||(build?.learningRevision||0)===normalizeStrongestLearning(learning,target).revision)&&build?.version===STRONGEST_BUILD_VERSION&&Array.isArray(build.notes)&&build.notes.length<=3&&build.notes.every(x=>typeof x==='string')&&build.key===strongestDeckKey(target)&&build.deck.format==='original'&&!build.deck.historicalId&&!validateDeck(build.deck).length&&build.deck.cards.reduce((n,r)=>n+r.count,0)===40;}catch{return false;}}
 // This policy sees CPU cards only. It never reads the human hand, shields or order.
-export function arrangeStrongestCPU(s){
+export function arrangeStrongestCPU(s,expertProfile=null){
  const own=s.players[1],pool=[...own.hand,...own.deck].sort((a,b)=>a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid)),info=new Map([...new Set(pool.map(x=>x.cardId))].map(id=>[id,features(card(id))]));
+ // Expert openings need a playable sequence, not just five cheap cards.
+ // Use the same aggregate matchup counts as the counter-deck builder.
+ const bases=new Map(),comboAnswer=new Map();
+ const chain=expertProfile&&(expertProfile.weights?.grave>=.65||expertProfile.counts?.changeEntry>=6||expertProfile.counts?.discardDeploy>=4);
+ if(expertProfile){
+  const rows=[...info.keys()].map(id=>({id,count:1}));
+
+  for(const {id} of rows){
+   const c=card(id);
+   if(c.evolution&&c.cost<=3){
+    const options=strongestCardSupport(c,rows,card).evolution;
+    bases.set(id,new Set([...options].filter(k=>!card(k).evolution&&card(k).cost<=2)));
+   }
+   if(chain){
+    if(c.speedAttacker&&c.opponentManaTap&&c.cost<=3)comboAnswer.set(id,55);
+    if(c.cost<=3&&(c.stopEntryAttack||c.hyper?.stopEntryAttack||c.oniBounce||c.g598UnpaidBottom))comboAnswer.set(id,32);
+    if(c.cost<=4&&c.blocker&&c.g178Block?.some(t=>t.op==='Untap'))comboAnswer.set(id,22);
+    if(c.cost<=3&&c.blocker&&c.effect==='vamBounce')comboAnswer.set(id,21);
+   }
+  }
+ }
  const quality=hand=>{
   let v=0;
+  // Avoid a starting hand overloaded with identical ramp spells against rush.
+  if(expertProfile?.weights?.rush>=.65){
+   const seen=new Map();
+   for(const {cardId:id} of hand){
+    const n=(seen.get(id)||0)+1;
+    seen.set(id,n);
+    if(n>2&&info.get(id).ramp)v-=45;
+   }
+  }
+  if(bases.size||comboAnswer.size){
+   const ids=new Set(hand.map(x=>x.cardId));
+   for(const id of ids){
+    if(bases.has(id))v+=[...ids].some(k=>bases.get(id).has(k))?10:-22;
+    if(comboAnswer.has(id))v+=comboAnswer.get(id);
+   }
+   // Keep spare ramp evolutions as early mana, but not a hand full of
+   // unplayable attackers. The search spell needs targets left in the deck.
+   for(const id of ids)if(bases.has(id)&&hand.filter(x=>x.cardId===id).length>3)v-=48;
+  }
   // Early responses need enough charges, including one that enters untapped.
   const earlyResponse=hand.filter(x=>card(x).g624EntryResponse||card(x).supportBatch==='phase-625')
    .sort((a,b)=>info.get(a.cardId).cost-info.get(b.cardId).cost)[0];
@@ -530,9 +609,38 @@ export function arrangeStrongestCPU(s){
    if(sources.length>=face.cost&&manaPayment(sources,face))v+=26;
   }
   const counts=new Map();for(const x of hand)counts.set(x.cardId,(counts.get(x.cardId)||0)+1);for(const x of hand){const f=info.get(x.cardId);v+=(f.cost<=3?10:0)+(f.ramp?14:0)+(f.body&&f.cost>=4&&f.cost<=6?8:0)-(f.cost>=7?9:0)-(counts.get(x.cardId)-1)*4;for(const face of playFaces(card(x)).filter(c=>finite(c.cost)<=3)){const others=hand.filter(y=>y!==x);if(others.some(a=>others.some(b=>a!==b&&civilizations(card(b)).length<=1&&manaPayment([a,b],face))))v+=20+(f.ramp?12:0);}}return v;};
+ // A complete, payable line supersedes the generic beam. Skip its work entirely.
+ function openingBeam(){
  let beam=[{hand:[],last:-1,score:0}];for(let depth=0;depth<5;depth++){const next=[];for(const row of beam){const seen=new Set();for(let i=row.last+1;i<pool.length;i++){const x=pool[i];if(seen.has(x.cardId)||pool.length-i<5-depth)continue;seen.add(x.cardId);const hand=[...row.hand,x];next.push({hand,last:i,score:quality(hand)});}}beam=next.sort((a,b)=>b.score-a.score||a.last-b.last).slice(0,24);}
- const hand=beam[0]?.hand||pool.slice(0,5),chosen=new Set(hand.map(x=>x.uid)),rest=pool.filter(x=>!chosen.has(x.uid)),seen=new Map(hand.map(x=>[x.cardId,1])),order=[];let hasRamp=hand.some(x=>info.get(x.cardId).ramp);
- for(let turn=2;rest.length;turn++){const score=x=>{const f=info.get(x.cardId),n=Math.min(turn+1,9);return 30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
+ return beam[0]?.hand;
+ }
+ // Beam pruning favors cheap duplicate cards. Also try a complete curve
+ // with actual payments: turn 1 multicolor, turn 2 response, turn 3 haste.
+ function earlyLine(){
+  if(!chain)return null;
+  const runner=pool.find(x=>card(x).speedAttacker&&card(x).opponentManaTap&&card(x).cost===3);
+  if(!runner)return null;
+  const first=pool.find(x=>x!==runner&&x.cardId===runner.cardId);
+  if(!first)return null;
+  const sources=pool.filter(x=>civilizations(card(x)).length===1&&manaValue(card(x))===1);
+  const answers=pool.filter(x=>comboAnswer.has(x.cardId)&&card(x).cost===2)
+   .sort((a,b)=>Number(!!card(b).oniBounce)-Number(!!card(a).oniBounce));
+  for(const answer of answers){
+   const second=sources.find(x=>x!==answer&&manaPayment([first,x],card(answer)));
+   if(!second)continue;
+   const third=sources.find(x=>x!==second&&x!==answer&&manaPayment([first,second,x],card(runner)));
+   if(third)return [first,second,third,answer,runner];
+  }
+  return null;
+ }
+ const hand=earlyLine()||openingBeam()||pool.slice(0,5),chosen=new Set(hand.map(x=>x.uid)),rest=pool.filter(x=>!chosen.has(x.uid)),seen=new Map(hand.map(x=>[x.cardId,1])),order=[];let hasRamp=hand.some(x=>info.get(x.cardId).ramp);
+ for(let turn=2;rest.length;turn++){const score=x=>{const f=info.get(x.cardId),n=Math.min(turn+1,9);const c=card(x);
+   const tempo=chain&&turn<=4&&!seen.has(x.cardId);
+   const command=tempo&&turn===2&&c.invasion?.origins?.includes('hand')&&hand.some(y=>{
+    const base=card(y);
+    return base.speedAttacker&&base.race?.includes('コマンド')&&c.invasion.colors?.some(k=>civilizations(base).includes(k));
+   });
+   return (tempo&&turn===3&&c.balchuris?40:0)+(command?22+(c.breaker||1)*4:0)+(tempo&&c.speedAttacker&&c.opponentManaTap?30:0)+30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
  own.hand=hand;own.deck=order;
  return {opening:hand.map(x=>x.cardId),order:order.map(x=>x.cardId)};
 }

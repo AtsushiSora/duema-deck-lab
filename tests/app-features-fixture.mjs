@@ -1,3 +1,5 @@
+export * from '../dist/honor-book.js';
+export * from '../dist/honor-ui.js';
 export * from '../dist/beginner-arrows.js';
 export * from '../dist/beginner-cpu.js';
 export * from '../dist/beginner-practice.js';
@@ -56,3 +58,6 @@ export * from '../dist/arena-client.js';
 
 export * from '../dist/deck-library.js';
 export * from '../dist/lab-career.js';
+export * from '../dist/player-profile.js';
+export {formatPlayTime} from '../dist/play-time.js';
+export * from '../dist/endurance.js';

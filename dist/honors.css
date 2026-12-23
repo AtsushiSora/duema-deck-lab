@@ -1,0 +1,133 @@
+.honor-panel{
+ --rim:#3e546b;--soft:#b9ccdf;--gold:#ffe29c;
+ margin:12px 0 18px;min-width:0;color:#f3f8ff;font-size:14px;line-height:1.5;
+ background:radial-gradient(ellipse 380px 140px at 0 0,#17434b,transparent),#101d2e;
+ border:1px solid var(--rim);border-radius:16px;overflow-wrap:anywhere;text-align:left;
+}
+.honor-panel summary{padding:16px;cursor:pointer;list-style:none;border-radius:16px}
+.honor-panel summary::-webkit-details-marker{display:none}
+.honor-heading,.honor-current,.honor-progress,.honor-pager,.honor-panel li,.honor-rival{
+ display:flex;align-items:center;justify-content:space-between;gap:10px
+}
+.honor-heading strong{font-size:16px;color:var(--gold)}
+.honor-heading>span,.honor-progress,.honor-count{color:var(--soft);font-size:12px;font-variant-numeric:tabular-nums}
+.honor-progress{margin:9px 0 14px}
+.honor-progress progress{flex:1;min-width:0;height:6px;appearance:none;border:none;border-radius:8px;overflow:hidden;background:#31465a}
+.honor-progress progress::-webkit-progress-bar{background:#31465a}
+.honor-progress progress::-webkit-progress-value{background:linear-gradient(100deg,#50d7c0,#ffe199)}
+.honor-progress progress::-moz-progress-bar{background:#69e3ca}
+.honor-current{flex-wrap:wrap;font-size:13px;color:var(--soft)}
+.honor-current>b{color:#a3e9dd}
+.honor-current>b:after{content:'⌄';margin-left:7px;display:inline-block}
+.honor-panel[open] .honor-current>b:after{transform:rotate(180deg)}
+.honor-bronze{--accent:#ffbb8e}
+.honor-silver{--accent:#cfe6fa}
+.honor-gold{--accent:#ffda76}
+.honor-rainbow{--accent:#efc6ff}
+.honor-badge{display:inline-flex;align-items:center;gap:6px;color:var(--accent);background:#0a1522;border:1px solid var(--accent);border-radius:20px;padding:4px 12px 4px 8px}
+.honor-badge.honor-rainbow,.honor-panel li.earned.honor-rainbow{
+ background:linear-gradient(100deg,#102e3a,#281e42) padding-box,linear-gradient(105deg,#82f5dd,#9ac6ff,#eeabff,#ffd67d) border-box;
+ border:1px solid transparent
+}
+.honor-badge b{color:var(--accent)}
+.honor-content{border-top:1px solid var(--rim);padding:0 16px 16px}
+.honor-content p,.honor-panel li span{font-size:12px;color:var(--soft);line-height:1.65;margin:9px 0}
+.honor-panel button{color:#d7e6f5;border:1px solid var(--rim);font:inherit;font-weight:650;background:#17293e;min-height:42px;border-radius:9px;cursor:pointer;padding:5px 10px}
+.honor-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:14px 0}
+.honor-filters button{font-size:clamp(11px,3.2vw,14px);padding:4px 1px}
+.honor-panel button[aria-pressed=true]{color:#0e2332;background:#9ae7d6;border-color:#9ae7d6}
+.honor-panel button:disabled{opacity:.42;cursor:default}
+.honor-panel :focus-visible{outline:2px solid #ffd67d;outline-offset:2px}
+.honor-count{scroll-margin-top:90px}
+.honor-panel ul{padding:0;margin:8px 0;display:grid;gap:8px;list-style:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}
+.honor-panel li{margin:0;background:#0e1927;border:1px solid #293d54;padding:10px 12px;border-radius:11px}
+.honor-panel li.earned{border-left:3px solid var(--accent);background:#182a3e}
+.honor-panel li>div{min-width:0}
+.honor-panel li small,.honor-panel li strong,.honor-panel li span{display:block;margin:0}
+.honor-panel li small{color:var(--accent);font-size:11px}
+.honor-panel li strong{color:#f1f7ff;font-size:15px;margin:2px 0}
+.honor-panel li>small,.honor-panel li>button{flex:none}
+.honor-panel li>small{color:var(--soft);font-size:12px}
+.honor-pager{margin-top:12px}
+.honor-pager button{min-width:68px}
+.honor-rival{flex:none;justify-content:center;gap:7px;color:#c8d9ec;background:#091524;padding:2px;font-size:11px;line-height:1.25}
+.honor-rival .honor-badge{padding:2px 9px 2px 5px;gap:3px}
+.honor-rival svg{width:14px;height:14px}
+#toast.honor-unlock.show{background:linear-gradient(105deg,#152539 30%,#3d5061 50%,#152539 70%);background-size:300% 100%;color:#ffe7af;border:1px solid #dfbd76;font-weight:750;box-shadow:0 3px 26px #02040788;overflow-wrap:anywhere;width:max-content}
+#toast.honor-unlock:before{content:'✦';margin-right:8px;color:#ffda76}
+@media(prefers-reduced-motion:no-preference){
+ #toast.honor-unlock.show{animation:honor-glint 1.25s ease-out}
+ @keyframes honor-glint{from{background-position:100% 0}to{background-position:0 0}}
+}
+@media(max-width:370px){
+ .honor-panel summary{padding:12px}
+ .honor-content{padding:0 9px 12px}
+ .honor-panel li{padding:9px;gap:6px}
+}
+.honor-panel .honor-extra{margin:8px 0;border-bottom:1px solid var(--rim)}
+.honor-panel .honor-extra summary{padding:10px 0;color:#ffe29c;font-weight:700;display:flex;justify-content:space-between}
+.honor-extra summary:after{content:'＋'}
+.honor-extra[open] summary:after{content:'−'}
+.honor-history{max-height:270px;overflow:auto}
+.honor-history p,.lab-xp,.lab-id{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.honor-history small{font-size:12px}
+.lab-player,.lab-style{background:radial-gradient(ellipse at 100% 0,#233a55,transparent 70%),linear-gradient(133deg,#103332,#0a1423 65%);padding:clamp(13px,4vw,24px);border:1px solid #436675;border-radius:17px;color:#f4f9ff;line-height:1.6}
+.lab-id{justify-content:start;margin-bottom:12px;gap:12px}
+.lab-id .btn{margin-left:auto}
+.lab-id small,.lab-id strong{display:block}
+.lab-id small{letter-spacing:1.5px;color:#b9dce5;font-size:10px}
+.lab-id strong{font-size:23px;color:#ffe19c}
+.lab-emblem{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:28px;background:#0a1826;color:var(--frame);border:3px double var(--frame);box-shadow:inset 0 0 16px color-mix(in srgb,var(--frame) 24%,transparent)}
+.lab-player progress{width:100%;height:8px;accent-color:#74ead4}
+.lab-xp,.lab-player details,.lab-player dt{color:#c0d6e4;font-size:12px}
+.lab-xp{margin-top:10px}
+.lab-player dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.lab-player dl>div{border-top:1px solid #ffffff26;padding-top:8px}
+.lab-player dd{margin:0;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.lab-player summary{cursor:pointer;color:#a6eee3;font-size:13px;padding:7px 0}
+.lab-player li{overflow-wrap:anywhere}
+.lab-style>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(77px,1fr));gap:7px}
+.lab-style h3{margin:14px 0 6px}
+.lab-style .btn,.lab-id .btn{background:#20374c;border:1px solid #5d778d;color:#fff;padding:7px;font-size:13px;min-height:42px}
+.lab-style .btn[aria-pressed=true]{color:#fff1bd;border-color:#ffd98a;background:#554736}
+.lab-style i{display:inline-block;width:12px;height:12px;border-radius:50%}
+#toast.honor-prism.show{border:2px solid transparent;color:white;background:linear-gradient(110deg,#263352,#44376e,#173c48) padding-box,linear-gradient(100deg,#6fffd9,#bfb4ff,#ff92db,#ffe58a,#6fffd9) border-box;background-size:200% 100%;box-shadow:0 0 21px #b987fd77}
+@media(prefers-reduced-motion:no-preference){#toast.honor-prism.show{animation:honor-glint 1.15s ease-in-out alternate 3}}
+.lab-difficulty,.lab-status{display:flex;gap:7px;flex-wrap:wrap;width:100%}
+.lab-difficulty button,.lab-status button{flex:1 0 auto;min-height:42px}
+.lab-difficulty [aria-pressed=true],.lab-status [aria-pressed=true]{color:#101b28;background:#ffe1a4;border-color:#fff0c8}
+.lab-clear{margin:12px 0;color:#ffe1a4}
+.lab-conquest ul{list-style:none;margin:12px 0;padding:0}
+.lab-conquest li{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 2px;border-bottom:1px solid #859fc355}
+.lab-conquest li strong,.lab-conquest li small{display:block;overflow-wrap:anywhere}
+.lab-conquest li button{flex:none;min-height:42px}
+.lab-conquest li small{color:var(--muted)}
+#toast.honor-best.show{color:#fff4bc;background:linear-gradient(110deg,#0b423b,#2a444f,#594325);background-size:230% 100%;border-color:#ffdb83;box-shadow:0 0 24px #ffce684d}
+
+/* Per-deck results for the selected difficulty. */
+.boss-record{margin-top:14px;padding:16px;border:1px solid var(--rim);border-radius:16px;background:linear-gradient(130deg,#202d45,#101827 72%);color:#f3f6ff;font-variant-numeric:tabular-nums}
+.boss-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px}
+.boss-heading>span:not(.honor-badge),.boss-medal strong{color:#ffe1a4;font-size:13px}
+.boss-numbers{display:grid;grid-template-columns:1fr 1.25fr 1fr;padding:16px 0 10px;text-align:center}
+.boss-numbers>div{display:grid;gap:3px;align-content:center;overflow-wrap:anywhere;min-width:0;padding:0 4px}
+.boss-numbers>div+div{border-left:1px solid #43516a}
+.boss-numbers b{font-size:clamp(15px,4.2vw,20px)}
+.boss-numbers span,.boss-record p{color:#bfcde0;font-size:12px;line-height:1.6;margin:0}
+.boss-medal{border-top:1px solid #43516a;margin-top:12px;padding-top:12px}
+.boss-medal progress{display:block;width:100%;margin:10px 0 5px;height:7px;accent-color:#57dcc3}
+
+.honor-breakdown,.lab-special{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.honor-breakdown span,.lab-special span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:9px 11px;border-radius:10px;background:#ffffff0b;font-size:13px}
+.honor-breakdown b,.lab-special b{color:#ffe1ac;font-variant-numeric:tabular-nums}
+.honor-meter,.lab-conquest progress{display:block;width:100%;height:7px;accent-color:#7edbc5;margin:6px 0}
+.lab-conquest{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;margin:12px 0;padding:12px 14px;background:#122736;border-radius:12px;color:#e0f2ff;font-size:14px;overflow-wrap:anywhere}
+.lab-conquest small,.lab-conquest progress{grid-column:1/-1}
+.lab-conquest b{color:#93f4cb}
+.lab-run-history{list-style:none;padding:0}
+.lab-run-history li{display:flex;gap:14px;border-top:1px solid #ffffff24;padding:10px 0;overflow-wrap:anywhere}
+.lab-run-history b{color:#fdde96;flex-shrink:0}
+.lab-run-history small{display:block;color:#bcced6}
+@media(prefers-reduced-motion:no-preference){
+ #toast.honor-best.show,#toast.honor-prism.show{animation:honor-glint 1.25s ease-out,lab-medal-light .8s ease-out}
+ @keyframes lab-medal-light{50%{box-shadow:0 0 38px #fdd36d90}}
+}

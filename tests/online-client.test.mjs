@@ -3,7 +3,7 @@ const reply=(value,options={})=>Response.json(value,{...options,headers:{...opti
 import test from'node:test';import assert from'node:assert/strict';import{createOnlineClient}from'../dist/online.js';import{onlineScreenHTML}from'../dist/online-ui.js';import{createDuelHandler}from'../server/duel-handler.mjs';import{createDuelService,DuelError}from'../server/duel-core.mjs';import{PRESETS}from'./target-fixture.mjs';import{randomBytes}from'node:crypto';
 const tick=()=>new Promise(r=>setImmediate(r));
 function timers(){const tasks=new Map();let id=0;return{tasks,timer:f=>{tasks.set(++id,f);return id;},cancel:id=>tasks.delete(id)};}
-function network(){const rooms=new Map(),sessions=new Map();let v=0;const service=createDuelService({key:randomBytes(32).toString('base64'),code:()=> 'AABBCCDDEEFF0011',seed:()=>42,store:{getRoom:async(code,token)=>{const row=rooms.get(code);if(row&&row.doc.phase!=='waiting'&&![row.doc.hostUid,row.doc.guestUid].includes(token))throw new DuelError('room/forbidden','参加者以外',403);return structuredClone(row||null);},getSession:async(uid,token)=>{assert.equal(uid,token);return structuredClone(sessions.get(uid)||null);},commit:async({doc,previous,session},token)=>{const old=rooms.get(doc.code);if(old?.version!==previous&&!(previous===null&&!old))throw new DuelError('room/conflict','更新競合',409);if(session){const prior=sessions.get(session.uid);if(prior?prior.version!==session.previous:session.previous!==null)throw new DuelError('room/conflict','セッション更新競合',409);}rooms.set(doc.code,{doc:structuredClone(doc),version:String(++v)});if(session)sessions.set(session.uid,{code:session.code,version:String(v)});}}});const handler=createDuelHandler({service,verifyToken:async t=>({uid:t,name:t==='host'?'自分':'友達',firebase:{sign_in_provider:'google.com'}})});const requests=[],fetcher=async(url,options)=>{requests.push({url,options});return handler(new Request('https://duema-deck-lab.netlify.app'+url,options));};const clients=['host','guest'].map(who=>{const clock=timers(),states=[],client=createOnlineClient({...clock,getToken:async()=>who,fetcher,onChange:s=>states.push(s)});client.setIdentity(who);return{client,clock,states};});return{clients,requests};}
+function network(honors={}){const rooms=new Map(),sessions=new Map();let v=0;const service=createDuelService({key:randomBytes(32).toString('base64'),code:()=> 'AABBCCDDEEFF0011',seed:()=>42,store:{getRoom:async(code,token)=>{const row=rooms.get(code);if(row&&row.doc.phase!=='waiting'&&![row.doc.hostUid,row.doc.guestUid].includes(token))throw new DuelError('room/forbidden','参加者以外',403);return structuredClone(row||null);},getSession:async(uid,token)=>{assert.equal(uid,token);return structuredClone(sessions.get(uid)||null);},commit:async({doc,previous,session},token)=>{const old=rooms.get(doc.code);if(old?.version!==previous&&!(previous===null&&!old))throw new DuelError('room/conflict','更新競合',409);if(session){const prior=sessions.get(session.uid);if(prior?prior.version!==session.previous:session.previous!==null)throw new DuelError('room/conflict','セッション更新競合',409);}rooms.set(doc.code,{doc:structuredClone(doc),version:String(++v)});if(session)sessions.set(session.uid,{code:session.code,version:String(v)});}}});const handler=createDuelHandler({service,verifyToken:async t=>({uid:t,name:t==='host'?'自分':'友達',firebase:{sign_in_provider:'google.com'}})});const requests=[],fetcher=async(url,options)=>{requests.push({url,options});return handler(new Request('https://duema-deck-lab.netlify.app'+url,options));};const clients=['host','guest'].map(who=>{const clock=timers(),states=[],client=createOnlineClient({...clock,getHonor:()=>honors[who],getToken:async()=>who,fetcher,onChange:s=>states.push(s)});client.setIdentity(who);return{client,clock,states};});return{clients,requests};}
 test('result cues synchronize for both accounts, review without HTTP or moves, survive refresh and clear on account changes',async()=>{
  const n=network(),a=n.clients[0].client,b=n.clients[1].client;
  const waiting=await a.create(PRESETS[0]);await b.join(waiting.code,PRESETS[1]);await a.refresh();
@@ -138,4 +138,30 @@ test('a reconnect discards an action from an older board revision',async()=>{
  assert.equal(c.getState().room.revision,3);
  assert.equal(posts,0);
  c.dispose();
+});
+
+test('private room shares selected titles only on entry, never in previews or subsequent moves',async()=>{
+ const n=network({host:'first',guest:'hours-100'}),a=n.clients[0].client,b=n.clients[1].client;
+ const waiting=await a.create(PRESETS[0]);
+ assert.ok(!waiting.players[0].honorId);
+ const playing=await b.join(waiting.code,PRESETS[1]);
+ assert.equal(playing.players[0].honorId,'first');
+ await a.refresh();
+ assert.equal(a.getState().room.players[1].honorId,'hours-100');
+ await a.move(a.getState().room.game.actions.find(x=>x.kind==='charge').id);
+ const bodies=n.requests.filter(r=>r.options.body).map(r=>JSON.parse(r.options.body));
+ assert.deepEqual(bodies.filter(x=>x.honorId).map(x=>x.op),['create','join']);
+ for(const {client} of n.clients)client.dispose();
+});
+
+test('a delayed same-room response cannot roll back a recovered board',async()=>{
+ let revision=5;
+ const client=createOnlineClient({getToken:async()=>'token',...timers(),fetcher:async()=>reply({room:{code:'SAME',schemaVersion:1,revision}})});
+ client.setIdentity('u');await client.refresh();
+ revision=4;await client.refresh();
+ assert.equal(client.getState().room.revision,5);
+ assert.equal(client.getState().connected,false);
+ revision=6;await client.refresh();
+ assert.equal(client.getState().room.revision,6);
+ assert.equal(client.getState().connected,true);
 });

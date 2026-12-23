@@ -8,6 +8,19 @@ import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.
 const recipes=[
+ ['combo','dmr14-019','dmex12-072','dm24ex1-045','dm24rp4-051'],
+ ['rush','dmrp22-042','dm25rp3-DM1','dm26rp1-S009','dm26rp3-044'],
+ ['rush','dmsd01-011','dm26ex1-N002','dm26rp3-042','dm26ex4-092'],
+ ['rush','dmex16-068','dm25rp3-DM1','dm26rp1-S009','dm22rp1-049'],
+ ['combo','dm23sd1-014','dm23sd1-001','dmsd17-006','dm23sd1-007'],
+ ['combo','dm26rp1-047','dmrp03-s03','dm26rp2-DM001','dm25rp3-006'],
+ ['guard','dm26rp1-047','dmx13-s02','dm26ex3-007','dmr17-006'],
+ ['combo','dmsd20-015','dm25rp4-016','dmrp20-055','dm25rp4-S07'],
+ ['rush','dmex16-068','dm25rp3-DM1','dmex10-012','dm26rp3-051'],
+ ['tempo','dm26rp4-058','dm26rp4-039','dm26rp4-S003'],
+ ['guard','dm26rp4-029','dm26rp4-002','dm26rp4-012','dm26rp4-S003'],
+ ['tempo','dm06-110','dm26rp4-S006','dm26rp4-006'],
+ ['rush','dm26rp4-066','dm26rp4-010','dm26rp4-074','dm26rp4-037'],
  ['tempo','dmsd20-016','dmsd21-001','dmrp19-s05','dm22ex1-086'], // デアリデモニオ
  ['guard','dm24rp2-S10','dmr09-s04','dmrp04m-010'], // 4Cギリガザミ
  ['rush','promoy24-061','dm25rp3-DM1','dm25rp3-005'], // デアリバイク
@@ -269,8 +282,49 @@ export function createStrategicAI(api){
    return {...r,value};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id);
  }
- function decisionChoice(s,rows){
+ function expertSeat(s){return s.strongestCPU?.expert===true?1:null;}
+ function expertChoice(s,rows,p,task){
+  const choice=r=>s.decision.choices[r.a.choice]?.value;
+  const own=s.players[p];
+  if(task?.op==='optionalLoot'&&own.deck.length<=task.n+4||
+     task?.op==='g32_AddTop'&&own.deck.length<9&&own.battle.some(x=>x.uid===task.uid&&x.under?.length>=8)){
+   const skip=rows.find(r=>choice(r)===null||choice(r)===false);
+   if(skip)return skip.a;
+  }
+  if(task?.op==='modes'&&task.family==='ater'){
+   // Spend both reductions on two threats, or combine them on a single large one.
+   const enemies=s.players[1-p].battle.filter(x=>!x.faceDown&&!x.sealed&&isCreature(s,x)&&!effective(x,s).untargetable);
+   const small=enemies.filter(x=>power(x,false,s)<=4000).length;
+   const medium=enemies.some(x=>power(x,false,s)<=8000);
+   const selected=(task.selected||[]).filter(n=>n===0).length;
+   if(selected<small||(!small&&medium)){
+    const reduce=rows.find(r=>choice(r)===0);
+    if(reduce)return reduce.a;
+   }
+  }
+  if(task?.op==='powerMinus'){
+   const finish=rows.find(r=>{
+    const x=s.players[1-p].battle.find(x=>x.uid===choice(r));
+    return x&&power(x,false,s)<=4000;
+   });
+   if(finish)return finish.a;
+  }
+  if(task?.op==='g22Shuffle'&&!task.creaturesThenDraw){
+   const opp=s.players[1-p];
+   // Recycle for survival first. Otherwise remove the opposing graveyard before
+   // its contents can pay for a summon or be played again.
+   const rescue=own.deck.length<8&&own.grave.length>0;
+   const target=rescue||!opp.grave.length||opp.deck.length<8?p:1-p;
+   const shuffle=rows.find(r=>choice(r)===target);
+   if(shuffle)return shuffle.a;
+  }
+ }
+ function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
+  if(expertPlayer!==null&&p===expertPlayer){
+   const a=expertChoice(s,rows,p,task);
+   if(a)return a;
+  }
   if(s.decision?.type==='leaveReplace'&&s.players[p]){
    const own=s.players[p],uid=s.decision.uid;
    const dying=own.battle.find(x=>x.uid===uid);
@@ -479,13 +533,13 @@ export function createStrategicAI(api){
   rows.filter(r=>r.a.kind==='toAttack').forEach(add);
   return out.slice(0,11);
  }
- function advance(s,a){
+ function advance(s,a,expertPlayer=null){
   step(s,a);
   // Choices within one action are resolved with the established effect policy.
   // A hard bound prevents optional loops from blocking the phone's UI.
   for(let i=0;s.decision&&!gameOutcome(s)&&i<24;i++){
    if((s.decision.choices?.length||0)>80)return false;
-   const a=decisionChoice(s,rank(s));if(!a)return false;step(s,a);
+   const a=decisionChoice(s,rank(s),expertPlayer);if(!a)return false;step(s,a);
   }
   return !s.decision;
  }
@@ -524,10 +578,20 @@ export function createStrategicAI(api){
    if(a.target==='player'){
     if(them.shields.length===0&&protectedPlayer)return {...r,value:-10};
     score=28+Math.min(them.shields.length,damage(c))*7+(c.unblockable?10:0);
+    // A visible discard response can change the attack order. By itself it
+    // should never turn a lone triple break into a pass.
+    if(expertSeat(s)===p&&unique.length>1&&c.effect==='kenjiCrymax'&&them.hand.length&&them.shields.length&&
+       [...them.mana,...them.grave,...them.battle].some(y=>!y.faceDown&&!y.sealed&&card(y).discardDeploy)&&!lethal)score-=14;
     if(!lethal&&them.shields.length){
      if(posture==='rush'&&damage(c)>0)score+=9;
      if(posture==='guard'&&c.blocker&&them.battle.length&&!c.samuraiEndUntap&&!c.flare)score-=48;
     }
+    // Against visible shield responses, hold a lone small hit for a second
+    // attacker when we are safe. Never delay a visible lethal attack.
+    if(expertSeat(s)===p&&!lethal&&unique.length===1&&them.shields.length>1&&
+       me.shields.length>=3&&damage(c)===1&&them.grave.some(y=>!y.faceDown&&card(y).trigger)&&
+       raceTurns(ctx,p)<raceTurns(ctx,1-p)&&
+       me.battle.some(y=>y!==x&&y.entered===s.turn&&isCreature(ctx,y)&&!effective(y,ctx).noPlayerAttack))score-=54;
     if(them.shields.length&&damage(c)>0&&!c.noShieldBreak&&(c.g597TriggerLock?.tapped||c.g597TriggerLock?.ownBreak))score+=8;
     if(them.shields.length===0)score+=150;
     if(lethal)score+=120+damage(c)*3;
@@ -577,6 +641,121 @@ export function createStrategicAI(api){
    !api.blockersFor(next,1-p,next.players[p].battle.find(x=>x.uid===r.a.uid)).length);
   return direct?advanceRow.a:null;
  }
+ // Use only revealed cards to evaluate early pressure. A field setting up
+ // extra turns needs a shorter clock than a board of small attackers.
+ function expertPlan(root,p){
+  const opp=root.players[1-p];
+  const revealed=[...opp.mana,...opp.grave,...opp.battle].filter(x=>!x.faceDown&&!x.sealed).map(x=>card(x));
+  const combo=revealed.some(c=>c.newWorld||c.g40Acashic||c.graveSpellReduction);
+  const swarm=opp.battle.filter(x=>isCreature(root,x)).length>=2;
+  const grave=opp.grave.length>=3||revealed.some(c=>c.graveEvolution||c.graveCreatureReduction||c.abyssLord);
+  const fast=revealed.some(c=>faces(c).some(f=>f.speedAttacker||f.rev||f.invasion));
+  const discardPunish=revealed.some(c=>c.discardDeploy);
+  // Only price the risk of a follow-up when a revealed change condition
+  // matches a body on the board. No identities are inferred for hidden cards.
+  const changeBases=new Set();
+  if(opp.hand.length)for(const x of opp.battle){
+   if(x.sealed||x.faceDown||!isCreature(root,x))continue;
+   const c=effective(x,root);
+   if(revealed.some(y=>y.rev?.race&&c.race?.includes(y.rev.race)&&c.cost>=(y.rev.min||0)))changeBases.add(x.uid);
+  }
+  const burst=opp.hand.length>0&&revealed.some(c=>faces(c).some(f=>f.speedAttacker&&f.cost<=opp.mana.length+1));
+  return {combo,swarm,grave,fast,discardPunish,changeBases,burst,lightGrave:opp.grave.length<3};
+ }
+ // Compare shield pressure for three combat steps. This is a forecast from
+ // visible attackers and standing guards, not a claim about unknown draws.
+ function raceTurns(state,p){
+  const own=state.players[p],opp=state.players[1-p];
+  const hits=[];
+  for(const x of own.battle){
+   if(x.faceDown||x.sealed||!isCreature(state,x))continue;
+   const c=effective(x,state);
+   if(c.noPlayerAttack||c.noShieldBreak||x.tapped&&!api.canUntap(x))continue;
+   hits.push(damage(c));
+  }
+  if(!hits.length)return 4;
+  const guards=opp.battle.filter(x=>!x.tapped&&!x.faceDown&&!x.sealed&&effective(x,state).blocker).length;
+  const open=hits.sort((a,b)=>b-a).slice(guards);
+  let left=opp.shields.length;
+  for(let turn=1;turn<=3;turn++)for(const n of open){
+   if(!left)return turn;
+   left=Math.max(0,left-n);
+  }
+  return 4;
+ }
+ // Test the current attack and the opponent's next untap separately.
+ // Search only small, plausible finishes; a bounded/unknown answer is neutral.
+ function finishScore(state,p,plan){
+  if(state.active!==p||state.decision)return 0;
+  const own=state.players[p],opp=state.players[1-p];
+  const guards=side=>side.battle.filter(x=>!x.tapped&&!x.sealed&&!x.faceDown&&isCreature(state,x)&&effective(x,state).blocker).map(x=>x.uid);
+  if(own.battle.length&&own.battle.length<=8&&own.battle.length*3>opp.shields.length){
+   const attack={...state,phase:'attack'};
+   if(visibleThreat(attack,p,opp.shields.length,guards(opp))===true)return 850;
+  }
+  if(!opp.battle.length||opp.battle.length>8)return 0;
+  let score=0;
+  for(const x of opp.battle)if(plan.changeBases.has(x.uid))score-=14;
+  const shieldCount=own.shields.length;
+  if(opp.battle.length*3<shieldCount)return score;
+  const next={...state,phase:'attack',active:1-p,turn:state.turn+1,
+   players:state.players.map((side,i)=>i===p?side:{...side,battle:side.battle.map(x=>x.tapped&&api.canUntap(x)?{...x,tapped:false}:x)})};
+  const defenders=guards(own);
+  if(visibleThreat(next,1-p,shieldCount,defenders)===true)return score-170;
+  // A fast follow-up is possible, not certain. Save a guard when all
+  // remaining shields could already be broken by visible attackers.
+  if(plan.burst&&shieldCount<=2&&!defenders.length&&opp.battle.some(x=>canHit(next,1-p,x)))score-=12;
+  return score;
+ }
+ function expertValue(state,p,plan){
+  const own=state.players[p],opp=state.players[1-p];
+  let score=finishScore(state,p,plan);
+  const colors=new Set(own.mana.flatMap(x=>api.colors(card(x))));
+  const playableSoon=own.hand.some(x=>faces(card(x)).some(c=>c.cost<=own.mana.length+1&&
+    (c.speedAttacker||c.opponentManaTap)&&api.colors(c).every(color=>colors.has(color))));
+  if(playableSoon)score+=5;
+  // A matching Command and an invasion in hand are a potential follow-up.
+  if(own.hand.some(x=>{
+   const inv=card(x).invasion;
+   return inv?.origins?.includes('hand')&&own.battle.some(y=>{
+    const c=effective(y,state);
+    return c.race?.includes('コマンド')&&inv.colors?.some(color=>api.colors(c).includes(color))&&canHit(state,p,y);
+   });
+  }))score+=23;
+  if(own.hand.some(x=>card(x).balchuris)&&own.battle.filter(x=>canHit(state,p,x)).length>=2)score+=21;
+  if(own.deck.length<8)score-=(8-own.deck.length)*12;
+  if(plan.grave)score-=Math.min(opp.grave.length,8)*4;
+  let drawEngines=0;
+  for(const x of own.battle){
+   if(x.sealed||x.faceDown)continue;
+   const c=effective(x,state);
+   if(plan.fast&&c.opponentEntryDraw&&++drawEngines>1&&own.hand.length>=4)score-=20;
+   if(plan.fast&&(c.stopEntryAttack||c.hyper?.stopEntryAttack))score+=24;
+   // A discard-triggered creature arrives from hand without a normal payment.
+   if(plan.discardPunish&&(c.g598UnpaidBottom||c.oniBounce))score+=18;
+   if(plan.discardPunish&&c.blocker&&!x.tapped)score+=8;
+   if(plan.grave&&c.g598UnpaidBottom&&own.mana.length<=3&&opp.grave.length===0&&plan.lightGrave)score-=32;
+   if(c.opponentManaTap&&opp.mana.length<=5)score+=15;
+   if(plan.combo&&canHit(state,p,x))score+=10;
+   if(plan.swarm&&c.blocker&&!x.tapped)score+=9;
+   if(plan.grave&&c.g598UnpaidBottom)score+=10;
+  }
+  return score;
+ }
+ // Charging two ordinary copies leads to the same public position. Keep
+ // special instances and all distinct payments and evolution targets.
+ function distinctCharges(state,rows){
+  if(state.phase!=='charge')return rows;
+  const seen=new Set();
+  return rows.filter(({a})=>{
+   if(a.kind!=='charge'||a.origin==='grave')return true;
+   const x=state.players[a.player].hand.find(c=>c.uid===a.uid);
+   if(!x||Object.keys(x).some(k=>!['uid','cardId','tapped','entered','buff','unblocked'].includes(k)))return true;
+   const id=key({...a,uid:null,instance:{...x,uid:null}});
+   if(seen.has(id))return false;
+   seen.add(id);return true;
+  });
+ }
  function analyze(s){
   const rows=rank(s);if(!rows.length)return {action:null,nodes:0,fallbacks:0};
   const p=rows[0].a.player,baseline=rows[0].a;
@@ -588,9 +767,12 @@ export function createStrategicAI(api){
   // Bound planning by position size as well as node count, without wall-clock
   // cutoffs that would make seeded replays depend on the device's speed.
   if(s.players[p].mana.length>9||s.players[p].hand.length>12||s.players[p].battle.length>5||s.players.some(x=>x.battle.length>10))return {action:baseline,nodes:0,fallbacks:0};
-  const root=projection(s,p),base=value(root,p),results=[];let nodes=0,fallbacks=0,rootActions;
+  const root=projection(s,p),results=[];let base,nodes=0,fallbacks=0,rootActions;
   const complexity=1+s.players[p].mana.length+s.players[p].hand.length+s.players.reduce((n,x)=>n+x.battle.length*3,0);
-  const budget=Math.max(4,Math.min(hero(s,p)?80:64,Math.floor((hero(s,p)?1500:900)/complexity**1.4)));
+  // Opt-in only. Spend more nodes on the same public projection. Never consult the opponent's hand.
+  const expert=expertSeat(s)===p,plan=expert?expertPlan(root,p):null;
+  const width=expert?5:4;
+  const budget=expert?Math.max(9,Math.min(96,Math.floor(1580/complexity**1.4))):Math.max(4,Math.min(hero(s,p)?80:64,Math.floor((hero(s,p)?1500:900)/complexity**1.4)));
   const expand=(state,row,origin,prior)=>{
    if(nodes>=budget)return null;nodes++;
    const next=clone(state);
@@ -600,29 +782,65 @@ export function createStrategicAI(api){
     // that action; step still validates it against the cloned position. Only
     // root rows need remapping from the live state to the public projection.
     const a=state===root?(rootActions??=legal(next)).find(a=>key(a)===key(row.a)):row.a;
-    if(!a||!advance(next,a)){fallbacks++;return null;}
-    return {state:next,action:origin||row.a,score:value(next,p)+prior,prior};
+    if(!a||!advance(next,a,expert?p:null)){fallbacks++;return null;}
+    const score=api.readProjectedBoard(next,()=>{
+     let bonus=0;
+     if(expert&&!gameOutcome(next)){
+      bonus=expertValue(next,p,plan);
+      // Ending our own turn gives up all attacks that were still available.
+      if(next.active!==p&&state.players[p].battle.some(x=>canHit(state,p,x)))bonus-=40;
+     }
+     return value(next,p)+prior+bonus;
+    });
+    return {state:next,action:origin||row.a,score,prior};
    }catch{fallbacks++;return null;}
   };
-  for(const row of candidates(s,rows)){
+  const choices=candidates(s,rows);
+  for(const row of expert?distinctCharges(s,choices):choices){
    // Unknown reveals cannot be evaluated faithfully; retain a small policy prior.
-   const prior=s.phase==='main'?Math.max(-4,Math.min(4,(row.value-5)*.05)):hero(s,p)?Math.max(-6,Math.min(6,(row.value-50)*.15)):0;
+   let prior=s.phase==='main'?Math.max(-4,Math.min(4,(row.value-5)*.05)):hero(s,p)?Math.max(-6,Math.min(6,(row.value-50)*.15)):0;
+   if(expert&&row.a.kind==='charge'){
+    const c=card(row.a.cardId);
+    const own=root.players[p],opp=root.players[1-p];
+    if(c.effect==='redClock')prior+=8;
+    const rush=own.hand.find(x=>card(x).speedAttacker&&card(x).opponentManaTap);
+    if(rush&&own.mana.length<3){
+     if(c.id===rush.cardId&&own.hand.filter(x=>x.cardId===c.id).length===1)prior-=25;
+     if(!own.mana.length&&api.colors(c).length>1&&api.colors(card(rush)).every(k=>api.colors(c).includes(k)))prior+=24;
+     if(c.invasion&&c.breaker>=3&&own.hand.filter(x=>card(x).invasion).length===1)prior-=12;
+    }
+    if(plan.discardPunish&&(c.g598UnpaidBottom||c.oniBounce))prior-=16;
+    if(c.g598UnpaidBottom&&plan.grave&&plan.lightGrave&&own.mana.length<=3)prior-=16;
+    // Reserve the sole entry lock when another copy can supply its color.
+    if(plan.fast&&(c.stopEntryAttack||c.hyper?.stopEntryAttack))prior-=16;
+    if(plan.fast&&c.opponentEntryDraw&&!own.mana.length&&own.hand.some(x=>card(x).hyper?.stopEntryAttack)&&
+       own.hand.filter(x=>x.cardId===c.id).length>1)prior+=10;
+
+    // A spare evolution can fund a defensive play or make room in a full hand.
+    if(c.evolution){
+     const copies=own.hand.filter(x=>x.cardId===c.id).length;
+     if(copies>=3)prior+=15;
+     else if(copies>1&&(opp.battle.length||own.hand.length>=6))prior+=7;
+    }
+   }
    const node=expand(root,row,null,prior);
    if(node)results.push(node);
-   else results.push({action:row.a,state:null,prior,score:base+(row.value>5?3:-1)});
+   else results.push({action:row.a,state:null,prior,score:(base??=value(root,p))+(row.value>5?3:-1)});
   }
-  // Compare up to three consecutive main actions; always score every root first.
-  let beam=results.filter(x=>x.state).sort((a,b)=>b.score-a.score).slice(0,4);
-  for(let depth=0;depth<2&&beam.length&&nodes<budget;depth++){
+  // Compare up to three consecutive actions (five for expert); always score every root first.
+  let beam=results.filter(x=>x.state).sort((a,b)=>b.score-a.score).slice(0,width);
+  for(let depth=0;depth<(expert?4:2)&&beam.length&&nodes<budget;depth++){
    const nextBeam=[];
    for(const node of beam){
+    if(nodes>=budget)break;
     const state=node.state;if(gameOutcome(state)||state.active!==p||state.phase!=='main')continue;
-    for(const row of candidates(state).slice(0,5)){
+    for(const row of candidates(state).slice(0,expert?7:5)){
+     if(nodes>=budget)break;
      const next=expand(state,row,node.action,node.prior);if(!next)continue;
      results.push(next);nextBeam.push(next);
     }
    }
-   beam=nextBeam.sort((a,b)=>b.score-a.score||a.action.id-b.action.id).slice(0,4);
+   beam=nextBeam.sort((a,b)=>b.score-a.score||a.action.id-b.action.id).slice(0,width);
   }
   results.sort((a,b)=>b.score-a.score||a.action.id-b.action.id);
   return {action:results[0]?.action||baseline,nodes,fallbacks};

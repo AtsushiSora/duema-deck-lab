@@ -1,3 +1,4 @@
+import {mergeHonors} from './honor-book.js';
 import {accountEnvelope,accountDeckRevision,playComponents,validPlayDevice,validPlayMs} from './play-time-data.js';
 import {decodeAccountSnapshot,encodeAccountSnapshot,makeAccountSnapshot} from './account-data.js?v=0.722.39';
 export const FIREBASE_SDK_VERSION='12.19.0';
@@ -37,7 +38,27 @@ export async function createFirebaseAdapter(config,{loadModule=url=>import(url),
    },onError);
   },
   read:async uid=>row(await dbSDK.getDocFromServer(ref(uid))),
-  write:async(uid,payload,expected)=>{const target=ref(uid);let result;await dbSDK.runTransaction(db,async tx=>{ref(uid);const current=await tx.get(target),d=current.exists()?current.data():null,v=d?accountEnvelope(d.payload):null,revision=d?accountDeckRevision(d,v):0;if(!Number.isSafeInteger(revision)||revision!==expected)throw Object.assign(Error(),{code:'cloud/conflict'});ref(uid);let next=payload,updatedAt=null;if(v?._playTime){updatedAt=new Date().toISOString();next=packed({...accountEnvelope(payload),_playTime:v._playTime,_deckRevision:revision+1,_deckUpdatedAt:updatedAt});}tx.set(target,{schemaVersion:1,payload:next,revision:(d?.revision||0)+1,updatedAt:dbSDK.serverTimestamp()});result={payload:next,revision:expected+1,updatedAt};});return result;},
+  write:async(uid,payload,expected)=>{const target=ref(uid);let result;await dbSDK.runTransaction(db,async tx=>{ref(uid);const current=await tx.get(target),d=current.exists()?current.data():null,v=d?accountEnvelope(d.payload):null,revision=d?accountDeckRevision(d,v):0;if(!Number.isSafeInteger(revision)||revision!==expected)throw Object.assign(Error(),{code:'cloud/conflict'});ref(uid);let next=payload,updatedAt=null;if(v?._playTime){updatedAt=new Date().toISOString();next=packed({...accountEnvelope(payload),...(v._honors?{_honors:v._honors}:{}),_playTime:v._playTime,_deckRevision:revision+1,_deckUpdatedAt:updatedAt});}tx.set(target,{schemaVersion:1,payload:next,revision:(d?.revision||0)+1,updatedAt:dbSDK.serverTimestamp()});result={payload:next,revision:expected+1,updatedAt};});return result;},
+  // Explicit sync uses the same transaction envelope as play time. A deck revision only changes on a deck save.
+  syncHonors:async(uid,local,preferCloud)=>{
+   const target=ref(uid);
+   let result;
+   await dbSDK.runTransaction(db,async tx=>{
+    ref(uid);
+    const snap=await tx.get(target),d=snap.exists()?snap.data():null;
+    const v=d?accountEnvelope(d.payload):{schemaVersion:1,decks:[],friends:[],selected:null};
+    if(v.schemaVersion!==1||!Array.isArray(v.decks)||!Array.isArray(v.friends)||d&&(!Number.isSafeInteger(d.revision)||d.revision<1))
+     throw Error('保存データを確認してください');
+    if(v._honors&&v._honors.version!==1)throw Error('称号の同期にはアプリの更新が必要です');
+    result=mergeHonors(local,v._honors,preferCloud);
+    if(JSON.stringify(v._honors)===JSON.stringify(result))return;
+    const payload=packed({...v,_honors:result,_playTime:v._playTime||{schemaVersion:1,devices:{}},
+     _deckRevision:d?accountDeckRevision(d,v):0,_deckUpdatedAt:v._playTime?v._deckUpdatedAt||null:d?.updatedAt?.toDate?.().toISOString()||null});
+    ref(uid);
+    tx.set(target,{schemaVersion:1,payload,revision:(d?.revision||0)+1,updatedAt:dbSDK.serverTimestamp()});
+   });
+   return result;
+  },
   syncPlayTime:async(uid,deviceId,totalMs)=>{if(!validPlayDevice(deviceId)||!validPlayMs(totalMs))throw Error('プレイ時間の形式が正しくありません');const target=ref(uid);let result;await dbSDK.runTransaction(db,async tx=>{ref(uid);const current=await tx.get(target),d=current.exists()?current.data():null,v=d?accountEnvelope(d.payload):{schemaVersion:1,decks:[],friends:[],selected:null};if(d&&(!Number.isSafeInteger(d.revision)||d.revision<1)||v.schemaVersion!==1||!Array.isArray(v.decks)||!Array.isArray(v.friends))throw Error('アカウントの保存形式が正しくありません');const devices=playComponents(v._playTime?.devices||{});result={...devices,[deviceId]:Math.max(devices[deviceId]||0,totalMs)};if(v._playTime&&result[deviceId]===(devices[deviceId]??-1))return;const payload=packed({...v,_playTime:{schemaVersion:1,devices:result},_deckRevision:d?accountDeckRevision(d,v):0,_deckUpdatedAt:v._playTime?v._deckUpdatedAt||null:d?.updatedAt?.toDate?.().toISOString()||null});ref(uid);tx.set(target,{schemaVersion:1,payload,revision:(d?.revision||0)+1,updatedAt:dbSDK.serverTimestamp()});});return result;},
  };
 }
@@ -71,5 +92,14 @@ export function createAccountClient({registry,onChange=()=>{},fetchConfig=async(
   if(typeof stop!=='function')return null;
   if(!current()){unsubscribe();return null;}roomWatches.add(unsubscribe);return unsubscribe;
  }
- return {watchOnlineRoom,init,refresh,signIn,resumeSignIn,cancelSignIn,signOut,prepareSave,save,async syncPlayTime(uid,deviceId,totalMs){if(!adapter?.syncPlayTime||state.user?.uid!==uid)throw Object.assign(Error(),{code:'cloud/session-changed'});const version=epoch,result=await bounded(adapter.syncPlayTime(uid,deviceId,totalMs));if(disposed||epoch!==version||state.user?.uid!==uid)throw Object.assign(Error(),{code:'cloud/session-changed'});return result;},async getIdToken(){if(!state.user||!adapter)throw Error('Googleアカウントでログインしてください。');const who=state.user.uid,token=await adapter.getIdToken();if(state.user?.uid!==who)throw Error('アカウントが切り替わりました。');return token;},getState:()=>structuredClone(state),getSnapshot(){if(!state.user||!state.loaded||state.busy||!state.cloud)throw Error('保存内容を読み込んでください');return {uid:state.user.uid,revision:state.cloud.revision,snapshot:structuredClone(state.cloud.snapshot)};},dispose(){stopRoomWatches();disposed=true;epoch++;stop?.();pending=null;environment.removeEventListener?.('pageshow',onReturn);environment.removeEventListener?.('focus',onReturn);environment.document?.removeEventListener?.('visibilitychange',onVisible);}};
+ return {watchOnlineRoom,init,refresh,signIn,resumeSignIn,cancelSignIn,signOut,prepareSave,save,async syncHonors(uid,local,preferCloud){
+   if(!uid||disposed||state.busy||!adapter?.syncHonors||state.user?.uid!==uid)throw Error('ログイン状況を確認してください');
+   const version=epoch;
+   state.busy='honors';emit();
+   try{
+    const result=await bounded(adapter.syncHonors(uid,local,preferCloud));
+    if(disposed||epoch!==version||state.user?.uid!==uid)throw Error('アカウントが変わりました');
+    return result;
+   }finally{if(!disposed&&version===epoch){state.busy=null;emit();}}
+  },async syncPlayTime(uid,deviceId,totalMs){if(!adapter?.syncPlayTime||state.user?.uid!==uid)throw Object.assign(Error(),{code:'cloud/session-changed'});const version=epoch,result=await bounded(adapter.syncPlayTime(uid,deviceId,totalMs));if(disposed||epoch!==version||state.user?.uid!==uid)throw Object.assign(Error(),{code:'cloud/session-changed'});return result;},async getIdToken(){if(!state.user||!adapter)throw Error('Googleアカウントでログインしてください。');const who=state.user.uid,token=await adapter.getIdToken();if(state.user?.uid!==who)throw Error('アカウントが切り替わりました。');return token;},getState:()=>structuredClone(state),getSnapshot(){if(!state.user||!state.loaded||state.busy||!state.cloud)throw Error('保存内容を読み込んでください');return {uid:state.user.uid,revision:state.cloud.revision,snapshot:structuredClone(state.cloud.snapshot)};},dispose(){stopRoomWatches();disposed=true;epoch++;stop?.();pending=null;environment.removeEventListener?.('pageshow',onReturn);environment.removeEventListener?.('focus',onReturn);environment.document?.removeEventListener?.('visibilitychange',onVisible);}};
 }

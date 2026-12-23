@@ -1,6 +1,7 @@
 // Locally verified 40-card snapshots. Video entries use the named retail
 // product list, not inferred changes from individual plays in the video.
 export const mediaDecks=[
+ {"id":"media-dm23-sd1","name":"竜軍・オブ・ボルシャック","year":2023,"category":"動画・記事","format":"original","source":"Dragon Army of Bolshack ・ DM23-SD1","url":"https://dmwiki.net/DM23-SD1","plan":"コッピとルピアで召喚コストを軽くしてから、メクレイドでアーマードの展開を狙います。","mediaType":"video","videoURL":"https://www.youtube.com/watch?v=RzsxZBGgqQQ","productCode":"DM23-SD1","added":20261223,"released":"2023/04/15","cards":[{"id":"dm23sd1-001","count":2},{"id":"dm23sd1-002","count":1},{"id":"dm23sd1-003","count":2},{"id":"dmc34-004","count":3},{"id":"dm22rp1-019","count":3},{"id":"dm22rp1-020","count":3},{"id":"dm23sd1-007","count":3},{"id":"dm22rp2-042","count":3},{"id":"dm23sd1-009","count":3},{"id":"dmsd17-006","count":4},{"id":"dm23sd1-011","count":4},{"id":"dm23sd1-012","count":2},{"id":"dm23sd1-013","count":3},{"id":"dm23sd1-014","count":4}]},
  {
    "id": "media-rush",
    "name": "クゥオーン速攻",

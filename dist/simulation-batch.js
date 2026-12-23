@@ -5,6 +5,9 @@ import {historicalMetadata} from './historical-regulations.js';
 export function simulationLanes(remaining,device){
  const cores=device?.hardwareConcurrency||1,ram=device?.deviceMemory;
  if(remaining<4||cores<4||ram<4)return 1;
+ // Each worker needs its own catalogue. Limit sustained parallel work on phones.
+ const mobile=device?.userAgentData?.mobile??(device?.maxTouchPoints>0);
+ if(mobile)return cores<=4?1:2;
  return remaining>=6&&cores>=8&&ram>=8?3:2;
 }
 
@@ -23,6 +26,7 @@ export function simulationBatch({count,opponents,played=[]},aggregate,emit){
  const pending=[];
  for(let i=total-1;i>=0;i--)if(!ordered[i])pending.push(i);
  return {
+  remaining:()=>pending.length,
   next:()=>pending.pop(),
   finish(index,game){
    record(index,game);
@@ -42,7 +46,7 @@ export function simulationBatch({count,opponents,played=[]},aggregate,emit){
  };
 }
 
-export function simulationPool(makeWorker,lanes,aggregate){
+export function simulationPool(makeWorker,lanes,aggregate,hidden=()=>globalThis.document?.hidden){
  if(lanes===1)return makeWorker();
  const workers=new Set();
  let stopped=false;
@@ -68,6 +72,12 @@ export function simulationPool(makeWorker,lanes,aggregate){
      single.postMessage({...data,played});
     }catch(e){pool.onerror(e);}
    }
+   // Let in-flight games finish and checkpoint. Keep a single worker in
+   // the background and restore parallelism at the next completed game.
+   function fill(){
+    const limit=hidden()?1:lanes;
+    while(!stopped&&workers.size<limit&&batch.remaining())start();
+   }
    function start(){
     const w=makeWorker();
     workers.add(w);
@@ -82,13 +92,15 @@ export function simulationPool(makeWorker,lanes,aggregate){
      if(reply.index!==index||!reply.game){fallback();return;}
      batch.finish(index,reply.game);
      if(stopped||batch.done())return;
+     if(!batch.remaining()||(hidden()&&workers.size>1)){
+      workers.delete(w);w.terminate();return;
+     }
      index=batch.next();
-     if(index===undefined){workers.delete(w);w.terminate();return;}
-     try{w.postMessage({index});}catch{fallback();}
+     try{w.postMessage({index});fill();}catch{fallback();}
     };
     w.postMessage({index,setup:{deck:data.deck,opponents:data.opponents,cards:data.cards,count:data.count,seed:data.seed,first:data.first}});
    }
-   try{for(let i=0;i<lanes;i++)start();}catch{fallback();}
+   try{if(!batch.done())fill();}catch{fallback();}
   }
  };
  return pool;

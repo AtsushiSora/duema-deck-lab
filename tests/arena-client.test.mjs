@@ -51,3 +51,19 @@ test('public aliases render as text, mismatched formats disable entry and stamps
  assert.doesNotMatch(arenaTools({arena:{mode:'random'},phase:'playing'}),/textarea|input/);
  assert.match(arenaStamp({arena:{stamp:{index:1}}}),/ありがとう/);
 });
+
+test('ignore obsolete waiting buttons and reconcile missing replies without repeating invitations',async()=>{
+ const c=client();
+ void c.hub.open();await c.reply({waiting:{key:'replacement'}});
+ assert.equal(await c.hub.update('cancel',{ticket:'previous'}),null);
+ assert.equal(await c.hub.update('random'),null);
+ assert.equal(c.requests.length,0);
+ const cancel=c.hub.update('cancel',{ticket:'replacement'});
+ c.requests.shift().resolve({});
+ assert.equal(await cancel,null);
+ assert.match(c.hub.state.error,/反映/);
+ const check=c.hub.update('cancel',{ticket:'replacement'});
+ assert.equal(c.requests[0].task,'status');
+ await c.reply({current:'joined'});await check;
+ assert.equal(c.hub.state.data.current,'joined');
+});

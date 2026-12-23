@@ -48,7 +48,7 @@ export function libraryIndex(groups,signature,stars=[]){
   const url=t?.source||deck.url||deck.product?.source;
   if(group==='media'){
    entry.mediaType=deck.mediaType;
-   const credit=deck.source+' ・ '+(deck.published?deck.published+' 公開':deck.updated+' 更新');
+   const credit=deck.source+' ・ '+(deck.released?deck.released+' 製品発売':deck.published?deck.published+' 公開':deck.updated+' 更新');
    if(deck.videoURL)entry.sources.push({label:credit,url:deck.videoURL,link:'動画を見る'});
    entry.sources.push({label:deck.videoURL?deck.productCode+' ・ 製品の標準構成':credit,url,link:deck.videoURL?'収録枚数を見る':'紹介ページを見る'});
   }else if(label&&!entry.sources.some(s=>s.label===label&&s.url===url))entry.sources.push({label,url});

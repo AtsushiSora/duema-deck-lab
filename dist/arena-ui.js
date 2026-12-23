@@ -1,3 +1,4 @@
+import {opponentHonorHTML} from './honor-ui.js';
 import {styles,stamps,reportTypes,ratingTitle} from './arena-options.js';
 import {formatLabel} from './deck-format.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -35,7 +36,9 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
   '<div class="ar-practice">'+text('待ち時間にデッキを試してみませんか？')+
    btn('cpu','CPUと練習',{disabled:!hasDeck})+btn('tab','公開デッキを見る',{arg:'cpu'})+'</div>':'';
  const active=d.current?'<div class="ar-wait ar-ready" role="status"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
-  wait?'<div class="ar-wait"><strong><i></i>'+modes[wait.mode]+'で待機中</strong>'+text(formatLabel(wait.format)+' ・ '+styles[wait.style]+' ／ 受付時のデッキを使用します。')+
+  wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'受付済み　›　マッチング　›　対戦')+'</small><strong><i></i>'+
+   (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':modes[wait.mode]+'で待機中')+'</strong>'+
+   text([formatLabel(wait.format),styles[wait.style]].filter(Boolean).join(' ・ ')+' ／ 受付時のデッキを使用します。')+
    '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('画面を開いている間にお知らせします。通信が途切れると約90秒で待機を解除します。')+'</div>':'';
  const invitations=d.invitations.length?'<h3>届いた招待</h3>'+d.invitations.map(join).join(''):'';
  const nav='<div class="ar-tabs" role="group" aria-label="広場メニュー">'+Object.entries(tabs).map(([key,title])=>btn('tab',title+(key==='friends'&&d.requests?' ●':''),{arg:key,pressed:tab===key})).join('')+'</div>';
@@ -87,6 +90,7 @@ export function arenaBanner(d,failed){
 export function arenaResult(room){
  const delta=room.arena?.change;
  return '<div class="ar-finish">'+(room.arena?.excluded?text(room.arena.excluded):'')+(delta?'<strong>レート '+delta.rating+'（'+(delta.diff>0?'+':'')+delta.diff+'） '+badge(delta.title)+'</strong>':'')+
+  opponentHonorHTML(room.players?.[1-room.seat]?.honorId)+text('同じデッキで再戦します。相手の承諾後に開始します。')+
   button('rematch','再戦を申し込む',{tone:'ar-main',arg:room.code})+button('request','フレンド申請',{arg:room.code})+
   button('person','ブロック・通報',{arg:room.code})+'</div>';
 }

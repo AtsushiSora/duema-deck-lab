@@ -1,3 +1,4 @@
+import {findHonor} from '../dist/honor-book.js';
 import {randomUUID,createHmac} from 'node:crypto';
 import {DuelError,createDuelService,deckInput,openRoom,sealRoom,projectRoom,roomCode,ROOM_LIFETIME} from './duel-core.mjs';
 import {endWithoutWinner} from '../dist/game-outcome.js';
@@ -51,6 +52,7 @@ async function active(tx,id,now){
  const doc=await tx.read(roomPath(session.code));
  return statusFor(doc,now)&&[doc.hostUid,doc.guestUid].includes(id)?session.code:null;
 }
+function clearEntry(player){delete player.deck;delete player.honorId;}
 async function pair(tx,engine,first,second,mode,now){
  ensure(first.id!==second.id&&!blocked(first,second),'対戦相手を確認してください。');
  for(const p of [first,second]){
@@ -58,12 +60,12 @@ async function pair(tx,engine,first,second,mode,now){
   ensure(p.deck&&p.rules===ONLINE_COMPATIBILITY.rulesHash,'使用するデッキを選び直してください。');
  }
  const who=p=>({uid:p.id,name:p.name});
- const host=await engine.create({deck:first.deck,requestId:randomUUID()},who(first));
- const joined=await engine.join({code:host.code,deck:second.deck,requestId:randomUUID()},who(second));
+ const host=await engine.create({deck:first.deck,honorId:first.honorId,requestId:randomUUID()},who(first));
+ const joined=await engine.join({code:host.code,deck:second.deck,honorId:second.honorId,requestId:randomUUID()},who(second));
  tx.write('arenaMatches/'+host.code,{mode,progressAt:now,revision:joined.revision,seen:[now,now],month:season(now),ids:[first.id,second.id],stamps:[null,null],
   expiresAt:now+ROOM_LIFETIME,settled:false});
  for(const p of [first,second]){
-  delete p.deck;
+  clearEntry(p);
   p.last=host.code;
   tx.write(playerPath(p.id),p);
  }
@@ -243,6 +245,7 @@ export function createArena({transaction,key,now=Date.now}){
     forget(found.id);
    };
    if(['host','join','random','ranked','invite','rematch'].includes(b.task)){
+    me.honorId=findHonor(b.honorId)?.id||null;
     ensure(!(me.pauseUntil>time),'放置で対戦が中断されました。1分後にもう一度お試しください。');
     ensure(!await tx.privateMatch(user.uid),'コード対戦を終了してから参加してください。');
     ensure(!current&&!ticket,'すでに対戦中または待機中です。');
@@ -265,7 +268,7 @@ export function createArena({transaction,key,now=Date.now}){
     }
     case 'cancel':
      ensure(ticket&&ticket.key===b.ticket,timedOut);
-     forget(id);delete me.deck;break;
+     forget(id);clearEntry(me);break;
     case 'random':case 'ranked':{
      saveDeck();
      ensure(b.task!=='ranked'||!me.deck.historicalId,'ランク戦には現行ルールのデッキを使ってください。');
@@ -306,7 +309,7 @@ export function createArena({transaction,key,now=Date.now}){
      const invite=entries.find(x=>x.key===b.ticket&&x.target===id);
      ensure(invite,timedOut);
      forget(invite.id);
-     const sender=await readPeer(invite.id);delete sender.deck;tx.write(playerPath(sender.id),sender);break;
+     const sender=await readPeer(invite.id);clearEntry(sender);tx.write(playerPath(sender.id),sender);break;
     }
     case 'publish':case 'unpublish':{
      const items=(await tx.read('arenaLists/decks'))?.items||[];
@@ -345,7 +348,7 @@ export function createArena({transaction,key,now=Date.now}){
       }else ensure(me.friends.includes(other),'フレンドを確認してください。');
       for(const [p,q] of [[me,peer],[peer,me]]){
        p.friends=without(p.friends,q.id);p.incoming=without(p.incoming,q.id);
-       if(entries.some(x=>x.id===p.id&&x.target===q.id)){forget(p.id);delete p.deck;}
+       if(entries.some(x=>x.id===p.id&&x.target===q.id)){forget(p.id);clearEntry(p);}
       }
      }else if(b.task==='unblock')me.blocked=without(me.blocked,other);
      else{
@@ -397,7 +400,7 @@ export function createArena({transaction,key,now=Date.now}){
    }
    if(current&&seen[id]){delete seen[id];dirty=true;}
    if(dirty)tx.write(path,{entries,seen:Object.fromEntries(Object.entries(seen).slice(-500))});
-   if(me.deck&&!entries.some(x=>x.id===id)){delete me.deck;tx.write(playerPath(id),me);}
+   if(me.deck&&!entries.some(x=>x.id===id)){clearEntry(me);tx.write(playerPath(id),me);}
    if(!existing||time-me.seen>=45000||b.task!=='status'){
     me.seen=time;
     tx.write(playerPath(id),me);

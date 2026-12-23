@@ -129,3 +129,14 @@ test('observed early attacks prioritize legal defensive suggestions, not an assu
  r.results[0].samples[0].moments[0].player=0;
  assert.ok(deckAdvice(r,reg).every(x=>!x.reason.includes('4ターン目までに攻撃')));
 });
+
+test('reviews choose a consistently difficult opponent and distinguish counts from loss samples',()=>{
+ const r=run(),a={...r.results[0],stats:{wins:95,losses:5}};
+ const b={...a,opponent:{...a.opponent,name:'<攻め>'},stats:{wins:1,losses:4},samples:[{winner:1,reason:'決着',moments:[{player:1,round:3,type:'attack'}]}]};
+ r.results=[a,b];
+ const page=adviceHTML(r,{registry:reg,esc:s=>String(s).replaceAll('<','&lt;'),art:()=>'',hostname:'localhost'});
+ assert.match(page,/1勝 4敗 ・ 勝率20%/);
+ assert.match(page,/敗戦例が1戦/);
+ assert.doesNotMatch(page,/<攻め>/);
+ assert.match(comparisonHTML(r,r,reg),/&lt;攻め&gt;/);
+});

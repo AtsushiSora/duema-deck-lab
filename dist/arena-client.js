@@ -19,6 +19,10 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
  }
  async function update(task='status',args={},silent=false){
   if(!identity||state.busy||silent&&polling)return null;
+  // Do not submit a stale invitation or dismiss a replacement ticket.
+  if(task==='cancel'&&(!state.data?.waiting?.key||args.ticket!==state.data.waiting.key))return null;
+  if(['host','random','ranked','invite','join','rematch'].includes(task)&&
+     (state.data?.waiting||state.data?.current))return null;
   // After a lost mutation reply, reconcile first. Never automatically replay it.
   if(uncertain&&task!=='status'){notify('前の操作を確認しています。確認後にもう一度お試しください。');await update();return null;}
   clear();
@@ -32,6 +36,9 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    const waitKey=silent&&!uncertain&&task==='status'&&!state.error&&now()<nextFull&&state.data?.waiting?.key;
    const response=await send(task,{tab:retain?'rooms':tab,style:state.style,...(waitKey?{waitKey}:{}),...args});
    if(epoch!==version||request!==n)return null;
+   if(!(response?.unchanged&&waitKey)&&!Array.isArray(response?.lobby?.invitations)){
+    throw Error('募集状況を確認できません。更新してください。');
+   }
    failures=0;uncertain=false;
    if(response.unchanged&&waitKey)return response;
    nextFull=now()+30000;

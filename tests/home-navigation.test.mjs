@@ -106,14 +106,14 @@ test('battle menu combines distinct environment lists, filters by event and keep
  assert.deepEqual(ids(),expected);
  assert.equal(h.read('new Set(offlineOpponents().map(deckSignature)).size'),expected.length);
  assert.doesNotMatch(h.root.innerHTML,/data-action="offline-play"[^>]*disabled/);
- assert.match(h.root.innerHTML,/すべての大会（36件）/);
+ assert.match(h.root.innerHTML,/すべての大会（44件）/);
  await h.change('offline-event','DMGP2026-2nd');
- assert.equal(ids().length,9);
+ assert.equal(ids().length,13);
  await h.click('offline-tab',{id:'new'});
  assert.deepEqual(ids(),offlineDecks.filter(o=>!o.source).map(o=>o.id));
  assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
  await h.click('offline-tab',{id:'environment'});
- assert.equal(ids().length,9);
+ assert.equal(ids().length,13);
  await h.change('offline-event','');
  const o=h.read('environmentDecks.find(o=>o.historicalId)');
  await h.click('offline-list',{id:o.id});
@@ -577,12 +577,12 @@ test('new sets and starters are available in random, tournament and streak pools
  const h=harness();
  h.read("starterDecks=resolveStarter25Decks(registry);const own=myDeck();saved.friends=[{...structuredClone(PRESETS[1]),name:'私用',id:'private'}];const pools=[randomOpponentCandidates().map(x=>x.deck),tournamentCandidates(),endurancePool(own)]");
  for(const pool of h.read('pools')){
-  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,5);
+  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,9);
   assert.equal(pool.filter(d=>d.product).length,25);
   assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
  }
  assert.equal(h.read('pools[2].some(d=>d.id==="private")'),false);
- assert.equal(h.read("tournamentCandidates('environment').length"),36);
+ assert.equal(h.read("tournamentCandidates('environment').length"),44);
  assert.equal(h.read("tournamentSources.some(([id])=>id==='sample')"),false);
  assert.equal(h.read("pools.flat().some(d=>d.id.startsWith('photo-october'))"),false);
 });
@@ -592,14 +592,14 @@ test('media decks filter by provenance, open sources and start CPU games indepen
  h.read("view='offline';render();renderManual=()=>{}");
  await h.click('offline-tab',{id:'media'});
  const results=()=>h.read("libraryRows(pageLibrary).list.map(r=>r.id)");
- assert.equal(results().length,30);
+ assert.equal(results().length,31);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
  await h.change('offline-media','video');
- assert.equal(results().length,4);
+ assert.equal(results().length,5);
  for(const id of results()){
   await h.click('offline-list',{id});
   assert.match(h.dialog.innerHTML,/href="https:\/\/www\.youtube\.com\/watch\?v=[\w-]+"/);
-  assert.match(h.dialog.innerHTML,/href="https:\/\/dmwiki\.net\/DM2[45]-SD[12]"/);
+  assert.match(h.dialog.innerHTML,/href="https:\/\/dmwiki\.net\/DM2[345]-SD[12]"/);
   assert.match(h.dialog.innerHTML,/製品の標準構成/);
   await h.click('library-back');
  }
@@ -612,7 +612,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   await h.click('library-back');
  }
  await h.change('offline-media','');
- assert.equal(h.read("tournamentCandidates('media').length"),30);
+ assert.equal(h.read("tournamentCandidates('media').length"),31);
  for(const id of results()){
   await h.click('offline-play',{id});
   assert.equal(h.read("battle.decks[1].id"),id);
@@ -621,7 +621,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   h.read("battle=null;view='offline';render()");
  }
  await h.click('offline-tab',{id:'environment'});
- assert.equal(results().length,36);
+ assert.equal(results().length,44);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
 });
 
@@ -679,4 +679,96 @@ test('quick start preserves first player and the opponent, never overrides an ac
  assert.equal(h.read('battle.state.first'),1);
  assert.equal(h.read('battle.decks[1].id'),'cpu');
  h.read("view='home';render()");assert.doesNotMatch(h.root.innerHTML,/data-action="lab-again"/);
+});
+
+test('account and records share an earned title, time and all legend chapters are retroactive',async()=>{
+ const h=harness();
+ h.read("playtimeSnapshot=()=>({totalMs:100*3600000,storageOK:true});saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));view='account';render()");
+ assert.match(h.root.innerHTML,/称号コレクション/);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),6);
+ assert.ok(h.read("career.achievements.includes('heroes-46')"));
+ assert.ok(h.read("career.achievements.includes('hours-100')"));
+ h.read("career={...career,achievements:['hours-100']};saved.heroProgress={};render()");
+ await h.click('honor-equip',{id:'hours-100'});
+ assert.equal(h.read('career.equipped'),'hours-100');
+ h.read("view='records';render()");
+ assert.match(h.root.innerHTML,/ゴールド ・ 装備中/);
+ await h.click('honor-equip',{id:'hours-100'});
+ assert.equal(h.read('career.equipped'),'');
+});
+test('strongest CPU wins count separately and 100 active hours award only once',()=>{
+ const h=harness();
+ h.read("saved.strongestCPUResults={x:{wins:10,losses:3}};saved.manualResults={y:{wins:2,losses:2}};view='records';render()");
+ assert.ok(h.read("career.achievements.includes('strongest-10')"));
+ assert.equal(h.read('honorFacts().wins'),12);
+ assert.equal(h.read('honorFacts().games'),17);
+ h.read("checkTimeHonors(100*3600000-1)");
+ assert.ok(!h.read("career.achievements.includes('hours-100')"));
+ h.read("checkTimeHonors(100*3600000);checkTimeHonors(100*3600000)");
+ assert.equal(h.read("career.achievements.filter(id=>id==='hours-100').length"),1);
+});
+
+test('personalization previews without saving and persists only the confirmed appearance',async()=>{
+ const h=harness();h.read("view='account';render()");
+ assert.match(h.root.innerHTML,/Lv. 1/);
+ await h.click('profile-edit');
+ await h.click('profile-style',{kind:'icon',id:'moon'});
+ await h.click('profile-style',{kind:'frame',id:'jade'});
+ assert.equal(h.read('career.profile.icon'),'star');
+ await h.click('profile-apply');
+ assert.equal(h.read('career.profile.frame'),'jade');
+ assert.match(h.root.innerHTML,/翡翠の枠・月/);
+});
+test('conquest keeps private decks out, changes pages, filters and starts a playable opponent',async()=>{
+ const h=harness();
+ h.read("view='offline';loadTournamentSources=async()=>{};renderManual=()=>{};render()");
+ await h.click('conquest-page');
+ assert.match(h.dialog.innerHTML,/全デッキ撃破一覧/);
+ assert.doesNotMatch(h.dialog.innerHTML,/自分の40枚/);
+ await h.click('conquest-page',{id:'すべて',index:'1'});
+ assert.match(h.dialog.innerHTML,/>2 \/ /);
+ await h.click('conquest-page',{id:'未対戦',index:'0'});
+ await h.click('conquest-play',{id:'lab-event-0'});
+ assert.equal(h.read('battle.decks[1].id'),'lab-event-0');
+});
+test('expert difficulty stays enabled for the selected CPU game only',async()=>{
+ const h=harness();
+ await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});
+ await h.click('cpu-level',{id:'expert'});
+ h.read('renderManual=()=>{}');await h.click('strongest-start');
+ assert.equal(h.read('battle.state.strongestCPU.expert'),true);
+ h.read('beginManualBattle(myDeck(),PRESETS[1])');
+ assert.equal(h.read('battle.state.strongestCPU'),undefined);
+});
+test('a saved record streak celebrates only on a new personal best',()=>{
+ const h=harness();
+ h.read("book=startRun({},myDeck(),[PRESETS[1]],'test');battle={manualGame:'game',endurance:{id:'test',attempt:1,wins:0},state:{winner:0}};checkpointEndurance();checkpointEndurance()");
+ assert.equal(h.read("book.best.wins"),1);
+ assert.equal(h.read("battle.labResult"),'自己ベスト更新！ 1連勝');
+ h.read("book.best.wins=5;battle={manualGame:'next',endurance:{id:'test',attempt:2,wins:1},state:{winner:0}};checkpointEndurance()");
+ assert.equal(h.read("battle.labResult"),undefined);
+});
+
+test('strongest record keeps legacy results, separates difficulties and ignores replayed outcomes',async()=>{
+ const h=harness();
+ h.read("const rivalKey=strongestDeckKey(myDeck());saved.strongestCPUResults={[rivalKey]:{wins:3,losses:2}};renderManual=()=>{}");
+ await h.click('nav',{view:'duel'});
+ await h.click('nav',{view:'strongest'});
+ assert.match(h.root.innerHTML,/両難易度の合計　3勝 2敗/);
+ assert.match(h.root.innerHTML,/0勝 0敗/);
+ await h.click('cpu-level',{id:'expert'});
+ assert.equal(h.read('strongestBuildFor(myDeck()).expert'),true);
+ await h.click('strongest-start');
+ h.read("battle.state.winner=0;recordManualOutcome();battle.strongestRecorded=false;recordManualOutcome()");
+ assert.equal(h.read("saved.strongestCPUResults[rivalKey].expert.wins"),1);
+ assert.equal(h.read("saved.strongestCPUResults[rivalKey].wins"),4);
+ assert.equal(h.read("career.achievements.includes('expert-1')"),true);
+ assert.equal(h.read("career.honorStats.expert"),1);
+ h.read("view='strongest';render()");
+ assert.match(h.root.innerHTML,/100.0%/);
+ assert.match(h.root.innerHTML,/あと4勝/);
+ await h.click('cpu-level',{id:'normal'});
+ assert.equal(h.read('strongestBuildFor(myDeck()).expert'),false);
+ assert.match(h.root.innerHTML,/0勝 0敗/);
+ assert.match(h.root.innerHTML,/両難易度の合計　4勝 2敗/);
 });

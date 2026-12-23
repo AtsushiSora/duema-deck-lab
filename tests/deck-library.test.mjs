@@ -19,7 +19,7 @@ const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter
 const groups=librarySources(args);
 const index=libraryIndex(groups,signature);
 test('the library preserves official lists and annotates exactly matching weekly results',()=>{
- assert.deepEqual(Object.values(groups).map(a=>a.length),[36,5,30,38,25,0,3,1,1]);
+ assert.deepEqual(Object.values(groups).map(a=>a.length),[44,9,31,38,25,0,3,1,1]);
  for(const d of Object.values(groups).flat()){
   assert.equal(d.cards.reduce((s,r)=>s+r.count,0),40);
   assert.deepEqual(registry.validate(d),[],d.name);
@@ -66,14 +66,14 @@ test('filters and rate follow the selected forty, preserve draws and reflect cha
 
 test('each reviewed media recipe is playable and distinct from the original catalog',()=>{
  const media=index.filter(r=>r.groups.includes('media'));
- assert.equal(media.length,30);
+ assert.equal(media.length,31);
  for(const row of media){
   assert.deepEqual(row.groups,['media']);
   assert.equal(row.deck.format,'original');
   assert.deepEqual(e.validateDeck(row.deck),[]);
   assert.ok(row.sources.every(s=>s.url.startsWith('https://')));
   assert.equal(row.sources.length,row.mediaType==='video'?2:1);
-  assert.match(row.sources[0].label,/202[456]\/\d{2}\/\d{2} (公開|更新)/);
+  assert.match(row.sources[0].label,/202[3456]\/\d{2}\/\d{2} (公開|更新|製品発売)/);
   assert.ok(row.deck.plan.length>=25);
   assert.equal(row.deck.tournament,undefined);
  }
@@ -114,5 +114,5 @@ test('tournament, expansion and media lists have planned openers, partners and f
   assert.ok(keep.get(2)>tacticalKeep(plan,hand.slice(2),[],2).get(2));
   assert.equal(tacticalKeep(plan,[...hand,{...hand[2],uid:3}],[],2).get(2),keep.get(2)/2);
  }
- assert.equal(plans.size,71);
+ assert.equal(plans.size,84);
 });

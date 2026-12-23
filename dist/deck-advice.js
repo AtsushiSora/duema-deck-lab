@@ -87,9 +87,21 @@ export function swapDeck(deck,add,remove,registry){
  return valid(next,registry)?pruneDeckArt(next):null;
 }
 const describeDeck=(deck,registry)=>registry.resolveRows(deck.cards).map(x=>describe(registry.get(x.id),x.count));
+// Two virtual wins and losses dampen very small samples. Show raw counts in
+// the UI, never the estimate. Ignore draws and unfinished matches.
+export function matchupRisks(results=[]){
+ return results.flatMap(row=>{
+  const {wins=0,losses=0}=row.stats||{};
+  if(!Number.isSafeInteger(wins)||!Number.isSafeInteger(losses)||wins<0||losses<0||losses<=wins)return [];
+  return [{row,wins,losses,risk:(losses+2)/(wins+losses+4)}];
+ }).sort((a,b)=>b.risk-a.risk||b.losses-a.losses);
+}
+export const reviewOpponent=results=>matchupRisks(results)[0]?.row||
+ [...results].sort((a,b)=>(b.stats?.losses||0)-(a.stats?.losses||0))[0];
+
 function matchup(run,registry){
  // Use the opponent's deck composition, never an inferred cause of defeat.
- const worst=run.results.reduce((a,b)=>b.stats.losses>a.stats.losses?b:a);
+ const worst=reviewOpponent(run.results);
  const rows=describeDeck(worst.opponent,registry);
  const attacks=(worst.samples||[]).filter(g=>g.winner===1&&g.moments?.some(e=>
   e.player===1&&e.type==='attack'&&e.round<=4));
@@ -97,6 +109,13 @@ function matchup(run,registry){
 }
 function optionsFor(kind,rows,p,registry,run){
  const candidates=[],cuts=requiredCuts(rows,run.deck);
+ // Do not dismantle an established opening or a finishing line to solve a
+ // different problem. Only public, recorded plays can contribute here.
+ const finishers=new Set();
+ for(const result of run.results)for(const game of result.samples||[]){
+  if(game.winner!==0)continue;
+  for(const event of game.moments||[])if(event.player===0&&event.type==='finish')finishers.add(event.id);
+ }
  const choices=[...packages[kind]];
  // In addition to general-purpose cards, consider cards that actually saw
  // early play. This also covers unusual strategies without guessing their text.
@@ -120,6 +139,7 @@ function optionsFor(kind,rows,p,registry,run){
    continue;
   }
   for(const out of rows){
+   if(finishers.has(out.id)&&out.count<=2)continue;
    if(out.id===id||out.count<2||!eligible(out.c)||!Number.isFinite(out.cost)||out.c.evolution||out.c.rev)continue;
    if(kind==='early'&&out.early||kind==='guard'&&out.trigger)continue;
    if(out.early&&!add.early||out.trigger&&!add.trigger)continue;
@@ -131,7 +151,7 @@ function optionsFor(kind,rows,p,registry,run){
    // Preserve frequently played openers, tribal support and scarce finishers.
    const usage=run.stats.cards?.[out.id]?.count;
    const used=Number.isInteger(usage)&&usage>0?usage:0;
-   const score=(requires?9:0)+(add.count?6:0)+(shared?5:0)+(intersects(add.colors,out.colors)?3:0)
+   const score=(requires?9:0)-(finishers.has(out.id)?9:0)+(add.count?6:0)+(shared?5:0)+(intersects(add.colors,out.colors)?3:0)
      +(out.c.type===add.c.type?2:0)+(out.count-2)*2-(core?7:0)-Math.min(6,used)
      -(out.cost>=6&&count(rows,x=>x.creature&&x.cost>=6)<=4&&out.creature?6:0)
      +(kind==='early'?Math.min(6,out.cost): -Math.abs(out.cost-add.cost));

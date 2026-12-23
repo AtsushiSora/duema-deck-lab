@@ -698,3 +698,47 @@ test('the strongest CPU drafts the new small-creature answers with suitable alli
  const target=seeds.find(d=>d.id==='env-gospel-practice');
  assert.ok(!buildStrongestCPU(target,seeds,data.cards).deck.cards.some(r=>e.card(r.id).supportBatch==='phase-632'));
 });
+
+test('expert prepares an early response and a payable follow-up against change chains without touching hidden cards',()=>{
+ const target=seeds.find(d=>d.id==='env-magic-practice');
+ const build=buildStrongestCPU(target,seeds,data.cards,{expert:true});
+ assert.equal(build.expert,true);
+ assert.deepEqual(e.validateDeck(build.deck),[]);
+ assert.ok(build.profile.counts.changeEntry>=6);
+ const s=e.createGame([target,build.deck],{seed:22}),before=structuredClone(s);
+ const ids=e.physicalCards(s).map(x=>x.uid).sort();
+ arrangeStrongestCPU(s,build.profile);
+ assert.deepEqual(s.players[0],before.players[0]);
+ assert.deepEqual(s.players[1].shields,before.players[1].shields);
+ assert.deepEqual(e.physicalCards(s).map(x=>x.uid).sort(),ids);
+ const hand=s.players[1].hand;
+ assert.ok(hand.some(x=>e.card(x).oniBounce||e.card(x).stopEntryAttack||e.card(x).g598UnpaidBottom));
+ const line=e.createGame([target,build.deck],{seed:23});
+ const own=line.players[1];
+ const wanted=['dmex17-102','dmex17-102','dmrp01-041','dmrp01-041','dmr17-l02'];
+ own.hand=wanted.map((cardId,i)=>({cardId,uid:'h'+i,tapped:false}));
+ own.deck=[];
+ arrangeStrongestCPU(line,build.profile);
+ const [a,b,c,answer,runner]=own.hand;
+ assert.ok(e.manaPayment([a,b],e.card(answer)));
+ assert.ok(e.manaPayment([a,b,c],e.card(runner)));
+ assert.equal(e.card(runner).opponentManaTap,true);
+});
+
+test('loss feedback groups attacks and spells by public turn, decays and ignores private draws and repeats',()=>{
+ const target=PRESETS[0],build=buildStrongestCPU(target,seeds,data.cards);
+ const attacker=target.cards.find(r=>e.card(r.id).type==='creature').id;
+ const spell=target.cards.find(r=>e.card(r.id).type==='spell').id;
+ const b=defeat(target,build,attacker);
+ const event=(turn,type,cardId,player=0)=>({turn,type,player,cardId});
+ b.state.log=[event(1,'attack',attacker),event(3,'attack',attacker),event(3,'attack',attacker),
+  event(3,'attack',attacker),event(3,'play',spell),event(3,'play',spell),event(3,'draw',spell),event(3,'play',spell,1)];
+ const learned=learnStrongestDefeat(null,b);
+ assert.deepEqual(learned.pressure,{attacks:.5,spells:.25});
+ assert.equal(learnStrongestDefeat(learned,b),learned);
+ const quieter=learnStrongestDefeat(learned,{...b,manualGame:'again',state:{winner:0,log:[]}});
+ assert.ok(quieter.pressure.attacks>0&&quieter.pressure.attacks<learned.pressure.attacks);
+ assert.deepEqual(normalizeStrongestLearning({key:build.key},target).pressure,{attacks:0,spells:0});
+ const revised=buildStrongestCPU(target,seeds,data.cards,{expert:true,learning:learned});
+ assert.match(revised.notes[0],/連続攻撃/);
+});

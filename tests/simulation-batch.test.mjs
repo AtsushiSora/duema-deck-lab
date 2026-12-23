@@ -6,7 +6,7 @@ import {simulationSlot} from '../dist/simulation-progress.js';
 
 const options={count:3,first:'random',seed:4646,deck:{id:'me'},opponents:['a','b'].map(id=>({name:id,id,cards:[]})),cards:[],played:[]};
 const summary=index=>({...simulationSlot(options,index),winner:index%2,actions:10,turns:7,metrics:[{},{}]});
-function pool(played=[],failAt=-1){
+function pool(played=[],failAt=-1,hidden){
  const workers=[],messages=[];
  function make(){
   if(workers.length===failAt){failAt=-1;throw Error('out of workers');}
@@ -18,7 +18,7 @@ function pool(played=[],failAt=-1){
   workers.push(w);
   return w;
  }
- const instance=simulationPool(make,2,aggregate);
+ const instance=simulationPool(make,2,aggregate,hidden);
  instance.onmessage=e=>{messages.push(e.data);if(e.data.type==='done')instance.terminate();};
  instance.onerror=()=>assert.fail('Unexpected error');
  instance.postMessage({...options,played});
@@ -66,4 +66,37 @@ test('worker failure falls back to one worker with the completed slots',()=>{
  const startup=pool([],1);
  assert.ok(startup.workers[0].stopped);
  assert.deepEqual(startup.workers[1].sent[0],options);
+});
+
+test('mobile devices cap active catalogue copies and small phones run serially',()=>{
+ assert.equal(simulationLanes(50,{hardwareConcurrency:8,deviceMemory:8,userAgentData:{mobile:true}}),2);
+ assert.equal(simulationLanes(50,{hardwareConcurrency:4,maxTouchPoints:5}),1);
+});
+test('backgrounding drains the extra lane, then restores it without dropping a game',()=>{
+ let hidden=false;
+ const {workers,messages}=pool([],-1,()=>hidden);
+ const [a,b]=workers;
+ hidden=true;
+ b.finish();
+ assert.ok(b.stopped);
+ a.finish();
+ assert.equal(workers.length,2);
+ hidden=false;
+ a.finish();
+ assert.equal(workers.length,3);
+ const c=workers[2];
+ c.finish();a.finish();c.finish();
+ assert.deepEqual(messages.filter(m=>m.game).map(m=>m.game.simulationIndex),[1,0,2,4,3,5]);
+ assert.equal(messages.at(-1).type,'done');
+ assert.ok(workers.every(w=>w.stopped));
+});
+test('resuming completed or almost completed batches avoids unnecessary workers',()=>{
+ const all=Array.from({length:6},(_,i)=>summary(i));
+ const complete=pool(all);
+ assert.equal(complete.workers.length,0);
+ assert.equal(complete.messages.at(-1).type,'done');
+ const last=pool(all.slice(0,5));
+ assert.equal(last.workers.length,1);
+ last.workers[0].finish();
+ assert.deepEqual(last.messages.at(-1),complete.messages.at(-1));
 });

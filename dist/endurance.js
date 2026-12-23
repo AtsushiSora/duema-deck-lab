@@ -29,6 +29,10 @@ export function updateRun(book,battle,outcome,encode,random=Math.random){
   return {...book,run:{...run,game:battle.manualGame,actions:battle.state.actions,checkpoint:encode(battle)}};
  }
  if(run.game&&run.game!==battle.manualGame)return book;
+ const result=outcome==='draw'?'引き分け':battle.state.winner===0?'勝利':'敗北';
+ const entry={opponent:nextOpponent(run).name,name:run.deck.name,attempt:run.attempt,result};
+ const history=Array.isArray(book.history)?book.history:[];
+ book={...book,history:[entry,...history].slice(0,30)};
  if(battle.state.winner===1||outcome==='mutual-loss')return finishRun(book);
  const next={...run,attempt:run.attempt+1};
  delete next.game;delete next.actions;delete next.checkpoint;

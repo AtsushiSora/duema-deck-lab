@@ -1,8 +1,8 @@
-import {chooseAI} from './engine.js?v=0.722.113';
+import {chooseAI} from './engine.js?v=0.722.115';
 
 // One local worker per active manual match. Only the chosen action returns;
 // the worker never executes a move on the live game or sends data externally.
-export function createAIDecision({cards,createWorker=()=>new Worker(new URL('./ai-decision-worker.js?v=0.722.113',import.meta.url),{type:'module'}),fallback=chooseAI,timeout=15000}={}){
+export function createAIDecision({cards,createWorker=()=>new Worker(new URL('./ai-decision-worker.js?v=0.722.115',import.meta.url),{type:'module'}),fallback=chooseAI,timeout=15000}={}){
  let worker=null,pending=null,serial=0,disabled=false,disposed=false;
  const stop=()=>{clearTimeout(pending?.timer);worker?.terminate();worker=null;};
  const cancel=()=>{const old=pending;stop();pending=null;serial++;old?.resolve(null);};

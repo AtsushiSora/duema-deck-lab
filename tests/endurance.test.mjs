@@ -15,9 +15,9 @@ const record=(book,b)=>updateRun(book,b,gameOutcome(b.state),encodeBattleData);
 
 test('event and lab decks have legal, supported lists and identifiable sources',()=>{
  const registry=createCatalogue(snapshot,data.cards,details);
- assert.equal(new Set(offlineDecks.map(d=>d.id)).size,17);
- assert.equal(offlineDecks.filter(d=>d.source).length,12);
- assert.equal(offlineDecks.filter(d=>!d.source).length,5);
+ assert.equal(new Set(offlineDecks.map(d=>d.id)).size,29);
+ assert.equal(offlineDecks.filter(d=>d.source).length,20);
+ assert.equal(offlineDecks.filter(d=>!d.source).length,9);
  for(const d of offlineDecks){
   assert.equal(d.cards.reduce((n,c)=>n+c.count,0),40,d.name);
   assert.deepEqual([...registry.validate(d),...e.validateDeck(d)],[],d.name);
@@ -100,4 +100,20 @@ test('old cycles resume at the saved opponent, then switch to independent draws 
  assert.equal(book.run.order,undefined);
  for(let i=0;i<12;i++)book=finishRun({...book,run:{...old.run,wins:i}},true);
  assert.deepEqual(book.records.map(r=>r.wins),[11,10,9,8,7,6,5,4,3,2]);
+});
+
+test('history keeps the original rival through draws, repeats, reloads and the final loss',()=>{
+ let book=start();
+ for(let i=0;i<32;i++){
+  const b=match(book),opponent=nextOpponent(book.run).name;
+  b.state.winner=i===31?1:i?0:null;
+  book=updateRun(book,b,i?'win':'draw',encodeBattleData,()=>0);
+  assert.equal(book.history[0].opponent,opponent);
+  assert.equal(updateRun(book,b,'win',encodeBattleData),book);
+  book=readBook({getItem:()=>JSON.stringify(book)});
+  if(!i)assert.equal(book.history[0].result,'引き分け');
+ }
+ assert.equal(book.history.length,30);
+ assert.equal(book.history[0].result,'敗北');
+ assert.equal(book.best.wins,30);
 });

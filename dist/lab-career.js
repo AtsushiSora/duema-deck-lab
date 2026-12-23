@@ -1,13 +1,17 @@
-// Device-only extensions. Never included in account sync or match packets.
+import {cleanProfile} from './player-profile.js';
+// Device-only records. Only the equipped title ID may be shared at match entry.
+import {honorList,honorDates,findHonor,restoreHonorStats,countHonorGame,unlockHonors} from './honor-book.js';
 const key='duema-local-play-v1';
 const strings=x=>Array.isArray(x)?[...new Set(x.filter(id=>typeof id==='string'&&id))]:[];
 export function loadCareer(storage){
  let v;
  try{v=JSON.parse(storage?.getItem(key)||'{}')}catch{}
+ const games=Array.isArray(v?.games)?v.games.filter(x=>x&&typeof x.id==='string'&&typeof x.deck==='string'&&typeof x.opponent==='string'&&[0,1,null].includes(x.winner)).slice(0,200):[],achievements=strings(v?.achievements);
+ const equipped=findHonor(v?.equipped)&&achievements.includes(v.equipped)?v.equipped:'';
  return {recent:strings(v?.recent).slice(0,3),order:strings(v?.order),
   folders:Object.fromEntries(Object.entries(v?.folders||{}).filter(([,x])=>typeof x==='string'&&x.trim()).map(([k,x])=>[k,x.trim().slice(0,24)])),
   points:Number.isSafeInteger(v?.points)&&v.points>=0?v.points:0,
-  achievements:strings(v?.achievements),games:Array.isArray(v?.games)?v.games.filter(x=>x&&typeof x.id==='string'&&typeof x.deck==='string'&&typeof x.opponent==='string'&&[0,1,null].includes(x.winner)).slice(0,200):[]};
+  profile:cleanProfile(v?.profile),honorsInitialized:!!v?.honorsInitialized,achievements,equipped,earnedAt:honorDates(achievements,v?.earnedAt),games,honorStats:restoreHonorStats(v?.honorStats,games)};
 }
 export function storeCareer(storage,data){
  try{if(!storage)return false;storage.setItem(key,JSON.stringify(data));return true}catch{return false}
@@ -56,27 +60,13 @@ export function rankedOpponent(groups,points,valid,random=Math.random){
  const pool=pools[cpuRank(points).i].flatMap(k=>groups[k]||[]).filter(valid);
  return pool[Math.floor(random()*pool.length)];
 }
-export const labHonors=[
- ['first','初勝利','CPUに1勝'],['five','連勝の達人','連勝チャレンジで5連勝'],['ten','無敗の十傑','連勝チャレンジで10連勝'],
- ['legend','伝説への挑戦者','レジェンドに勝利'],['boss','決戦の覇者','ボスに勝利'],['master','頂点の決闘者','マスターに昇格'],
- ['comeback','逆転の一手','シールド0枚で勝利'],['fast','電光石火','自分の3ターン以内で勝利'],['strong','対策突破','最強CPUに勝利']
-];
+export const labHonors=honorList.map(h=>[h.id,h.name,h.rule]);
 export function recordCareer(data,row,{streak=0,boss=false}={}){
  if(!row.id||data.games.some(x=>x.id===row.id))return data;
  const win=row.winner===0,delta=!row.ranked?0:win?25:row.winner===1?-15:0;
- const points=Math.max(0,data.points+delta),earned=new Set(data.achievements);
- if(streak>=5)earned.add('five');
- if(streak>=10)earned.add('ten');
- if(win){
-  earned.add('first');
-  if(row.legend)earned.add('legend');
-  if(boss)earned.add('boss');
-  if(row.strongest)earned.add('strong');
-  if(row.shields===0)earned.add('comeback');
-  if(row.ownTurns>0&&row.ownTurns<=3)earned.add('fast');
-  if(points>=400)earned.add('master');
- }
- return {...data,points,achievements:[...earned],games:[{...row,delta:points-data.points},...data.games].slice(0,200)};
+ const points=Math.max(0,data.points+delta),game={...row,boss,delta:points-data.points};
+ return unlockHonors({...data,points,honorStats:countHonorGame(data.honorStats,game),
+  games:[game,...data.games].slice(0,200)},{streak});
 }
 
 // Track observable symptoms, never infer a cause from a lost match.
@@ -92,7 +82,8 @@ export function careerMatch(battle,{recipe,opponent,kind,turn}){
  const highlights=(s.log||[]).filter(x=>['trigger','break','destroy','finish'].includes(x.type)&&x.text).slice(-4)
   .map(x=>({turn:x.round||Math.ceil(x.turn/2),text:String(x.text).slice(0,100)}));
  return {id:battle.manualGame,deck:battle.decks[0].id,recipe,opponent,ranked:!!battle.ranked,legend:!!battle.challengeId,
-  strongest:!!battle.strongestCPU,first:s.first,turn,ownTurns:p.turns,shields:p.shields.length,winner:kind==='mutual-loss'?1:s.winner,
+  handLeft:p.hand?.length,manaLeft:p.mana?.length,deckLeft:p.deck?.length,fieldSize:p.battle?.length,
+  strongest:!!battle.strongestCPU,expert:battle.strongestCPU?.expert===true,first:s.first,turn,ownTurns:p.turns,shields:p.shields.length,winner:kind==='mutual-loss'?1:s.winner,
   early:a.some(x=>x.opening)?a.some(x=>x.opening&&x.skipped):null,low:a.length?a.some(x=>x.hand<=1):null,highlights};
 }
 export function careerSummary(rows){

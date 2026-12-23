@@ -1,10 +1,11 @@
+import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.42';
 import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.105';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -66,6 +67,9 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
    if(ownController.signal.aborted)throw new DOMException('Aborted','AbortError');
    const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
    if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
+   const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
+   const honor=entering&&findHonor(getHonor());
+   if(honor)body={...body,honorId:honor.id};
    const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
    let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status,missingReply:r.ok});}
    if(!r.ok)throw Object.assign(Error(data?.message||'対戦サーバーに接続できません。'),{code:data?.error,status:r.status});
@@ -84,6 +88,11 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   else if(notified){state.transport={phase:'receiving'};emit();}
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
+   // A delayed read must not roll back the board or re-enable obsolete moves.
+   if(room&&room.code===state.room?.code&&Number.isSafeInteger(state.room.revision)&&
+      (!Number.isSafeInteger(room.revision)||room.revision<state.room.revision)){
+    throw Object.assign(Error('古い盤面を受信しました。最新の状態を再確認します。'),{missingReply:true});
+   }
    verifiedRules=true;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
    const restored=!!state.retry&&!body&&!!room;
    if(body||changed||notified){state.transport={phase:body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
