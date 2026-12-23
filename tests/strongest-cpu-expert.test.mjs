@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {e,setup,give} from './target-fixture.mjs';
+import {e,setup,give,PRESETS,data} from './strongest-cpu-fixture.mjs';
+import {arrangeStrongestCPU,buildStrongestCPU,validStrongestBuild,strongestDeckKey} from '../dist/strongest-cpu.js';
 
 function position(id){
  const s=setup();
@@ -199,4 +200,41 @@ test('expert anticipates the tapped counterattacker, but spends mana on haste fo
    assert.equal(s.winner,1);
   }
  }
+});
+
+test('expert prepares a payable Command and keeps the matching invasion for its attack',()=>{
+ const s=setup(),runner='dmex17-102',invader='dmr17-l02',answer='dmrp01-041';
+ give(s,1,'hand',[invader,answer,runner,'dm23rp2-015','dm25rp3-036']);
+ give(s,1,'deck',[runner,runner,'dm01-090',answer,'dm01-097','dm01-083']);
+ const p=s.players[1],all=()=>[...p.hand,...p.deck].map(x=>x.uid).sort();
+ const ids=all(),other=structuredClone(s.players[0]),shields=structuredClone(p.shields);
+ const {opening,order}=arrangeStrongestCPU(s,{counts:{},weights:{rush:1,cheat:1}});
+ assert.deepEqual(opening.slice(3),[answer,runner]);
+ assert.ok(e.manaPayment(p.hand.slice(0,2),e.card(answer)));
+ assert.ok(e.manaPayment(p.hand.slice(0,3),e.card(runner)));
+ assert.equal(order[0],invader);
+ assert.equal(order[1],runner);
+ assert.deepEqual(all(),ids);
+ assert.deepEqual(s.players[0],other);
+ assert.deepEqual(p.shields,shields);
+});
+
+test('a Command without hand invasion keeps its existing opening priorities',()=>{
+ const s=setup();
+ give(s,1,'hand',['dmex17-102','dmex17-102','dmrp01-041','dm01-090','dm01-083']);
+ give(s,1,'deck',['dm23rp2-015','dm25rp3-036','dm01-097']);
+ const a=arrangeStrongestCPU(structuredClone(s),null);
+ const b=arrangeStrongestCPU(structuredClone(s),{weights:{},counts:{}});
+ assert.deepEqual(b,a);
+});
+
+// Expert builder cache upgrades must not invalidate saved difficulty records.
+test('expert construction refresh preserves target keys and ordinary cached builds',()=>{
+ const target=PRESETS[0],expert=buildStrongestCPU(target,PRESETS,data.cards,{expert:true});
+ const previous=structuredClone(expert);
+ delete previous.expertPolicy;
+ assert.ok(validStrongestBuild(expert,target));
+ assert.equal(validStrongestBuild(previous,target),false);
+ assert.equal(previous.key,strongestDeckKey(target));
+ assert.ok(validStrongestBuild(buildStrongestCPU(target,PRESETS,data.cards),target));
 });

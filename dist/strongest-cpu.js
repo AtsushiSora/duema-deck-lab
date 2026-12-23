@@ -2,6 +2,9 @@ import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from '.
 import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.115';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.113';
 export const STRONGEST_BUILD_VERSION=4;
+// Rebuild expert counter-decks lazily while retaining defeat feedback,
+// current matches and normal opponents under their existing deck key.
+const EXPERT_POLICY=2;
 const finite=n=>Number.isFinite(Number(n))?Number(n):30;
 const rowsSignature=rows=>{const counts=new Map();for(const r of rows||[])counts.set(r.id,(counts.get(r.id)||0)+r.count);return JSON.stringify([...counts].sort(([a],[b])=>a.localeCompare(b)));};
 export function strongestDeckKey(deck){return JSON.stringify([STRONGEST_BUILD_VERSION,ONLINE_COMPATIBILITY.engineVersion,ONLINE_COMPATIBILITY.rulesHash,deck?.format||'original',deck?.historicalId||'',rowsSignature(deck?.cards)]);}
@@ -481,7 +484,10 @@ export function buildStrongestCPU(target,seeds,implemented,{expert=false,onProgr
  // Score interruptions that can be in play before the opponent's chain.
  // Entry from a discard is still from hand, so a hand-only lock is not a counter.
  const answers=new Map();
- if(expert&&(profile.counts.changeEntry>=6||profile.counts.discardDeploy>=4)){
+ // Cheap defensive creatures also inflate the rush score. Retain the
+ // shield-breaking plan against dedicated shield builders.
+ const swarm=profile.weights.rush>=.8&&profile.weights.cheat>=.5&&profile.counts.body>=28&&profile.counts.shieldBuilders<6;
+ if(expert&&(swarm||profile.counts.changeEntry>=6||profile.counts.discardDeploy>=4)){
   for(const c of implemented){
    if(c.type!=='creature'||c.evolution||c.cost>3)continue;
    if(c.speedAttacker&&c.opponentManaTap)answers.set(c.id,80);
@@ -547,16 +553,26 @@ export function buildStrongestCPU(target,seeds,implemented,{expert=false,onProgr
   const repeated=failed.has(rowsSignature(rows));if(!best||best.repeated&&!repeated||best.repeated===repeated&&score>best.score)best={rows,score,repeated,baseName:seed.name};onProgress({completed:index+1,total:ranked.length});
  });
  const deck={id:'strongest-cpu',name:'最強CPU・専用対策デッキ',format:'original',cards:best.rows};if(validateDeck(deck).length)throw Error('対策デッキの40枚を確認できませんでした');
- return {version:STRONGEST_BUILD_VERSION,expert,key:strongestDeckKey(target),learningRevision:feedback.revision,deck,profile,baseName:best.baseName,notes:profile.priorities.length?profile.priorities:['序盤の安定性と対応力を重視'],created:new Date().toISOString()};
+ return {version:STRONGEST_BUILD_VERSION,expert,...(expert?{expertPolicy:EXPERT_POLICY}:{}),key:strongestDeckKey(target),learningRevision:feedback.revision,deck,profile,baseName:best.baseName,notes:profile.priorities.length?profile.priorities:['序盤の安定性と対応力を重視'],created:new Date().toISOString()};
 }
-export function validStrongestBuild(build,target,learning){try{return (learning===undefined||(build?.learningRevision||0)===normalizeStrongestLearning(learning,target).revision)&&build?.version===STRONGEST_BUILD_VERSION&&Array.isArray(build.notes)&&build.notes.length<=3&&build.notes.every(x=>typeof x==='string')&&build.key===strongestDeckKey(target)&&build.deck.format==='original'&&!build.deck.historicalId&&!validateDeck(build.deck).length&&build.deck.cards.reduce((n,r)=>n+r.count,0)===40;}catch{return false;}}
+export function validStrongestBuild(build,target,learning){try{return (!build?.expert||build.expertPolicy===EXPERT_POLICY)&&(learning===undefined||(build?.learningRevision||0)===normalizeStrongestLearning(learning,target).revision)&&build?.version===STRONGEST_BUILD_VERSION&&Array.isArray(build.notes)&&build.notes.length<=3&&build.notes.every(x=>typeof x==='string')&&build.key===strongestDeckKey(target)&&build.deck.format==='original'&&!build.deck.historicalId&&!validateDeck(build.deck).length&&build.deck.cards.reduce((n,r)=>n+r.count,0)===40;}catch{return false;}}
 // This policy sees CPU cards only. It never reads the human hand, shields or order.
 export function arrangeStrongestCPU(s,expertProfile=null){
  const own=s.players[1],pool=[...own.hand,...own.deck].sort((a,b)=>a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid)),info=new Map([...new Set(pool.map(x=>x.cardId))].map(id=>[id,features(card(id))]));
  // Expert openings need a playable sequence, not just five cheap cards.
  // Use the same aggregate matchup counts as the counter-deck builder.
  const bases=new Map(),comboAnswer=new Map();
- const chain=expertProfile&&(expertProfile.weights?.grave>=.65||expertProfile.counts?.changeEntry>=6||expertProfile.counts?.discardDeploy>=4);
+ // Keep the existing counter plan first. Otherwise, support a compatible
+ // hand invasion when a fast Command can attack on the third turn.
+ const counterLine=expertProfile&&(expertProfile.weights?.grave>=.65||expertProfile.counts?.changeEntry>=6||expertProfile.counts?.discardDeploy>=4);
+ const invasionLine=expertProfile&&!counterLine&&pool.some(x=>{
+  const base=card(x);
+  return base.speedAttacker&&base.opponentManaTap&&base.cost===3&&base.race?.includes('コマンド')&&pool.some(y=>{
+   const inv=card(y).invasion;
+   return inv?.origins?.includes('hand')&&inv.colors?.some(k=>civilizations(base).includes(k));
+  });
+ });
+ const chain=counterLine||invasionLine;
  if(expertProfile){
   const rows=[...info.keys()].map(id=>({id,count:1}));
 
@@ -623,6 +639,8 @@ export function arrangeStrongestCPU(s,expertProfile=null){
   const first=pool.find(x=>x!==runner&&x.cardId===runner.cardId);
   if(!first)return null;
   const sources=pool.filter(x=>civilizations(card(x)).length===1&&manaValue(card(x))===1);
+  // Use non-invasion mana sources first to keep the follow-up available.
+  if(invasionLine)sources.sort((a,b)=>Number(!!card(a).invasion)-Number(!!card(b).invasion));
   const answers=pool.filter(x=>comboAnswer.has(x.cardId)&&card(x).cost===2)
    .sort((a,b)=>Number(!!card(b).oniBounce)-Number(!!card(a).oniBounce));
   for(const answer of answers){
@@ -640,7 +658,8 @@ export function arrangeStrongestCPU(s,expertProfile=null){
     const base=card(y);
     return base.speedAttacker&&base.race?.includes('コマンド')&&c.invasion.colors?.some(k=>civilizations(base).includes(k));
    });
-   return (tempo&&turn===3&&c.balchuris?40:0)+(command?22+(c.breaker||1)*4:0)+(tempo&&c.speedAttacker&&c.opponentManaTap?30:0)+30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
+   const followUp=invasionLine&&turn===3&&c.speedAttacker&&c.opponentManaTap;
+   return (followUp?34:0)+(tempo&&turn===3&&c.balchuris?40:0)+(command?22+(c.breaker||1)*4:0)+(tempo&&c.speedAttacker&&c.opponentManaTap?30:0)+30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
  own.hand=hand;own.deck=order;
  return {opening:hand.map(x=>x.cardId),order:order.map(x=>x.cardId)};
 }
