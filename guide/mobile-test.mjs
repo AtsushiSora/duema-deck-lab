@@ -1834,7 +1834,16 @@ try{
     await red('.store-link');
     await page.goto(preview+'/cards/dm01-100/');
     await page.locator('#current-print').waitFor();
-    assert.equal(await page.locator('.name-row + .jump-edition').count(),1);
+    const quickProduct=async()=>{
+      const quick=page.locator('.name-row + .edition-actions #quick-product');
+      assert(await quick.isVisible());
+      assert.equal(await quick.getAttribute('href'),await page.getAttribute('#product','href'));
+      assert.equal(await quick.textContent(),await page.textContent('#product'));
+      assert(await quick.evaluate(el=>el.getBoundingClientRect().height>=44));
+      await red('#quick-product');
+    };
+    await quickProduct();
+    await fits();
     assert.equal(await page.locator('.notice').count(),0);
     await capture('guide-blaze');
     await page.click('#read-tabs a[href="#printing"]');
@@ -1863,7 +1872,7 @@ try{
       await page.goto(preview+'/cards/'+prints[0]+'/?print=dm26rp3-SEC999');
       await page.getByText('指定された収録番号が見つかりません。',{exact:false}).waitFor();
       assert.equal(await page.inputValue('#edition'),'');
-      for(const selector of ['#product','#copy-number','#official','#edition-ad img'])
+      for(const selector of ['#quick-product','#product','#copy-number','#official','#edition-ad img'])
         assert.equal(await page.isVisible(selector),false);
       assert.equal(requests.length,0);
       await fits();
@@ -1875,6 +1884,7 @@ try{
         assert(await page.isVisible('#product'));
         assert.equal(await page.getAttribute('#product','href'),products[print]);
         await red('#product');
+        await quickProduct();
         const ad=page.locator('#edition-ad a');
         assert.equal(await ad.count(),1);
         await checkDisclosure();
@@ -1936,6 +1946,7 @@ try{
     await page.locator('#fallback').waitFor();
     await red('#product');
     assert.equal(await page.isVisible('#edition-ad .ad-note'),false);
+    await quickProduct();
     assert.equal(await page.innerText('#product'),'楽天市場でこのカードを検索 ↗');
     assert.match(await page.getAttribute('#product','href'),/^https:\/\/search\.rakuten\.co\.jp\//);
     await fits();

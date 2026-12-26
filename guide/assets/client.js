@@ -353,12 +353,14 @@ if(picker){
     if(!id)return;
     if(q?.soldOut)failed.delete(id);
     get('fallback').hidden=!failed.has(id);
-    if(q?.soldOut||failed.has(id)){
-      get('product').href=editionLinks(get('card-name').textContent,number()).product;
-      get('product').textContent=productLabel();
-    }else if(products[id]){
-      get('product').href=products[id];
-      get('product').textContent=productLabel(products[id]);
+    // The header and purchase tab must always refer to the same printing.
+    const item=fallback?null:products[id];
+    const href=item||editionLinks(get('card-name').textContent,number()).product;
+    for(const link of [get('product'),get('quick-product')]){
+      if(!link)continue;
+      link.href=href;
+      link.textContent=productLabel(item);
+      link.hidden=false;
     }
     showPrinting(id,()=>{
       failed.add(id);
@@ -406,18 +408,17 @@ if(picker){
     copy.hidden=false;
     get('official').hidden=false;
     get('number').parentElement.hidden=false;
-    get('product').hidden=false;
     picker.disabled=versions.length===1;
     picker.removeAttribute('aria-describedby');
     picker.querySelector('option[value=""]')?.remove();
-    const id=picker.value, product=products[id];
+    const id=picker.value;
     compare.hidden=compare.disabled;
     rememberPrinting(versions[0].id,id);
     const source=picker.selectedOptions[0].dataset.reference;
-    const links=editionLinks(get('card-name').textContent,number(),product,source);
+    const links=editionLinks(get('card-name').textContent,number(),products[id],source);
     get('official').textContent=source?'このカードの出典を確認 ↗':'公式で絵柄・能力を確認 ↗';
-    for(const key of Object.keys(links))get(key).href=links[key];
-    get('product').textContent=productLabel(product);
+    get('official').href=links.official;
+    get('all').href=links.all;
     get('number').textContent=number().toUpperCase();
     get('current-print').textContent=number().toUpperCase();
     get('chosen').textContent=number().toUpperCase();

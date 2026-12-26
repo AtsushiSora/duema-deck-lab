@@ -282,7 +282,15 @@ footer{margin-top:40px}
 #card-name{margin-bottom:8px;min-width:0;font-size:clamp(19px,5.4vw,25px);line-height:1.36}
 #card-name span{display:inline-block;max-width:100%;vertical-align:top}
 #card-name span+span{padding-left:.18em}
-.jump-edition{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;font-weight:700;min-height:44px;margin-bottom:12px;text-decoration:none}
+.edition-actions{display:flex;align-items:center;justify-content:space-between;gap:6px 10px;flex-wrap:wrap;margin-bottom:12px}
+.jump-edition{display:flex;align-items:center;min-height:44px;font-weight:700;text-decoration:none}
+#current-print::after{content:"";display:inline-block;width:6px;height:6px;margin:0 1px 3px 8px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#quick-product{line-height:1.4;text-align:center;max-width:100%}
+@media(max-width:600px){
+  .edition-actions{column-gap:6px}
+  .edition-actions #current-print{padding-inline:6px;letter-spacing:0}
+  #quick-product{flex:1 0 auto;font-size:clamp(13px,3.6vw,16px);padding-inline:6px}
+}
 .jump-edition:hover{text-decoration:underline}
 #current-print{font-size:12px;letter-spacing:.03em;background:#e2efff;padding:4px 9px;border-radius:6px}
 #printing{scroll-margin-top:16px}

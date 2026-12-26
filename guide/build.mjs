@@ -463,7 +463,10 @@ function detail(c){
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
     name+'（'+stats+'）。'+keywordNote+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
-    <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
+    <div class="edition-actions">
+      <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>
+      <a class="btn store-link" id="quick-product" hidden></a>
+    </div>
     <nav id="neighbor" aria-label="検索結果内を移動" hidden data-page="${1+Math.floor(position/pageSize)}" data-previous="${e(neighborPath(position-1))}" data-next="${e(neighborPath(position+1))}"><button class="sub">‹ 前のカード</button><a href="/cards/">検索結果</a><button class="sub">次のカード ›</button></nav>
     <nav id="read-tabs" aria-label="カード情報" hidden><a href="#basic">基本情報</a><a href="#usage">使い方</a><a href="#adoptions">採用デッキ</a><a href="#printing">購入先</a></nav>
     <div class="detail"><div class="card-media">

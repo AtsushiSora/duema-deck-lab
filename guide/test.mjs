@@ -169,6 +169,8 @@ test('all app cards and selectable art have a matching page',()=>{
   for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
   for(const c of cards){
     const html=get(cardPath(c.id));
+    const quick=html.indexOf('id="quick-product" hidden');
+    assert(quick>html.indexOf('id="current-print"')&&quick<html.indexOf('id="read-tabs"'),c.id);
     const position=adjacent.get(c.id);
     assert(html.includes('data-page="'+(1+Math.floor(position/pageSize))+'" data-previous="'+(hrefs[position-1]||'')+'" data-next="'+(hrefs[position+1]||'')+'"'),c.id);
     const {id,name,civ,type,cost,number,debut}=c;
