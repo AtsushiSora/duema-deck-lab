@@ -49,9 +49,20 @@ async function check(width){
   console.log(width,'list and detail return without BFCache OK');
   await p.goto(origin+'/cards/dm01-101/');
   await p.locator('#quick-product').waitFor();
-  for(const selector of ['#quick-product','#product']){
-   assert.equal(await p.locator(selector).textContent(),'広告｜楽天市場でこのカードを見る ↗');
-  }
+  const checkAd=async selector=>{
+   const link=p.locator(selector);
+   assert.equal(await link.textContent(),'楽天市場でこのカードを見る ↗');
+   assert.equal(await link.evaluate(el=>{
+    const pr=el.previousElementSibling;
+    return pr.matches('.product-pr')&&!pr.hidden&&pr.textContent==='PR'&&!el.contains(pr);
+   }),true);
+   if(await link.isVisible())assert.ok(await link.evaluate(el=>{
+    const pr=el.previousElementSibling.getBoundingClientRect(),btn=el.getBoundingClientRect();
+    return pr.width>0&&pr.left>=0&&pr.right<=btn.left&&btn.left-pr.right<=10&&pr.top>=btn.top&&pr.bottom<=btn.bottom&&btn.right<=innerWidth+1;
+   }));
+  };
+  await checkAd('#quick-product');
+  await checkAd('#product');
   assert.ok(await p.locator('#quick-product').evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth));
   const url=origin+'/cards/dm25rp4-050/';
   await p.goto(url);
@@ -62,10 +73,14 @@ async function check(width){
    const href=await ad.getAttribute('href');
    assert.equal(new URL(href).searchParams.get('pc'),products[id]);
    assert.equal(await quick.innerText(),await lower.textContent());
-   assert.equal(await quick.innerText(),'広告｜楽天市場でこのカードを見る ↗');
+   await checkAd('#quick-product');
    assert.match(await quick.evaluate(el=>getComputedStyle(el).backgroundColor),/^rgb\(1\d\d, 0, 0\)$/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
-   if(i)await hit('#read-tabs a[href="#printing"]');
+   if(i){
+    await hit('#read-tabs a[href="#printing"]');
+    await lower.waitFor();
+    await checkAd('#product');
+   }
    assert.equal(out.length,i);
    const [tab]=await Promise.all([context.waitForEvent('page'),hit(i?'#product':'#quick-product')]);
    await tab.waitForLoadState('domcontentloaded');
@@ -76,13 +91,18 @@ async function check(width){
   await p.selectOption('#edition','dm25ex3-057');
   for(const link of [quick,lower]){
    assert.match(decodeURIComponent(await link.getAttribute('href')),/^https:\/\/search\.rakuten\.co\.jp\/.*DM25EX3-057/);
-   assert.doesNotMatch(await link.textContent(),/広告/);
+   assert.equal(await link.textContent(),'楽天市場でこのカードを検索 ↗');
+   assert.ok(await link.evaluate(el=>el.previousElementSibling.hidden));
   }
+  await p.selectOption('#edition','dm25rp4-050');
+  await checkAd('#quick-product');
+  await checkAd('#product');
   imageError=true;
   await p.goto(url);
   await p.locator('#fallback:not([hidden])').waitFor({state:'attached'});
   assert.match(decodeURIComponent(await quick.getAttribute('href')),/search\.rakuten.*DM25RP4-050/);
   assert.equal(await quick.getAttribute('href'),await lower.getAttribute('href'));
+  assert.equal(await p.locator('.product-pr:not([hidden])').count(),0);
   assert.equal(out.length,2);
   assert.deepEqual(errors,[]);
   console.log(width,'two original ad destinations, unlisted printing and image failure OK');

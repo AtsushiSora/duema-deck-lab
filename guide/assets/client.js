@@ -340,6 +340,16 @@ if(picker){
   alternatives.hidden=true;
   get('product').before(price);
   get('product').after(alternatives);
+  const purchaseActions=[get('product'),get('quick-product')].filter(Boolean).map(link=>{
+    const row=document.createElement('div'),pr=document.createElement('span');
+    row.className='product-action';
+    row.hidden=true;
+    pr.className='product-pr';
+    pr.textContent='PR';
+    link.before(row);
+    row.append(pr,link);
+    return {row,pr,link};
+  });
   const refreshPrice=()=>{
     const q=quoteFor(picker.value,products[picker.value]);
     price.innerHTML=quoteNote(q)||(picker.value?'<small>この収録番号の価格・在庫は未確認です。購入前に販売店でご確認ください。</small>':'');
@@ -381,12 +391,13 @@ if(picker){
     // A cached image failure can synchronously select the search fallback.
     if(item&&failed.has(id))return;
     const ad=selectedAd(id,item);
-    for(const link of [get('product'),get('quick-product')]){
-      if(!link)continue;
+    for(const {row,pr,link} of purchaseActions){
+      pr.hidden=!ad;
       link.href=href;
-      link.textContent=(ad?'広告｜':'')+productLabel(item);
+      link.textContent=productLabel(item);
       link.hidden=false;
-      if(ad)link.setAttribute('aria-label','広告　楽天市場で'+get('card-name').textContent+'（'+number()+'）を見る（新しいタブ）');
+      row.hidden=false;
+      if(ad)link.setAttribute('aria-label','楽天市場でこのカードを見る（'+get('card-name').textContent+'・'+number()+'、新しいタブ）');
       else link.removeAttribute('aria-label');
       // Keep the normal URL for copying. Only delegate an explicit activation
       // to the original ad, once, without rewriting its HTML or tracking URL.
