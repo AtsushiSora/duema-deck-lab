@@ -62,14 +62,15 @@ export function importMetrics(config,known,read){
     if(src===undefined)continue;
     const keys=['file','from','to'];
     const totals=['clicks','orders','confirmedYen','provisionalYen'];
-    fields(src,type==='rakuten'?[...keys,'scope',...totals]:keys);
+    fields(src,type==='rakuten'?[...keys,'scope',...totals]:type==='views'?[...keys,'total']:keys);
     periods[type]={from:src.from,to:src.to};
     if(type==='rakuten'){
-      if(!['site','account'].includes(src.scope))throw Error('楽天の集計範囲を指定してください');
+      if(!['site','account','decklab'].includes(src.scope))throw Error('楽天の集計範囲を指定してください');
       rakuten.scope=src.scope;
       for(const key of totals)rakuten[key]=src[key]??null;
       if(src.file===undefined)continue;
     }
+    if(type==='views'&&src.total!=null&&src.file===undefined)continue;
     if(typeof src.file!=='string'||!/^[-a-zA-Z0-9_]+\.csv$/.test(src.file))throw Error('同じフォルダ内の集計CSVを指定してください');
     const rows=parse(read(src.file),type);
     if(type==='rakuten'){
@@ -90,6 +91,7 @@ export function importMetrics(config,known,read){
   }
   if(!Object.keys(periods).length)throw Error('対象の集計を指定してください');
   const data={month,asOf,periods,searchConsole,cloudflare,pages:[...pages.values()],rakuten};
+  if(config.views?.total!=null)data.guideViews=config.views.total;
   report(data,known);
   return {data,skipped};
 }

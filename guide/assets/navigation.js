@@ -52,7 +52,8 @@ function paintPhoto(slot){
 }
 function trackPhoto(slot,template){
   const url=new URL(template.content.querySelector('a').getAttribute('href')).searchParams.get('pc');
-  mounted.set(slot,{url,template});
+  const original=slot.closest('.buy-row')?template.content.querySelector('a').cloneNode(true):null;
+  mounted.set(slot,{url,template,original});
   if(!watching){
     watching=true;
     watchQuotes(()=>{
@@ -60,6 +61,13 @@ function trackPhoto(slot,template){
     },{stockOnly:true});
   }
   paintPhoto(slot);
+}
+// The purchase list can only activate the unmodified, visible image for this store.
+export function shoppingAd(slot,id,item){
+  const entry=mounted.get(slot);
+  if(!item||!entry?.original||entry.url!==item||slot.hidden||slot.dataset.photo!==id||quoteFor(id,item)?.soldOut)return null;
+  const link=slot.querySelector('a[href]');
+  return link?.isEqualNode(entry.original)&&slot.classList.contains('loaded')?link:null;
 }
 const observers=new WeakMap();
 export function showPhotos(root){
@@ -118,6 +126,11 @@ export function savePrinting(id,printing){
 let ids=read();
 export const savedIds=()=>ids;
 export function paintBookmarks(){
+  const resume=document.getElementById('saved-resume');
+  if(resume){
+    resume.hidden=!ids.size;
+    resume.textContent='お気に入り（'+ids.size+'件）→';
+  }
   for(const button of document.querySelectorAll('.bookmark')){
     button.hidden=false;
     button.setAttribute('aria-pressed',String(ids.has(button.dataset.card)));
@@ -357,5 +370,6 @@ export function deckRecent(){
     }catch{if(panel)panel.hidden=true}
   }
   display();
+  if(panel)window.addEventListener('storage',event=>{if(!event.key||event.key===key)display()});
   window.addEventListener('pageshow',event=>{if(event.persisted)display()});
 }

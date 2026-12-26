@@ -618,3 +618,17 @@ test('同コストの比較は同じ攻撃先を優先し、異なる場合は�
   assert.equal(result.get('a').other.id,'c');
   assert.match(result.get('b').body,/このカードはクリーチャーを攻撃できません。比較先は相手プレイヤーを攻撃できません。/);
 });
+
+test('月間目標は紹介サイト全体のPVと同期間の楽天集計だけを比較する',()=>{
+ const range={from:'2026-11-01',to:'2026-11-30'},known=new Set(['/guide/']);
+ const rakuten={...range,scope:'decklab',clicks:150,orders:5,confirmedYen:750,provisionalYen:500};
+ const config={month:'2026-11',views:{...range,total:3000},rakuten};
+ const summary=c=>report(importMetrics(c,known,()=>'path,views\n/guide/,77').data,known);
+ assert.match(summary(config),/5.00%.*3.33%/);
+ assert.match(summary(config),/計測ID decklab.*750円 ／ 1,000円/);
+ assert.doesNotMatch(summary({...config,rakuten:{...rakuten,scope:'account'}}),/5.00%|計測ID decklab/);
+ assert.match(summary({...config,views:{...range,file:'top.csv'}}),/紹介サイトPV　未集計/);
+ assert.match(summary({...config,asOf:range.to,rakuten:{...rakuten,to:'2026-11-28'}}),/期間未確認または不一致/);
+ assert.throws(()=>summary({...config,views:{...range,total:76,file:'top.csv'}}));
+ assert.throws(()=>summary({...config,views:{...range,total:-2}}));
+});

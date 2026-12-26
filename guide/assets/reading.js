@@ -41,6 +41,10 @@ export function initReading(picker){
   const save=get('save-print');
   if(save)head.after(save);
   shared.hidden=false;
+  // One lower action, beside the photo on Basic and beside the offers on Purchase.
+  const purchase=get('product').closest('.product-action');
+  const anchor=document.createComment('purchase');
+  purchase.before(anchor);
   const tab=()=>{
     let i=panels.findIndex(p=>'#'+p.id===location.hash);
     if(i<0)i=picker.value?0:3;
@@ -48,6 +52,9 @@ export function initReading(picker){
       p.hidden=j!==i;
       links[j].setAttribute('aria-current',i===j?'page':'false');
     });
+    const gallery=get('gallery');
+    if(i===0&&gallery)gallery.after(purchase);
+    else anchor.after(purchase);
     media.hidden=i===1||i===2;
     shared.hidden=media.hidden;
     if(!media.hidden){

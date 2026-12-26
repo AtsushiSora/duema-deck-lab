@@ -2,8 +2,8 @@ import {compareOptions,shippingPanel,shopPlan,offerPanel} from './options.js';
 import {inventory,allocate,storageKey} from './collection.js';
 import {readEstimate,writeEstimate,projectedCost,budgetNote,watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
 import {catalogData} from './catalog.js';
-import {cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
-import {notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
+import {photoSlot,cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
+import {shoppingAd,notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
 
 export {shopCode} from './options.js';
 
@@ -221,7 +221,7 @@ export async function startList(root){
   offers.className='freight box';offerPanel(offers);
   const swaps=JSON.parse(document.getElementById('swap-data')?.textContent||'[]');
   let index;
-  function draw(onlyMissing=false){
+  function draw(onlyMissing){
     refreshPrices=refreshStock=()=>{};
     const personal=!location.hash;
     let rows;
@@ -237,17 +237,19 @@ export async function startList(root){
       return;
     }
     const settings=readEstimate();
-    const auto=!personal&&new URLSearchParams(location.search).get('collection')==='1';
+    const sample=location.hash==='#'+root.dataset.after;
+    const auto=!personal;
+    // Respect hand-entered quantities from lists opened before collection sync.
+    const legacy='shopping:'+location.hash;
     const key=personal?ownedKey:(auto?'shopping:collection:':'shopping:')+location.hash;
     let owned={};
-    try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
-    const collected=()=>allocate(rows,inventory(),!settings.exact);
     let follow=auto,stockError=false;
     try{
-      if(sessionStorage.getItem(key)!==null)follow=false;
+      const stored=sessionStorage.getItem(key)??(auto?sessionStorage.getItem(legacy):null);
+      if(stored!==null){owned=JSON.parse(stored)||{};follow=false}
     }catch{}
+    const collected=()=>allocate(rows,inventory(),!settings.exact);
     if(follow)try{owned=collected()}catch{stockError=true}
-    const sample=location.hash==='#'+root.dataset.after;
     const total=totalNeeded(rows);
     root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
@@ -270,7 +272,7 @@ export async function startList(root){
       <small data-save></small>
     </section>`+rows.map(({card,id,need})=>{
       return `<section class="buy-row" data-id="${e(id)}">
-      ${tile(card,id)}
+      <div class="buy-card">${photoSlot(card,id)}${tile(card,id)}</div>
       ${personal?`<div class="list-edit"><span>${id===card.id?e(numberFor(card,id))+'　':''}必要枚数</span><div class="quantity">${controls(need,card.name+' '+id)}</div></div>`:
       `<small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>`}
       <div class="basket-tools"><label>手持ち <select aria-label="${e(card.name+' '+id+' の手持ち枚数')}">
@@ -278,12 +280,13 @@ export async function startList(root){
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
       <div class="line-quote"></div>
       <div class="unit-row"><label>単価（円）<input data-price inputmode="numeric" type="text" maxlength="8" value="${manual[id]??''}" placeholder="未入力" aria-label="${e(card.name+' '+id+' の単価')}"></label><b data-subtotal></b></div>
-      ${storeLink(card,id)}<div class="options"></div>
+      <div class="product-action"><span class="product-pr" hidden>PR</span>${storeLink(card,id)}</div><div class="options"></div>
     </section>`}).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
+    showPhotos(root);
     const filter=find('.basket input'),copy=find('[data-copy]'),notice=find('[role=status]'),area=find('textarea');
-    filter.checked=onlyMissing;
+    filter.checked=onlyMissing??(follow&&rows.some(r=>owned[r.id]>=r.need));
     const group=find('[data-group]'),bulk=find('[data-bulk]');
     group.checked=byShop;
     group.onchange=()=>{byShop=group.checked;refreshPrices()};
@@ -335,7 +338,16 @@ export async function startList(root){
         box.querySelector('[data-subtotal]').textContent=amount==null?'—':yen(amount);
         const url=quote?.soldOut?null:card.products?.[id];
         const link=box.querySelector('.store-link');
+        link.parentElement.hidden=!needed[i].missing;
+        const slot=box.querySelector('[data-photo]');
+        link.previousElementSibling.hidden=!url||!slot;
         link.href=editionLinks(card.name,numberFor(card,id),url).product;
+        link.onclick=event=>{
+          if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+          if(url&&quoteFor(id,url)?.soldOut){event.preventDefault();refreshPrices();return}
+          const ad=shoppingAd(slot,id,url);
+          if(ad&&ad.isConnected){event.preventDefault();ad.click()}
+        };
         link.textContent=productLabel(url);
         link.setAttribute('aria-label',card.name+' '+numberFor(card,id)+' '+productLabel(url));
       });
@@ -345,6 +357,7 @@ export async function startList(root){
         follow?'所持一覧を反映中。手持ちを変更すると、このリストだけの入力に切り替わります。':
         '手持ちはこのリストだけの入力です。所持一覧には保存されません。';
       const current=shortages(rows,owned);
+      if(follow&&!stockError&&!current.some(r=>r.have))find('[data-stock-note]').textContent='所持一覧に該当するカードがありません。手持ちの枚数を下で入力できます。';
       const todo=current.filter(r=>r.missing);
       const left=todo.reduce((n,r)=>n+r.missing,0);
       const types=new Set(todo.map(r=>r.card.id)).size;
@@ -366,6 +379,7 @@ export async function startList(root){
         if(follow)sessionStorage.removeItem(key);
         else if(auto||Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
         else sessionStorage.removeItem(key);
+        if(auto)sessionStorage.removeItem(legacy);
       }catch{find('[data-save]').textContent='この環境では入力を保存できません。'}
     }
     boxes.forEach((box,i)=>{

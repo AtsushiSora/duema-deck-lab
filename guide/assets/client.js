@@ -350,11 +350,26 @@ if(picker){
     row.append(pr,link);
     return {row,pr,link};
   });
+  const pair=document.createElement('a');
+  pair.className='edition-pair';
+  pair.hidden=true;
+  get('gallery')?.querySelector('.photo-status').after(pair);
   const refreshPrice=()=>{
     const q=quoteFor(picker.value,products[picker.value]);
     price.innerHTML=quoteNote(q)||(picker.value?'<small>この収録番号の価格・在庫は未確認です。購入前に販売店でご確認ください。</small>':'');
     const offers=printOffers(versions,products,picker.value,failed);
     const fallback=q?.soldOut||failed.has(picker.value)||!products[picker.value];
+    const first=offers[0];
+    pair.hidden=!first||!picker.value;
+    if(!pair.hidden){
+      if(fallback){
+        pair.href='#printing';
+        pair.textContent='別の収録番号で探す（'+offers.length+'件）→';
+      }else{
+        pair.href='/cards/compare/?pair='+encodeURIComponent(picker.value)+','+encodeURIComponent(first.id);
+        pair.textContent=(first.number||first.id).toUpperCase()+' と絵柄を比較 →';
+      }
+    }
     alternatives.hidden=!offers.length||!picker.value;
     if(!alternatives.hidden){
       const title=document.createElement('summary'),list=document.createElement('div');
@@ -376,6 +391,14 @@ if(picker){
         note.append(' 最も古い確認日時 '+stamp.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間） ',source);
       }
       if(fallback)alternatives.open=true;
+      pair.onclick=fallback?event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+        event.preventDefault();
+        document.querySelector('#read-tabs a[href="#printing"]').click();
+        alternatives.open=true;
+        alternatives.scrollIntoView({block:'center'});
+        title.focus({preventScroll:true});
+      }:null;
     }
     const id=picker.value;
     if(!id)return;

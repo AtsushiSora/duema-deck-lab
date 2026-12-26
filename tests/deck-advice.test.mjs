@@ -95,10 +95,21 @@ test('results show the card pair, a small-sample caution and only the public gui
  assert.match(page,/参考案/);
  assert.match(page,/data-card-image/);
  assert.match(page,/&lt;img onerror/);
+ const lists=[...page.matchAll(/class="advice-list" href="([^"]+)"/g)];
+ const ideas=deckAdvice(r,reg);
+ assert.equal(lists.length,ideas.length);
+ for(const [i,[,href]] of lists.entries()){
+  const url=new URL(href),idea=ideas[i];
+  assert.equal(url.origin+url.pathname,'https://duema-deck-lab.com/decks/list/');
+  assert.equal(url.search,'');
+  const rows=new Map(url.hash.slice(1).split(',').map(pair=>pair.split(':')));
+  assert.equal(Number(rows.get(idea.add.id)),idea.add.count+idea.amount);
+ }
  assert.doesNotMatch(page,/rakuten|<img onerror/);
  for(const idea of deckAdvice(r,reg))assert.ok(page.includes('https://duema-deck-lab.com/cards/'+idea.add.id+'/'));
  assert.doesNotMatch(adviceHTML(r,{...cfg,hostname:'other.test'}),/購入先/);
  assert.match(adviceHTML(r,{...cfg,busy:true}),/advice-save" disabled/);
+ assert.doesNotMatch(adviceHTML(r,{...cfg,busy:true}),/advice-list/);
  assert.equal(guideURL('battle','dm06-110',null,cfg.hostname),'');
 });
 
@@ -116,7 +127,7 @@ test('reviews show public finishing plays, per-game counts and no retail link in
  assert.match(html,/4ターン目 ・ 相手の決着/);
  assert.match(html,/1戦中1戦/);
  assert.match(html,/review-save/);
- assert.doesNotMatch(html,/hidden draw|購入先|advice-save/);
+ assert.doesNotMatch(html,/hidden draw|購入先|advice-save|advice-list/);
 });
 
 test('observed early attacks prioritize legal defensive suggestions, not an assumed loss cause',()=>{

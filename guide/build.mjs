@@ -21,7 +21,7 @@ import {playAdvice} from './play-guide.mjs';
 import {strategyGuide,buildComparisons} from './strategy.mjs';
 import {showcase} from './showcase.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
-import {renderMeta,metaDecks,metaPath} from './meta.mjs';
+import {weeklyRows,renderMeta,metaDecks,metaPath} from './meta.mjs';
 import {rankingCatalog} from './sales.mjs';
 import {readAds,destinations,supplyArticles,alternatives} from './ads.mjs';
 
@@ -267,7 +267,15 @@ write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 renderFeatures(render,byID,setPrints,records,evidence,geld);
-render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp)+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
+const week=read('meta-week.json'),release=read('updates.json').release;
+const lead=weeklyRows(week,metaDecks)[0];
+const winner=records.filter(d=>d.result==='優勝'&&d.checkedAt).sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)||b.year-a.year)[0];
+const digest=`<section class="digest"><h2>新弾と大会情報</h2>
+  <a href="${paths[21]}"><small>${e(release.date)} 発売</small><strong>${e(release.name)} の収録カード</strong></a>
+  <a href="${metaPath(lead.slug)}"><small>CS入賞数 ${lead.rank}位 ・ ${e(week.from)}〜${e(week.to)}</small><strong>${e(lead.deck.name)}のレシピと対策</strong></a>
+  ${winner?`<a href="/decks/#${e(winner.id)}"><small>${e(winner.checkedAt)} 確認 ・ ${e(winner.event)} 優勝</small><strong>${e(winner.name)}</strong></a>`:''}
+</section>`;
+render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp)+digest+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));
@@ -459,9 +467,11 @@ function detail(c){
   const identity=[...new Set([...c.tags,...faces.flatMap(f=>(f.race||'').split('/'))].filter(Boolean))].slice(0,3);
   const keywordNote=identity.length?'特徴は'+identity.join('・')+'。':'';
   const historyList=editionsFor(c);
-  const topics=['使い方',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
+  const partner=common?.[0]||focusLinks[0]?.other||companions.keys().next().value;
+  const together=partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
+  const topics=['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    name+'（'+stats+'）。'+keywordNote+(example?example+'採用。':'')+adoption+printing,
+    name+'（'+stats+'）。'+(example?example+'採用。':'')+together+keywordNote+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
       <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>
@@ -524,9 +534,12 @@ const attackExample='<p><a class="more" href="'+listPath+'#'+attackPreset+'">「
 const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王道」の構築例で不足分を調べる →</a>';
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
-  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を入力すると、不足分と購入金額の目安がわかります。</p>
+  `<h1>不足カード・購入リスト</h1><p>デッキを開くと、このブラウザの所持一覧から不足分を計算します。手持ちの枚数はここでも調整できます。</p>
   <script type="application/json" id="swap-data">${JSON.stringify(swaps).replaceAll('<','\\u003c')}</script>
+  ${cardImages.size?'<small>PR　楽天市場の商品画像やボタンを通じて購入すると、当サイトに報酬が入る場合があります。</small>':''}
   <div id="shopping"  data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
+  <section class="box deck-kit"><h2>デッキを持ち歩くなら</h2><p>40枚に予備を足してスリーブの枚数を確認。二重スリーブなら、ケースの収納枚数にも余裕を持たせましょう。</p>
+  <a href="${paths[2]}">スリーブのサイズを確認 →</a>　<a href="${paths[3]}">ケースの容量を確認 →</a></section>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
   ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。デッキから開いたときは、URLにカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
@@ -555,6 +568,29 @@ const recipeSet=[
     });
   })
 ];
+// Compare by canonical card, counting at most the copies actually needed.
+function starterBridge(slug){
+  const target=metaDecks[slug];
+  const candidates=recipeSet.filter(r=>r.group!=='meta').map(r=>{
+    const pool=new Map();
+    for(const [print,n] of Object.entries(r.cards)){
+      const id=byPrinting.get(print)||print;
+      pool.set(id,(pool.get(id)||0)+n);
+    }
+    const shared=[...pool].filter(([id])=>target.cards[id]).map(([id,n])=>[id,Math.min(n,target.cards[id])]);
+    return {r,shared,total:shared.reduce((sum,[,n])=>sum+n,0)};
+  });
+  return candidates.sort((a,b)=>b.total-a.total)[0];
+}
+function bridgeHTML(slug){
+  const {r,shared,total}=starterBridge(slug);
+  if(!total)return '';
+  const examples=shared.slice(0,3).map(([id,n])=>`<a href="${cardPath(id)}">${e(byID.get(id).name)}</a> ×${n}枚`).join('、');
+  return `<h2>構築済みデッキから組み替えるなら</h2><p><a href="${e(r.url)}">${e(r.name)}</a>と共通のカードは絵柄違いを含めて${total}枚。手元にこの商品だけがある場合、残りは${40-total}枚です。</p><p>${examples}${shared.length>3?' ほか':''}</p><a href="/decks/beginner/">初心者向けデッキの回し方 →</a>`;
+}
+const stepUp=Object.keys(metaDecks).map(slug=>({slug,...starterBridge(slug)})).filter(x=>x.total)
+  .sort((a,b)=>b.total-a.total).slice(0,3).map(({slug,r,total})=>
+    `<li><a href="${e(r.url)}">${e(r.name)}</a> → <a href="${metaPath(slug)}">${e(metaDecks[slug].name)}</a>（共通${total}枚）</li>`).join('');
 for(const d of recipeSet)if(Object.values(d.cards).reduce((a,b)=>a+b,0)!==40||Object.keys(d.cards).some(id=>!editions.has(id)))throw Error(d.name);
 // Deck-specific alternatives. A similar role by itself does not establish
 // that the replacement fits the deck's colors, costs or core mechanic.
@@ -633,8 +669,16 @@ function supplyShelf(){
       <a href="${paths[id]}">選び方を見る →</a></section>`;
   }).join('')+'</div>';
 }
-render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
-  '<h1>サプライ</h1>'+supplyShelf()+`<section class="box"><h2>予算に合わせた買い方</h2>
+const retail=`<section class="digest retail"><h2>カードも一緒にそろえる</h2>
+  <div><a href="${paths[21]}"><small>パックの中身を確認</small><strong>${e(release.name)} 新弾特集 →</strong></a>
+    <p>狙いが特定の1枚なら、単品の値段と比べてから。BOXでも欲しいカードが出るとは限りません。</p>
+    ${storeLink('楽天市場でBOXを検索',release.name+' BOX')}</div>
+  <div><a href="${paths[14]}"><small>すぐに遊びたい人へ</small><strong>構築済みデッキを比較 →</strong></a>
+    <p>攻めるなら「攻めの王道」、守るなら「守りの王道」。40枚と予備のスリーブも確認しましょう。</p>
+    ${storeLink('楽天市場で構築済みデッキを検索','いきなりつよいデッキ')}</div>
+  <small>楽天市場の検索結果には単品やセットも含まれます。数量と送料をご確認ください。</small></section>`;
+render('/guides/','デュエマのサプライ選び｜スリーブ・ケース・ストレージ・プレイマット','40枚を持ち歩くときのサイズ、収納枚数、予算を比較。新弾BOXと構築済みデッキの選び方も紹介。',
+  '<h1>サプライ</h1>'+supplyShelf()+retail+`<section class="box"><h2>予算に合わせた買い方</h2>
 <p>すでに持っている用品を外し、各商品の送料込みの金額を下の予算と比べましょう。</p>
 <ul><li>1,000円以内なら、まずは<a href="/guides/sleeves/">同じ柄のスリーブ</a>を40枚と予備の分だけ。</li>
 <li>3,000円以内で持ち歩くなら、残りを<a href="/guides/deck-cases/">デッキケース</a>に。二重スリーブの厚さも測ります。</li>
@@ -742,6 +786,7 @@ for(const [key,{title,body}] of Object.entries(content)){
   if(id===1)continue;
   let extra=id===15?example:'';
   if(id===17||id===18)extra=example+pairLink+listLink;
+  if(id===17&&stepUp)extra+='<h2>初心者向けデッキから環境デッキへ</h2><p>構築済みデッキから、掲載レシピに使い回せる枚数を比べました。絵柄が違う同名カードも含みます。</p><ul>'+stepUp+'</ul>';
   if([14,15,17].includes(id))extra+=suppliesByDeck;
   if(id===17||id===18)extra+='<h2>'+(id===17?'③ ':'')+'買う前に40枚で試す</h2><p>購入リストではカード名ごとの必要枚数を確認できます。同じカードでも、構築済みデッキと収録番号が異なる場合があります。</p>'+
     practiceDeck(starterRecipes[id],id===17?'「技の王道」で、墓地に置いたカードと手札の使い分けを練習しましょう。':'「力の王道」で、進化元を用意してから侵略する流れを試しましょう。購入するなら単品を集めた合計と構築済みデッキの送料込み価格を比べてください。')+
@@ -769,7 +814,7 @@ for(const [key,{title,body}] of Object.entries(content)){
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
-  const feature=id===16?renderMeta(read('meta-week.json'),metaDecks,byID,render):'';
+  const feature=id===16?renderMeta(week,metaDecks,byID,render,bridgeHTML):'';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
     `<article class="article" data-topic="${id}"><h1>${e(title)}</h1>${feature}${articleText(id,body)}${extra}</article>`);
 }

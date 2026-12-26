@@ -98,7 +98,7 @@ async function verify(mode){
     assert.equal(await button.getAttribute('data-art-id'),prints[i]);
     await button.tap();
     const dialog=page.locator('dialog[open]');
-    const link=dialog.getByRole('link',{name:/詳細・購入ページ/});
+    const link=dialog.getByRole('link',{name:/詳細・購入先/});
     await link.waitFor();
     const print=prints[i]===id?null:prints[i];
     assert.equal(await dialog.locator('.card-info-head [data-card-art]').getAttribute('data-card-print'),print);
@@ -106,11 +106,21 @@ async function verify(mode){
     if(i===0)await dialog.locator('.card-info-head .image-unavailable').waitFor();
     if(i===1)await dialog.locator('.card-info-head .image-loaded').waitFor();
     if(combined&&mode==='saved deck'&&i!==0)await checkReport(dialog.locator('.card-report-link'),prints[i]);
-    const tab=await openGuide(link);
+    const sameTab=combined&&mode==='saved deck';
+    if(sameTab){
+      assert.equal(await link.getAttribute('target'),null);
+      assert.equal(new URL(await link.getAttribute('href')).origin,guide);
+      await link.tap();
+    }
+    const tab=sameTab?page:await openGuide(link);
     await tab.locator('#copy-number').waitFor();
     assert.equal(await tab.inputValue('#edition'),prints[i]);
     assert.equal(await tab.innerText('#current-print'),prints[i].toUpperCase());
-    await returnToApp(tab);
+    if(sameTab){
+      await page.goBack();
+      await row.waitFor();
+      if(!await dialog.isVisible())continue;
+    }else await returnToApp(tab);
     await tap('close-dialog');
   }
   const basket=await openGuide(page.getByRole('link',{name:/不足カード・購入リスト/}));
@@ -324,7 +334,7 @@ async function verifyDeckFlow(){
     const link=page.locator('.home-supplies-link');
     assert.equal(await link.locator('span').innerText(),'カード・デッキ・サプライを探す');
     assert.equal(await link.getAttribute('href'),'/guide/');
-    assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+    assert.equal(await link.getAttribute('target'),null);
     for(const width of [320,390,1280,375]){
       await page.setViewportSize({width,height:667});
       const rect=await link.boundingBox();
@@ -338,13 +348,15 @@ async function verifyDeckFlow(){
       await link.tap({trial:true});
       assert.equal(await page.locator('.dashboard-grid .home-card').count(),4);
     }
-    const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
+    const tab=page;
+    await link.tap();
     await tab.waitForURL(guide+'/guide/');
     assert.equal(await tab.locator('link[rel=canonical]').getAttribute('href'),guide+'/guide/');
     assert.equal(await tab.locator('header .brand').getAttribute('href'),'/guide/');
     await tab.locator("#menu summary").tap();
     assert.equal(await tab.locator('a[href="/"]').first().innerText(),'対戦アプリを開く');
-    await returnToApp(tab);
+    await page.goBack();
+    await page.locator('.dashboard-grid').waitFor();
     const help=page.locator('.home-help');
     const paths=await help.locator('a').evaluateAll(links=>links.map(a=>new URL(a.href).pathname));
     assert.deepEqual(paths,['/contact/','/faq/','/contact/','/about/','/terms/','/privacy/']);
@@ -357,7 +369,7 @@ async function verifyDeckFlow(){
   await tap('edit');
   await page.locator('[data-action="editor-tab"][data-tab="cards"]').first().tap();
   await page.locator('#card-search').fill('パーフェクト・ギャラクシー');
-  const entry=page.locator('.catalog-card').filter({has:page.locator('[data-id="'+id+'"]')}).locator('.catalog-guide');
+  const entry=page.locator('.catalog-card').filter({has:page.locator('[data-id="'+id+'"]')}).locator('.card-guide-link');
   await entry.waitFor();
   const detail=await openGuide(entry);
   await detail.locator('#copy-number').waitFor();

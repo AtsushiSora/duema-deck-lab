@@ -105,6 +105,7 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catal
     ${spots.length?`<section class="spotlight" hidden><div class="pick-heading"><h2>注目のカード<b>広告</b></h2><a href="/cards/">一覧へ <i>›</i></a></div>
     <div class="spots"></div><!-- daily-ranking -->${spots.join('')}
     <small>画像から購入すると、当サイトに報酬が入る場合があります。</small></section>`:''}
+    <div class="resume-guide"><a href="${savedURL}" id="saved-resume" hidden>お気に入り</a><div id="deck-recent" hidden></div></div>
     <section id="recent" aria-labelledby="recent-title" data-catalog="${e(catalogStamp)}" hidden>
       <div class="heading"><h2 id="recent-title">最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div>
       <div class="recent-strip"></div>

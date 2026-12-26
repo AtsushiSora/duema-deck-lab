@@ -43,6 +43,22 @@ function pageLabel(path,known){
   return name?name.replace(/[\r\n|]/g,' ')+'（'+path+'）':path;
 }
 const ratio=(n,d,unit)=>n===null||d===null?'未集計':d?(n/d*100).toFixed(2)+unit:'—';
+const scopeName=scope=>({account:'アカウント全体',decklab:'計測ID decklab',site:'サイト全体'})[scope??'site'];
+// Use the explicit whole-guide count, never a top-pages CSV or requests to the game.
+function progress(guideViews,rakuten,periods){
+  const {clicks,orders,confirmedYen,scope='site'}=rakuten;
+  const {views:v,rakuten:r}=periods;
+  const aligned=v&&r&&v.from===r.from&&v.to===r.to;
+  const lines=['## 紹介サイトの月間目標と実績','閲覧数　'+display(guideViews,' PV')+' ／ 3,000 PV'];
+  if(scope==='account')return [...lines,'楽天の集計範囲を確認してください。サイト別の売上は未集計です。',''];
+  const target=(n,goal,unit)=>display(n,unit)+' ／ '+goal+unit;
+  lines.push(scopeName(scope)+'　楽天クリック '+target(clicks,150,'件')+'、注文 '+target(orders,5,'件')+'、確定報酬 '+target(confirmedYen,'1,000','円'),
+    '楽天クリック数 ÷ 紹介サイトPV　'+(aligned?ratio(clicks,guideViews,'%'):'比較不可（期間未確認または不一致）')+
+    '　注文数 ÷ 楽天クリック数　'+ratio(orders,clicks,'%'),
+    '延べ回数の比率です。ユーザーごとの購入率は算出していません。');
+  if(scope==='decklab')lines.push('計測ID付きリンクの集計です。未切替のリンクや通常検索からの注文は含みません。');
+  return [...lines,''];
+}
 const sections=new Set([...Object.values(paths),'/cards/events/','/cards/sets/','/cards/ranking/']);
 const cardDetail=p=>/^\/cards\/[^/]+\/$/.test(p)&&!sections.has(p);
 const deckDetail=p=>/^\/decks\/(meta\/[^/]+|dm[\da-z]+-[\da-z-]+)\/$/i.test(p);
@@ -75,7 +91,7 @@ export function compareMonths(current,previous,known){
   };
   const pairs=matching(previous.pages,current.pages,'path');
   const items=matching(previous.rakuten.products??[],current.rakuten.products??[],'id');
-  const scope=current.rakuten.scope==='account'?'アカウント全体':'サイト全体';
+  const scope=scopeName(current.rakuten.scope);
   const diff=(a,b,u)=>a===null||b===null?'未集計':a+u+' → '+b+u+'（'+(b>a?'+':'')+(b-a)+u+'）';
   const pageChange=(field,label)=>{
     const rows=pairs.filter(pair=>pair.every(p=>p[field]!=null));
@@ -118,7 +134,7 @@ export function compareMonths(current,previous,known){
     ...movements('confirmedYen','楽天（'+scope+'）の確定報酬',items,'商品','円')
   ].join('\n');
 }
-export function report({month,pages,rakuten,searchConsole,cloudflare,asOf,periods={}},known){
+export function report({month,pages,guideViews=null,rakuten,searchConsole,cloudflare,asOf,periods={}},known){
   if(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
   const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
   const validPosition=({position,impressions})=>position==null||(impressions>0&&Number.isFinite(position)&&position>=1);
@@ -144,8 +160,9 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf,period
       throw Error('紹介サイトの記事パスと集計値を確認してください');
     unique.add(path);
   }
+  if(!count(guideViews)||(guideViews!==null&&(!periods.views||guideViews<pages.reduce((sum,p)=>sum+(p.views??0),0))))throw Error('紹介サイト全体のPVと期間を確認してください');
   const {clicks,orders,confirmedYen,provisionalYen=null,scope='site'}=rakuten;
-  if(!['site','account'].includes(scope)||![clicks,orders,confirmedYen,provisionalYen].every(count))throw Error('楽天の集計値を確認してください');
+  if(!['site','account','decklab'].includes(scope)||![clicks,orders,confirmedYen,provisionalYen].every(count))throw Error('楽天の集計値を確認してください');
   const items=rakuten.products??[];
   if(!Array.isArray(items)||items.some(r=>!r||!/^[-a-z0-9_]{1,80}$/i.test(r.id)||typeof r.id!=='string'||!count(r.clicks)||!count(r.orders??null)||!count(r.confirmedYen??null))||
     new Set(items.map(r=>r.id)).size!==items.length)throw Error('商品番号と集計値を確認してください');
@@ -161,6 +178,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf,period
   return [
     '# '+month+'　紹介サイトの集計'+(asOf?'（'+asOf+'時点）':''),'',
     ...(periodsText.length?['集計期間　'+periodsText.join('、')+'。']:[]),
+    ...progress(guideViews,rakuten,periods),
     ...(cloudflare?['Cloudflare　'+(cloudflare.date?cloudflare.date+'時点の':'')+'ドメイン全体の直近24時間のユニーク訪問者数 '+display(cloudflare.visitors24h)+'、リクエスト 約'+display(cloudflare.requests24h,'件')+'。自動アクセスを含むため、記事の閲覧数には加算しません。']:[]),
     ...(searchConsole?['Search Console　'+span({from:searchConsole.from??searchConsole.date,to:searchConsole.date})+'のドメイン全体の検索表示 '+display(searchConsole.impressions,'件')+'、クリック '+display(searchConsole.clicks,'件')+'、平均掲載順位 '+display(searchConsole.position??null,'位')+'。']:[]),
     ...(pages.some(p=>p.impressions!=null)?['検索のページ別合計は同じ検索で複数ページが表示される場合があり、ドメイン全体の表示回数とは異なります。']:[]),
@@ -168,7 +186,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf,period
       'ページ、検索表示とクリックを両方取得済み '+pages.filter(p=>p.impressions!==null&&p.clicks!==null).length+'ページ。',
     '対象ページ合計　閲覧 '+display(total('views'),'件')+'、検索表示 '+display(total('impressions'),'件')+'、検索クリック '+display(total('clicks'),'件')+'、検索CTR '+ratio(total('clicks'),total('impressions'),'%')+'。',
     ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+pageLabel(search.path,known)+' の見出しと説明文を確認しましょう。']:[]),
-    '楽天の'+(scope==='account'?'アカウント全体':'サイト全体')+'の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
+    '楽天の'+scopeName(scope)+'の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
     '未確定報酬 '+display(provisionalYen,'円')+'。同月の注文数とクリック数の比率 '+ratio(orders,clicks,'%')+'。個別記事の成果や特定のクリックとの対応は示しません。','',
     ...productSection('clicks','クリック','件'),...productSection('orders','注文','件'),...productSection('confirmedYen','確定報酬','円'),
     ...leaders(pages,known),'',

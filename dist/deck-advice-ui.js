@@ -1,5 +1,5 @@
-import {deckAdvice,comparisonRows,reviewOpponent,matchupRisks} from './deck-advice.js';
-import {guideURL} from './guide-link.js';
+import {swapDeck,deckAdvice,comparisonRows,reviewOpponent,matchupRisks} from './deck-advice.js';
+import {guideURL,purchaseListURL} from './guide-link.js';
 import {deckCardArt} from './card-printings.js';
 
 const labels={early:'初手',guard:'防御',support:'展開'};
@@ -60,12 +60,15 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy,withCa
  const option=(idea,i)=>{
   const {title,add,cuts,amount,context,reason,cut,trade}=idea;
   const href=!withCardGuide&&!run.manual&&guideURL('analysis',add.id,null,hostname);
+  const revised=!run.manual&&!busy&&swapDeck(run.deck,add.id,idea.out.id,registry);
+  const list=revised&&purchaseListURL('deck',revised,hostname,id=>registry.get(id)&&!registry.get(id).deckSelectionError);
   return `<article id="advice-${i}" class="advice-choice" ${i?'hidden':''}>
     <h3>${title}</h3><p>${esc(context)}</p>
     <div class="swap-pair"><div>${cuts.map(x=>tile(x,-x.amount)).join('')}</div><span aria-hidden="true">→</span>${tile(add,amount)}</div>
     <dl><dt>追加理由</dt><dd>${esc(reason)}</dd><dt>外す理由</dt><dd>${esc(cut)}</dd><dt>注意点</dt><dd>${esc(trade)}</dd></dl>
     <button class="btn primary full" data-action="${run.manual?'review-save':'advice-save'}" ${busy?'disabled':''} data-id="${esc(run.id)}" data-index="${i}">改良版を別に保存</button>
     <small>元のデッキは残ります。${busy?'実行中の自動対戦が終わると保存できます。':run.manual?'挑戦中のデッキは変わりません。':canCompare?'保存後に同じ条件で比較できます。':'前回と条件が異なるため、新しい対戦として試せます。'}</small>
+    ${list?`<a class="advice-list" href="${esc(list)}" target="_blank" rel="noopener noreferrer">改良後の不足カードを確認 ↗</a>`:''}
     ${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">《${esc(add.c.name)}》の詳細・購入先を見る ↗</a>`:''}
    </article>`;
  };

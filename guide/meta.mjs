@@ -35,7 +35,7 @@ export function trend(week,row,before=previous){
   const delta=row.count-last;
   return (shift? (shift>0?'↑':'↓')+Math.abs(shift)+'位':'順位維持')+'　前週'+rank+'位（'+(delta>0?'+':'')+delta+'件）';
 }
-export function renderMeta(week,decks,byID,render){
+export function renderMeta(week,decks,byID,render,bridge=()=>""){
   const weekly=weeklyRows(week,decks);
   const comparing=Boolean(trend(week,weekly[0]));
   const baseline=comparing?`<small>前週　<a href="${e(previous.source)}">${e(previous.from)}〜${e(previous.to)}の集計 ↗</a>（全${previous.total}件）。同順位を含む上位10位と比較。</small>`:'';
@@ -105,6 +105,7 @@ export function renderMeta(week,decks,byID,render){
        <small>出典　<a href="${e(d.url)}">${e(d.source)} ↗</a></small>
        <section class="meta-deck" aria-label="デッキ解説と40枚の構築例">${body}</section>
        ${compare}
+       ${bridge(slug)}
        <a class="more" href="${paths[16]}">環境デッキの入賞数と構築例を比較する →</a>
        ${photo?'<small>広告　商品画像は楽天市場へのリンクです。購入により当サイトが報酬を受け取る場合があります。</small>':''}
        </article>`);

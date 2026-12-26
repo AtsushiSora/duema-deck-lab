@@ -1,6 +1,6 @@
-import {escapeHTML as e,cardPath,resultPrinting} from './shared.js';
+import {escapeHTML as e,cardPath,resultPrinting,photoSlot} from './shared.js';
 import {catalogData,createSearch} from './catalog.js';
-import {notify} from './navigation.js';
+import {notify,showPhotos} from './navigation.js';
 import {quoteFor,quoteNote,watchQuotes,readPrices,yen} from './market.js';
 const key='guide.compare.v1';
 function read(){
@@ -49,26 +49,42 @@ export async function initComparison(root){
     root.querySelector('.compare-bar').after(saved);
   }
   panel.addEventListener('scroll',scrollHint,{passive:true});
+  let lastTable;
   function paint(){
     const ids=current().filter(id=>index.has(id));
     clear.disabled=!current().length;
     root.querySelector('[role=status]').textContent=(preview?'一時比較　':'選択中　')+ids.length+' / 3枚';
     panel.classList.remove('has-more');
     root.querySelector('.scroll-tip').hidden=true;
-    if(!ids.length){panel.innerHTML='<p>比較するカードを選んでください。</p>';return}
+    if(!ids.length){lastTable=null;panel.innerHTML='<p>比較するカードを選んでください。</p>';return}
     const manual=readPrices();
     const cells=ids.map(id=>{
       const c=index.get(id);
       const q=quoteFor(id,c.products?.[id]);
       const choices=[c.id,...c.prints].map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(c,p))}</option>`).join('');
       return {見出し:`<button class="sub" data-remove="${e(id)}">外す</button><a href="${cardPath(c.id)}?print=${encodeURIComponent(id)}">${e(c.name)}</a>
-        <select aria-label="${e(c.name)}の収録番号" data-from="${e(id)}">${choices}</select>`,
+        <select aria-label="${e(c.name)}の収録番号" data-from="${e(id)}">${choices}</select>${photoSlot(c,id)}
+        <a class="compare-source" href="${cardPath(c.id)}?print=${encodeURIComponent(id)}#printing">購入先を確認 →</a>`,
         文明:e(c.faces?.map(f=>f.civ).join(' ／ ')||c.civ),コスト:e(c.faces?.map(f=>f.cost).join(' ／ ')||c.cost),
         種類:e(c.type),パワー:e(c.power),種族:e(c.race||'—'),主な能力:e(c.tags.join('、')||'—'),
         参考価格:((manual[id]?'入力単価 '+yen(manual[id]):'')+quoteNote(q))||'未確認'};
     });
-    panel.innerHTML='<table><tbody>'+Object.keys(cells[0]).map(k=>'<tr><th scope="row">'+(k==='見出し'?'カード':k)+'</th>'+cells.map(cell=>'<td>'+cell[k]+'</td>').join('')+'</tr>').join('')+
+    const table='<table><tbody>'+Object.keys(cells[0]).map(k=>'<tr><th scope="row">'+(k==='見出し'?'カード':k)+'</th>'+cells.map(cell=>'<td>'+cell[k]+'</td>').join('')+'</tr>').join('')+
       '</tbody></table><small>複数面の数値は面の順に表示。主な能力は検索用キーワードの抜粋です。カード名から詳細を開けます。</small>';
+    // A quote poll without changes must not reload ads or interrupt the picker.
+    if(lastTable===table){
+      for(const field of panel.querySelectorAll('select[data-from]'))field.value=field.dataset.from;
+      scrollHint();
+      return;
+    }
+    lastTable=table;
+    panel.innerHTML=table;
+    if(panel.querySelector('[data-photo]')){
+      const note=document.createElement('small');
+      note.textContent='商品画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。';
+      panel.append(note);
+      showPhotos(panel);
+    }
     scrollHint();
   }
   if(window.ResizeObserver)new ResizeObserver(scrollHint).observe(panel);

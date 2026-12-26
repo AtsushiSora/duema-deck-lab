@@ -10,13 +10,16 @@ const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url))
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',args:['--disable-back-forward-cache']});
 async function check(width){
  const mobile=width<600,errors=[],out=[];
- let imageError=false;
+ let imageError=false,sold=false;
  const context=await browser.newContext({viewport:{width,height:mobile?740:890},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
  context.setDefaultTimeout(12000);
  context.on('page',tab=>tab.on('pageerror',e=>errors.push(e.message)));
  await context.route('**/*',route=>{
   const request=route.request(),url=new URL(request.url());
   if(url.origin===origin){
+   if(sold&&url.pathname==='/guide-prices.json'){
+    return route.fulfill({json:{'dm25rp4-050':{url:products['dm25rp4-050'],soldOut:true,time:Date.now()}}});
+   }
    const file=resolve(root,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
    if(file.startsWith(root+sep)&&existsSync(file))return route.fulfill({path:file});
    return route.fulfill({status:404,body:''});
@@ -99,15 +102,61 @@ async function check(width){
   await p.selectOption('#edition','dm25rp4-050');
   await checkAd('#quick-product');
   await checkAd('#product');
+  await p.goto(url);
+  await p.locator('.card-media #product').waitFor();
+  await hit('.edition-pair');
+  await p.locator('#comparison .list-photo.loaded').nth(1).waitFor();
+  assert.equal(await p.locator('#comparison .list-photo.loaded').count(),2);
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  await p.evaluate(()=>localStorage.setItem('guide.collection.v1',JSON.stringify({'dm25rp4-050':2})));
+  await p.goto(origin+'/decks/list/#dm25rp4-050:2,dm26rp4-T010:1');
+  const row=p.locator('.buy-row:visible');
+  await row.locator('.list-photo').first().scrollIntoViewIfNeeded();
+  await row.locator('.list-photo.loaded').first().waitFor();
+  assert.equal(await row.count(),1);
+  assert.equal(await row.getAttribute('data-id'),'dm26rp4-T010');
+  assert.match(await p.innerText('.basket h2'),/不足 1種類・1枚/);
+  const listing=await row.locator('.list-photo a').getAttribute('href');
+  assert.equal(new URL(listing).searchParams.get('pc'),products['dm26rp4-T010']);
+  const [store]=await Promise.all([context.waitForEvent('page'),hit('.buy-row:visible .store-link')]);
+  await store.waitForLoadState('domcontentloaded');
+  assert.equal(out[2],listing);
+  await store.close();
+  await row.locator('select').selectOption('1');
+  await p.locator('.basket h2').filter({hasText:'そろいました'}).waitFor();
+  assert.equal(await row.count(),0);
+  await p.getByLabel('不足のみ表示').uncheck();
+  assert.equal(await row.count(),2);
+  assert.equal(await p.locator('.buy-row .store-link:visible').count(),0);
+  await p.goto(origin+'/decks/beginner/');
+  await p.goto(origin+'/guide/');
+  await p.locator('#deck-recent summary').waitFor();
+  assert.equal(await p.locator('.digest>a').count(),3);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.goto(origin+'/guides/');
+  assert.equal(await p.locator('.retail .store-link').count(),2);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  sold=true;
+  await p.goto(url);
+  await p.locator('.edition-pair').filter({hasText:'別の収録番号'}).waitFor();
+  assert.match(await quick.getAttribute('href'),/search.rakuten/);
+  assert.equal(await p.inputValue('#edition'),'dm25rp4-050');
+  await hit('.edition-pair');
+  await p.locator('#printing .other-prints[open]').waitFor();
+  await hit('.other-prints button');
+  assert.equal(await p.inputValue('#edition'),'dm26rp4-T010');
+  assert.equal(await lower.getAttribute('href'),products['dm26rp4-T010']);
+  assert.equal(out.length,3);
+  sold=false;
   imageError=true;
   await p.goto(url);
   await p.locator('#fallback:not([hidden])').waitFor({state:'attached'});
   assert.match(decodeURIComponent(await quick.getAttribute('href')),/search\.rakuten.*DM25RP4-050/);
   assert.equal(await quick.getAttribute('href'),await lower.getAttribute('href'));
   assert.equal(await p.locator('.product-pr:not([hidden])').count(),0);
-  assert.equal(out.length,2);
+  assert.equal(out.length,3);
   assert.deepEqual(errors,[]);
-  console.log(width,'two original ad destinations, unlisted printing and image failure OK');
+  console.log(width,'guide, edition comparison, shortage list, original links, sold-out and image failure OK');
  }finally{await context.close()}
 }
 try{for(const w of [375,1366,320])await check(w)}finally{await browser.close()}
