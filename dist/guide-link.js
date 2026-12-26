@@ -3,7 +3,7 @@ import {extraDeckKeys} from './deck-format.js';
 
 // Only expose the public guide on the two public app hosts and local previews.
 export function guideURL(view,id,artId,hostname) {
-  if(!['editor','deck','analysis'].includes(view)||!id||id==='dm23bd4-010')return '';
+  if(!['editor','deck','analysis','decks','setup','challenge','strongest','offline','endurance','history','records','practice','beginner','tournament','duel','account'].includes(view)||!id||id==='dm23bd4-010')return '';
   const local=hostname==='localhost'||hostname==='127.0.0.1';
   if(!local&&hostname!=='atsushisora.github.io'&&hostname!=='duema-deck-lab.com')return '';
   const url=new URL('/cards/'+encodeURIComponent(id)+'/',local?'http://127.0.0.1:4174':'https://duema-deck-lab.com');

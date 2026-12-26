@@ -22,3 +22,29 @@
 .card-info-head>.official-card{width:138px;max-width:34%;border-width:1px}
 @media(max-width:620px){.card-info-head>.official-card{width:100px}.official-card-fallback>strong{font-size:9px}.official-card-cost{font-size:10px}}
 .official-card-kind{font-size:8px;color:#bdd2d9}.mini-deck .official-card-kind{display:none}
+
+/* Independent targets for the in-app card action and its public guide. */
+.card-guide-tile{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;align-content:start;container-type:inline-size}
+.card-guide-tile>.art-card{display:block;width:100%;height:auto;aspect-ratio:5/7;margin:0}
+.card-guide-tile>a.card-guide-link,.deck-list-row a.card-guide-link,.champion-zone a.card-guide-link{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:36px;padding:4px 2px;
+ border:1px solid #459b8c;border-radius:8px;background:#e0f7f0;color:#074d46;
+ font-size:12px;line-height:1.35;font-weight:700;text-align:center;text-decoration:none;letter-spacing:0;white-space:normal
+}
+.card-guide-link>.guide-verb{display:none}
+@container (min-width:144px){.card-guide-link>.guide-verb{display:inline}}
+@container (max-width:91px){.card-guide-link>span{display:none}.card-guide-tile>a.card-guide-link{font-size:11px}}
+.deck-list-row a.card-guide-link,.champion-zone a.card-guide-link{margin-top:5px;width:fit-content;min-height:30px;padding:3px 8px;font-size:11px}
+.card-guide-tile>a.card-guide-link:is(:hover,:active),.deck-list-row a.card-guide-link:hover,.champion-zone a.card-guide-link:hover{background:#b8efdf;color:#033832}
+a.card-guide-link:focus-visible{outline:3px solid #d38a18;outline-offset:1px}
+.card-info-head>.card-guide-tile{width:138px;max-width:38%;flex:none}
+.home-deck-main>.card-guide-tile{width:60px;flex:none}
+.card-guide-tile>.home-deck-thumb{width:100%}
+.review-row>.card-guide-tile,.deck-detail-row>.card-guide-tile,.beginner-lesson-title>.card-guide-tile,.row.gap8>.card-guide-tile{width:56px;flex:none}
+.deck-detail-row .card-guide-tile>.art-card,.review-row .card-guide-tile>.art-card{width:100%}
+.deck-art-copies>.card-guide-tile{width:54px;flex:none}
+.deck-art-copies .card-guide-tile>button{display:block;width:100%;aspect-ratio:5/7;border:0;padding:0;background:transparent;border-radius:4px;overflow:hidden;cursor:pointer}
+.swap-pair>.card-guide-tile>.swap-card{background:#78e0bf0a;border-color:#78e0bf52;align-content:center}
+.swap-pair>.card-guide-tile>.swap-card .swap-count{color:#84e8c7}
+.printing-grid>.card-guide-tile{grid-template-rows:1fr auto}
+@media(max-width:620px){.card-info-head>.card-guide-tile{width:100px}.home-deck-main>.card-guide-tile{width:54px}}

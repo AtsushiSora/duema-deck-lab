@@ -804,3 +804,38 @@ test('manual deck chart separates recipes, skips draws, and links legal ideas to
  assert.match(chart,/duema-deck-lab\.com\/cards\//);
  assert.doesNotMatch(chart,/rakuten/);
 });
+
+test('card previews open only the public guide, keep the printing and leave edit buttons separate',async()=>{
+ const h=harness();
+ h.read("location.hostname='duema-deck-lab.com'");
+ await h.click('nav',{view:'decks'});
+ assert.match(h.root.innerHTML,/class="home-deck-thumb"[^]*?<\/button><a class="card-guide-link"/);
+ await h.click('new-deck');
+ const catalog=h.root.innerHTML;
+ assert.ok(catalog.includes('class="card-art-button"'));
+ for(const [,id,body] of catalog.matchAll(/class="card-art-button" data-action="card-detail" data-id="([^"]+)"([^]*?)<div class="card-name">/g)){
+  assert.ok(body.includes('</button><a class="card-guide-link" href="https://duema-deck-lab.com/cards/'+id+'/" target="_blank" rel="noopener noreferrer"'),id);
+ }
+ assert.doesNotMatch(catalog,/rakuten\.co\.jp|<button\b(?:(?!<\/button>)[^])*<a class="card-guide-link"/);
+ const print=h.read("cardPrintings('dm28-002')[1].id");
+ const deck=h.read("edit.cards=[{id:'dm28-002',count:2}];edit.cardArt={'dm28-002':[cardPrintings('dm28-002')[1].id,null]};deckContentsHTML(edit,{editable:true})");
+ const url='https://duema-deck-lab.com/cards/dm28-002/';
+ assert.ok(deck.includes('href="'+url+'?print='+print+'"'));
+ assert.ok(deck.includes('href="'+url+'"'));
+ h.read("showCard('dm28-002')");
+ assert.ok(h.dialog.innerHTML.includes('href="'+url+'?print='+print+'"'));
+ h.read("showCardPrintings('dm28-002')");
+ assert.ok(h.dialog.innerHTML.includes('</button><a class="card-guide-link" href="'+url+'?print='+print+'"'));
+});
+test('guide links stay out of playable screens, replay, and their card inspectors',()=>{
+ const h=harness();
+ h.read("location.hostname='duema-deck-lab.com'");
+ for(const view of ['decks','deck','editor','battle','practice','beginner','strongest','analysis','challenge','offline','tournament','endurance','manual','online','replay']){
+  h.read("view='"+view+"';showCard('dm28-002')");
+  const inMatch=['manual','online','replay'].includes(view);
+  assert.equal(h.dialog.innerHTML.includes('class="card-guide-link"'),!inMatch,view);
+  assert.doesNotMatch(h.dialog.innerHTML,/rakuten\.co\.jp/);
+  if(inMatch)assert.doesNotMatch(h.dialog.innerHTML,/購入先|duema-deck-lab\.com\/cards\//);
+ }
+ assert.equal(h.read("view='editor';location.hostname='example.org';cardGuide('dm28-002')"),'');
+});

@@ -41,7 +41,7 @@ export function matchReviewHTML(run,registry,esc){
   ${card?`<h3>相手のキーカード候補</h3><p>《${esc(card.name)}》</p><small>${losses.length?'敗戦':'対戦'}サンプル${games.length}戦中${uses.get(id)}戦で確認</small><p>${esc(note)}</p>`:''}
   </section>`;
 }
-export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy}){
+export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy,withCardGuide}){
  const ideas=deckAdvice(run,registry);
  const n=(run.stats.wins||0)+(run.stats.losses||0);
  const trust=n<20?'参考':n<50?'比較の目安':'比較向き';
@@ -52,13 +52,14 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy}){
  if(!ideas.length)return review+'<section class="panel deck-advice">'+header+'<p>今の構成と使用制限に合う入れ替え案がありません。</p></section>';
  const tile=(x,delta)=>{
   const artId=delta<0?deckCardArt(run.deck,x.id,x.count-1):null;
-  return `<button type="button" class="swap-card" data-action="card-detail" data-id="${esc(x.id)}"${artId?' data-art-id="'+esc(artId)+'"':''}>
+  const tileHTML=`<button type="button" class="swap-card" data-action="card-detail" data-id="${esc(x.id)}"${artId?' data-art-id="'+esc(artId)+'"':''}>
     <span class="swap-count">${delta>0?'追加 ＋':'外す −'}${Math.abs(delta)}枚</span>
     ${art(x.id,{artId})}<strong>${esc(x.c.name)}</strong><small>${x.count}枚 → ${x.count+delta}枚</small></button>`;
+  return !run.manual&&withCardGuide?withCardGuide(tileHTML,x.id,artId):tileHTML;
  };
  const option=(idea,i)=>{
   const {title,add,cuts,amount,context,reason,cut,trade}=idea;
-  const href=!run.manual&&guideURL('analysis',add.id,null,hostname);
+  const href=!withCardGuide&&!run.manual&&guideURL('analysis',add.id,null,hostname);
   return `<article id="advice-${i}" class="advice-choice" ${i?'hidden':''}>
     <h3>${title}</h3><p>${esc(context)}</p>
     <div class="swap-pair"><div>${cuts.map(x=>tile(x,-x.amount)).join('')}</div><span aria-hidden="true">→</span>${tile(add,amount)}</div>

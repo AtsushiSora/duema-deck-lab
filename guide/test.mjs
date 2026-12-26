@@ -423,10 +423,10 @@ test('direct purchase links resolve displayed numbers and reject ambiguous or un
     assert.equal(resolvePrinting(editions,params),'');
   assert.equal(resolvePrinting([...editions,{id:'dm26rp3-sec013'}],['dm26rp3-SEC013']),'');
 });
-test('only the editor, saved decks and post-match advice on approved hosts expose guide links',()=>{
-  for(const view of ['online','battle','manual','replay','beginner','home','practice','tournament'])
+test('card previews on approved hosts expose guide links outside gameplay',()=>{
+  for(const view of ['online','battle','manual','replay','home','unknown'])
     for(const host of ['localhost','atsushisora.github.io','duema-deck-lab.com'])assert.equal(guideURL(view,'dm16-007',null,host),'');
-  for(const view of ['deck','editor','analysis']){
+  for(const view of ['deck','editor','analysis','decks','setup','challenge','strongest','offline','endurance','history','records','practice','beginner','tournament','duel','account']){
     for(const host of ['example.org','duema-deck-lab.netlify.app','atsushisora.github.io.example.org','duema-deck-lab.com.example.org'])assert.equal(guideURL(view,'dm16-007',null,host),'');
     assert.equal(guideURL(view,'dm23bd4-010',null,'atsushisora.github.io'),'');
     for(const host of ['duema-deck-lab.com','atsushisora.github.io'])
