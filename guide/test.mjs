@@ -14,6 +14,7 @@ import {dailySpots, normalize, tile, recentSummary, resultTile, resultPrinting, 
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
+import {measurementQueue,checklistItem} from './measurement-queue.mjs';
 import {applyOriginals,inventory as measurementInventory} from './measurement.mjs';
 import {validateAd,destinations,readAds,decklabCode,measuresDecklab} from './ads.mjs';
 import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
@@ -987,6 +988,19 @@ test('decklab imports only complete, corresponding Rakuten originals for active 
   const row={id,productUrl,source:fixture(),name:'sample'};
   const issued=fixture(decklabCode),other={id:'S08',productUrl:destinations.get('S08')};
   const updated=applyOriginals([row,other],[issued],new Set());
+  const item=checklistItem(row);
+  assert.equal(item.photo,photo);
+  assert.equal(new URL(item.editor).origin,'https://affiliate.rakuten.co.jp');
+  assert.equal(new URL(item.editor).searchParams.get('u'),productUrl);
+  assert.throws(()=>checklistItem({...row,productUrl:'https://example.com/'}));
+  const hold={id,productUrl,reason:'商品移動'};
+  const queue=measurementQueue([row,other],[hold],new Set([other.id]));
+  assert.deepEqual(queue.held,[hold]);
+  assert.equal(queue.ready.length,0);
+  assert.equal(queue.counts.pending,1);
+  assert.deepEqual(measurementQueue([row],[{...hold,productUrl:'old'}]).ready,[row]);
+  assert.deepEqual(measurementQueue(updated,[hold]).ready,[other]);
+  assert.equal(measurementQueue(updated,[hold]).held.length,0);
   assert.equal(updated[0].source,issued);
   const relisted=issued.replace('&s=240x240','&item_id=2&s=240x240');
   assert.equal(applyOriginals([row],[relisted])[0].source,relisted);

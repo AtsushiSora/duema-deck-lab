@@ -1,7 +1,8 @@
 // Local staging for the original image snippets. No network calls to shops.
 import http from 'node:http';
 import {existsSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
-import {applyOriginals,inventory as measureInventory} from './measurement.mjs';
+import {applyOriginals} from './measurement.mjs';
+import {measurementQueue,checklistItem} from './measurement-queue.mjs';
 import {destinations,validateAd} from './ads.mjs';
 import {escapeHTML as e} from './assets/shared.js';
 const staging=process.argv.includes('--candidates');
@@ -16,6 +17,9 @@ if(staging)for(const card of JSON.parse(readFileSync(new URL('public/cards.json'
 const path=new URL(inventory+'.private.json',import.meta.url);
 const temp=new URL(inventory+'.tmp.private.json',import.meta.url);
 const host='127.0.0.1:'+port;
+const holdFile=new URL('measurement-holds.private.json',import.meta.url);
+const readHolds=()=>existsSync(holdFile)?JSON.parse(readFileSync(holdFile,'utf8')):[];
+
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Type','text/html; charset=utf-8');
   res.setHeader('Cache-Control','no-store');
@@ -49,12 +53,16 @@ const server=http.createServer(async(req,res)=>{
       return res.writeHead(303,{Location:'/'}).end();
     }
     if(measure){
-      const {pending,counts}=measureInventory(rows);
-      const items=pending.slice(0,100).map(r=>'<li>'+e(r.id)+' '+e(r.productUrl)+'</li>').join('');
+      const {ready,held,counts}=measurementQueue(rows,readHolds());
+      const items=ready.slice(0,100).map(checklistItem).map(({id,productUrl,photo,editor})=>
+        '<li><a target="_blank" rel="noopener noreferrer" href="'+e(editor)+'">'+e(id)+'</a> '+e(productUrl)+'<br><small>'+e(photo)+'</small></li>').join('');
+      const heldItems=held.map(r=>'<li>'+e(r.id)+' '+e(r.productUrl)+' '+e(r.reason)+'</li>').join('');
       return res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天の計測ID</title>
         <h1>decklab 設定済み ${counts.tracked} / ${counts.active} 件</h1>
         <form method="post"><label>楽天発行原文（HTML文字列のJSON配列）<textarea name="items" rows="5" cols="70"></textarea></label><button>照合して保存</button></form>
-        <h2>未設定 ${counts.pending} 件（先頭100件）</h2><ol>${items}</ol></html>`);
+        <p>収録番号を開き、楽天のリンク作成画面で同じ写真、画像のみ、240 × 240、計測ID「decklab」を選びます。</p>
+        <h2>未設定 ${counts.pending} 件（未処理 ${ready.length} 件、保留 ${held.length} 件）</h2>
+        <ol id="ready">${items}</ol><details><summary>保留中</summary><ul>${heldItems}</ul></details></html>`);
     }
     const next=[...allowed].filter(([id])=>!saved.has(id));
     res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>${staging?'候補（未掲載）':'確認済み'} 保存済み ${rows.length} 件</h1><p>楽天のリンク作成画面で「画像のみ」「240 × 240」、計測ID「decklab」を選んでください。</p><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+(staging?' '+e(names.get(id)||'未登録'):'')+'</li>').join('')}</ol></html>`);
