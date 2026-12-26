@@ -1,0 +1,85 @@
+// DOMAIN_PUBLIC points at a local combined build. Never contact ad or production hosts.
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const root=resolve(process.env.DOMAIN_PUBLIC);
+const origin='https://duema-deck-lab.com';
+const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome',args:['--disable-back-forward-cache']});
+async function check(width){
+ const mobile=width<600,errors=[],out=[];
+ let imageError=false;
+ const context=await browser.newContext({viewport:{width,height:mobile?740:890},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
+ context.setDefaultTimeout(12000);
+ context.on('page',tab=>tab.on('pageerror',e=>errors.push(e.message)));
+ await context.route('**/*',route=>{
+  const request=route.request(),url=new URL(request.url());
+  if(url.origin===origin){
+   const file=resolve(root,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
+   if(file.startsWith(root+sep)&&existsSync(file))return route.fulfill({path:file});
+   return route.fulfill({status:404,body:''});
+  }
+  if(request.isNavigationRequest()){
+   out.push(url.href);
+   return route.fulfill({contentType:'text/html',body:'intercepted'});
+  }
+  if(!imageError&&url.hostname==='hbb.afl.rakuten.co.jp'&&request.resourceType()==='image')
+   return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'});
+  return route.abort();
+ });
+ try{
+  const p=await context.newPage();
+  const hit=async selector=>mobile?p.locator(selector).first().tap():p.locator(selector).first().click();
+  const home='.home-card[data-view=decks]',list='.home-new-deck',detail='.deck-overview';
+  await p.goto(origin+'/');
+  await hit(home);
+  for(const browserBack of [false,true]){
+   if(browserBack)await hit('[data-action="view-deck"]');
+   await hit('.card-guide-link');
+   await p.locator('#quick-product').waitFor();
+   if(browserBack)await p.goBack();
+   else await hit('.guide-back');
+   await p.locator(browserBack?detail:list).first().waitFor();
+   assert.equal(await p.evaluate(()=>performance.getEntriesByType('navigation')[0].type),'back_forward');
+   if(browserBack){await hit('.site-back');await p.locator(list).waitFor()}
+  }
+  await p.goBack();
+  await p.locator(home).waitFor();
+  console.log(width,'list and detail return without BFCache OK');
+  const url=origin+'/cards/dm25rp4-050/';
+  await p.goto(url);
+  const quick=p.locator('#quick-product'),lower=p.locator('#product');
+  for(const [i,id] of ['dm25rp4-050','dm26rp4-T010'].entries()){
+   await p.selectOption('#edition',id);
+   const ad=p.locator('#edition-ad .ad a');
+   const href=await ad.getAttribute('href');
+   assert.equal(new URL(href).searchParams.get('pc'),products[id]);
+   assert.equal(await quick.innerText(),await lower.textContent());
+   assert.match(await quick.innerText(),/広告.*楽天市場/);
+   assert.match(await quick.evaluate(el=>getComputedStyle(el).backgroundColor),/^rgb\(1\d\d, 0, 0\)$/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+   if(i)await hit('#read-tabs a[href="#printing"]');
+   assert.equal(out.length,i);
+   const [tab]=await Promise.all([context.waitForEvent('page'),hit(i?'#product':'#quick-product')]);
+   await tab.waitForLoadState('domcontentloaded');
+   assert.equal(out.length,i+1);
+   assert.equal(out[i],href);
+   await tab.close();
+  }
+  await p.selectOption('#edition','dm25ex3-057');
+  for(const link of [quick,lower]){
+   assert.match(decodeURIComponent(await link.getAttribute('href')),/^https:\/\/search\.rakuten\.co\.jp\/.*DM25EX3-057/);
+   assert.doesNotMatch(await link.textContent(),/広告/);
+  }
+  imageError=true;
+  await p.goto(url);
+  await p.locator('#fallback:not([hidden])').waitFor({state:'attached'});
+  assert.match(decodeURIComponent(await quick.getAttribute('href')),/search\.rakuten.*DM25RP4-050/);
+  assert.equal(await quick.getAttribute('href'),await lower.getAttribute('href'));
+  assert.equal(out.length,2);
+  assert.deepEqual(errors,[]);
+  console.log(width,'two original ad destinations, unlisted printing and image failure OK');
+ }finally{await context.close()}
+}
+try{for(const w of [375,1366,320])await check(w)}finally{await browser.close()}

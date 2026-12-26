@@ -193,6 +193,19 @@ function watchImage(ad,onFailure){
   }
 }
 for(const ad of document.querySelectorAll('article .ad, .shelf .ad'))watchImage(ad);
+// Use only the active, intact Rakuten creative. A different printing, store or
+// stale offer must never receive the user's purchase action.
+function selectedAd(id,item){
+  const link=get('edition-ad')?.querySelector('.photo-slide:not([hidden]) .ad:not([hidden]) a[href]');
+  if(!link||!item||!link.querySelector('img'))return null;
+  const original=Array.from(document.querySelectorAll('template[data-image]'))
+    .find(t=>t.dataset.image===id)?.content.querySelector('.ad a[href]');
+  if(!original||!link.isEqualNode(original))return null;
+  const url=new URL(link.href);
+  return url.protocol==='https:'&&url.pathname.startsWith('/ichiba/')&&
+    url.searchParams.get('link_type')==='pict'&&url.searchParams.getAll('pc').length===1&&
+    url.searchParams.get('pc')===item?link:null;
+}
 // A single active slide keeps Rakuten's original link and image together.
 // Inactive slides contain only the number, so passing over them makes no requests.
 function printingGallery(versions,products,choose){
@@ -361,16 +374,33 @@ if(picker){
     // The header and purchase tab must always refer to the same printing.
     const item=fallback?null:products[id];
     const href=item||editionLinks(get('card-name').textContent,number()).product;
-    for(const link of [get('product'),get('quick-product')]){
-      if(!link)continue;
-      link.href=href;
-      link.textContent=productLabel(item);
-      link.hidden=false;
-    }
     showPrinting(id,()=>{
       failed.add(id);
       refreshPrice();
     });
+    // A cached image failure can synchronously select the search fallback.
+    if(item&&failed.has(id))return;
+    const ad=selectedAd(id,item);
+    for(const link of [get('product'),get('quick-product')]){
+      if(!link)continue;
+      link.href=href;
+      link.textContent=ad?'広告｜楽天市場で見る ↗':productLabel(item);
+      link.hidden=false;
+      if(ad)link.setAttribute('aria-label','広告　楽天市場で'+get('card-name').textContent+'（'+number()+'）を見る（新しいタブ）');
+      else link.removeAttribute('aria-label');
+      // Keep the normal URL for copying. Only delegate an explicit activation
+      // to the original ad, once, without rewriting its HTML or tracking URL.
+      link.onclick=ad?event=>{
+        if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+        if(id!==picker.value||failed.has(id)||quoteFor(id,item)?.soldOut||selectedAd(id,item)!==ad){
+          event.preventDefault();
+          refreshPrice();
+          return;
+        }
+        event.preventDefault();
+        ad.click();
+      }:null;
+    }
   };
 
   const number=()=>picker.selectedOptions[0].dataset.number||picker.value;

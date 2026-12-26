@@ -891,3 +891,33 @@ test('remembered CPU preparation uses the same saved deck and never starts a gam
  assert.equal(h.read('first'),'second');assert.equal(h.read('practice'),false);assert.equal(h.read('battle'),null);
  h.read("saved.selected='other';first='first';restoreMatchOptions()");assert.equal(h.read('first'),'first');
 });
+
+test('a discarded tab recovers the matching deck trail, never a deck copy or an unrelated entry',async()=>{
+ const h=harness({navigate:true});
+ h.read("detailsLoader={loaded:true,async load(){}};globalThis.sessionStorage={value:null,getItem(){return this.value},setItem(k,v){this.value=v}}");
+ await h.click('nav',{view:'decks'});
+ h.read("homeQuery='自分';window.scrollY=114;capturePage();deckViewId='own';view='deck';render();deckQuery='火';window.scrollY=335;saveReturnTrail()");
+ const data=h.read('sessionStorage.value');
+ assert.ok(data&&!data.includes('自分の40枚')&&!data.includes('"cards":'));
+ h.read("currentPage=null;routePages.clear();view='home';deckViewId=null;deckQuery='';homeQuery='';window.scrollY=0");
+ assert.equal(await h.read('restoreReturnTrail()'),true);
+ assert.equal(h.read('view'),'deck');
+ assert.equal(h.read('deckViewId'),'own');
+ assert.equal(h.read('deckQuery'),'火');
+ assert.equal(h.read('window.scrollY'),335);
+ h.read('goOneBack()');
+ assert.equal(h.read('view'),'decks');
+ assert.equal(h.read('homeQuery'),'自分');
+ assert.equal(h.read('window.scrollY'),114);
+ h.read("history.replaceState({labPage:123},'')");
+ assert.equal(await h.read('restoreReturnTrail()'),false);
+});
+test('return trail skips editors and unavailable tab storage cannot block navigation',async()=>{
+ const h=harness({navigate:true});
+ h.read("globalThis.sessionStorage={getItem(){throw Error('disabled')}};saveReturnTrail()");
+ assert.equal(await h.read('restoreReturnTrail()'),false);
+ await h.click('nav',{view:'decks'});
+ await h.click('new-deck');
+ h.read('globalThis.sessionStorage={getItem(){return null},setItem(){this.written=true}};saveReturnTrail()');
+ assert.equal(h.read('sessionStorage.written'),undefined);
+});

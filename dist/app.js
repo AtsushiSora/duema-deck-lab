@@ -41,7 +41,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.121';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.122';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -58,7 +58,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.121';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.122';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterChallengeHTML} from './character-challenge.js';
@@ -310,6 +310,46 @@ function askToLeaveBattle(){
  }
  else showDialog(battle?.spectator?'観戦を終了しますか？':'対戦を終了しますか？',battle?.tournamentId?'<p class="small">途中経過を保存してトーナメント表へ戻ります。</p>':'<p class="small">現在の対戦は保存されません。</p>',`<button class="btn" data-action="close-dialog">${battle?.spectator?'観戦を続ける':'対戦を続ける'}</button><button class="btn primary" data-action="end-battle">終了する</button>`);
 }
+// Keep a small, tab-local trail if the browser discards the app while the guide is open.
+// Only store the display state built by capturePage, never decks, dialogs or games.
+const returnTrailKey='deck-lab.return-trails.v1';
+const returnViews=new Set(['home','decks','deck','duel','offline','challenge','records','history','account','strongest','endurance','battle','tournament','beginner','practice','analysis']);
+function saveReturnTrail(){
+ if(!currentPage||routeHistory?.state?.labPage!==currentPage.id||!returnViews.has(view)||battle||edit)return;
+ try{
+  capturePage();
+  const trail=[];
+  for(let row=currentPage;row&&returnViews.has(row.view)&&trail.length<40;row=routePages.get(row.parent)){
+   trail.push(row);
+  }
+  const old=JSON.parse(sessionStorage.getItem(returnTrailKey)||'[]');
+  const recent=Array.isArray(old)?old.filter(t=>t?.[0]?.id!==currentPage.id).slice(0,3):[];
+  sessionStorage.setItem(returnTrailKey,JSON.stringify([trail,...recent]));
+ }catch{/* Storage may be unavailable. In-memory history still works. */}
+}
+async function restoreReturnTrail(){
+ const id=routeHistory?.state?.labPage;
+ if(!id||location.hash||updateResumeRecovery||edit||battle||view==='online')return false;
+ try{
+  const trails=JSON.parse(sessionStorage.getItem(returnTrailKey)||'[]');
+  const trail=trails.find(t=>t?.[0]?.id===id);
+  if(!Array.isArray(trail)||trail.length>40||!trail.every((row,i)=>
+    Number.isSafeInteger(row?.id)&&returnViews.has(row.view)&&typeof row.key==='string'&&
+    Number.isFinite(row.y)&&Array.isArray(row.expanded)&&
+    (!i||trail[i-1].parent===row.id&&row.id<trail[i-1].id)))return false;
+  const target=trail[0];
+  if(trail.some(row=>row.view==='challenge'))await loadChallengeDecks();
+  if(trail.some(row=>row.view==='deck'))await detailsLoader.load();
+  if(routeHistory.state?.labPage!==id)return false;
+  for(const row of trail)routePages.set(row.id,row);
+  routeSerial=Math.max(routeSerial,id);
+  restorePage(target);
+  return true;
+ }catch{
+  currentPage=null;routePages.clear();view='home';
+  return false;
+ }
+}
 function pushOverlay(){
  if(routeHistory&&currentPage&&!routeHistory.state?.labOverlay)
    routeHistory.pushState({labPage:currentPage.id,labOverlay:true},'');
@@ -489,7 +529,7 @@ function homeHelp(){
  </nav>`;
 }
 function guideTarget(){
- return location.origin==='https://duema-deck-lab.com'&&!edit&&!battle?'':' target="_blank" rel="noopener noreferrer"';
+ return location.origin==='https://duema-deck-lab.com'&&!edit&&!battle&&!dialog.open?'':' target="_blank" rel="noopener noreferrer"';
 }
 function homeGuideLink(){
  const href=guidePage('/guide/');
@@ -3342,9 +3382,15 @@ if(e.id==='lab-rank-deck'&&saved.decks.some(x=>x.id===e.value)){saved.selected=e
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click();}});
 dialog.addEventListener('close',()=>{if(logCardReturnActive){returnToManualLog();return;}if(!dialog.open){libraryModal=null;libraryRequest++;if(onlineDialog||onlineResignConfirmation){onlineDialog=null;onlineResignConfirmation=null;dialog.innerHTML='';}accountDialog=null;accountImportPreview=null;deckDeletion=null;aiPlayback?.start();}});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
-window.addEventListener('pagehide',()=>flushEditorDraft());
+window.addEventListener('pagehide',()=>{saveReturnTrail();flushEditorDraft();});
 window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK||running?.saveFailed||onlineInProgress()||(battle&&!gameFinished(battle.state))){e.preventDefault();e.returnValue='';}});
-async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest','offline','endurance'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}restoreMatchOptions();const resumed=restoreUpdatedSession();restoreSimulation();initPlaytime();if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();render();if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
+async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest','offline','endurance'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}restoreMatchOptions();const resumed=restoreUpdatedSession();restoreSimulation();initPlaytime();
+ const returned=!resumed&&await restoreReturnTrail();
+ if(!returned){
+  if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();
+  render();
+ }
+ if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
  if(location.hash.startsWith('#add=')){
   const params=new URLSearchParams(location.hash.slice(1).replaceAll('+','%2B'));
   const key=params.get('add');
