@@ -406,7 +406,7 @@ function mainActions(s,ui,m,h){
  const reviewButton=ui.reviewAvailable?'<button class="btn full" data-action="postgame-review">対戦の振り返り・改善案</button>':'';
  if(gameFinished(s)&&ui.endurance){
   const {wins,best,ended,next,error}=ui.endurance;
-  const trophy=!error&&s.winner===0&&wins===100?'<div class="journey-award" role="status">100連勝達成！　称号「百戦無敗」</div>':'';
+  const trophy=!error&&s.winner===0&&wins===100?'<div class="journey-award" role="status">100連勝達成！</div>':'';
   const title=error?'記録を保存できませんでした':ended?'挑戦終了 ・ '+wins+'連勝':s.winner===0?wins+'連勝！':outcomeLabel(s);
   return `<div class="manual-result" data-verdict="${verdict}">${receipt}${trophy}<strong>${esc(title)}</strong>
    <p>${ended?'敗因 ・ ':''}${esc(s.reason)}</p>

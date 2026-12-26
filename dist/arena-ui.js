@@ -1,4 +1,3 @@
-import {opponentHonorHTML} from './honor-ui.js';
 import {styles,stamps,reportTypes} from './arena-options.js';
 import {formatLabel} from './deck-format.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -65,13 +64,13 @@ export function arenaBanner(d,failed){
 export function arenaResult(room){
  const delta=room.arena?.change;
  return '<div class="ar-finish">'+(room.arena?.excluded?text(room.arena.excluded):'')+(delta?'<strong>レート '+delta.rating+'（'+(delta.diff>0?'+':'')+delta.diff+'） '+badge(delta.title)+'</strong>':'')+
-  opponentHonorHTML(room.players?.[1-room.seat]?.honorId)+text('同じデッキで再戦します。相手の承諾後に開始します。')+
+  text('同じデッキで再戦します。相手の承諾後に開始します。')+
   button('rematch','再戦を申し込む',{tone:'ar-main',arg:room.code})+button('request','フレンド申請',{arg:room.code})+
   button('person','ブロック・通報',{arg:room.code})+'</div>';
 }
 export function arenaTools(room){
  return '<div class="arena"><h3>'+modes[room.arena.mode]+'</h3>'+
-  '<div class="journey-profile"><small>対戦相手</small><strong>'+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+opponentHonorHTML(room.players?.[1-room.seat]?.honorId)+'</div>'+
+  '<div class="journey-profile"><small>対戦相手</small><strong>'+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+'</div>'+
   (room.arena.canEndIdle?text('放置による中断は未決着になり、勝率やレートには影響しません。'):'')+'<div class="ar-actions">'+
   (room.arena.canEndIdle?button('idle','相手の長時間放置で中断する'):'')+
   (room.phase==='playing'?stamps.map((label,i)=>button('stamp',label,{arg:i})).join(''):'')+button('person','ブロック・通報',{arg:room.code})+'</div></div>';

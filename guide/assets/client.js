@@ -306,8 +306,13 @@ if(picker){
   const compare=get('compare-add');
   // Never delay selecting the URL's printing while loading comparison tools.
   compare.disabled=true;
-  import('./compare.js').then(({addComparison})=>{
-    compare.onclick=()=>addComparison(picker.value);
+  import('./compare.js').then(({addComparison,hasComparison})=>{
+    const link=get('compare-link');
+    const syncLink=()=>{link.hidden=!hasComparison()};
+    compare.onclick=()=>{addComparison(picker.value);syncLink()};
+    addEventListener('pageshow',syncLink);
+    addEventListener('storage',syncLink);
+    syncLink();
     compare.disabled=false;
     compare.hidden=!picker.value;
   },()=>{
@@ -474,18 +479,15 @@ if(form){
   quick.lastChild.onclick=()=>{expanded=true;refineView();form.scrollIntoView()};
   const toggle=get('toggle-filters');
   const refine=get('refine'),panel=get('refinements');
-  const compact=matchMedia('(max-width: 760px)');
   let expanded=false;
   function refineView(){
-    const mobile=compact.matches&&!form.elements.saved.checked;
-    refine.hidden=!mobile;
-    panel.hidden=mobile&&!expanded;
+    refine.hidden=false;
+    panel.hidden=!expanded;
     refine.setAttribute('aria-expanded',String(!panel.hidden));
     const count=[...new FormData(form)].filter(([k,v])=>!['saved','order','q'].includes(k)&&v).length;
     refine.textContent=(panel.hidden?'絞り込み':'閉じる')+(count?' ('+count+')':'');
   }
   refine.onclick=()=>{expanded=!expanded;refineView()};
-  compact.addEventListener('change',refineView);
   function filters(open){
     const saved=form.elements.saved.checked;
     refineView();
@@ -498,7 +500,7 @@ if(form){
     const active=selection.size>0;
     toggle.textContent=form.hidden?'検索条件を開く'+(active?'（絞り込み中）':''):'検索条件を閉じる';
   }
-  toggle.onclick=()=>filters(form.hidden);
+  toggle.onclick=()=>{expanded=form.hidden;filters(form.hidden)};
   filters(false);
   let page=Number.parseInt(params.get('page'),10)||1;
   const {favoriteTile,initFavoriteList}=await import('./shopping.js');

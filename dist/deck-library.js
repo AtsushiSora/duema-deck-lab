@@ -112,6 +112,7 @@ export function libraryMatches(row,filters){
   level&&level!==profile.level||style&&style!==profile.style)return false;
  if(record==='behind')return score.losses>score.wins;
  if(record==='played')return score.games>0;
+ if(record==='unwon')return !score.wins;
  if(record==='unplayed')return !score.games;
  return true;
 }

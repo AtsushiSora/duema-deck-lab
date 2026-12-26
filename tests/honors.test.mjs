@@ -85,7 +85,7 @@ test('hidden descriptions stay private until earned, and a full album can be bro
  assert.equal(opponentHonorHTML('<img onerror>'),'');
 });
 
-test('arena only projects a valid cosmetic title to participants without extra database operations',async()=>{
+test('legacy arena titles stay compatible but are hidden outside the account',async()=>{
  async function pair(first,second){
   const {usage,call,game,lobby}=setup();
   await call(1,'host',{style:'any',deck,honorId:first});
@@ -100,7 +100,7 @@ test('arena only projects a valid cosmetic title to participants without extra d
  assert.equal(b.players[0].honorId,'hours-100');
  for(const [room,title] of [[a,'初勝利'],[b,'百戦錬磨']]){
   const html=onlineScreenHTML({room,connected:true},{user:{}});
-  assert.ok(html.includes(title));
+  assert.ok(!html.includes(title));
   assert.doesNotMatch(JSON.stringify(room),/honorStats|achievements|secret-uid/);
  }
  const unknown=await pair(undefined,'<script>');

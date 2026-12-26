@@ -275,7 +275,7 @@ function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
 render('/cards/','デュエマのカード一覧・収録番号検索',`デュエル・マスターズのカード${count}種類をカード名や収録番号で検索。文明・種族・コスト・能力で絞り込み、絵柄違いや大会での採用例を確認できます。`,
-  `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
+  `<div class="catalog-title"><h1>カード一覧</h1><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
   ${featureLinks(true)}
   <a class="archive-entry" href="${archivePath}">歴代パック・デッキ特集 <span>発売年で探す →</span></a>
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
@@ -338,7 +338,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
       </svg>
     </button>
   </div></div>
-  <details><summary>検索のヒント</summary>
+  <details><summary>検索のヒント</summary><a class="more" href="/cards/events/">大会デッキから採用カードを探す →</a>
   <p class="lab-tip"><b>ラボドラのヒント</b>　「天門」でも「ヘブンズ・ゲート」が見つかります。絵柄まで指定するなら収録番号を入力してみよう。</p>
   <p class="muted">登場順は登録済みの収録・配布情報のうち最も早い時期が基準です。絵柄を変更しても変わりません。配布月が不明なプロモは各年度（4月〜翌年3月）の最後にまとめます。</p>
   <p class="muted">全カードの「使い方」から「詳しい解説」を開くと、組み合わせや注意点を確認できます。</p>
@@ -494,7 +494,7 @@ function detail(c){
     <a id="all" href="${links.all}">楽天で同名カードを探す（別の絵柄を含む）↗</a>
     <small>検索結果には、絵柄や加工が異なるカードも含まれます。注文前に商品写真と収録番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料を含めた合計金額をご確認ください。在庫や価格は販売店によって異なります。</small></section></div>
 
-    <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a href="/cards/compare/">カード比較を見る →</a></div>
+    <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a id="compare-link" href="/cards/compare/" hidden>カード比較を見る →</a></div>
     <section id="adoptions">
     ${!first&&!rows&&!citations?'<p>収録済みの環境デッキ・大会記録に採用例はありません。</p><a href="/decks/">デッキ紹介を見る →</a>':''}
     ${assembly}${pairings}

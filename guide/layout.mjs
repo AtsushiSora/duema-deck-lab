@@ -15,7 +15,7 @@ const navigation=[
 ];
 function siteHeader(path,current){
   const tabs=Object.entries(nav).map(([k,v])=>`<a href="${k}" ${[path,current].includes(k)?'aria-current="page"':''}>${v}</a>`).join('');
-  return `<header><div class="wrap masthead">${logo('dragon')}
+  return `<header><div class="wrap masthead"><button type="button" class="guide-back" aria-label="前の画面に戻る" hidden><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>${logo('dragon')}
     <details id="menu"><summary aria-label="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
     <nav aria-label="メニュー"><a href="${savedURL}">お気に入り</a><a href="/cards/events/">大会採用カード</a><a href="/decks/#collection">所持カード</a><a href="/decks/list/">購入リスト</a><a href="/guides/measure/">採寸メモ</a><a href="/about/">このサイトについて</a><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a><a href="/updates/" data-news-link data-release="${e(paths[21].split('/')[2])}">お知らせ・修正状況</a><label class="theme-setting">配色<select id="theme-choice"><option value="auto">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></nav></details>
     ${path==='/'?`<form action="/cards/" role="search">${search}</form>`:''}

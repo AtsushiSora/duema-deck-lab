@@ -50,3 +50,51 @@ html[data-motion=light] :is(.manual-board-area,.online-match,.manual-board-frame
  .journey-series+.character-era-tabs{display:none}
  .journey-series select{font-size:16px;min-height:46px;width:100%}
 }
+
+/* Series chooser and compact optional controls */
+.legend-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.legend-stage{display:grid;grid-template-rows:clamp(120px,14vw,180px) auto;position:relative;min-width:0;padding:0;overflow:hidden;border-radius:16px;text-align:left;border:1px solid #67587d;background:linear-gradient(145deg,#302747,#151628);color:#fff;cursor:pointer;box-shadow:0 6px 16px #06061040}
+.stage-cover{position:relative;display:block;overflow:hidden;background:radial-gradient(ellipse at 55% 20%,#9375bd,#261939 84%)}
+.stage-cover .art-card{position:absolute;display:block;width:100%;height:auto;aspect-ratio:5/7;top:0;left:0;transform:translateY(-12%) scale(1.19);border:0}
+.stage-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 56%,#19182af0)}
+.stage-label{padding:10px 14px 15px;display:grid;gap:5px}
+.stage-label strong{font-size:clamp(16px,2vw,21px);letter-spacing:.035em;color:#fff3cf}
+.stage-label small{font-size:13px;color:#e1dded;font-weight:650}
+.stage-track{display:block;background:#080914;border-radius:8px;overflow:hidden;height:5px;margin-top:4px}
+.stage-track i{display:block;height:100%;background:#7ce7ce}
+.legend-stage.mastered,.character-card.is-mastered{border-color:#ebc370;box-shadow:inset 0 0 0 2px #ebc37055,0 4px 14px #e4bd5b18}
+.mastered .stage-track i{background:#efc561}
+.legend-stage:is(:hover,:focus-visible){border-color:#c3aff6;outline:2px solid #ba9cec;outline-offset:2px}
+.stage-score{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#ded8f5;margin:12px 0 16px}
+.stage-score h1{font-size:22px;margin:0;color:#fff4db}
+.stage-score strong{color:#fff4db}
+.simple-fold{border:1px solid var(--line,#475462);border-radius:12px;padding:0 14px;margin-block:10px;min-width:0}
+.simple-fold>summary{cursor:pointer;padding:13px 0;line-height:1.5;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.simple-fold[open]{padding-bottom:14px}
+.legend-opponents .journey-options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+.legend-opponents .character-era>.hero-intro:first-child{display:none}
+.legend-opponents .character-era{margin-top:12px}
+.legend-opponents .hero-buttons button[data-action="hero-expert"]{flex:1 0 auto}
+.library-shell>.library-controls.simplified-library{display:block;padding:10px 12px 3px}
+.simplified-library details{margin-top:3px}
+.simplified-library summary{min-height:40px;line-height:24px}
+.library-other{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+.library-other button[aria-pressed=true]{background:#c7e4ff;color:#102438}
+.library-shell .library-tabs{display:grid;grid-template-columns:1fr 1fr 1.55fr 1.55fr;gap:5px}
+.library-shell .library-tabs .btn{min-width:0;padding:6px 2px;font-size:clamp(11px,3.4vw,14px);white-space:normal;line-height:1.4;min-height:42px}
+@media(max-width:860px){.legend-stages{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.legend-stage{grid-template-rows:clamp(94px,30vw,178px) auto}.stage-label{padding:9px 12px 13px}}
+
+.simple-fold{min-width:0;margin-block:10px}
+.simple-fold>summary{padding:11px 2px;font-weight:700;font-size:.91rem;line-height:1.45;cursor:pointer;overflow-wrap:anywhere}
+.simple-fold>summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.simple-fold[open]>summary{margin-bottom:6px}
+.simple-fold .panel{min-width:0}
+.card-finder .simple-fold{margin:0}
+.finder-line>.details-link{float:right;min-height:42px;margin-left:6px}
+.finder-line .card-finder-tools{clear:both}
+
+.tabletop-status>.board-back{color:inherit;flex:0 0 36px;min-width:36px;width:36px;height:38px;min-height:38px;padding:0;background:transparent;border:0}
+@media(max-width:620px) and (orientation:portrait){
+ body.manual-playing.expanded-playing:not(.guide-playing) .tabletop-status.is-unified:has(>.board-back){position:relative;padding-left:44px}
+ .manual-playing.expanded-playing:not(.guide-playing) .tabletop-status.is-unified>.board-back{position:absolute;left:3px;top:50%;transform:translateY(-50%)}
+}

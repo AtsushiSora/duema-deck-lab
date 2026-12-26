@@ -140,6 +140,19 @@ export function notify(message){
   timeout=setTimeout(()=>feedback.textContent='',2200);
 }
 export function initNavigation(){
+  const back=document.querySelector('.guide-back');
+  if(back){
+    const internal=document.referrer&&new URL(document.referrer).origin===location.origin;
+    const canGoBack=()=>window.navigation?.canGoBack??(internal&&history.length>1);
+    const parent=document.querySelector('.crumb a:last-of-type')?.href;
+    back.hidden=!canGoBack()&&!parent&&location.pathname!=='/guide/';
+    back.onclick=()=>{
+      const menu=document.querySelector('#menu[open]');
+      if(menu){menu.open=false;return}
+      if(canGoBack())history.back();
+      else location.assign(parent||'/');
+    };
+  }
   const menu=document.querySelector('#menu');
   document.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&menu.open){

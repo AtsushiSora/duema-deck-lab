@@ -1408,3 +1408,10 @@ main:has(.contact-layout) .crumb{margin-bottom:16px}
 .fit-swap p b{white-space:nowrap}
 .fit-swap p{margin:.4rem 0;font-size:.92rem}
 .issue-row small{display:inline-block}
+
+.masthead .guide-back{flex:none;min-width:40px;min-height:44px;padding:0;color:var(--ink);background:transparent;margin-left:-6px}
+.masthead .guide-back[hidden]{display:none}
+@media(max-width:600px){
+ .masthead .guide-back:not([hidden])+.brand{font-size:clamp(15px,4.65vw,21px);gap:4px}
+ .masthead .guide-back:not([hidden])+.brand img{width:clamp(32px,10vw,46px)}
+}

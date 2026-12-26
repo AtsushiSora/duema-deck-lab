@@ -34,9 +34,18 @@ const cpuEngine=await import(new URL(engineURL,new URL('../dist/',import.meta.ur
 if(cpuEngine!==e)cpuEngine.setCards(data.cards);
 const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url),'utf8'));
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
-function harness({empty=false}={}){
+function harness({empty=false,navigate=false}={}){
  const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},listeners={},writes=[],errors=[],fields={};
  const ctx=vm.createContext({offlineDecks,deckAdvice,swapDeck,adviceHTML,comparisonHTML,createPlaymatController,createPlaymatStore,...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='.home-intro'?{outerHTML:intro}:s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
+ if(navigate){
+  const states=[null],events={};let i=0;
+  root.querySelectorAll=()=>[];
+  ctx.window.addEventListener=(event,fn)=>events[event]=fn;
+  ctx.window.scrollTo=(_x,y)=>ctx.window.scrollY=y;
+  ctx.window.requestAnimationFrame=fn=>fn();
+  ctx.window.history=ctx.history={get state(){return states[i]},replaceState(s){states[i]=s},
+   pushState(s){states.splice(++i,Infinity,s)},back(){this.go(-1)},go(n){if(i+n>=0&&i+n<states.length){i+=n;events.popstate({state:states[i]});}}};
+ }
  vm.runInContext(app,ctx);const read=s=>vm.runInContext(s,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved={decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'own',name:'自分の40枚'}],friends:[],history:[],selected:'own'};initAccount=async()=>{};initOnline=async()=>{};scheduleAI=()=>{};render()");
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
@@ -66,11 +75,11 @@ test('home help follows the live counts and reports include only card informatio
  h.read("location.origin='https://duema-deck-lab.netlify.app';renderHome()");
  assert.doesNotMatch(h.root.innerHTML,/home-help|card-report-link/);
 });
-test('the home guide opens separately on the public app hosts and stays out of play',async()=>{
+test('the guide uses the same tab on the custom domain when safe and stays out of play',async()=>{
  const h=harness();
  assert.match(h.root.innerHTML,/class="home-supplies-link" href="https:\/\/duema-deck-lab\.com\/guide\/"/);
  h.read("location.origin='https://duema-deck-lab.com';renderHome()");
- assert.match(h.root.innerHTML,/class="home-supplies-link" href="\/guide\/" target="_blank" rel="noopener noreferrer"/);
+ assert.match(h.root.innerHTML,/class="home-supplies-link" href="\/guide\/" aria-label=/);
  await h.click('nav',{view:'duel'});
  assert.doesNotMatch(h.root.innerHTML,/home-supplies-link/);
  for(const host of ['duema-deck-lab.netlify.app','duema-deck-lab.com.example.org']){
@@ -519,9 +528,10 @@ test('library category, search, event, stars and edit preserve the user and the 
  const h=harness();
  h.read("location.hostname='duema-deck-lab.com';starterDecks=resolveStarter25Decks(registry);view='offline';render()");
  assert.match(h.root.innerHTML,/デッキライブラリ/);
- await h.change('offline-category','starter');
+ assert.doesNotMatch(h.root.innerHTML,/id="offline-category"|data-action="library-search"/);
+ await h.click('offline-tab',{id:'starter'});
  assert.equal(h.read('libraryRows(pageLibrary).list.length'),25);
- h.fields['#offline-query']={value:'No.15'};await h.click('library-search');
+ h.read("applySearchInput({id:'offline-query',value:'No.15'})");
  assert.equal(h.read('libraryRows(pageLibrary).list.length'),1);
  const id=h.read('libraryRows(pageLibrary).list[0].id');
  await h.click('library-star',{id});
@@ -560,7 +570,7 @@ test('library picks both sides for all three match modes and retains the selecte
 });
 test('champion list deduplicates shared records, preserves historical limits and filters on actual results',async()=>{
  const h=harness();h.read("view='offline';render()");
- await h.change('offline-category','champion');
+ await h.click('offline-tab',{id:'champion'});
  assert.equal(h.read('libraryRows(pageLibrary).list.length'),38);
  h.read("const playedRow=libraryRows(pageLibrary).list.find(r=>r.groups.includes('environment'));saved.manualResults=recordManualResult({}, {manualGame:'loss',decks:[myDeck(),playedRow.deck],state:{winner:1}},registry)");
  await h.change('offline-record','behind');
@@ -659,7 +669,8 @@ test('CPU rank entry uses a valid opponent, records a result once and keeps the 
  assert.equal(h.read('battle.practice'),false);
  h.read("battle.state.winner=0;recordManualOutcome();recordManualOutcome();view='records';render()");
  assert.equal(h.read('career.points'),25);assert.equal(h.read('career.games.length'),1);
- assert.match(h.root.innerHTML,/初勝利/);
+ assert.doesNotMatch(h.root.innerHTML,/初勝利|称号コレクション/);
+ h.read("view='account';render()");assert.match(h.root.innerHTML,/初勝利/);
  h.read("view='home';render()");assert.match(h.root.innerHTML,/最近使ったデッキ/);
  assert.doesNotMatch(h.root.innerHTML,/lab-new|journey-home|arena-peek|人数を見る|data-view="endurance"/);
  h.read("career.recent=[];saved.lastMatch=null;render()");
@@ -680,13 +691,13 @@ test('local deck organizer persists folders and same-group order while keeping f
 test('quick start preserves first player and the opponent, never overrides an active match',async()=>{
  const h=harness();
  h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'cpu',name:'前回'}];mode='manual';first='second';rememberMatchSetup(saved.decks[0],saved.friends[0]);render();renderManual=()=>{}");
- await h.click('lab-again');
+ await h.click('last-match');await h.click('lab-again');
  assert.equal(h.read('battle.state.first'),1);
  assert.equal(h.read('battle.decks[1].id'),'cpu');
  h.read("view='home';render()");assert.doesNotMatch(h.root.innerHTML,/data-action="lab-again"/);
 });
 
-test('account and records share an earned title, time and all legend chapters are retroactive',async()=>{
+test('only account shows an earned title, time and all legend chapters are retroactive',async()=>{
  const h=harness();
  h.read("playtimeSnapshot=()=>({totalMs:100*3600000,storageOK:true});saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));view='account';render()");
  assert.match(h.root.innerHTML,/称号コレクション/);
@@ -704,7 +715,8 @@ test('account and records share an earned title, time and all legend chapters ar
  await h.click('honor-equip',{id:'hours-100'});
  assert.equal(h.read('career.equipped'),'hours-100');
  h.read("view='records';render()");
- assert.match(h.root.innerHTML,/ゴールド ・ 装備中/);
+ assert.doesNotMatch(h.root.innerHTML,/ゴールド ・ 装備中|称号コレクション/);
+ h.read("view='account';render()");assert.match(h.root.innerHTML,/ゴールド ・ 装備中/);
  await h.click('honor-equip',{id:'hours-100'});
  assert.equal(h.read('career.equipped'),'');
 });
@@ -778,7 +790,7 @@ test('strongest record keeps legacy results, separates difficulties and ignores 
  assert.equal(h.read("career.honorStats.expert"),1);
  h.read("view='strongest';render()");
  assert.match(h.root.innerHTML,/100.0%/);
- assert.match(h.root.innerHTML,/あと4勝/);
+ assert.doesNotMatch(h.root.innerHTML,/あと4勝|報酬称号/);
  await h.click('cpu-level',{id:'normal'});
  assert.equal(h.read('strongestBuildFor(myDeck()).expert'),false);
  assert.match(h.root.innerHTML,/0勝 0敗/);
@@ -838,4 +850,44 @@ test('guide links stay out of playable screens, replay, and their card inspector
   if(inMatch)assert.doesNotMatch(h.dialog.innerHTML,/購入先|duema-deck-lab\.com\/cards\//);
  }
  assert.equal(h.read("view='editor';location.hostname='example.org';cardGuide('dm28-002')"),'');
+});
+
+test('browser back dismisses dialogs, then restores the list, query and scroll without storing decks in history',async()=>{
+ const h=harness({navigate:true});
+ await h.click('nav',{view:'decks'});
+ h.read("homeQuery='自分';window.scrollY=184;capturePage();view='account';render();showDialog('情報','内容')");
+ assert.equal(h.dialog.open,true);
+ h.read('history.back()');assert.equal(h.dialog.open,false);assert.equal(h.read('view'),'account');
+ h.read("homeQuery='';goOneBack()");
+ assert.equal(h.read('view'),'decks');assert.equal(h.read('homeQuery'),'自分');assert.equal(h.read('window.scrollY'),184);
+ assert.deepEqual(Object.keys(h.read('history.state')),['labPage']);
+ h.read('history.back()');assert.equal(h.read('view'),'home');
+});
+test('device back asks before leaving a running battle and never clears its state',()=>{
+ const h=harness({navigate:true});
+ h.read("view='manual';battle={state:createGame([saved.decks[0],PRESETS[1]],{seed:4})};rememberRoute();history.back()");
+ assert.match(h.dialog.innerHTML,/対戦を終了しますか/);
+ h.read('history.back()');assert.equal(h.read('view'),'manual');assert.ok(h.read('battle.state'));
+});
+
+test('back preserves the chosen tournament, filters and presentation together',()=>{
+ const h=harness({navigate:true});
+ h.read("view='offline';offlineEvent='DMGP2026-2nd';pageLibrary.sort='place';pageLibrary.layout='compact';pageLibrary.filters={record:'unwon'};render();view='records';render()");
+ h.read("offlineEvent='';pageLibrary.sort='recent';pageLibrary.filters={};pageLibrary.layout='image';history.back()");
+ assert.equal(h.read('view'),'offline');assert.equal(h.read('offlineEvent'),'DMGP2026-2nd');
+ assert.equal(h.read('pageLibrary.filters.record'),'unwon');assert.equal(h.read('pageLibrary.sort'),'place');
+ assert.equal(h.read('pageLibrary.layout'),'compact');
+});
+test('back does not abandon an unsaved editor when local storage is full',async()=>{
+ const h=harness({navigate:true});
+ await h.click('nav',{view:'decks'});await h.click('new-deck');
+ h.read("edit.name='未保存';localStorage.setItem=()=>{throw Error('full')};history.back()");
+ assert.equal(h.read('view'),'editor');assert.equal(h.read('edit.name'),'未保存');
+ h.read("localStorage.setItem=()=>{};history.back()");assert.equal(h.read('view'),'decks');
+});
+test('remembered CPU preparation uses the same saved deck and never starts a game',()=>{
+ const h=harness();
+ h.read("first='second';mode='manual';practice=false;rememberMatchSetup(saved.decks[0],PRESETS[1]);first='random';practice=true;restoreMatchOptions()");
+ assert.equal(h.read('first'),'second');assert.equal(h.read('practice'),false);assert.equal(h.read('battle'),null);
+ h.read("saved.selected='other';first='first';restoreMatchOptions()");assert.equal(h.read('first'),'first');
 });

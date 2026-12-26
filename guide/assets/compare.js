@@ -10,6 +10,7 @@ function read(){
   }catch{}
   return [];
 }
+export const hasComparison=()=>read().length>0;
 function write(ids){
   try{localStorage.setItem(key,JSON.stringify(ids));return true}
   catch{notify('比較するカードを保存できませんでした。');return false}

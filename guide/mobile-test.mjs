@@ -392,7 +392,7 @@ try{
       const total=await page.locator('#count').textContent();
       if(width>=761)assert((await results.boundingBox()).y<660,'Results below the first screen at '+width);
       await fits();
-      if(width<=760)await page.locator('#refine').click();
+      if(await page.locator('#refine').isVisible())await page.locator('#refine').click();
       await page.locator('.advanced summary').click();
       assert(await page.locator('.advanced').evaluate(el=>el.offsetWidth>=el.parentElement.offsetWidth*.98));
       await fits();
