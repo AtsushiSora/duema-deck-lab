@@ -7,3 +7,19 @@
 @media(max-width:600px){.character-era-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.character-card .hero-buttons{gap:8px}.character-card .hero-buttons .btn{padding-inline:12px}}
 .theme-challenge .hero-intro{padding:20px;border:1px solid #65516e;border-radius:16px;background:linear-gradient(120deg,#25203b,#151d2a);color:#fff2d7}.theme-challenge .hero-intro h2{color:#fff2d7}.theme-challenge .hero-intro p{color:#d0c8da}.theme-challenge .challenge-theme-note{padding:16px;border:1px solid #65516e;border-radius:12px;background:#1a2030;color:#d0c8da;line-height:1.8}
 .character-era-tabs [aria-pressed="true"]{border-color:#e5cd87;box-shadow:inset 0 0 0 1px #e5cd87}
+
+/* Legend deck preview */
+dialog:has(.legend-deck-grid){max-width:880px}
+dialog[open]:has(.legend-deck-grid){display:flex;flex-direction:column;overflow:hidden;max-height:88dvh}
+dialog:has(.legend-deck-grid)>.dialog-head{flex:none;gap:10px}
+dialog:has(.legend-deck-grid)>.dialog-head h2{min-width:0;overflow-wrap:anywhere}
+dialog:has(.legend-deck-grid)>.dialog-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+.legend-deck-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(136px,46%),1fr));gap:20px 14px}
+.legend-deck-grid .legend-deck-card{grid-template-rows:auto 1fr auto;gap:8px}
+.legend-card-caption{display:flex;align-items:flex-start;justify-content:space-between;gap:5px;font-size:13px;line-height:1.45}
+.legend-card-caption strong{min-width:0;overflow-wrap:anywhere}
+.legend-card-caption span{flex:none;border-radius:6px;background:#f9e4aa;color:#402907;padding:1px 5px;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+@media(max-width:500px){
+ dialog:has(.legend-deck-grid)>.dialog-content{padding:14px}
+ .legend-deck-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+}

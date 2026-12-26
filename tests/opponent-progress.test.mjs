@@ -148,3 +148,22 @@ test('legend series hide filters and unlock expert play only for the completed s
  assert.equal(h.read('battle.state.legendExpert'),true);
  assert.equal(h.read('battle.challengeId'),'shobu');
 });
+test('legend previews show the art, name, copies and eligible guide link for all 100 decks',()=>{
+ const h=harness();seedCharacterSources(h);
+ h.read("view='challenge';location.hostname='duema-deck-lab.com'");
+ const decks=h.read('[...heroDecks,...rivalDecks,...characterDecks]');
+ assert.equal(decks.length,100);
+ for(const d of decks){
+  h.read('showLegendDeck('+JSON.stringify(d.id)+')');
+  const html=h.dialog.innerHTML,tiles=[...html.matchAll(/<li class="card-guide-tile legend-deck-card">([\s\S]*?)<\/li>/g)];
+  assert.equal(tiles.length,d.cards.length,d.name);
+  assert.ok(html.includes('40枚（'+d.cards.length+'種類）'));
+  for(const [i,{id,count}] of d.cards.entries()){
+   const tile=tiles[i][1];
+   assert.ok(tile.includes('data-card-art="'+id+'"'),id);
+   assert.match(tile,/<img [^>]*data-card-image/,id);
+   assert.ok(tile.includes('<strong>'+h.read('esc(card('+JSON.stringify(id)+').name)')+'</strong><span>'+count+'枚</span>'),id);
+   assert.equal(tile.includes('/cards/'+id+'/'),id!=='dm23bd4-010',id);
+  }
+ }
+});

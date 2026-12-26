@@ -41,7 +41,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.123';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.124';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -58,7 +58,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.123';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.124';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
@@ -2051,6 +2051,21 @@ function renderHeroChallenge(){
  <details class="simple-fold" data-fold="legend-deck" ${reason?'open':''}><summary>使用デッキ　${esc(deckTitle(d)||'選択する')}</summary><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></details>
  ${characterChallengeHTML(opponents,challengeGroup,{mastered:saved.legendMastered,progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編以降の対戦相手はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button></section>`);
 }
+function showLegendDeck(id){
+ const deck=[...heroDecks,...rivalDecks,...characterDecks].find(d=>d.id===id);
+ if(!deck)return;
+ const rows=deck.cards.map(({id,count})=>{
+  const artId=deckCardArt(deck,id);
+  return `<li class="card-guide-tile legend-deck-card">
+   ${art(id,{artId})}
+   <div class="legend-card-caption"><strong>${esc(card(id)?.name||id)}</strong><span>${count}枚</span></div>
+   ${cardGuide(id,artId)}
+  </li>`;
+ });
+ showDialog(deck.name,`<p class="small mb16">アプリ独自の${esc(deck.category)}テーマデッキ · ${sum(deck)}枚（${rows.length}種類）</p>
+  ${deck.hero.adaptationNote?`<p class="small mb16">${esc(deck.hero.adaptationNote)}</p>`:''}
+  <ul class="legend-deck-grid" aria-label="デッキの内容">${rows.join('')}</ul>`);
+}
 function startHeroChallenge(id,legendExpert=false){const d=myDeck(),o=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(!d||!o)return;if(!characterAvailable(o)){toast('このボスはまだ解放されていません');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}challengeGroup=characterEra(o.hero.id).id;beginManualBattle(d,o,{challengeId:o.hero.id,legendExpert});}
 function recordManualOutcome(){
  if(!battle||!gameFinished(battle.state)||battle.practiceScenario)return;
@@ -2888,7 +2903,7 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-random-opponent')await randomBattleAfterResult();
  else if(action==='hero-start'||action==='hero-expert')startHeroChallenge(id,action==='hero-expert');
  else if(action==='challenge-tab'){if(CHARACTER_ERAS.some(e=>e.id===el.dataset.group)){challengeGroup=el.dataset.group;legendStages=false;render();window.scrollTo(0,0);}}
- else if(action==='hero-deck'){const h=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(h)showDialog(h.name,'<p class="small mb16">アプリ独自の'+esc(h.category)+'テーマデッキ · 40枚</p>'+(h.hero.adaptationNote?'<p class="small mb16">'+esc(h.hero.adaptationNote)+'</p>':'')+h.cards.map(x=>'<div class="deck-list-row"><span class="grow">'+esc(card(x.id).name)+cardGuide(x.id,deckCardArt(h,x.id))+'</span><strong>'+x.count+'枚</strong></div>').join(''));}
+ else if(action==='hero-deck')showLegendDeck(id);
  else if(action==='nav'){
   if(el.dataset.view==='analysis')readingRun=false;
   if(view==='editor'&&edit){showDialog('編集を終了しますか？','<p class="small">保存していない変更は、下書きをこの端末に残して移動できます。保存済みのデッキは変更しません。</p>',`<button class="btn" data-action="close-dialog">編集を続ける</button><button class="btn primary" data-action="leave-edit-draft" data-view="${el.dataset.view}">下書きを残して移動</button><button class="btn" data-action="discard-edit" data-view="${el.dataset.view}">破棄して移動</button>`);return;}
