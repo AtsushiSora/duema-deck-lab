@@ -9,7 +9,7 @@ import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {APP_VERSION} from '../dist/app-updates.js';
 import {createCardArt} from '../dist/card-art.js';
-import {e,PRESETS,data,details,snapshot,target} from './target-fixture.mjs';
+import {e,PRESETS,data,details,snapshot,target} from './strongest-cpu-fixture.mjs';
 import * as cardInfo from '../dist/card-info.js';
 import * as manual from '../dist/manual-ui.js';
 import * as environment from '../dist/environment.js';
@@ -131,4 +131,20 @@ test('locked bosses cannot start from direct handlers or copied opponents and ar
 });
 test('last normal victory unlocks bosses once, preserves old wins and lets a boss start after saved state reload',()=>{
  const h=harness();seedCharacterSources(h);h.read("render=()=>{};scheduleAI=()=>{};saved.heroProgress=Object.fromEntries(CHARACTER_ERAS[0].normal.slice(0,-1).map(id=>[id,{wins:1,losses:0,games:['old-'+id]}]));startHeroChallenge('character-george');battle.state.winner=0;recordManualOutcome();const stored=JSON.stringify(saved);recordManualOutcome()");assert.equal(h.read('saved.characterUnlocks.zakira'),true);assert.equal(h.read('saved.heroProgress.shobu.wins'),1);assert.equal(h.read('saved.heroProgress.george.wins'),1);assert.equal(h.read("tournamentCandidates('character').some(d=>d.hero.id==='zakira')"),true);h.read("saved=JSON.parse(stored);saved.heroProgress.george={wins:0,losses:2};startHeroChallenge('character-zakira')");assert.equal(h.read('battle.challengeId'),'zakira');h.read("battle.state.winner=1;recordManualOutcome()");assert.equal(h.read('saved.heroProgress.zakira.losses'),1);assert.equal(h.read('saved.characterUnlocks.zakira'),true);
+});
+test('legend series hide filters and unlock expert play only for the completed series',async()=>{
+ const h=harness();seedCharacterSources(h);
+ h.read("view='challenge';scheduleAI=()=>{};saved.heroProgress=Object.fromEntries([...CHARACTER_ERAS[0].normal,'win'].map(id=>[id,{wins:1,losses:0}]));renderHeroChallenge()");
+ assert.doesNotMatch(h.root.innerHTML,/裏解放|裏制覇|裏 0人/);
+ await h.click('challenge-tab',{group:'shobu'});
+ assert.doesNotMatch(h.root.innerHTML,/legend-filter|hero-expert/);
+ h.read("startHeroChallenge('hero-shobu',true)");
+ assert.equal(h.read('battle'),null);
+ h.read("render=()=>{};startHeroChallenge('character-zakira');battle.state.winner=0;recordManualOutcome();battle=null;view='challenge';renderHeroChallenge()");
+ assert.equal((h.root.innerHTML.match(/data-action="hero-expert"/g)||[]).length,7);
+ h.read("startHeroChallenge('hero-win',true)");
+ assert.equal(h.read('battle'),null);
+ await h.click('hero-expert',{id:'hero-shobu'});
+ assert.equal(h.read('battle.state.legendExpert'),true);
+ assert.equal(h.read('battle.challengeId'),'shobu');
 });

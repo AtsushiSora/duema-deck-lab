@@ -41,7 +41,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.122';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.123';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -58,10 +58,10 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.122';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.123';
 import {createCardArt} from './card-art.js?v=0.722.39';
-import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
-import {resolveCharacterDecks,characterChallengeHTML} from './character-challenge.js';
+import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
+import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
 import {resolveHeroDecks,resolveRivalDecks,challengeOptions,recordHeroResult} from './hero-challenge.js';
 import {recordManualVictory,recordManualResult,manualResultSummary,isOpponentDefeated,defeatedBadgeHTML} from './opponent-progress.js';
 import {shortEvent,deckNameForDisplay} from './tournament-deck-names.js';
@@ -281,7 +281,7 @@ function routeName(){
 }
 function capturePage(){
  if(!currentPage||currentPage.key!==routeName())return;
- Object.assign(currentPage,{y:window.scrollY||0,deckViewId,deckReturnView,mode,challengeGroup,legendStages,legendFilter,
+ Object.assign(currentPage,{y:window.scrollY||0,deckViewId,deckReturnView,mode,challengeGroup,legendStages,
   homeTag,homeOrder,homeQuery,folderFilter,deckQuery,deckDisplay,deckSort,editTab,finderScope,query,civ,costFilter,typeFilter,
   page,catalogueSort,offlineCategory,offlineEvent,filters:{...pageLibrary.filters},layout:pageLibrary.layout,
   librarySort:pageLibrary.sort,optionsOpen:pageLibrary.optionsOpen,matchOptionsOpen,
@@ -361,7 +361,7 @@ function goOneBack(){
 function restorePage(target){
  clearTimeout(battleTimer);clearInterval(replayTimer);replayTimer=null;aiPlayback?.suspend();
  view=target.view;
- ({deckViewId,deckReturnView,mode,challengeGroup,legendStages,legendFilter,homeTag,homeOrder,homeQuery,folderFilter,
+ ({deckViewId,deckReturnView,mode,challengeGroup,legendStages,homeTag,homeOrder,homeQuery,folderFilter,
    deckQuery,deckDisplay,deckSort,editTab,finderScope,query,civ,costFilter,typeFilter,page,catalogueSort,offlineCategory,offlineEvent}=target);
  Object.assign(pageLibrary,{filters:{...target.filters},layout:target.layout,sort:target.librarySort,optionsOpen:target.optionsOpen});
  matchOptionsOpen=target.matchOptionsOpen;
@@ -1976,13 +1976,15 @@ function requestBeginnerStart(id,deck='fire',cpu='easy'){
 function showPracticeGoal(){if(!battle?.practiceScenario)return;if(battle.practiceScenario.beginner){const m=beginnerModel(battle);showDialog(m.title,`<p>${esc(m.instruction)}</p>${m.free?`<p class="mt16">相手：${esc(m.cpuLabel)}</p>`:''}<p class="mt16">${esc(m.complete?m.reason:'矢印の近くにある説明に沿って操作しましょう。「ヒント」で詳しい考え方や手順も確認できます。')}</p><p class="small mt16">矢印と短い説明は最初から表示します。詳しい考え方や手順は「ヒント」で確認できます。マナ・墓地は押すとカードを確認できます。練習は通常の戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">もう一度</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);return;}const x=battle.practiceScenario;showDialog(x.title,`<p>${esc(x.goal)}</p><p class="small mt16">ヒント・待ったが使えます。練習結果は戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">はじめからやり直す</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);}
 function startPracticeScenario(id,deck='fire',cpu='easy'){const prepared=isBeginnerLesson(id)?createBeginnerBattle(id,{deck,cpu,seed:id==='beginner-free'?randomSeed():2831}):createPracticeBattle(id);beginnerFeedback='';beginnerHint={context:null,level:0};closeDialog();beginManualBattle(...prepared.decks,{practice:true,preparedPractice:prepared,firstPlayer:prepared.state.first});showPracticeGoal();}
 function beginManualBattle(d,o,{ranked=false,endurance=null,legendExpert=false,offline=false,practice=false,challengeId=null,select=false,tournamentId=null,tournamentMatchId=null,firstPlayer=null,seed=randomSeed(),spectator=false,tournamentExhibition=false,strongestCPU=null,preparedPractice=null}={}){
+ if(legendExpert&&(challengeId!==o?.hero?.id||!characterEraCleared(characterEra(challengeId),saved.heroProgress,saved.manualResults))){
+  toast('この編のボスを含む全員に勝利してください');return;
+ }
  if(!characterAvailable(o)){toast('このボスはまだ解放されていません。世代内の通常キャラ全員に勝利してください');return;}
  cancelTournamentAutoAdvance();
  if(!sameDeckFormat(d,o)){toast('同じフォーマットのデッキを選んでください');return;}
  d=displayDeck(d);o=displayDeck(o);
  const game=uid(),state=preparedPractice?.state||createGame([d,o],{seed,first:firstPlayer??(first==='random'?seed%2:first==='second'?1:0),...(challengeId?{challenge:challengeOptions(o)}:{})});
  if(legendExpert){
-  if(!challengeId||!characterCleared(challengeId,saved.heroProgress,saved.manualResults))return;
   state.legendExpert=true;arrangeStrongestCPU(state,analyzeStrongestTarget(d));
  }
  if(endurance){state.enduranceCPU=true;arrangeStrongestCPU(state,analyzeStrongestTarget(d));}
@@ -2016,16 +2018,16 @@ async function loadChallengeDecks(){
  const [heroes,rivals,characters]=await Promise.all(['hero-decks.json','rival-decks.json','character-decks.json'].map(async file=>{const r=await fetch(file+'?v='+APP_VERSION,{cache:'no-cache'});if(!r.ok)throw Error('チャレンジデッキを読み込めませんでした');return r.json();}));
  const nextHeroes=resolveHeroDecks(heroes,registry),nextRivals=resolveRivalDecks(rivals,registry),nextCharacters=resolveCharacterDecks(characters,registry);heroDecks=nextHeroes;rivalDecks=nextRivals;characterDecks=nextCharacters;syncCharacterUnlocks();
 }
-let legendFilter='all',legendStages=true;
+let legendStages=true;
 function legendStagesHTML(opponents,ids,count,mastered){
- const byId=new Map(opponents.map(d=>[d.hero.id,d.hero]));
+ const byId=new Map(opponents.map(d=>[d.hero.id,d]));
  return `<section class="legend-stages" aria-label="シリーズを選ぶ">${CHARACTER_ERAS.map(era=>{
-  const members=ids(era),total=members.length,won=count(era),gold=members.every(id=>mastered?.[id]);
-  const hero=[...era.bosses,...era.normal].map(id=>byId.get(id)).find(h=>h?.signature?.[0]);
+  const members=ids(era),total=members.length,won=count(era),gold=won===total&&members.every(id=>mastered?.[id]);
+  const cover=characterCoverId(era,byId);
   return `<button class="legend-stage${gold?' mastered':''}" data-action="challenge-tab" data-group="${esc(era.id)}">
-   <span class="stage-cover" aria-hidden="true">${hero?art(hero.signature[0]):''}</span>
+   <span class="stage-cover" aria-hidden="true">${cover?art(cover):''}</span>
    <span class="stage-label"><strong>${esc(era.label)}</strong>
-   <small>${gold?'✦ 裏制覇':won===total?'✓ 全員撃破':won+' / '+total+'人 撃破'}</small>
+   <small>${gold?'✦ 裏制覇':won===total?'✓ 全員撃破・裏解放':won+' / '+total+'人 撃破'}</small>
    <span class="stage-track"><i style="width:${100*won/total}%"></i></span></span>
   </button>`;
  }).join('')}</section>`;
@@ -2039,7 +2041,7 @@ function renderHeroChallenge(){
  syncCharacterUnlocks();if(!CHARACTER_ERAS.some(e=>e.id===challengeGroup))challengeGroup=characterEra(battle?.challengeId)?.id||'shobu';const d=myDeck(),opponents=[...heroDecks,...rivalDecks,...characterDecks],reason=d?matchBlockReason(d,[opponents[0]]):'まずは自分のデッキを登録してください。';
  if(legendStages){
   shell(`${pageHead('レジェンドデュエル','','','LEGEND DUEL')}
-   <div class="stage-score"><strong>撃破 ${all.filter(cleared).length} / ${all.length}人</strong><span>裏 ${facts.mastered}人</span></div>
+   <div class="stage-score"><strong>撃破 ${all.filter(cleared).length} / ${all.length}人</strong></div>
    ${legendStagesHTML(opponents,ids,count,saved.legendMastered)}`);
   return;
  }
@@ -2047,9 +2049,7 @@ function renderHeroChallenge(){
  shell(`<section class="legend-opponents">
  <div class="stage-score"><h1>${esc(era.label)}</h1><span>撃破 ${count(era)} / ${ids(era).length}人</span></div>
  <details class="simple-fold" data-fold="legend-deck" ${reason?'open':''}><summary>使用デッキ　${esc(deckTitle(d)||'選択する')}</summary><div class="row spread wrap gap12"><div><small>挑戦するデッキ</small><h3>${esc(deckTitle(d)||'デッキ未登録')}</h3></div><button class="btn" data-action="select-my-deck">自分のデッキを選ぶ</button></div>${reason?'<p class="small mt16">'+esc(reason)+'</p>':''}<div class="setup-line"><label for="match-first">先攻・後攻</label><select class="field" id="match-first"><option value="random" ${first==='random'?'selected':''}>ランダム</option><option value="first" ${first==='first'?'selected':''}>先攻</option><option value="second" ${first==='second'?'selected':''}>後攻</option></select></div></details>
- <div class="journey-options">${[['all','全員'],['open','未撃破'],['expert','裏']].map(([key,label])=>`<button class="btn" data-action="legend-filter" data-id="${key}" aria-pressed="${legendFilter===key}">${label}</button>`).join('')}</div>
- <p class="small">${legendFilter==='expert'?'撃破した相手に再挑戦。裏では最強CPUが初手と山札を調整します。':'通常の相手を全員撃破するとボスが解放されます。'}</p>
- ${characterChallengeHTML(opponents,challengeGroup,{filter:legendFilter,mastered:saved.legendMastered,progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編以降の対戦相手はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button></section>`);
+ ${characterChallengeHTML(opponents,challengeGroup,{mastered:saved.legendMastered,progress:saved.heroProgress,manualResults:saved.manualResults,unlocks:saved.characterUnlocks},{art,ready:!reason})}<p class="small challenge-theme-note">五文明編以降の対戦相手はデッキラボ独自の対戦相手です。各デッキは種族・戦法を軸にしたアプリ独自のオリジナル用40枚です。原作の完全再現ではありません。ボス配置・決戦版はアプリ独自の攻略用設定です。戦績・解放状況はこの端末に保存されます。</p><button class="btn hero-return" data-action="nav" data-view="duel">遊び方を選ぶ</button></section>`);
 }
 function startHeroChallenge(id,legendExpert=false){const d=myDeck(),o=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(!d||!o)return;if(!characterAvailable(o)){toast('このボスはまだ解放されていません');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}challengeGroup=characterEra(o.hero.id).id;beginManualBattle(d,o,{challengeId:o.hero.id,legendExpert});}
 function recordManualOutcome(){
@@ -2886,9 +2886,8 @@ document.addEventListener('click',async event=>{
  else if(action==='tournament-auto-watch')toggleTournamentAutoWatch();
  else if(action==='tournament-return')returnToTournament();
  else if(action==='manual-random-opponent')await randomBattleAfterResult();
- else if(action==='legend-filter'&&['all','open','won','expert'].includes(id)){legendFilter=id;render();}
  else if(action==='hero-start'||action==='hero-expert')startHeroChallenge(id,action==='hero-expert');
- else if(action==='challenge-tab'){if(CHARACTER_ERAS.some(e=>e.id===el.dataset.group)){challengeGroup=el.dataset.group;legendStages=false;legendFilter="all";render();window.scrollTo(0,0);}}
+ else if(action==='challenge-tab'){if(CHARACTER_ERAS.some(e=>e.id===el.dataset.group)){challengeGroup=el.dataset.group;legendStages=false;render();window.scrollTo(0,0);}}
  else if(action==='hero-deck'){const h=[...heroDecks,...rivalDecks,...characterDecks].find(x=>x.id===id);if(h)showDialog(h.name,'<p class="small mb16">アプリ独自の'+esc(h.category)+'テーマデッキ · 40枚</p>'+(h.hero.adaptationNote?'<p class="small mb16">'+esc(h.hero.adaptationNote)+'</p>':'')+h.cards.map(x=>'<div class="deck-list-row"><span class="grow">'+esc(card(x.id).name)+cardGuide(x.id,deckCardArt(h,x.id))+'</span><strong>'+x.count+'枚</strong></div>').join(''));}
  else if(action==='nav'){
   if(el.dataset.view==='analysis')readingRun=false;

@@ -21,5 +21,8 @@ export const characterEra=id=>CHARACTER_ERAS.find(e=>e.normal.includes(id)||e.bo
 export const isCharacterBoss=id=>!!characterEra(id)?.bosses.includes(id);
 export const challengeKind=id=>isCharacterBoss(id)?'ボス':['shobu','katta','joe','win'].includes(id)?'主人公':['hakuoh','basara','kira','kaiza'].includes(id)?'ライバル':'キャラクター';
 export function characterCleared(id,progress={},manualResults={}){return [progress?.[id]?.wins,manualResults?.['character:'+id]?.wins].some(n=>Number.isSafeInteger(n)&&n>0);}
+export function characterEraCleared(era,progress,manualResults){
+ return !!era&&[...era.normal,...era.bosses].every(id=>characterCleared(id,progress,manualResults));
+}
 export function characterUnlockState(id,{progress={},manualResults={},unlocks={}}={}){const era=characterEra(id);if(!era)return{unlocked:false,remaining:[],era:null};const remaining=era.normal.filter(id=>!characterCleared(id,progress,manualResults));return{unlocked:!isCharacterBoss(id)||unlocks?.[id]===true||remaining.length===0,remaining,era};}
 export function recordCharacterUnlocks(unlocks={},progress={},manualResults={}){let next=unlocks||{};for(const era of CHARACTER_ERAS)if(era.normal.every(id=>characterCleared(id,progress,manualResults)))for(const id of era.bosses)if(next[id]!==true){if(next===unlocks)next={...unlocks};next[id]=true;}return next;}

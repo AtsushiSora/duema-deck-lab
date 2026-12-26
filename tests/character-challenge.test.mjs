@@ -1,7 +1,7 @@
 import test from'node:test';import assert from'node:assert/strict';import fs from'node:fs';
 import {e,data,details,snapshot,PRESETS,setup,give,act,drain}from'./target-fixture.mjs';import{createCatalogue}from'../dist/catalogue.js';
 import{resolveHeroDecks,resolveRivalDecks,challengeOptions,recordHeroResult}from'../dist/hero-challenge.js';
-import{resolveCharacterDecks,characterChallengeHTML}from'../dist/character-challenge.js';
+import{resolveCharacterDecks,characterCoverId,characterChallengeHTML}from'../dist/character-challenge.js';
 import{CHARACTER_ERAS,EXTRA_CHARACTER_IDS,characterCleared,characterUnlockState,recordCharacterUnlocks,challengeKind}from'../dist/character-roster.js';
 import{CHARACTER_PLANS}from'../dist/character-plans.js';import{CHALLENGER_IDS,heroCardRole,chooseHeroDraw}from'../dist/hero-draw.js';
 import{manualScreenHTML,newManualUI}from'../dist/manual-ui.js';
@@ -25,8 +25,46 @@ test('each era independently unlocks all its bosses and persists permanently thr
 test('character-specific manual results recover prerequisites without borrowing composition-based wins',()=>{
  const era=CHARACTER_ERAS[2],manualResults=Object.fromEntries(era.normal.map(id=>['character:'+id,{wins:1,losses:0}]));assert.equal(characterUnlockState('zero',{manualResults}).unlocked,true);assert.equal(characterUnlockState('zero',{manualResults:{'deck-v1:fake':{wins:99}}}).unlocked,false);for(const value of[NaN,Infinity,-1,'1',0])assert.equal(characterCleared('joe',{joe:{wins:value}}),false);
 });
-test('era UI lists normal characters, remaining prerequisite names, locked starts, deck previews and clear marks',()=>{
- for(const era of CHARACTER_ERAS){let html=characterChallengeHTML(decks,era.id,{});assert.equal((html.match(/data-action="hero-start"/g)||[]).length,era.normal.length+era.bosses.length);assert.equal((html.match(/disabled/g)||[]).length,era.bosses.length);assert.ok(html.includes('あと<strong>'+era.normal.length+'人'));const progress=Object.fromEntries(era.normal.map(id=>[id,{wins:1,losses:2}]));html=characterChallengeHTML(decks,era.id,{progress});assert.ok(!html.includes('disabled'));assert.equal((html.match(/撃破済み/g)||[]).length,era.normal.length);assert.ok(html.includes('解放済み'));assert.equal((characterChallengeHTML(decks,era.id,{progress},{ready:false}).match(/disabled/g)||[]).length,2*era.normal.length+era.bosses.length);assert.equal((characterChallengeHTML(decks,era.id,{progress,filter:'expert'}).match(/data-action="hero-expert"/g)||[]).length,era.normal.length);}
+test('fourteen different covers are creatures from the protagonist or opening challenger deck',()=>{
+ const byId=new Map(decks.map(d=>[d.hero.id,d])),covers=new Set();
+ for(const era of CHARACTER_ERAS){
+  const cover=characterCoverId(era,byId),lead=byId.get(era.normal[0]);
+  assert.ok(lead.cards.some(c=>c.id===cover),era.label);
+  assert.equal(data.cards.find(c=>c.id===cover)?.type,'creature',era.label);
+  covers.add(cover);
+ }
+ assert.equal(covers.size,CHARACTER_ERAS.length);
+ assert.deepEqual([...covers].slice(0,4),['dmex04-027','dmr21-l02','dmex12-s03','dm22rp1-1B']);
+});
+test('each era unlocks bosses first, then all expert rematches only after its last boss',()=>{
+ for(const era of CHARACTER_ERAS){
+  const total=era.normal.length+era.bosses.length;
+  const progress={},manualResults={},mastered={[era.normal[0]]:true};
+  const show=(ready=true)=>characterChallengeHTML(decks,era.id,{progress,manualResults,mastered},{ready});
+  let html=show();
+  assert.equal((html.match(/data-action="hero-start"/g)||[]).length,total);
+  assert.equal((html.match(/disabled/g)||[]).length,era.bosses.length);
+  assert.ok(html.includes('あと<strong>'+era.normal.length+'人'));
+  assert.doesNotMatch(html,/裏|hero-expert|is-mastered/);
+  for(const id of era.normal)progress[id]={wins:1,losses:2};
+  html=show();
+  assert.doesNotMatch(html,/disabled|hero-expert|裏/);
+  assert.equal((html.match(/撃破済み/g)||[]).length,era.normal.length);
+  assert.match(html,/解放済み/);
+  assert.equal((show(false).match(/disabled/g)||[]).length,total);
+  for(const id of era.bosses){
+   manualResults['character:'+id]={wins:0,losses:1};
+   assert.doesNotMatch(show(),/hero-expert|裏/);
+   manualResults['character:'+id].wins=1;
+  }
+  html=show();
+  assert.equal((html.match(/data-action="hero-expert"/g)||[]).length,total);
+  assert.equal((html.match(/data-action="hero-start"/g)||[]).length,total);
+  assert.match(html,/✓ 裏・撃破済み/);
+  assert.equal((show(false).match(/disabled/g)||[]).length,2*total);
+  delete progress[era.normal[0]];
+  assert.doesNotMatch(show(),/hero-expert|裏/);
+ }
 });
 test('all added characters use the same CPU opening rules without extra cards, shields or human changes',()=>{
  for(const d of extras){const opts={seed:83,first:0},plain=e.createGame([PRESETS[0],d],opts),s=e.createGame([PRESETS[0],d],{...opts,challenge:challengeOptions(d)});assert.equal(s.challenge.heroId,d.hero.id);assert.deepEqual(s.players[0],plain.players[0]);assert.deepEqual(s.players[1].shields,plain.players[1].shields);assert.equal(s.players[1].hand.length,5);assert.equal(s.players[1].deck.length,30);assert.deepEqual(e.physicalCards(s).map(x=>x.uid).sort(),e.physicalCards(plain).map(x=>x.uid).sort());}
