@@ -47,6 +47,12 @@ async function check(width){
   await p.goBack();
   await p.locator(home).waitFor();
   console.log(width,'list and detail return without BFCache OK');
+  await p.goto(origin+'/cards/dm01-101/');
+  await p.locator('#quick-product').waitFor();
+  for(const selector of ['#quick-product','#product']){
+   assert.equal(await p.locator(selector).textContent(),'広告｜楽天市場でこのカードを見る ↗');
+  }
+  assert.ok(await p.locator('#quick-product').evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().right<=innerWidth));
   const url=origin+'/cards/dm25rp4-050/';
   await p.goto(url);
   const quick=p.locator('#quick-product'),lower=p.locator('#product');
@@ -56,7 +62,7 @@ async function check(width){
    const href=await ad.getAttribute('href');
    assert.equal(new URL(href).searchParams.get('pc'),products[id]);
    assert.equal(await quick.innerText(),await lower.textContent());
-   assert.match(await quick.innerText(),/広告.*楽天市場/);
+   assert.equal(await quick.innerText(),'広告｜楽天市場でこのカードを見る ↗');
    assert.match(await quick.evaluate(el=>getComputedStyle(el).backgroundColor),/^rgb\(1\d\d, 0, 0\)$/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    if(i)await hit('#read-tabs a[href="#printing"]');

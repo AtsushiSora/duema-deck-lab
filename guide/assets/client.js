@@ -384,7 +384,7 @@ if(picker){
     for(const link of [get('product'),get('quick-product')]){
       if(!link)continue;
       link.href=href;
-      link.textContent=ad?'広告｜楽天市場で見る ↗':productLabel(item);
+      link.textContent=(ad?'広告｜':'')+productLabel(item);
       link.hidden=false;
       if(ad)link.setAttribute('aria-label','広告　楽天市場で'+get('card-name').textContent+'（'+number()+'）を見る（新しいタブ）');
       else link.removeAttribute('aria-label');
