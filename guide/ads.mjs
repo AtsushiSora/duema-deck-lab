@@ -24,6 +24,11 @@ export const alternatives=new Map([
   [4,{key:'S10',name:'アンサー HG800',tip:'仕切り板が3枚あるので、使用中のカード、交換用、余ったカード、保管用の4つに分けられます。箱を置く棚の奥行きも確認しましょう。'}]
 ]);
 export const article=new Map([...supplyArticles,...alternatives].map(([id,{key}])=>[key,id]));
+// Rakuten includes the measurement code on the click URL only.
+export const decklabCode='_RTLink172818';
+export function measuresDecklab(source){
+  return /^<a href="https:\/\/hb\.afl\.rakuten\.co\.jp\/ichiba\/[\w.-]+\/(_RTLink\d+)\?/.exec(source)?.[1]===decklabCode;
+}
 // Only accept known Rakuten output. Keep every original attribute, URL and size.
 export function validateAd({id,productUrl,source},allowed=destinations){
   const fail=()=>{throw Error('広告素材を確認してください '+id)};
@@ -38,8 +43,9 @@ export function validateAd({id,productUrl,source},allowed=destinations){
   if(!image||params.get('link_type')!=='pict')fail();
   const imageURL=new URL(image[1].replaceAll('&amp;','&'));
   // The image and the click must be the pair issued by Rakuten.
-  if(!/^\/ichiba\/[\w.-]+\/?$/.test(linkURL.pathname)||
-    imageURL.pathname!==linkURL.pathname.replace('/ichiba/','/hgb/'))fail();
+  const base=measuresDecklab(source)?linkURL.pathname.slice(0,-decklabCode.length):linkURL.pathname;
+  if(!/^\/ichiba\/[\w.-]+\/?$/.test(base)||
+    imageURL.pathname!==base.replace('/ichiba/','/hgb/'))fail();
   const img=imageURL.searchParams;
   const shop=new URL(productUrl).pathname.split('/')[1];
   // The default thumbnail and a shop's alternate photo use different Rakuten origins.

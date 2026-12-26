@@ -91,7 +91,17 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 広告プレビューでは標準で `guide/images.private.json` を使います。環境変数 `GUIDE_RAKUTEN` で、審査した楽天発行素材のJSONファイルを指定できます。配列の各要素に id、source、productUrl が必要です。S01〜S03 と S07〜S10 は各用品記事、カードは照合済みの収録番号をキーとします。画像リンクを含む場合も原文を加工せず、対応外の形式ならビルドを停止します。店舗の画像の転載や無関係な版の代用はしません。素材ファイルは配信先やGitに入れないでください。
 
-素材を追加するときは、先に対象の商品URLを登録し、楽天のリンク作成画面で「画像のみ」の240 × 240を選びます。`node guide/intake.mjs` で開くMac内の取り込み画面に、name（商品名）、productUrl（通常の商品URL）、source（楽天発行のHTML原文）を含むJSON配列を入力します。商品URLから版を確定して未登録分を追記します。取り込み後はサーバーを終了します。
+素材を追加するときは、先に対象の商品URLを登録し、楽天のリンク作成画面で「画像のみ」の240 × 240、計測ID「decklab」を選びます。`node guide/intake.mjs` で開くMac内の取り込み画面に、name（商品名）、productUrl（通常の商品URL）、source（楽天発行のHTML原文）を含むJSON配列を入力します。商品URLから版を確定して未登録分を追記します。取り込み後はサーバーを終了します。
+
+### 「decklab」の計測ID
+
+楽天アフィリエイトの「レポート」→「注文明細」→「計測ID別」で `decklab` を確認します。公開後にこのID付きのリンクを経由した注文だけが集計対象です。IDのない注文をサイトに割り当てないでください。
+
+- `node guide/measurement.mjs` で掲載対象のうち、設定済み・未設定の素材数を確認します。掲載停止分は集計から除きます。
+- `node guide/intake.mjs --measurement` を起動し、表示されたローカルURLで未設定の商品を確認します。楽天のリンク作成画面で元の商品URL、画像のみ、240 × 240、元と同じ写真、計測ID「decklab」を選びます。楽天が発行したHTML全文を文字列のJSON配列として入力します。既存HTMLへのIDの書き足しやURLの編集は行いません。
+- 原文配列のファイルを使う場合は `node guide/measurement.mjs guide/issued.private.json` で照合し、末尾に `--apply` を加えると保存できます。商品や画像が異なる場合はそのバッチ全体を保存しません。更新はローカルの非公開素材に限られます。取り込み後はサーバーを止め、公開用ビルドで検証します。
+
+### 掲載候補
 
 候補の段階で原文を確保する場合は、通常商品URLを `product-candidates.json` に登録し、`node guide/intake.mjs --candidates` を使います。name は紹介サイトのカード名に合わせてください。保存先の `candidates.private.json` はビルドから除外します。販売ページで単品・版・写真・状態・在庫・送料を確認したらサーバーを止め、確認した版だけを `node guide/approve.mjs 収録番号 …` で取り込みます。売り切れ商品は `sold-out.json` に確認日と通常URLを残し、在庫を再確認するまで同じ商品を登録しません。別店舗の商品は同じ版でも個別に確認します。2店舗目以降の売り切れは同じ収録番号の `otherListings` 配列に `productUrl` と `checked`（年月日）の組で追加してください。再入荷を確認したURLだけを外し、先頭を外す場合は別店舗を先頭に繰り上げます。確認表には、掲載停止中の版を除いた別の絵柄の検索先も表示されます。最後に `npm run guide:prepare` と `npm run --silent guide:review` で出力を照合します。
 

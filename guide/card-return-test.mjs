@@ -1,4 +1,5 @@
 // DOMAIN_PUBLIC points at a local combined build. Never contact ad or production hosts.
+import {decklabCode} from './ads.mjs';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
@@ -72,6 +73,7 @@ async function check(width){
    const ad=p.locator('#edition-ad .ad a');
    const href=await ad.getAttribute('href');
    assert.equal(new URL(href).searchParams.get('pc'),products[id]);
+   if(process.env.CHECK_DECKLAB_ID==='1')assert.ok(new URL(href).pathname.endsWith('/'+decklabCode),id);
    assert.equal(await quick.innerText(),await lower.textContent());
    await checkAd('#quick-product');
    assert.match(await quick.evaluate(el=>getComputedStyle(el).backgroundColor),/^rgb\(1\d\d, 0, 0\)$/);

@@ -14,7 +14,8 @@ import {dailySpots, normalize, tile, recentSummary, resultTile, resultPrinting, 
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
-import {validateAd,destinations,readAds} from './ads.mjs';
+import {applyOriginals,inventory as measurementInventory} from './measurement.mjs';
+import {validateAd,destinations,readAds,decklabCode,measuresDecklab} from './ads.mjs';
 import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
 const output='./'+outputDir;
 const read=p=>readFileSync(new URL(output+p,import.meta.url),'utf8');
@@ -978,6 +979,31 @@ test('offline monthly report distinguishes pending counts from zero',()=>{
     input.pages[0].clicks=value;
     assert.throws(()=>report(input,known));
   }
+});
+test('decklab imports only complete, corresponding Rakuten originals for active products',()=>{
+  const id='S07',productUrl=destinations.get(id);
+  const photo='https://image.rakuten.co.jp/mini2x/cabinet/test.jpg?_ex=240x240';
+  const fixture=(code='',url=photo)=>`<a href="https://hb.afl.rakuten.co.jp/ichiba/example/${code}?pc=${encodeURIComponent(productUrl)}&link_type=pict" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/example/?pc=${encodeURIComponent(url)}&s=240x240&t=pict" border="0" style="margin:2px" alt="" title=""></a>`;
+  const row={id,productUrl,source:fixture(),name:'sample'};
+  const issued=fixture(decklabCode),other={id:'S08',productUrl:destinations.get('S08')};
+  const updated=applyOriginals([row,other],[issued],new Set());
+  assert.equal(updated[0].source,issued);
+  const relisted=issued.replace('&s=240x240','&item_id=2&s=240x240');
+  assert.equal(applyOriginals([row],[relisted])[0].source,relisted);
+  assert.throws(()=>applyOriginals([row],[issued.replaceAll('/example/','/other/')]));
+  assert.throws(()=>applyOriginals([row],[issued.replace('&s=240x240','&me_id=2&s=240x240')]));
+  assert.equal(updated[0].name,row.name);
+  assert.equal(updated[1],other);
+  assert(!measuresDecklab(row.source));
+  assert.deepEqual(measurementInventory(updated,new Set(['S08'])).counts,{active:1,tracked:1,pending:0,paused:1});
+  assert.deepEqual(measurementInventory(updated,new Set()).pending,[other]);
+  assert.throws(()=>validateAd({...row,source:fixture('_RTLink999999')}));
+  assert.throws(()=>applyOriginals([row],[issued],new Set([id])));
+  assert.throws(()=>applyOriginals([other],[issued]));
+  for(const batch of [[],[issued,issued],[row.source],[fixture('_RTLink999999')],[fixture(decklabCode,photo.replace('test','other'))]]){
+    assert.throws(()=>applyOriginals([row],batch));
+  }
+  assert.equal(row.source,fixture());
 });
 test('Rakuten alternate shop photos are limited to the same shop and size',()=>{
   const id='test',productUrl='https://item.rakuten.co.jp/shop/item/';
