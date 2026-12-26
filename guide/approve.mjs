@@ -1,7 +1,7 @@
 // Run only after checking the store listing and photo for each requested printing.
 import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {soldListings} from './sold-listings.mjs';
-import {destinations,validateAd} from './ads.mjs';
+import {destinations,validateNewAd} from './ads.mjs';
 
 const path=file=>new URL(file,import.meta.url);
 const read=file=>JSON.parse(readFileSync(path(file),'utf8'));
@@ -22,9 +22,10 @@ for(const id of ids){
   const row=rows[0];
   if(rows.length!==1||sold.has(row.productUrl)||!allowed.has(id)||paused.has(id)||destinations.has(id)||used.has(row.productUrl)||
     approved.some(r=>r.id===id)||!names.has(id)||names.get(id)!==row.name||
-    !/^https:\/\/item\.rakuten\.co\.jp\/[\w-]+\/[\w.-]+\/$/.test(row.productUrl)||validateAd(row,allowed)!=='image'){
+    !/^https:\/\/item\.rakuten\.co\.jp\/[\w-]+\/[\w.-]+\/$/.test(row.productUrl)){
     throw Error('掲載保留 '+id);
   }
+  validateNewAd(row,allowed);
   products[id]=row.productUrl;
   used.add(row.productUrl);
   approved.push(row);

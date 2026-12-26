@@ -14,9 +14,10 @@ import {dailySpots, normalize, tile, recentSummary, resultTile, resultPrinting, 
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
+import {priorities,prioritize,latestViews} from './measurement-priority.mjs';
 import {measurementQueue,checklistItem} from './measurement-queue.mjs';
 import {applyOriginals,inventory as measurementInventory} from './measurement.mjs';
-import {validateAd,destinations,readAds,decklabCode,measuresDecklab} from './ads.mjs';
+import {validateAd,validateNewAd,destinations,readAds,decklabCode,measuresDecklab} from './ads.mjs';
 import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
 const output='./'+outputDir;
 const read=p=>readFileSync(new URL(output+p,import.meta.url),'utf8');
@@ -981,12 +982,39 @@ test('offline monthly report distinguishes pending counts from zero',()=>{
     assert.throws(()=>report(input,known));
   }
 });
+test('measurement priority deduplicates tournament, release and page view matches and ignores unmeasured pages',()=>{
+  const cards=[{id:'a',prints:['set-1']},{id:'b',prints:['set-2']},...['c','d','e','f','g','h','i'].map(id=>({id,prints:[]}))];
+  const snapshots=[{month:'2026-11',pages:[{path:'/cards/g/',views:40}]},
+    {month:'2026-12',asOf:'2026-12-20',pages:[{path:'/cards/c/',views:4},{path:'/cards/d/',views:9},
+      {path:'/cards/e/',views:null,clicks:50},{path:'/cards/f/',views:0},{path:'/cards/',views:999},{path:'/cards/b/',views:5}]},
+    {month:'2026-12',asOf:'2026-12-25',pages:[{path:'/cards/b/',views:null}]}];
+  const p=priorities({cards,decks:[{cards:[{id:'a'},{id:'set-1'}],extraZones:[{cards:[{id:'i'}]}]}],
+    environment:{meta:{cards:{a:3}}},articles:{one:{h:[2]}},release:{id:'set',name:'Set'},snapshots});
+  assert.equal(p.lookup.get('a').decks,1);
+  assert.equal(p.lookup.get('set-1').environment,1);
+  assert.equal(p.lookup.get('set-1').tier,0);
+  assert.equal(p.lookup.get('b').tier,2);
+  assert.equal(p.lookup.get('h').tier,0);
+  assert.equal(p.lookup.get('i').tier,0);
+  assert.equal(p.lookup.get('e').views,null);
+  assert.equal(p.lookup.get('f').views,0);
+  assert.equal(p.period,'2026-12-20');
+  assert.equal(latestViews([],new Map()).period,null);
+  const q=prioritize({ready:['c','d','e','f','g','set-2','set-1'].map(id=>({id}))},p);
+  assert.deepEqual(q.ready.map(r=>r.id),['set-1','set-2','d','c','e','f','g']);
+  assert.deepEqual(q.totals,[1,1,2,3]);
+});
 test('decklab imports only complete, corresponding Rakuten originals for active products',()=>{
   const id='S07',productUrl=destinations.get(id);
   const photo='https://image.rakuten.co.jp/mini2x/cabinet/test.jpg?_ex=240x240';
   const fixture=(code='',url=photo)=>`<a href="https://hb.afl.rakuten.co.jp/ichiba/example/${code}?pc=${encodeURIComponent(productUrl)}&link_type=pict" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/example/?pc=${encodeURIComponent(url)}&s=240x240&t=pict" border="0" style="margin:2px" alt="" title=""></a>`;
   const row={id,productUrl,source:fixture(),name:'sample'};
   const issued=fixture(decklabCode),other={id:'S08',productUrl:destinations.get('S08')};
+  assert.equal(validateAd(row),'image');
+  assert.throws(()=>validateNewAd(row),/decklab/);
+  assert.throws(()=>validateNewAd({...row,source:fixture('_RTLink111111')}),/decklab/);
+  assert.throws(()=>validateNewAd({...row,source:issued},new Map()));
+  assert.doesNotThrow(()=>validateNewAd({...row,source:issued}));
   const updated=applyOriginals([row,other],[issued],new Set());
   const item=checklistItem(row);
   assert.equal(item.photo,photo);

@@ -57,6 +57,13 @@ export function validateAd({id,productUrl,source},allowed=destinations){
     photo.searchParams.getAll('_ex').length!==1||photo.searchParams.get('_ex')!=='240x240')fail();
   return 'image';
 }
+// Old approved creatives can stay in place until Rakuten reissues them.
+// Every new product (including a candidate awaiting approval) must be tracked.
+export function validateNewAd(row,allowed=destinations){
+  if(!measuresDecklab(row.source))
+    throw Error('楽天のリンク作成画面で計測ID「decklab」を選択し、HTML全体を再発行してください。');
+  if(validateAd(row,allowed)!=='image')throw Error('画像リンクを確認してください '+row.id);
+}
 export function readAds(path,editions,paused=new Set()){
   const ads=new Map(),cardImages=new Map();
   if(!path)return {ads,cardImages};
