@@ -2,7 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.134';
+import {heroCardRole} from './hero-draw.js?v=0.722.135';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.132';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
@@ -354,8 +354,31 @@ export function createStrategicAI(api){
    if(shuffle)return shuffle.a;
   }
  }
+ // Mode choices are made before either effect resolves. Only use public
+ // field information, our own graveyard and the number of cards left.
+ function modeFallback(s,rows,p,task){
+  const own=s.players[p],opp=s.players[1-p];
+  const mode=n=>rows.find(r=>s.decision.choices[r.a.choice]?.value===n)?.a;
+  const chosen=n=>(task.selected||[]).filter(x=>x===n).length;
+  if(task.family==='ater'&&own.entryLimitThisTurn&&(own.enteredThisTurn||0)>=1){
+   // Reviving is blocked. Reducing power also avoids milling an empty deck.
+   if(opp.battle.some(x=>isCreature(s,x)&&!x.sealed&&!x.faceDown&&!x.justDiverActive&&!effective(x,s).untargetable))return mode(0);
+   if(own.deck.length>4*(1+chosen(1))+1)return mode(1);
+   return mode(0);
+  }
+  if(task.family==='mirage'&&!own.battle.length&&!opp.battle.length){
+   // Don't shield a nonexistent target or count the same draw budget twice.
+   if(own.deck.length>2*(1+chosen(0))+1)return mode(0);
+   if(!chosen(1)&&own.grave.some(x=>faces(card(x)).some(c=>c.type==='spell'&&c.trigger&&api.canCast(s,p,c,'grave'))))return mode(1);
+   return mode(2);
+  }
+ }
  function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
+  if(task?.op==='modes'){
+   const fallback=modeFallback(s,rows,p,task);
+   if(fallback)return fallback;
+  }
   if(expertPlayer!==null&&p===expertPlayer){
    const a=expertChoice(s,rows,p,task);
    if(a)return a;

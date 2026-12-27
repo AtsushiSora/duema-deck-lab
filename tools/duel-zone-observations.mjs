@@ -327,7 +327,15 @@ export function zoneExpectation(s,a,e){
   if(!id)return;
   if(['g19Held','g20Deploy','g34_Put'].includes(op)&&at('battle',id)){
    const top=t.target||t.uid;
+   const from=op==='g20Deploy'?'g20Holding':op==='g19Held'?'g19Holding':t.origin;
+   const cardId=from&&at(from,top)?.cardId,base=at('battle',id).incarnation;
    return ()=>{
+    if(cardId&&logged('entryReplace',cardId)&&at('mana',top)?.cardId===cardId){
+     assert.ok(!at('battle',top)&&at('battle',id));
+     assert.equal(at('battle',id).incarnation,base);
+     if(from!=='mana')assert.ok(!at(from,top));
+     return;
+    }
     assert.ok(under(top,id),'wrong base for effect evolution');
     assert.ok(!at('battle',id));
    };

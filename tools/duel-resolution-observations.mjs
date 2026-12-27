@@ -644,7 +644,7 @@ export function resolutionExpectation(s,a,e){
   if(t.name==='punisher'&&id)return ()=>assert.ok(events('trigger').length&&(at('grave',id)||s.extSpells?.some(x=>x.inst.uid===id)));
  }
  if(op==='g36Love'&&v===1)return event('zoneShuffle');
- if(op==='g393SG_Battle'&&id)return ()=>{event('battleReplace')();event('battle')();};
+ if(op==='g393SG_Battle'&&id&&v.kind!=='abyssOther2738')return ()=>{event('battleReplace')();event('battle')();};
  if(op==='g3_CycleRepeat'&&v)return event('gaiaSummon',at('grave',t.spell)?.cardId);
  if(op==='g3_Jaouga'&&v){
   const ids=s.players[p].shields.map(uid);
@@ -714,6 +714,16 @@ export function resolutionExpectation(s,a,e){
     assert.ok(!at(from,id,who));
     if(at('mana',id,who))assert.ok(events('entryReplace').some(x=>x.cardId===cardId));
     else assert.ok(at(to,id,who));
+   };
+  }
+  if(op==='g19MekraidLook'&&t.uids.includes(id)){
+   const cardId=at(from,id,who).cardId,face=e.playFaces(e.card(cardId))[v.face??0];
+   if(face?.type==='spell')return ()=>{
+    assert.ok(!at(from,id,who)&&!at('battle',id,who));
+    assert.ok(events('gaiaSummon').some(x=>x.cardId===cardId&&x.player===who));
+    const casting=s.extSpells?.find(x=>x.inst.uid===id&&x.caster===who);
+    if(casting)assert.equal(casting.spell.name,face.name);
+    else assert.equal(at('grave',id,who)?.cardId,cardId);
    };
   }
   if(op==='g17_Mekraid'&&to==='battle'){

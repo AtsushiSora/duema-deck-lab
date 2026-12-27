@@ -248,7 +248,8 @@ function declaration({s,e,t,op,p,q,v,id,events,next,at,logged,moved}){
     assert.deepEqual(next().remaining,remaining);
     assert.deepEqual(next().declared,declared);
    }else{
-    const pending=[...(s.pendingEffects??[]),...(s.endStep?.deferred??[]),...(s.triggers?.entries??[])];
+    const pending=[...(s.pendingEffects??[]),...(s.endStep?.deferred??[]),
+     ...(s.endStep?.g2596NonActiveDeferred??[]),...(s.triggers?.entries??[])];
     const queued=[next(),...pending.map(x=>x.task)].some(x=>
      x?.uid===row.uid&&x.op===(op==='g4_Declare'?'g4_Gate':'g3_AttackSpell'));
     if(op==='g4_Declare'||!v)assert.equal(queued,!!v);
@@ -619,6 +620,7 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
    return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);
   }
   const to=op==='s6Bounce'?'hand':'grave';
+  if(op==='destroyPower'&&target.exLifeShieldUid)return departure(s,who,id,to);
   return ()=>{
    if(s.decision?.type==='leaveReplace'&&s.decision.uid===id){
     assert.ok(s.leaving.rows.some(r=>r.uid===id&&r.to===to));
@@ -705,6 +707,17 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
   };
  }
  if(op==='s6OniBounce'&&v===true&&at('battle',t.uid,t.owner)?.incarnation===t.incarnation){
+  const target=at('battle',t.uid,t.owner);
+  const protectedByJista=s.players[t.owner].battle.some(x=>e.card(x).g42Jista&&e.isCreature(s,x)&&!e.abilitiesIgnored(s,x));
+  if(protectedByJista&&e.isCreature(s,target)&&e.power(target,target.uid===s.attack?.attacker,s)>=12000){
+   const under=ids(target.under??[]);
+   return ()=>{
+    const kept=at('battle',t.uid,t.owner);
+    assert.equal(kept?.incarnation,t.incarnation);
+    assert.deepEqual(ids(kept.under??[]),under);
+    assert.ok(!at('hand',t.uid,t.owner));
+   };
+  }
   return departure(s,t.owner,t.uid,'hand');
  }
  if(op==='g24_Timp'&&v===true&&at('battle',t.uid,t.creatureOrigin??p)){

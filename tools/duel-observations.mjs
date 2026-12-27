@@ -1,5 +1,6 @@
 import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
+import {batchExpectation} from './duel-batch-observations.mjs';
 import {sequenceExpectation} from './duel-sequence-observations.mjs';
 import {resolutionExpectation} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
@@ -91,12 +92,12 @@ export function expectation(s,a,e){
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
  const prior=zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
- if(!prior)return resolutionExpectation(s,a,e)??sequenceExpectation(s,a,e);
+ if(!prior)return resolutionExpectation(s,a,e)??sequenceExpectation(s,a,e)??batchExpectation(s,a,e);
  // Only use a second contract when the primary explicitly defers. An
  // assertion failure must always propagate, even if another check could pass.
  const op=s.decision?.task?.op??a.kind;
- if(!['judgeCost','optionalDrawOne','revDeclare','g48_MercuryBounce','destroyCost','g34_Select','modes','s6Bounce','attackBlock','elementBounce'].includes(op))return prior;
- const alternate=resolutionExpectation(s,a,e);
+ if(!['judgeCost','optionalDrawOne','revDeclare','g48_MercuryBounce','destroyCost','g34_Select','modes','s6Bounce','attackBlock','elementBounce','deploy','g18_Bui','tensaiCost'].includes(op))return prior;
+ const alternate=resolutionExpectation(s,a,e)??batchExpectation(s,a,e);
  if(!alternate)return prior;
  return ()=>{
   if(prior()===false)return alternate();

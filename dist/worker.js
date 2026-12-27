@@ -1,5 +1,5 @@
-import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.134';
-import {simulationSlot} from './simulation-progress.js?v=0.722.134';
+import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.135';
+import {simulationSlot} from './simulation-progress.js?v=0.722.135';
 import {simulationBatch} from './simulation-batch.js?v=0.722.115';
 
 function play(data,index){
