@@ -165,3 +165,26 @@ test('a delayed same-room response cannot roll back a recovered board',async()=>
  assert.equal(client.getState().room.revision,6);
  assert.equal(client.getState().connected,true);
 });
+
+for(const mismatch of ['same','other']){
+ test('stale controls, concurrent taps and ambiguous move receipt '+mismatch,async()=>{
+  let posts=0,revision=3;
+  const client=createOnlineClient({getToken:async()=>'token',...timers(),fetcher:async(_,opts)=>{
+   const room={code:'ROOM',schemaVersion:1,revision};
+   if(opts.body){
+    posts++;revision++;
+    if(mismatch==='other'){room.code='WRONG';room.revision=revision;}
+   }
+   return reply({room});
+  }});
+  client.setIdentity('u');await client.refresh();
+  await client.move(1,undefined,{code:'ROOM',revision:2});
+  assert.equal(posts,0);
+  await Promise.all([client.move(1),client.move(1)]);
+  assert.equal(posts,1);assert.equal(client.getState().connected,false);
+  assert.equal(client.getState().room.code,'ROOM');assert.equal(client.getState().room.revision,3);
+  await Promise.all([client.move(1),client.move(1)]);
+  assert.equal(posts,1);assert.equal(client.getState().room.revision,4);
+  client.dispose();
+ });
+}

@@ -155,3 +155,17 @@ for(const p of [0,1]){
   }
  });
 }
+
+for(const p of [0,1])for(const [family,draw,safe] of [['serpent',0,1],['icicle',1,0],['mirage',0,2]]){
+ test('CPU combines pending draws, Shako and prevention '+family+' '+p,()=>{
+  const s=board(p);
+  add(s,1-p,'battle',N);
+  s.players[p].deck.length=4;
+  assert.equal(mode(s,family,[draw]),safe);
+  add(s,p,'battle','dmrp03-s03');
+  assert.equal(mode(s,family,[draw]),draw);
+  add(s,1-p,'battle','dm25ex1-054');
+  assert.equal(mode(s,family,[draw]),safe);
+  assert.equal(e.chooseAI(restore(s)).choice,safe);
+ });
+}

@@ -1,7 +1,7 @@
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.135';
-import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.135';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.136';
+import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.136';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
@@ -93,6 +93,10 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
       (!Number.isSafeInteger(room.revision)||room.revision<state.room.revision)){
     throw Object.assign(Error('古い盤面を受信しました。最新の状態を再確認します。'),{missingReply:true});
    }
+   // A successful move must acknowledge this room and advance its revision.
+   // Treat ambiguous replies like a lost response; never retry the mutation.
+   if(body?.op==='move'&&(!room||room.code!==body.code||!Number.isSafeInteger(room.revision)||room.revision<=body.revision))
+    throw Object.assign(Error('操作後の盤面を確認できません。'),{missingReply:true});
    verifiedRules=true;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
    const restored=!!state.retry&&!body&&!!room;
    if(body||changed||notified){state.transport={phase:body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
@@ -130,9 +134,21 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    if(state.transport?.phase==='receiving')state.transport=null;
   }
   if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
- const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;
-  // A move selected on a disconnected board must never reach a newer revision.
-  if('revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;}return run({op,requestId:crypto.randomUUID(),...body});};
+ let submitting=null;
+ const mutation=async(op,body={})=>{
+  const generation=epoch,who=identity;
+  if(!who||state.busy||submitting?.epoch===generation)return null;
+  const ticket={epoch:generation};
+  submitting=ticket;
+  try{
+   if(!verifiedRules){
+    await refresh();
+    if(generation!==epoch||who!==identity||!state.connected||!verifiedRules)return null;
+   }
+   if('revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
+   return await run({op,requestId:crypto.randomUUID(),...body});
+  }finally{if(submitting===ticket)submitting=null;}
+ };
  async function arena(task,details={}){
   if(!identity)throw Error('ログインしてください。');
   const account=identity;
@@ -146,5 +162,5 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   verifiedRules=false;arenaCode=code;active=true;
   return refresh();
  }
- return{arena,openArena,endIdle:()=>arenaCode&&state.room?.arena?.canEndIdle?mutation('endIdle',{code:arenaCode,revision:state.room.revision}):null,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number)=>mutation('move',{code:state.room?.code,revision:state.room?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
+ return{arena,openArena,endIdle:()=>arenaCode&&state.room?.arena?.canEndIdle?mutation('endIdle',{code:arenaCode,revision:state.room.revision}):null,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number,expected=state.room)=>mutation('move',{code:expected?.code,revision:expected?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};
 }

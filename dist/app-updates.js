@@ -1,5 +1,6 @@
 import {encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.46';
-export const APP_VERSION='0.722.135';
+import {gameOutcome} from './game-outcome.js';
+export const APP_VERSION='0.722.136';
 export const UPDATE_RESUME_KEY='duema-update-resume-v1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const versionParts=v=>/^\d+\.\d+\.\d+$/.test(v||'')?v.split('.').map(Number):null;
@@ -30,5 +31,10 @@ export function validateBattleResume(battle,engineVersion,legal){
  if(!battle)return;
  const s=battle.state;if(!s||s.version!==engineVersion||!Array.isArray(s.players)||s.players.length!==2||!Number.isSafeInteger(s.actions))throw Error('この対戦は現在のルール版で再開できません。保存データを書き出せます。');
  for(const p of s.players)for(const z of ['hand','deck','mana','battle','grave','shields'])if(!Array.isArray(p[z]))throw Error('対戦の保存データが不完全です');
- legal(s);
+ // Some legal-move generators normalize state. Do not mutate the saved game.
+ const actions=legal(structuredClone(s));
+ if(!gameOutcome(s)){
+  if(!Array.isArray(actions)||!actions.length)throw Error('再開できる操作がありません。保存データを確認してください。');
+  if(actions.some(a=>a.player!==(s.decision?.player??s.active)))throw Error('操作するプレイヤーが一致しません。保存データを確認してください。');
+ }
 }

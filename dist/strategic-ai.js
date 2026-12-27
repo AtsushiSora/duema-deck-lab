@@ -2,7 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.135';
+import {heroCardRole} from './hero-draw.js?v=0.722.136';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.132';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
@@ -360,6 +360,21 @@ export function createStrategicAI(api){
   const own=s.players[p],opp=s.players[1-p];
   const mode=n=>rows.find(r=>s.decision.choices[r.a.choice]?.value===n)?.a;
   const chosen=n=>(task.selected||[]).filter(x=>x===n).length;
+  // Both picks are committed before either resolves. Reserve draws already
+  // promised by the first pick, without looking at cards in the deck.
+  const drawMode={serpent:0,icicle:1,mirage:0}[task.family];
+  if(drawMode!=null&&own.deck.length<=2*(1+chosen(drawMode))){
+   const outcome=api.drawOutcome(s,p);
+   if(outcome==='win')return mode(drawMode);
+   if(outcome==='loss'){
+    const enemy=opp.battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&!x.justDiverActive&&!effective(x,s).untargetable);
+    if(task.family==='serpent')return mode(1);
+    if(task.family==='icicle')return mode(enemy?0:2);
+    if(enemy)return mode(2);
+    if(!chosen(1)&&own.grave.some(x=>faces(card(x)).some(c=>c.type==='spell'&&c.trigger&&api.canCast(s,p,c,'grave'))))return mode(1);
+    return mode(2);
+   }
+  }
   if(task.family==='ater'&&own.entryLimitThisTurn&&(own.enteredThisTurn||0)>=1){
    // Reviving is blocked. Reducing power also avoids milling an empty deck.
    if(opp.battle.some(x=>isCreature(s,x)&&!x.sealed&&!x.faceDown&&!x.justDiverActive&&!effective(x,s).untargetable))return mode(0);
@@ -928,7 +943,14 @@ export function createStrategicAI(api){
    const funds=lines.some(line=>a.uid!==line.uid&&line.targets.some(x=>x.uid!==a.uid)&&
     (colors.has('光')||supply.includes('光'))&&(line.cost>n+1||supply.length===1));
    const starts=starters.some(x=>x.uid!==a.uid&&x.needs.length&&x.needs.every(k=>supply.includes(k)));
-   return (funds?10:0)+(starts?8:0);
+   // If charging the only partner breaks a funded pair, prefer an
+   // interchangeable source of the same color. Never lock out the last color.
+   const pairs=lines.filter(line=>line.targets.length);
+   const breaksPair=!funds&&pairs.length&&pairs.every(line=>a.uid===line.uid||line.targets.every(x=>x.uid===a.uid))&&
+    hand.some(x=>x.uid!==a.uid&&supply.every(k=>api.colors(x.c).includes(k))&&
+     pairs.some(line=>x.uid!==line.uid&&line.targets.some(y=>y.uid!==x.uid)&&
+      (colors.has('光')||api.colors(x.c).includes('光'))&&(line.cost>n+1||api.colors(x.c).length===1)));
+   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0);
   };
  }
  function analyze(s){

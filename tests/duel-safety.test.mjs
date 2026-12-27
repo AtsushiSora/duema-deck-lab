@@ -93,3 +93,31 @@ for(const p of [0,1]){
   assert.equal(s.decision.choices[e.chooseAI(s).choice].value,'draw');
  });
 }
+
+import {duelSummary} from '../dist/duel-diagnostic.js';
+test('stable turns detect unresolved effects and lost cards without exposing the deck',()=>{
+ const state=setup(),b={state};state.phase='charge';
+ assert.equal(reportDiagnostic(b,null,e.getLegalActions(state)),null);
+ state.turn++;state.players[0].deck.pop();
+ assert.equal(reportDiagnostic(b,null,e.getLegalActions(state)),'missing-card');
+ state.turn++;state.pendingEffects=[{effect:'hidden'}];
+ assert.equal(reportDiagnostic(b,null,[]),'pending-effect');
+ state.phase='main';assert.equal(reportDiagnostic(b,null,[]),'no-actions');
+ assert.equal(reportDiagnostic(b,null,[{player:1-state.active}]),'wrong-player');
+ b.recentActions=Array(62).fill({action:{kind:'play',cardId:'secret'},name:'secret'});
+ assert.deepEqual(duelSummary(b,'secret','secret'),{format:'duema-summary',formatVersion:1,version:null,diagnostic:null,counts:{charge:0,play:60,attack:0,defend:0,effect:0,other:0}});
+});
+for(const p of [0,1])for(const prevent of [true,false]){
+ test('公式Q&A 46951 最後のドローと特殊勝利 P'+p+' 天宝='+prevent,()=>{
+  const s=setup();s.active=p;
+  give(s,p,'deck',['dm01-108']);give(s,p,'battle',['dmrp03-s03']);
+  if(prevent)give(s,1-p,'battle',['dm25ex1-054']);
+  for(const game of [s,structuredClone(s)]){
+   cast(game,'dm29-050');
+   assert.equal(game.winner,prevent?1-p:p);
+   assert.equal(game.players[p].deck.length,0);
+   assert.deepEqual(e.getLegalActions(game),[]);
+   assert.equal(e.chooseAI(game),null);
+  }
+ });
+}

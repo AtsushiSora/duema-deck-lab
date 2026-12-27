@@ -343,7 +343,13 @@ test('the card status dialog opens without moving or attacking, and shows effect
 });
 test('report saving records the last human action and exports diagnostics without account data or an automatic send',async()=>{
  const s=setup();give(s,0,'hand',['dm01-108']);const h=harness(s,{mobile:true,autoPay:false,scrollers:{'#battle-report-note':{value:'確認をお願い'}}});h.read('download=(filename,text)=>{globalThis.capturedDownload={filename,text};};battle.accountSecret="NEVER_EXPORT";');
- await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='play').id)});const before=structuredClone(s);await h.click('battle-report');assert.match(h.read('dialog.innerHTML'),/送信はされません/);await h.click('save-battle-report');
+ await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='play').id)});const before=structuredClone(s);await h.click('battle-report');assert.match(h.read('dialog.innerHTML'),/送信はされません/);assert.match(h.read('dialog.innerHTML'),/save-duel-summary/);
+ assert.equal(h.read('typeof capturedDownload'),'undefined');
+ await h.click('save-duel-summary');
+ const summary=JSON.parse(h.read('capturedDownload.text'));
+ assert.equal(summary.counts.play,1);assert.equal(summary.format,'duema-summary');
+ assert.doesNotMatch(h.read('capturedDownload.text'),/NEVER_EXPORT|確認をお願い|dm01-108/);
+ await h.click('battle-report');await h.click('save-battle-report');
  const report=battleInsights.decodeBattleData(h.read('capturedDownload.text'));assert.equal(report.note,'確認をお願い');assert.equal(report.format,'duema-battle-report');assert.equal(report.recentActions.at(-1).action.kind,'play');assert.ok(!h.read('capturedDownload.text').includes('NEVER_EXPORT'));assert.deepEqual(s,before);
 });
 function updateHarness(h,{quota=false,engineVersion=e.ENGINE_VERSION}={}){

@@ -348,9 +348,15 @@ export function batchExpectation(s,a,e){
  if(op==='g35_Custom'&&t.name==='seven'&&id&&t.ids.includes(id)){
   const cost=e.card(at('deck',id,q)).cost;
   const match=opp.battle.filter(x=>e.isCreature(s,x)&&e.card(x).cost===cost);
-  const order=[...t.ids,...layers(match)],checks=match.map(x=>departure(s,q,x.uid,'deck'));
+  const star=x=>e.card(x).starEvolution&&x.under?.length;
+  const stay=match.filter(star).flatMap(x=>layers(x.under));
+  const order=[...t.ids,...match.flatMap(x=>star(x)?[x.uid]:layers([x]))];
+  const checks=match.map(x=>departure(s,q,x.uid,'deck'));
   if(checks.length)return ()=>{
    checks.forEach(check=>check());
+   // Star evolution moves only the top. The surviving layers may be
+   // reconstructed into a creature or sent to the graveyard by state checks.
+   for(const uid of stay)assert.ok(layers(s.players[q].battle).includes(uid)||at('grave',uid,q),'missing evolution source '+uid);
    follow('g35_Order',{ids:order});
    stays('deck',order,q);
   };

@@ -40,3 +40,12 @@ test('incompatible or malformed restore data is rejected while the backup remain
  const storage=memory();saveUpdateResume(storage,{engineVersion:'old',view:'manual',battle:{state:setup()}});const data=readUpdateResume(storage);assert.throws(()=>validateBattleResume(data.battle,'future',e.getLegalActions));assert.ok(storage.getItem(UPDATE_RESUME_KEY));
  storage.setItem(UPDATE_RESUME_KEY,'{"format":"unexpected"}');assert.throws(()=>readUpdateResume(storage));assert.ok(storage.getItem(UPDATE_RESUME_KEY));assert.equal(readUpdateResume(memory()),null);
 });
+
+test('resume validates the acting seat without touching the original, finished games may have no actions',()=>{
+ const state=setup(),copy=structuredClone(state),b={state};
+ assert.throws(()=>validateBattleResume(b,e.ENGINE_VERSION,s=>{s.turn++;return []}),/操作がありません/);
+ assert.throws(()=>validateBattleResume(b,e.ENGINE_VERSION,()=>[{player:1-state.active}]),/プレイヤー/);
+ assert.deepEqual(state,copy);
+ state.winner=1;
+ validateBattleResume(b,e.ENGINE_VERSION,()=>[]);
+});

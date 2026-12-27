@@ -304,7 +304,18 @@ export function resolutionExpectation(s,a,e){
  if(op==='g23_Unseal'&&id)return ()=>assert.ok(at('grave',id));
  if(op==='g15_Keep'&&target)return ()=>assert.ok(still()&&t.kept.every(x=>at('battle',uid(x),owner('battle',uid(x)))));
  if(op==='g19VenerakLeave'&&target)return ()=>assert.ok(still()?.skipUntap);
- if(['dragonTap','g15_Tap','g7EnemyTap'].includes(op)&&target)return ()=>assert.ok(still()?.tapped);
+ if(op==='g7EnemyTap'&&target){
+  const chosen=[...t.selected,id];
+  const more=chosen.length<2&&s.players[p].battle.some(x=>!x.tapped&&!x.sealed&&!x.faceDown&&e.isCreature(s,x)&&!chosen.includes(x.uid));
+  return ()=>{
+   if(more){
+    assert.equal(next().op,op);
+    assert.deepEqual(next().selected,chosen);
+    for(const key of chosen)assert.equal(at('battle',key,p)?.tapped,false);
+   }else for(const key of chosen)assert.ok(at('battle',key,p)?.tapped);
+  };
+ }
+ if(['dragonTap','g15_Tap'].includes(op)&&target)return ()=>assert.ok(still()?.tapped);
  if(op==='g159C_Nyani'&&v==='tap'){
   const ids=s.players[q].battle.filter(x=>!x.sealed&&e.card(x).type==='creature').map(uid);
   return ()=>assert.ok(ids.every(x=>at('battle',x,q)?.tapped)&&next().op!==op);
@@ -738,7 +749,9 @@ export function resolutionExpectation(s,a,e){
    assert.equal(next().op,'g45_MDeck');assert.equal(next().uid,id);
    assert.ok(!at(from,id,who)&&s.players[who].g31Holding.some(x=>x.uid===id));
   };
-  if(op==='g13_SB'&&e.card(at(from,id,who)).type==='spell'){
+  // S-back on a broken shield reserves both spells and non-spells.
+  // Payment happens now. Using the declared card is a separate trigger.
+  if(op==='g13_SB'&&(t.window||e.card(at(from,id,who)).type==='spell')){
    const cardId=at(from,id,who).cardId;
    return ()=>{
     if(t.window&&s.triggers?.sbDeclared?.includes(id)&&s.triggers.declared.includes(id)){
@@ -748,6 +761,7 @@ export function resolutionExpectation(s,a,e){
      return;
     }
     if(next().op==='gsDeclare'&&next().sbPayment)return assert.ok(at(from,id,who)&&s.extTasks.some(x=>x.op===op&&x.afterGS?.uid===id&&x.afterGS.cost===next().uid));
+    if(e.card(cardId).type!=='spell')return assert.ok(!at(from,id,who)&&at('battle',id,who)&&at('grave',v.cost,who));
     assert.ok(!at(from,id,who)&&events('gaiaSummon').some(x=>x.cardId===cardId));
    };
   }

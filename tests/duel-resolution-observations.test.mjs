@@ -150,3 +150,66 @@ for(const p of [0,1])test('Big Bang spends one draw per choice and never revives
  own.battle.push(own.grave.pop());
  assert.throws(last,assert.AssertionError);
 });
+
+for(const p of [0,1]){
+ test('two simultaneous taps are committed together / seat '+p,()=>{
+  const s=begin(p);
+  const [one,two]=give(s,p,'battle',['dm01-108','dm01-108']);
+  offer(s,'g7EnemyTap','dm01-101',one.uid,{selected:[]});
+  const staged=step(s,one.uid);
+  assert.equal(one.tapped,false);
+  one.tapped=true;assert.throws(staged,assert.AssertionError);one.tapped=false;
+  const committed=step(s,two.uid);
+  assert.ok(one.tapped&&two.tapped);
+  one.tapped=false;assert.throws(committed,assert.AssertionError);
+ });
+ test('declaring a non-spell S-back does not deploy it before trigger order / seat '+p,()=>{
+  const s=begin(p);
+  const [card,payment]=give(s,p,'hand',['dm26ex2-065','dm26ex2-034']);
+  const value={uid:card.uid,cost:payment.uid};
+  offer(s,'g13_SB',payment.cardId,value,{window:true,entering:[payment.uid],costs:[payment.uid],declared:[]});
+  const check=expectation(s,e.getLegalActions(s)[0],e);
+  assert.equal(typeof check,'function');
+  s.players[p].grave.push(s.players[p].hand.pop());
+  s.triggers={player:p,sbDeclared:[card.uid],declared:[card.uid],sbSerials:{[card.uid]:0}};
+  check();
+  s.triggers.sbSerials[card.uid]++;assert.throws(check,assert.AssertionError);
+ });
+ test('Dragon Sign cannot silently skip deployment / seat '+p,()=>{
+  const s=begin(p),[dragon]=give(s,p,'hand',['dmex12-s04']);
+  offer(s,'g2_Sign','dmr13-016',dragon.uid);
+  const check=expectation(s,e.getLegalActions(s)[0],e);
+  s.players[p].mana.push(s.players[p].hand.pop());
+  assert.throws(check,assert.AssertionError);
+  s.log.push({type:'leave',player:p,cardId:dragon.cardId});
+  assert.throws(check,assert.AssertionError);
+  s.players[p].enteredThisTurn=1;
+  check();
+ });
+}
+
+for(const p of [0,1]){
+ test('Zaze draws exactly the top card and Everlast can decline shielding / seat '+p,()=>{
+  const s=begin(p),own=s.players[p],top=own.deck[0];
+  offer(s,'g26_Zaze','dm24rp3-S02','draw');
+  const drew=step(s,'draw');
+  assert.ok(own.hand.includes(top));
+  offer(s,'g26_TopShield','dm26rp2-S002',null);
+  const kept=step(s,null);
+  own.shields.push(own.deck.shift());assert.throws(kept,assert.AssertionError);
+  own.hand.pop();assert.throws(drew,assert.AssertionError);
+ });
+}
+
+for(const p of [0,1])test('7777777 orders only the Star top with the revealed cards / seat '+p,()=>{
+ const s=begin(p),q=1-p;
+ const [top]=give(s,q,'battle',['dmrp19-km1']);
+ const base={...top,uid:top.uid+'-base',cardId:'dmsd20-016'};
+ top.under=[base];
+ const ids=give(s,q,'deck',['dmrp19-km1','dm01-108','dm01-108','dm01-108']).slice(0,3).map(x=>x.uid);
+ offer(s,'g35_Custom','dmrp06-s01',ids[0],{name:'seven',ids});
+ const check=step(s,ids[0]);
+ assert.ok(s.players[q].battle.some(x=>x.uid===base.uid));
+ assert.deepEqual(s.decision.task.ids,[...ids,top.uid]);
+ s.decision.task.ids.push(base.uid);assert.throws(check,assert.AssertionError);
+});

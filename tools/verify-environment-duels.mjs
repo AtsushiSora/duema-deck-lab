@@ -6,6 +6,8 @@ import {e,data,snapshot,details} from '../tests/target-fixture.mjs';
 import {createCatalogue} from '../dist/catalogue.js';
 import {resolveEnvironmentDecks} from '../dist/environment.js';
 import {librarySources} from '../dist/deck-library.js';
+import {reportDiagnostic} from '../dist/duel-diagnostic.js';
+const live=process.env.DUEL_DIAGNOSTIC==='1';
 import {gameOutcome} from '../dist/game-outcome.js';
 
 const registry=createCatalogue(snapshot,data.cards,details);
@@ -70,10 +72,25 @@ const stride=Number(process.env.DUEL_STRIDE??0);
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 assert.ok(stride===0||(paired&&Number.isSafeInteger(stride)&&stride>0&&stride<decks.length&&gcd(stride,decks.length)===1));
 const schedule=stride?decks.map((_,i)=>decks[(2*i*stride)%decks.length]):decks;
+const profile=process.env.DUEL_CPU||'normal';
+assert.ok(['normal','expert','endurance'].includes(profile));
+if(profile!=='normal')await import('../tests/strongest-cpu-fixture.mjs');
+const strong=profile==='normal'?null:await import('../dist/strongest-cpu.js');
+const planOnly=process.env.DUEL_SCHEDULE==='1';
 const plays={};
 let resumes=0;
 let count=0,failed=0,moves=0,firstWins=0;
 const ids=new Set(process.argv.slice(4));
+const completed=new Set();
+if(process.env.DUEL_COMPLETED){
+ const {readFileSync}=await import('node:fs');
+ for(const line of readFileSync(process.env.DUEL_COMPLETED,'utf8').trim().split('\n')){
+  if(!line.trim())continue;
+  const m=JSON.parse(line);
+  if(m.outcome&&!m.error&&m.covered+m.missing===m.moves&&m.alerts?.length===0)
+   completed.add(JSON.stringify([m.deck,m.rival,m.first,m.seed,m.profile||'normal']));
+ }
+}
 for(const id of ids)assert.ok(decks.some(d=>d.id===id),'Unknown deck '+id);
 // For an odd pool the first deck appears twice so the last has an opponent.
 for(const [i,d] of schedule.entries()){
@@ -87,12 +104,21 @@ for(const [i,d] of schedule.entries()){
  for(const first of [0,1]){
   if((paired?i:2*i+first)%shards!==shard)continue;
   const seed=128000+i+1000*round;
+  const key={deck:d.id,rival:rival.id,first,seed,profile};
+  if(planOnly){console.log(JSON.stringify(key));continue;}
+  if(completed.has(JSON.stringify(Object.values(key))))continue;
   let s=e.createGame([d,rival],{first,seed});
+  if(strong){
+   if(profile==='endurance')s.enduranceCPU=true;
+   else s.strongestCPU={expert:true};
+   strong.arrangeStrongestCPU(s,strong.analyzeStrongestTarget(d));
+  }
   const initial=identities(s);
   assert.equal(initial.length,80);assert.equal(new Set(initial).size,80);
   let n=0,assemblies=0,resumed=false;
-  const trail=[];
+  const trail=[],monitor={state:s},alerts=new Set();
   let covered=0,missing=0;
+  const startErrors=errors.length;
   try{
    while(!e.gameFinished(s)&&n<2500&&s.turn<160){
     const legal=e.getLegalActions(s);
@@ -101,22 +127,36 @@ for(const [i,d] of schedule.entries()){
      assert.equal(encodeBattleData(e.getLegalActions(restored)),encodeBattleData(legal),'choices changed on resume');
      s=restored;resumed=true;resumes++;
     }
+    if(live){
+     monitor.state=s;
+     const issue=reportDiagnostic(monitor,null,legal);
+     if(issue)alerts.add(issue);
+    }
     const a=e.chooseAI(s);
     trail.push([s.turn,s.phase,s.decision?.type,a?.kind,a?.cardId,a?.id]);if(trail.length>8)trail.shift();
     assert.ok(a&&legal.some(x=>x.id===a.id&&x.kind===a.kind&&x.player===a.player&&x.uid===a.uid&&x.target===a.target&&x.shield===a.shield),'CPU did not choose a current legal move');
     plays[a.kind]=(plays[a.kind]||0)+1;
     if(a.alternative==='combatKing'&&e.card(a.cardId)?.dimensionParts)assemblies++;
     const op=s.decision?.task?.op||a.kind,verify=expectation(s,a,e);
-    const before=checkResume?encodeBattleData(s):null;
+    const before=checkResume||process.env.DUEL_TRACE==='1'?encodeBattleData(s):null;
     e.step(s,a);n++;moves++;
     try{
      if(verify&&verify()!==false){checks[a.kind]=(checks[a.kind]||0)+1;covered++;}
      else{
       missing++;
+      if(process.env.DUEL_TRACE==='1'){
+       const old=decodeBattleData(before);
+       console.error(JSON.stringify({missing:op,n,seed,task:old.decision?.task,action:a,value:old.decision?.choices?.[a.choice]?.value,next:s.decision?.task,log:s.log.slice(old.log.length).map(x=>x.text)}));
+      }
       unverified[op]=(unverified[op]||0)+1;
       if(checkResume)replayUnverified(before,a,s);
      }
-    }catch(error){errors.push({id:d.id,first,seed,n,kind:a.kind,op,card:a.cardId,error:error.message.slice(0,140)});}
+    }catch(error){
+     if(process.env.DUEL_TRACE==='1'){
+      const old=decodeBattleData(before);
+      console.error(JSON.stringify({n,seed,op,task:old.decision?.task,value:old.decision?.choices?.[a.choice]?.value,next:s.decision?.task,log:s.log.slice(old.log.length).map(row=>row.text)}));
+     }
+     errors.push({id:d.id,first,seed,n,kind:a.kind,op,card:a.cardId,at:error.stack?.split('\n').find(line=>line.includes('/tools/duel-'))?.split('/tools/').pop()?.replace(')',''),error:error.message.slice(0,140)});}
     if(!s.decision&&!s.attack&&s.phase==='charge')assert.deepEqual(identities(s),initial);
    }
    assert.ok(['win','draw','mutual-loss'].includes(gameOutcome(s)),s.reason||'incomplete');
@@ -124,13 +164,14 @@ for(const [i,d] of schedule.entries()){
    assert.deepEqual(e.getLegalActions(s),[]);
    assert.equal(e.chooseAI(s),null);
    count++;firstWins+=Number(s.winner===first);
-   console.log(JSON.stringify({deck:d.id,rival:rival.id,first,seed,resumed,winner:s.winner,turn:s.turn,moves:n,covered,missing,assemblies,outcome:gameOutcome(s)}));
+   console.log(JSON.stringify({...key,ai:e.AI_VERSION,resumed,winner:s.winner,turn:s.turn,moves:n,covered,missing,assemblies,...(errors.length>startErrors?{differences:errors.slice(startErrors)}:{}),...(live?{alerts:[...alerts]}:{}),outcome:gameOutcome(s)}));
   }catch(error){
    failed++;
-   console.error(JSON.stringify({deck:d.id,rival:rival.id,first,seed,trail,turn:s.turn,moves:n,phase:s.phase,decision:s.decision?.type,op:s.decision?.task?.op,error:error.message.slice(0,210)}));
+   console.error(JSON.stringify({...key,ai:e.AI_VERSION,resumed,trail,turn:s.turn,moves:n,phase:s.phase,decision:s.decision?.type,op:s.decision?.task?.op,error:error.message.slice(0,210)}));
   }
  }
 }
+if(planOnly)process.exit(0);
 if(errors.length){console.error(JSON.stringify(errors));process.exitCode=1;}
 console.log(JSON.stringify({checks,unverified,...(checkResume?{replayedUnverified}:{}),errors:errors.length,decks:decks.length}));
 console.log(JSON.stringify({ai:e.AI_VERSION,round,stride,resumes,shard,shards,environment:environment.length,new:recent.length,assembly:assembly.length,count,failed,moves,firstWins,kinds:Object.keys(plays).length}));

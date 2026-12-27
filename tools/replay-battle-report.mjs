@@ -16,7 +16,14 @@ export function replayLastAction(report){
  if(report.engineVersion!==engine.ENGINE_VERSION)return {status:'version-mismatch'};
  const state=structuredClone(before),battle={state};
  let check;
- try{check=expectation(state,last.action,engine);}catch{return {status:'precondition-failed'};}
+ const comparable=s=>decodeBattleData(encodeBattleData(s));
+ try{
+  if(!last.error&&last.action.kind!=='requestExternalCondition2750'){
+   const selected=comparable(last.action);
+   if(!engine.getLegalActions(structuredClone(state)).some(a=>isDeepStrictEqual(comparable(a),selected)))return {status:'illegal-action'};
+  }
+  check=expectation(state,last.action,engine);
+ }catch{return {status:'precondition-failed'};}
  try{
   recordBattleAction(battle,last.action,{manualMana:last.manualMana,officialQrReading:last.officialQrReading},engine.step);
  }catch(error){
@@ -24,7 +31,7 @@ export function replayLastAction(report){
  }
  if(last.error)return {status:'error-not-reproduced'};
  try{if(check?.()===false)check=null;}catch{return {status:'postcondition-failed'};}
- const comparable=s=>decodeBattleData(encodeBattleData(s));
+
  if(!isDeepStrictEqual(comparable(state),comparable(report.state)))return {status:'state-mismatch'};
  const outcome=gameOutcome(state);
  if(['win','draw','mutual-loss'].includes(outcome)&&

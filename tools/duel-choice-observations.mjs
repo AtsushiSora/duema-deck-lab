@@ -325,6 +325,14 @@ function declaration({s,e,t,op,p,q,v,id,events,next,at,logged,moved}){
 }
 
 function drawAndModes({s,t,op,p,q,v,id,next,at,logged,moved,top,draw}){
+ if(op==='g26_Zaze'&&v==='draw')return draw(1);
+ if(op==='g26_TopShield'&&v===null){
+  const own=s.players[p],deck=ids(own.deck),shields=ids(own.shields);
+  return ()=>{
+   assert.deepEqual(ids(own.deck),deck);
+   assert.deepEqual(ids(own.shields),shields);
+  };
+ }
  if(op==='optionalDrawOne'&&v===true)return draw(1);
  if(op==='optionalDrawOne'&&v===null&&top(1).length){
   const uid=top(1)[0],turn=s.turn;
@@ -725,7 +733,7 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  }
 }
 
-function summon({s,a,e,t,op,p,v,id,next,at,logged,moved,top}){
+function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
  if(['execute','g34_Execute','g3_AttackSpell','g21Mega','g9Kaku','g13_MekPick','g49_RaidPick','g48_RaidPick','g27_RaidPick'].includes(op)&&v){
   const raid=op.endsWith('RaidPick')||op==='g13_MekPick';
   const uid=raid?id:v.uid||t.uid,origin=raid?'deck':v.origin||t.origin||'hand';
@@ -840,10 +848,19 @@ function summon({s,a,e,t,op,p,v,id,next,at,logged,moved,top}){
    }
   };
  }
- if(op==='g2_Sign'&&id&&at('hand',id))return ()=>{
-  moved('hand','battle',id);
-  assert.ok(at('battle',id).g2Blocker?.some(x=>x.who===p));
- };
+ if(op==='g2_Sign'&&id&&at('hand',id)){
+  const entered=s.players[p].enteredThisTurn||0,cardId=at('hand',id).cardId;
+  return ()=>{
+   // Entry followed by immediate removal is distinct from a prevented entry.
+   if(events().some(x=>x.type==='leave'&&x.player===p&&x.cardId===cardId)&&at('mana',id)){
+    assert.ok(s.players[p].enteredThisTurn>entered);
+    moved('hand','mana',id);
+    return;
+   }
+   moved('hand','battle',id);
+   assert.ok(at('battle',id).g2Blocker?.some(x=>x.who===p));
+  };
+ }
  if(op==='g28_Gyai'&&v===true&&top(2).length===2){
   const cards=top(2);
   return ()=>{

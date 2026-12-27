@@ -12,6 +12,8 @@ test('replay one reported action locally without leaking or mutating the report'
  const r=report(),original=structuredClone(r);
  assert.deepEqual(replayLastAction(r),{status:'matched',checked:true,outcome:null});
  assert.deepEqual(r,original);
+ const forged=structuredClone(r);forged.recentActions.at(-1).action.uid='different';
+ assert.equal(replayLastAction(forged).status,'illegal-action');
  r.state.turn++;assert.deepEqual(replayLastAction(r),{status:'state-mismatch'});
  r.engineVersion='old';assert.equal(replayLastAction(r).status,'version-mismatch');
  r.recentActions=[];assert.equal(replayLastAction(r).status,'invalid');
