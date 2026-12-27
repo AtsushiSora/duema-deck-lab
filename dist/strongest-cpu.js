@@ -1,5 +1,5 @@
-import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.117';
-import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.117';
+import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.128';
+import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.128';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.113';
 export const STRONGEST_BUILD_VERSION=4;
 // Rebuild expert counter-decks lazily while retaining defeat feedback,

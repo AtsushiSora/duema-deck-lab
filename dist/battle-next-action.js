@@ -1,7 +1,34 @@
 import {battleStateBadgeHTML} from './battle-choice-summary.js?v=0.722.88';
 import {escapeBattleText as esc,chargeGuide} from './battle-interaction-ui.js';
 import {readPromptPlacement,savePromptPlacement,promptPlacementSlot} from './battle-prompt-placement.js';
-// Only an explicit tap on the sole legal end action may bypass the menu.
+// Shortcuts use the current legal list, never inferred card costs or targets.
+export function solePhaseMove(phase,actions){
+ const kind=phase==='charge'?'skipCharge':phase==='main'?'toAttack':null;
+ const a=actions?.length===1?actions[0]:null;
+ return kind&&a?.kind===kind&&Number.isSafeInteger(a.id)&&a.id>=0?a:null;
+}
+export function singleAttack(actions,uid){
+ const moves=actions.filter(a=>a.kind==='attack'&&a.uid===uid);
+ return moves.length===1?moves[0]:null;
+}
+export function quickHandMove(phase,actions,uid,c){
+ if(!uid||!c)return null;
+ const moves=actions.filter(a=>a.uid===uid);
+ if(moves.length!==1)return null;
+ const a=moves[0];
+ if(!Number.isSafeInteger(a.id)||a.id<0||a.origin&&a.origin!=='hand')return null;
+ if(phase==='charge'&&a.kind==='charge')return {id:a.id,label:'マナへ'};
+ if(phase!=='main'||a.kind!=='play'||a.face||a.baseUid||a.requiresMethod||a.alternative||a.freeSummon||a.g7Payment||a.g18Reducers||a.g26Reducers||c.evolution||c.neoEvolution||c.spellFace||c.twinpact||a.targetUids?.some(x=>x!==uid))return null;
+ if(a.playType&&a.playType!==c.type)return null;
+ const label=c.type==='creature'?'召喚':c.type==='spell'?'唱える':null;
+ return label?{id:a.id,label}:null;
+}
+export function handTile({classes,inspect,body,badge,name,uid,quick,prompt,online}){
+ if(!quick||!prompt?.token)return `<button class="${classes}" ${inspect}>${body}${badge}</button>`;
+ const attrs=online?`data-revision="${esc(online.revision)}" data-context="${esc(online.context)}"`:'';
+ return `<div class="${classes} quick-hand-tile">${body}<button type="button" class="quick-inspect" ${inspect}></button><span class="quick-slot"><button type="button" class="quick-use" data-action="${online?'online':'manual'}-quick-hand" data-uid="${esc(uid)}" data-index="${quick.id}" data-token="${esc(prompt.token)}" ${attrs} aria-label="${esc(name)}を${quick.label}${quick.label==='マナへ'?'置く':''}">${quick.label}</button></span></div>`;
+}
+
 export function soleTurnEnd(actions){
  const move=actions?.length===1?actions[0]:null;
  return move?.kind==='endTurn'&&Number.isSafeInteger(move.id)&&move.id>=0?move.id:null;
@@ -9,14 +36,18 @@ export function soleTurnEnd(actions){
 export function nextActionPromptModel({human=false,finished=false,spectator=false,payment=false,complete=false,phase,decision=false,decisionTitle='',attacks=0,actions,grave}={}){
  if(!human||finished||spectator||payment||complete)return null;
  if(decision)return {phase,required:true,label:'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};
+ const step=solePhaseMove(phase,actions);
+ if(step)return {phase,required:false,stepIndex:step.id,
+  label:phase==='charge'?'マナを置かずに進む':'攻撃ステップへ',
+  description:phase==='charge'?'マナに置けるカードがありません。':'今は使えるカードがありません。攻撃ステップに進みます。'};
  if(phase==='charge'){
   const charge=actions?chargeGuide(actions,grave):null;
-  return {phase,required:false,label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカードを選ぶ',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
+  return {phase,required:false,label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカード',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
  }
  if(phase==='main')return {phase,required:false,label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
  if(phase==='attack'&&!attacks){
   const endIndex=soleTurnEnd(actions);
-  if(endIndex!==null)return {phase,required:false,endIndex,label:'ターンを終了する',description:'今は攻撃できません。ターンを終了すると、終了時の効果を処理して相手のターンに移ります。'};
+  if(endIndex!==null)return {phase,required:false,endIndex,label:'ターンを終了する',description:'今は攻撃できません。ターン終了時の効果があれば処理します。'};
  }
  if(phase==='attack')return {phase,required:false,label:attacks?'次の攻撃・終了を選ぶ':'ターン終了の操作を選ぶ',description:attacks?'攻撃できるカードや、ターン終了の操作を確認できます。':'今できる操作を確認します。必要な効果の処理は省略しません。'};
  return null;
@@ -40,9 +71,9 @@ export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
  if(!prompt?.model||!prompt.open||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
- const direct=prompt.model.endIndex!=null;
- const primary=direct?`${prefix}-next-end`:`${prefix}-next-open`;
- const index=direct?` data-index="${prompt.model.endIndex}"`:'';
+ const moveIndex=prompt.model.endIndex??prompt.model.stepIndex,direct=moveIndex!=null;
+ const primary=`${prefix}-next-${prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
+ const index=direct?` data-index="${moveIndex}"`:'';
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
  return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML()}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
 }
@@ -76,7 +107,9 @@ export function createNextActionDrag(root,view=globalThis,{storage}={}){
   if(!panel)return;
   if(!position){panel.style.removeProperty('left');panel.style.removeProperty('top');panel.style.removeProperty('transform');}
   const g=geometry();if(!g)return;
-  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+g.area.right-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:(g.area.top+g.area.bottom-g.r.height)/2,g);
+  const rail=panel.parentElement?.querySelector?.('.guide-board .guide-side')?.getBoundingClientRect?.();
+  const edge=rail&&rail.left-g.left>=g.r.width?Math.min(g.area.right,rail.left):g.area.right;
+  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+edge-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:(g.area.top+g.area.bottom-g.r.height)/2,g);
  }
  function stop(cancel=false){
   if(!drag)return;const old=drag;drag=null;

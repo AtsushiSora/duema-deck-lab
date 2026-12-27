@@ -1,7 +1,7 @@
 import {battleStateBadgeHTML,confirmationSummaryHTML} from './battle-choice-summary.js?v=0.722.88';
 import {boardOverviewButtonHTML} from './battle-board-overview.js';
 import {centralCommentaryHTML} from './battle-commentary.js';
-import {nextActionPromptHTML,nextActionCollapseHTML} from './battle-next-action.js';
+import {quickHandMove,handTile,nextActionPromptHTML,nextActionCollapseHTML} from './battle-next-action.js';
 import {guideFieldHTML,guideUtilityHTML} from './battle-layout-modes.js';
 import {selectionProgressModel,selectionProgressHTML,selectionFinishHTML,selectionProgressScope} from './selection-progress.js';
 import {operationBadge,availabilityBadge,battleActionLabels,manaConfirmationLabel,targetChoiceNeedsReview,executionTypeLabel,turnActionGuideHTML,chargeGuide,legalAttackerCount,attackPhaseGuide} from './battle-interaction-ui.js';
@@ -357,7 +357,13 @@ function handHTML(s,ui,m,{art,icon}){
  if(ui.spectator)return spectatorHandHTML(s,ui,{art},true);
  const open=true;
  const pane=pageWindow(s.players[0].hand,ui.handPage,ui.handPageSize||6),shown=ui.mobile?pane.items:s.players[0].hand;
- return `<div class="manual-hand"><div class="hand-heading"><strong>手札 <b>${s.players[0].hand.length}</b></strong><small>${m.human&&!s.decision?'カードを選んで操作':'自分だけが見られます'}</small>${open?'<span class="hand-swipe-hint">左右にスワイプ</span>':''}</div>${open?`<div class="manual-hand-cards" style="--desktop-hand-cols:${Math.min(6,Math.max(1,shown.length))}">${shown.map(x=>{const selectable=m.human&&m.actions.some(a=>a.uid===x.uid&&(a.kind==='play'||a.kind==='charge'||a.kind==='mugenStart'||a.kind==='galaxyShield'||a.kind==='pandora'));return `<button class="manual-hand-card ${ui.hand===x.uid?'is-selected':''} ${selectable?'is-playable':''}" data-action="hand-card" data-uid="${esc(x.uid)}" data-focus-key="hand-${esc(x.uid)}" aria-pressed="${ui.hand===x.uid}" aria-label="手札の${esc(card(x).name)}${selectable?'・選択可能':''}">${art(x.cardId,{artId:x.artId})}<span class="hand-cost-mobile" aria-hidden="true">${esc(card(x).cost)}</span>${operationBadge({selected:ui.hand===x.uid,available:selectable,kind:s.phase==='charge'?'charge':'use'})}<strong>${esc(card(x).name)}</strong></button>`;}).join('')||'<div class="empty-hand">手札はありません</div>'}</div>${ui.mobile?pagingHTML(pane,'manual-hand-page'):''}`:''}</div>`;
+ return `<div class="manual-hand"><div class="hand-heading"><strong>手札 <b>${s.players[0].hand.length}</b></strong><small>${m.human&&!s.decision?'カードを選んで操作':'自分だけが見られます'}</small>${open?'<span class="hand-swipe-hint">左右にスワイプ</span>':''}</div>${open?`<div class="manual-hand-cards" style="--desktop-hand-cols:${Math.min(6,Math.max(1,shown.length))}">${shown.map(x=>{const selectable=m.human&&m.actions.some(a=>a.uid===x.uid&&(a.kind==='play'||a.kind==='charge'||a.kind==='mugenStart'||a.kind==='galaxyShield'||a.kind==='pandora'));
+ const c=card(x),selected=ui.hand===x.uid;
+ const quick=selectable&&!s.decision&&!ui.beginnerPractice&&!ui.choiceReview&&!ui.attackChoice&&ui.confirm==null&&!selected?quickHandMove(s.phase,m.actions,x.uid,c):null;
+ return handTile({classes:`manual-hand-card ${selected?'is-selected':''} ${selectable?'is-playable':''}`,name:c.name,uid:x.uid,quick,prompt:ui.nextActionPrompt,
+  inspect:`data-action="hand-card" data-uid="${esc(x.uid)}" data-focus-key="hand-${esc(x.uid)}" aria-pressed="${selected}" aria-label="手札の${esc(c.name)}${selectable?'・選択可能':''}"`,
+  body:`${art(x.cardId,{artId:x.artId})}<span class="hand-cost-mobile" aria-hidden="true">${esc(c.cost)}</span><strong>${esc(c.name)}</strong>`,
+  badge:operationBadge({selected,available:selectable,kind:s.phase==='charge'?'charge':'use'})});}).join('')||'<div class="empty-hand">手札はありません</div>'}</div>${ui.mobile?pagingHTML(pane,'manual-hand-page'):''}`:''}</div>`;
 }
 const choiceStamp=s=>JSON.stringify([s.turn,s.active,s.actions,s.phase,s.decision]);
 export function prepareManualChoiceReview(s,a){return {action:structuredClone(a),stamp:choiceStamp(s),token:globalThis.crypto.randomUUID()};}

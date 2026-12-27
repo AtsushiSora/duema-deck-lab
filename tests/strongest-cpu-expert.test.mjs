@@ -48,8 +48,9 @@ test('expert keeps an available attack instead of ending the turn with Clock',()
  assert.ok(e.getLegalActions(s).some(a=>a.kind==='play'));
  assert.equal(e.chooseAI(s).kind,'toAttack');
 });
-test('ordinary duplicate charges are evaluated once, without losing legal choices',()=>{
+for(const expert of [true,false])test('ordinary duplicate charges are evaluated once, without losing legal choices, expert='+expert,()=>{
  const s=position('dm01-097');
+ s.strongestCPU.expert=expert;
  s.phase='charge';
  give(s,1,'mana',[]);
  give(s,1,'hand',Array(4).fill('dm01-097'));
@@ -58,9 +59,14 @@ test('ordinary duplicate charges are evaluated once, without losing legal choice
  assert.equal(a.action.kind,'charge');
  assert.equal(e.getLegalActions(s).filter(x=>x.kind==='charge').length,4);
  assert.equal(a.fallbacks,0);
- const regular=structuredClone(s);
- regular.strongestCPU.expert=false;
- assert.ok(a.nodes<e.analyzeAI(regular).nodes);
+ // Both CPU levels merge equivalent charges. Use the same search
+ // depth for the control and distinguish the physical instances.
+ const distinct=structuredClone(s);
+ distinct.players[1].hand.forEach((x,i)=>x.zoneSerial=i+1);
+ const control=e.analyzeAI(distinct);
+ assert.equal(control.fallbacks,0);
+ assert.equal(e.getLegalActions(distinct).filter(x=>x.kind==='charge').length,4);
+ assert.ok(a.nodes<control.nodes);
 });
 test('expert uses the same action if private opponent cards, order or submitted recipe differ',()=>{
  const s=position('dm23rp3-S03');

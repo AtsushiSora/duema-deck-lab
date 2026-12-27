@@ -44,3 +44,14 @@ test('direct turn end requires a sole legal move and never skips a pending decis
  for(const args of [{decision:true},{attacks:1},{actions:[]},{actions:[end,{kind:'attack',id:1}]},{actions:[{kind:'endTurn'}]},{actions:[end,{kind:'use',id:1}]},{payment:true},{human:false},{spectator:true},{finished:true},{complete:true}])
   assert.doesNotMatch(html(args),/-next-end/);
 });
+
+test('quick128 shortcuts never choose a method, evolution base, split face or attack target',async()=>{
+ const {quickHandMove,singleAttack,solePhaseMove}=await import('../dist/battle-next-action.js');
+ const a={uid:'u',kind:'play',id:0},c={type:'creature'},quick=(actions,card=c)=>quickHandMove('main',actions,'u',card);
+ assert.equal(quick([a]).id,0);
+ for(const attr of ['baseUid','alternative','freeSummon','requiresMethod','g26Reducers','face'])assert.equal(quick([{...a,[attr]:1}]),null);
+ for(const attr of ['spellFace','evolution','neoEvolution'])assert.equal(quick([a],{...c,[attr]:true}),null);
+ assert.equal(quick([a,{...a,id:1}]),null);assert.equal(quick([{...a,origin:'grave'}]),null);
+ assert.equal(singleAttack([{...a,kind:'attack'},{...a,kind:'attack',id:1}],'u'),null);
+ assert.equal(solePhaseMove('charge',[{kind:'skipCharge',id:0},{kind:'charge',origin:'grave',id:1}]),null);
+});

@@ -1,20 +1,20 @@
-import {resultFields,resultImage,xIntent} from './result-share.js?v=0.722.127';
-import {siteActivity,matchMode} from './growth.js?v=0.722.127';
+import {resultFields,resultImage,xIntent} from './result-share.js?v=0.722.128';
+import {siteActivity,matchMode} from './growth.js?v=0.722.128';
 import {cleanProfile,playerProfileHTML,profileOptions} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
 import {equipHonor,equippedHonor,unlockHonors,findHonor} from './honor-book.js';
 import {collectionHTML} from './honor-ui.js';
-import {loadCareer,storeCareer,rememberDeck,arrangeDecks,moveDeck,commonPairs,winLine,cpuRank,rankedOpponent,recordCareer,careerMatch,careerSummary,sampleHand,boardCounts} from './lab-career.js?v=0.722.117';
+import {loadCareer,storeCareer,rememberDeck,arrangeDecks,moveDeck,commonPairs,winLine,cpuRank,rankedOpponent,recordCareer,careerMatch,careerSummary,sampleHand,boardCounts} from './lab-career.js?v=0.722.128';
 import {libraryStyles,libraryCategories,librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches,rememberOpponent,recentOpponents,sortLibrary,conquestStatus,conquestProgress} from './deck-library.js?v=0.722.121';
-import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest} from './endurance.js?v=0.722.117';
+import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest} from './endurance.js?v=0.722.128';
 import {arenaController} from './arena-client.js';
 import {arenaPanel,arenaBanner,arenaTools,arenaPerson,arenaReport} from './arena-ui.js';
 import {matchups} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
 import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.115';
-import {createSimulationStore} from './simulation-progress.js?v=0.722.117';
+import {createSimulationStore} from './simulation-progress.js?v=0.722.128';
 import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.113';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
 import {battleGuideSettingsHTML} from './battle-guide-settings.js';
@@ -22,7 +22,7 @@ import {observeBoardOverview,toggleBoardOverview} from './battle-board-overview.
 import {readCentralCommentary,saveCentralCommentary,bindCentralCommentary} from './battle-commentary.js';
 import {createCardFinder,cardFinderHTML,finderCards} from './card-finder.js';
 import {createResultCues,resultSnapshot,bindResultCues} from './battle-result-cues.js';
-import {soleTurnEnd,nextActionPromptModel,observeNextActionPrompt,matchesNextActionPrompt,consumeNextActionPrompt,createNextActionDrag,readNextActionVisibility,saveNextActionVisibility} from './battle-next-action.js';
+import {quickHandMove,singleAttack,solePhaseMove,soleTurnEnd,nextActionPromptModel,observeNextActionPrompt,matchesNextActionPrompt,consumeNextActionPrompt,createNextActionDrag,readNextActionVisibility,saveNextActionVisibility} from './battle-next-action.js';
 import {bindBeginnerArrows} from './beginner-arrows.js';
 import {beginnerCPUOptions} from './beginner-cpu.js';
 import {nextBattleLayoutMode,readBattleLayoutMode,saveBattleLayoutMode,readGuideIntro,saveGuideIntro,battleLayoutPickerHTML,bindGuideScreen} from './battle-layout-modes.js';
@@ -40,16 +40,16 @@ import {cardPrinting,cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDec
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
 import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.29';
-import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
+import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.128';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.127';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.128';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
-import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
+import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.128';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
 import {readEditorDraft,writeEditorDraft,clearEditorDraft} from './editor-draft.js?v=0.722.38';
 import {deckAccountStatus} from './deck-save-status.js?v=0.722.38';
-import {battleThemeSettingsHTML,readDisplayPreferences,saveDisplayPreferences,applyDisplayPreferences,applyTextSize} from './display-preferences.js?v=0.722.117';
+import {battleThemeSettingsHTML,readDisplayPreferences,saveDisplayPreferences,applyDisplayPreferences,applyTextSize} from './display-preferences.js?v=0.722.128';
 import {readBattleZoom,saveBattleZoom} from './battle-zoom.js?v=0.722.3';
 import {DECK_HISTORY_LIMIT,deckRevisions,deckCardChanges,deckFromRevision,saveDeckWithHistory,forgetDeckRevisions} from './deck-history.js?v=0.722.39';
 import {createPlayTimeSync} from './play-time-sync.js?v=0.722.3';
@@ -60,7 +60,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.127';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.128';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
@@ -69,19 +69,19 @@ import {recordManualVictory,recordManualResult,manualResultSummary,isOpponentDef
 import {shortEvent,deckNameForDisplay} from './tournament-deck-names.js';
 import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?v=0.722.120';
 import {shieldCards} from './shield-state.js';
-import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.117';
+import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.128';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.127';
+import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.128';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
 import {preferredHandFace,handCardModel} from './hand-ui.js?v=0.722.113';
 import {bindFittedBoard,pageWindow} from './board-fit.js';
 import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} from './battle-visuals.js?v=0.722.42';
-import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.117';
+import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.128';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.127';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.128';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {findMatchingDeck,prepareDeckCopy} from './deck-copy.js';
@@ -1265,7 +1265,7 @@ function runStrongestBuilder(job){
   else if(data.type==='done'){if(!!data.build?.expert!==job.expert||!validStrongestBuild(data.build,job.target,job.learning)){receive({type:'error',message:'構築したデッキの対応状況を確認できませんでした'});return;}strongestWorker?.terminate();strongestWorker=null;job.status='done';saved.strongestCPUBuilds=[data.build,...(saved.strongestCPUBuilds||[]).filter(x=>x.key!==job.key||!!x.expert!==job.expert)].slice(0,6);persist();render();}
   else if(data.type==='error'){strongestWorker?.terminate();strongestWorker=null;job.status='error';job.error=data.message||'構築できませんでした。再構築してください。';render();}
  };
- try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.117',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
+ try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.128',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
 }
 function startStrongestBattle(){
  const d=myDeck(),build=d&&strongestBuildFor(d);if(!d||!build||validateDeck(d).length){toast('デッキの内容を確認してから、専用対策デッキを構築してください');render();return;}
@@ -1719,7 +1719,7 @@ function advanceLocalTournament(){
  const t=activeTournament();if(!t||t.champion||tournamentWorker)return;const observed=tournamentSpectatorCheckpoint();if(observed){startTournamentSpectatorMatch(t.id,observed.matchId);return;}if(tournamentCheckpoint()){startTournamentHumanMatch();return;}
  const round=currentTournamentRound(t),jobs=round.filter(m=>m.winner===null&&!m.players.includes('human')).map(m=>({...m,decks:m.players.map(id=>t.players.find(p=>p.id===id).deck)}));
  if(!jobs.length){startTournamentHumanMatch();return;}
- const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.117',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
+ const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.128',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
  const fail=message=>{if(tournamentWorker!==instance)return;stopTournamentWorker();toast('CPU対戦を進められませんでした：'+message);};
  instance.onmessage=({data})=>{if(tournamentWorker!==instance||activeTournament()?.id!==owner)return;
   if(data.type==='result'){try{const current=activeTournament(),m=current.rounds.flat().find(m=>m.id===data.matchId);if(!m||!([0,1].includes(data.winner)||data.winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(data.outcome?.kind)))throw Error('対戦結果を確認してください');saved.localTournament=recordTournamentMatch(current,m.id,data.winner===null?null:m.players[data.winner],data.reason,data.outcome);persist();if(view==='tournament')render();}catch(e){fail(e.message);}}
@@ -1842,7 +1842,7 @@ function runSimulationWorker(){
  refreshSimulationUI();
  try{
   const lanes=simulationLanes(r.total-r.completed,globalThis.navigator);
-  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.117',import.meta.url),{type:'module'}),lanes,aggregate);
+  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.128',import.meta.url),{type:'module'}),lanes,aggregate);
   worker=instance;
   instance.onmessage=({data})=>{
    if(worker!==instance||running!==r)return;
@@ -2740,7 +2740,7 @@ function onlineNumberContext(){const r=onlineState.room;return r?.phase==='playi
 function syncOnlineNumberDraft(){const context=onlineNumberContext();if(context!==onlineNumberDraft.context)onlineNumberDraft={context,value:''};else if(context){const input=$('#online-number');if(input)onlineNumberDraft.value=input.value;}}
 function renderOnline(){const roomForPrompt=onlineState.room,gForPrompt=roomForPrompt?.game;
  onlineNextActionPrompt=observeNextActionPrompt(onlineNextActionPrompt,{owner:onlineNextOwner(),checkpoint:roomForPrompt?.revision,group:JSON.stringify([gForPrompt?.turn,gForPrompt?.active,gForPrompt?.phase,gForPrompt?.decision,gForPrompt?.actor]),model:gForPrompt?nextActionPromptModel({human:gForPrompt.actor===roomForPrompt.seat,finished:['finished','expired'].includes(roomForPrompt.phase),payment:!!gForPrompt.manaPayment,phase:gForPrompt.phase,decision:!!gForPrompt.waitingForChoice||!!gForPrompt.decision,decisionTitle:gForPrompt.decision,actions:gForPrompt.actions,grave:gForPrompt.players?.[roomForPrompt.seat]?.grave,attacks:gForPrompt.actions?.filter(a=>a.kind==='attack').length}):null});
- boardOverviewState=observeBoardOverview(boardOverviewState,gForPrompt?onlineNextOwner():null);const previousTrackSelection=captureBattleTrackSelection(root),tabletopScroll=captureTabletopScroll(root);syncOnlineNumberDraft();const actionContext=onlineActionContext();if(usesDedicatedRoomServer()){const invite='https://duema-deck-lab.netlify.app/?view=online'+(onlineCode?'&room='+encodeURIComponent(onlineCode):'');shell(`${pageHead('オンライン対戦','アカウント同士の対戦は、専用ページで開きます。')}<section class="panel"><h3>対戦用ページを開く</h3><p class="small mt16">Googleアカウントでログインして、ルームを作成・参加できます。専用ページで対応カードの一致を確認します。版が異なる場合は、アプリと対戦サーバーの更新が必要です。</p><p class="small mt16">デッキはアカウント画面で保存し、対戦用ページで同じアカウントへログインして取り込めます。このURLでコンピュータとの手動・自動対戦は利用できます。</p><div class="row wrap gap12 mt24"><a class="btn primary" href="${esc(invite)}" target="_blank" rel="noopener">対戦用ページを開く ↗</a></div></section>`);nextActionDrag.sync(null);return;}const track=$('.online-hand-track'),scroll=track&&!track.hidden?track.scrollLeft:onlineHandScroll;onlineHandScroll=scroll||0;const paymentScroll=$('.online-mana-payment')?$('.online-action-drawer')?.scrollTop:null;const current=onlineDeck();if(current)onlineDeckId=current.id;shell(onlineScreenHTML(onlineState,{friendOpen:!!$('#online-friend')?.open,queue:arena?.state,arenaHTML:arena?.state.open?arenaPanel(arena.state,deckFormat(current),!!current,guidePage):'',user:accountState.user,actionContext,decks:saved.decks.map(displayDeck),selectedDeckId:onlineDeckId,code:onlineCode,selected:onlineSelected,page:onlinePage,art,actionsOpen:onlineActionsOpen,pending:onlinePending,centralCommentary,boardOverview:boardOverviewState,nextActionPrompt:onlineNextActionPrompt,nextPromptEnabled,nextPromptHidden:!nextPromptEnabled||onlineActionsOpen||!!onlineSelected||!!onlinePending,numberValue:onlineNumberDraft.value,handCollapsed:tabletopView?false:onlineHandCollapsed,tabletop:tabletopView,guide:guideView,guideHelp:guideHelpVisible,separateRules:!!friendEdition,valid:d=>!validateFriendDeck(d).length,evolutionCard:c=>!c.hidden&&!c.sealed&&!!c.id&&isEvolution({cardId:c.id,under:c.under}),history:(saved.onlineHistory||[]).filter(x=>x.uid===accountState.user?.uid)}));const next=$('.online-hand-track');if(next)next.scrollLeft=scroll;const drawer=$('.online-action-drawer');if(drawer&&paymentScroll!=null&&$('.online-mana-payment'))drawer.scrollTop=paymentScroll;manualVisualCleanup=guideView?bindGuideScreen(root,{view:window}):tabletopView?bindTabletopScreen(root,{view:window}):bindFittedBoard($('.online-board'),window);restoreTabletopScroll(root,tabletopScroll);battleTrackCleanup=bindBattleTracks(root,{view:window,previous:previousTrackSelection});const stopFit=manualVisualCleanup,stopCommentary=bindCentralCommentary(root,window),stopResults=bindResultCues(root,onlineResultCues.observe(onlineNextOwner(),gForPrompt?resultSnapshot(gForPrompt.players,roomForPrompt.revision):null),{seat:roomForPrompt?.seat,view:window});manualVisualCleanup=()=>{stopCommentary();stopResults();stopFit();};nextActionDrag.sync(onlineNextActionPrompt?.owner);}
+ boardOverviewState=observeBoardOverview(boardOverviewState,gForPrompt?onlineNextOwner():null);const previousTrackSelection=captureBattleTrackSelection(root),tabletopScroll=captureTabletopScroll(root);syncOnlineNumberDraft();const actionContext=onlineActionContext();if(usesDedicatedRoomServer()){const invite='https://duema-deck-lab.netlify.app/?view=online'+(onlineCode?'&room='+encodeURIComponent(onlineCode):'');shell(`${pageHead('オンライン対戦','アカウント同士の対戦は、専用ページで開きます。')}<section class="panel"><h3>対戦用ページを開く</h3><p class="small mt16">Googleアカウントでログインして、ルームを作成・参加できます。専用ページで対応カードの一致を確認します。版が異なる場合は、アプリと対戦サーバーの更新が必要です。</p><p class="small mt16">デッキはアカウント画面で保存し、対戦用ページで同じアカウントへログインして取り込めます。このURLでコンピュータとの手動・自動対戦は利用できます。</p><div class="row wrap gap12 mt24"><a class="btn primary" href="${esc(invite)}" target="_blank" rel="noopener">対戦用ページを開く ↗</a></div></section>`);nextActionDrag.sync(null);return;}const track=$('.online-hand-track'),scroll=track&&!track.hidden?track.scrollLeft:onlineHandScroll;onlineHandScroll=scroll||0;const paymentScroll=$('.online-mana-payment')?$('.online-action-drawer')?.scrollTop:null;const current=onlineDeck();if(current)onlineDeckId=current.id;shell(onlineScreenHTML(onlineState,{lookupCard:battleCard,friendOpen:!!$('#online-friend')?.open,queue:arena?.state,arenaHTML:arena?.state.open?arenaPanel(arena.state,deckFormat(current),!!current,guidePage):'',user:accountState.user,actionContext,decks:saved.decks.map(displayDeck),selectedDeckId:onlineDeckId,code:onlineCode,selected:onlineSelected,page:onlinePage,art,actionsOpen:onlineActionsOpen,pending:onlinePending,centralCommentary,boardOverview:boardOverviewState,nextActionPrompt:onlineNextActionPrompt,nextPromptEnabled,nextPromptHidden:!nextPromptEnabled||onlineActionsOpen||!!onlineSelected||!!onlinePending,numberValue:onlineNumberDraft.value,handCollapsed:tabletopView?false:onlineHandCollapsed,tabletop:tabletopView,guide:guideView,guideHelp:guideHelpVisible,separateRules:!!friendEdition,valid:d=>!validateFriendDeck(d).length,evolutionCard:c=>!c.hidden&&!c.sealed&&!!c.id&&isEvolution({cardId:c.id,under:c.under}),history:(saved.onlineHistory||[]).filter(x=>x.uid===accountState.user?.uid)}));const next=$('.online-hand-track');if(next)next.scrollLeft=scroll;const drawer=$('.online-action-drawer');if(drawer&&paymentScroll!=null&&$('.online-mana-payment'))drawer.scrollTop=paymentScroll;manualVisualCleanup=guideView?bindGuideScreen(root,{view:window}):tabletopView?bindTabletopScreen(root,{view:window}):bindFittedBoard($('.online-board'),window);restoreTabletopScroll(root,tabletopScroll);battleTrackCleanup=bindBattleTracks(root,{view:window,previous:previousTrackSelection});const stopFit=manualVisualCleanup,stopCommentary=bindCentralCommentary(root,window),stopResults=bindResultCues(root,onlineResultCues.observe(onlineNextOwner(),gForPrompt?resultSnapshot(gForPrompt.players,roomForPrompt.revision):null),{seat:roomForPrompt?.seat,view:window});manualVisualCleanup=()=>{stopCommentary();stopResults();stopFit();};nextActionDrag.sync(onlineNextActionPrompt?.owner);}
 // Static deployments send room invitations to the dedicated friend-battle server.
 function usesDedicatedRoomServer(){
  return location.origin==='https://atsushisora.github.io';
@@ -3080,7 +3080,7 @@ document.addEventListener('click',async event=>{
   if(!manualNextPromptMatches(el)||!manualUI.nextActionMenu||battle.state.decision)return;
   const s=battle.state,actions=getLegalActions(s);
   if(action==='manual-next-step'){const kind=s.phase==='charge'?'skipCharge':s.phase==='main'?'toAttack':'endTurn',move=actions.find(x=>x.id===a&&x.player===0&&x.kind===kind);if(move)await humanAction(move.id);}
-  else if(actions.some(a=>a.kind==='attack'&&a.player===0&&a.uid===el.dataset.uid)){manualUI.attacker=el.dataset.uid;manualUI.nextActionMenu=false;manualUI.attackChoice=null;manualUI.confirm=null;manualUI.panelMinimized=false;manualUI.mobilePanel='closed';selectedHand=null;render();}
+  else if(actions.some(a=>a.kind==='attack'&&a.player===0&&a.uid===el.dataset.uid)){const only=singleAttack(actions,el.dataset.uid);if(only){await humanAction(only.id);return;}manualUI.attacker=el.dataset.uid;manualUI.nextActionMenu=false;manualUI.attackChoice=null;manualUI.confirm=null;manualUI.panelMinimized=false;manualUI.mobilePanel='closed';selectedHand=null;render();}
  }
  else if(action==='manual-next-all'){if(!battle||view!=='manual'||el.dataset.context!==manualModel(battle.state,manualUI).context)return;manualUI.nextActionMenu=false;manualUI.mobilePanel='actions';manualUI.panelMinimized=false;render();}
  else if(action==='manual-next-restore'){
@@ -3094,6 +3094,30 @@ document.addEventListener('click',async event=>{
   onlineNextActionPrompt={...onlineNextActionPrompt,open:true,token:uid()};
   if(boardOverviewState?.active)boardOverviewState={...boardOverviewState,active:false,token:uid()};
   render();document.querySelector('.battle-next-action .primary')?.focus({preventScroll:true});
+ }
+ else if(action==='manual-quick-hand'||action==='manual-next-phase'){
+  if(!manualNextPromptMatches(el)||battle.spectator||manualUI.choiceReview||manualUI.confirm!=null||manualUI.attackChoice)return;
+  const s=battle.state,actions=getLegalActions(s);
+  if(gameFinished(s)||s.decision||actions[0]?.player!==0)return;
+  if(action==='manual-next-phase'){
+   if(!nextPromptEnabled||!manualNextActionPrompt.open||manualUI.nextPromptHidden||manualNextActionPrompt.model.stepIndex!==a||solePhaseMove(s.phase,actions)?.id!==a)return;
+  }else{
+   const x=s.players[0].hand.find(c=>c.uid===el.dataset.uid);
+   if(!x||beginnerModel(battle)||quickHandMove(s.phase,actions,x.uid,battleCard(x))?.id!==a)return;
+  }
+  await humanAction(a);
+ }
+ else if(action==='online-quick-hand'||action==='online-next-phase'){
+  if(!onlineNextPromptMatches(el)||!onlineActionContextMatches(el)||onlinePending)return;
+  const room=onlineState.room,g=room.game;
+  if(!g||g.decision||g.waitingForChoice||g.manaPayment||g.selectionProgress||g.numberChoice)return;
+  if(action==='online-next-phase'){
+   if(!nextPromptEnabled||!onlineNextActionPrompt.open||onlineActionsOpen||onlineSelected||onlineNextActionPrompt.model.stepIndex!==a||solePhaseMove(g.phase,g.actions)?.id!==a)return;
+  }else{
+   const x=g.players[room.seat].hand.find(c=>c.uid===el.dataset.uid);
+   if(!x||quickHandMove(g.phase,g.actions,x.uid,battleCard(x.id))?.id!==a)return;
+  }
+  await onlineMove(a);
  }
  else if(action==='manual-next-end'){
   if(!nextPromptEnabled||!manualNextPromptMatches(el)||!manualNextActionPrompt.open||manualNextActionPrompt.model.endIndex!==a)return;
@@ -3117,7 +3141,7 @@ document.addEventListener('click',async event=>{
   if(!nextPromptEnabled||!onlineNextPromptMatches(el)||!onlineActionContextMatches(el)||action==='online-next-open'&&(onlineState.busy||!onlineState.connected))return;
   onlineNextActionPrompt=consumeNextActionPrompt(onlineNextActionPrompt);onlineActionsOpen=action==='online-next-open';onlineSelected=null;onlinePending=null;onlinePage=0;render();if(el.hasAttribute?.('data-next-header'))document.querySelector('.battle-next-action [data-next-compact-button]')?.focus({preventScroll:true});
  }
- else if(action==='online-card'){const r=onlineState.room,target=onlineBoardAttack(r,onlineSelected,el.dataset.uid);if(target){await onlineMove(target.id);}else{onlinePending=null;onlineSelected=onlineSelected===el.dataset.uid?null:el.dataset.uid;const g=r?.game,attacker=r?.phase==='playing'&&g?.actor===r.seat&&!g.waitingForChoice&&!g.decision&&g.phase==='attack'&&g.players[r.seat].battle.some(x=>x.uid===onlineSelected)&&g.actions.some(a=>a.kind==='attack'&&a.uid===onlineSelected);onlineActionsOpen=!attacker;onlinePage=0;render();}}
+ else if(action==='online-card'){const r=onlineState.room,target=onlineBoardAttack(r,onlineSelected,el.dataset.uid);if(target){await onlineMove(target.id);}else{onlinePending=null;onlineSelected=onlineSelected===el.dataset.uid?null:el.dataset.uid;const g=r?.game,attacker=r?.phase==='playing'&&g?.actor===r.seat&&!g.waitingForChoice&&!g.decision&&g.phase==='attack'&&g.players[r.seat].battle.some(x=>x.uid===onlineSelected)&&g.actions.some(a=>a.kind==='attack'&&a.uid===onlineSelected);const only=attacker&&singleAttack(g.actions,onlineSelected);onlineActionsOpen=!attacker;onlinePage=0;if(only&&!onlineState.busy&&onlineState.connected)await onlineMove(only.id);else render();}}
  else if(action==='online-actions-close'){
   const game=onlineState.room?.game;
   if(onlineActionsOpen&&game&&!game.decision&&!game.waitingForChoice&&!game.manaPayment&&!game.selectionProgress){onlineSelected=null;onlinePending=null;onlinePage=0;}
@@ -3319,7 +3343,7 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-creature'){
   if(!battle)return;if(battle.spectator){showManualStatus(Number(el.dataset.player),el.dataset.uid);return;}closeDialog();const s=battle.state,who=Number(el.dataset.player),uid=el.dataset.uid,choice=boardChoice(s,manualUI,who,'battle',uid);
   if(choice)await humanAction(choice.id);
-  else if(who===0&&getLegalActions(s).some(a=>a.player===0&&a.kind==='attack'&&a.uid===uid)){manualUI.attacker=manualUI.attacker===uid?null:uid;manualUI.attackChoice=null;manualUI.confirm=null;manualUI.panelMinimized=false;manualUI.mobilePanel='closed';selectedHand=null;render();}
+  else if(who===0&&getLegalActions(s).some(a=>a.player===0&&a.kind==='attack'&&a.uid===uid)){const only=manualUI.attacker!==uid&&singleAttack(getLegalActions(s),uid);if(only){await humanAction(only.id);return;}manualUI.attacker=manualUI.attacker===uid?null:uid;manualUI.attackChoice=null;manualUI.confirm=null;manualUI.panelMinimized=false;manualUI.mobilePanel='closed';selectedHand=null;render();}
   else{const c=s.players[who].battle.find(x=>x.uid===uid);if(c)showManualStatus(who,uid);}
  }
  else if(action==='manual-clear-attacker'){manualUI.attacker=null;manualUI.attackChoice=null;manualUI.mobilePanel='closed';render();}

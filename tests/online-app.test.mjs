@@ -581,7 +581,15 @@ test('flow2845 encrypted friend turn keeps charge and summon in their panel and 
 
 test('next2848 encrypted online central prompt opens choices without sending and rejects consumed and previous-revision taps',async()=>{
  const h=harness();await h.login();await h.click('online-create');await h.friend();const before=JSON.stringify(h.game()),revision=String(h.read('onlineState.room.revision')),token=h.read('onlineNextActionPrompt.token');assert.match(h.root.innerHTML,/online-next-open/);await h.click('online-next-board',{token,revision});assert.equal(JSON.stringify(h.game()),before);const nextToken=h.read('onlineNextActionPrompt.token');await h.dispatch('online-next-open',{token,revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),false);await h.click('online-next-restore',{token:nextToken,revision});await h.click('online-next-open',{token:h.read('onlineNextActionPrompt.token'),revision});assert.equal(JSON.stringify(h.game()),before);assert.equal(h.read('onlineActionsOpen'),true);
- const charge=h.read('onlineState.room.game.actions.find(a=>a.kind==="charge").id');await h.click('online-move',{index:String(charge),revision});assert.equal(h.game().phase,'main');assert.equal(h.read('onlineNextActionPrompt.open'),true);const afterCharge=JSON.stringify(h.game());await h.dispatch('online-next-open',{token:nextToken,revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),false);assert.equal(JSON.stringify(h.game()),afterCharge);await h.click('online-next-open',{token:h.read('onlineNextActionPrompt.token'),revision:String(h.read('onlineState.room.revision'))});assert.equal(JSON.stringify(h.game()),afterCharge);assert.equal(h.read('onlineActionsOpen'),true);h.read('onlineClient.dispose()');
+ const charge=h.read('onlineState.room.game.actions.find(a=>a.kind==="charge").id');await h.click('online-move',{index:String(charge),revision});assert.equal(h.game().phase,'main');assert.equal(h.read('onlineNextActionPrompt.open'),true);const afterCharge=JSON.stringify(h.game());await h.dispatch('online-next-open',{token:nextToken,revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),false);assert.equal(JSON.stringify(h.game()),afterCharge);
+ const live={token:h.read('onlineNextActionPrompt.token'),revision:String(h.read('onlineState.room.revision'))};
+ if(h.game().phase==='main'&&h.read('onlineState.room.game.actions.length')===1){
+  assert.match(h.root.innerHTML,/data-action="online-next-phase"/);
+  await h.click('online-next-phase',{...live,index:moveIndex(h,'toAttack')});assert.equal(h.game().phase,'attack');
+ }else{
+  await h.click('online-next-open',live);assert.equal(JSON.stringify(h.game()),afterCharge);assert.equal(h.read('onlineActionsOpen'),true);
+ }
+ h.read('onlineClient.dispose()');
 });
 
 test('toggle2856 encrypted friend guidance toggle sends no move, preserves selected cards and remains off after revision updates',async()=>{
@@ -803,5 +811,40 @@ test('sole end turn submits once directly on the current online prompt',async()=
   assert.equal(h.game().actions,before+1);
   await h.dispatch('online-next-end',end);
   assert.equal(h.game().actions,before+1);
+ }finally{h.read('onlineClient.dispose()')}
+});
+
+test('quick128 online physical hand moves verify room, revision and index and preserve payment',async()=>{
+ const h=harness();
+ try{
+  await h.login();await h.click('online-create');await h.friend();
+  const attrs=kind=>({index:String(h.read('onlineState.room.game.actions').find(a=>a.kind===kind).id),token:h.read('onlineNextActionPrompt.token'),context:h.read('onlineActionScope.token'),revision:String(h.read('onlineState.room.revision'))});
+  const first={...attrs('charge'),uid:h.read('onlineState.room.game.actions.find(a=>a.kind==="charge").uid')};
+  await h.dispatch('online-quick-hand',{...first,revision:'-1'});
+  await h.dispatch('online-quick-hand',{...first,uid:'absent'});
+  assert.equal(h.game().phase,'charge');
+  await h.click('online-quick-hand',first);assert.equal(h.game().phase,'main');
+  const before=h.game().actions;await h.dispatch('online-quick-hand',first);assert.equal(h.game().actions,before);
+  await h.editGame(s=>{s.phase='main';s.active=0;s.decision=null;const c=(cardId,uid)=>({cardId,uid,tapped:false,entered:0});s.players[0].hand=[c('dm06-085','spell')];s.players[0].mana=[0,1,2,3,4].map(i=>c('dm01-083','water-'+i))});
+  await h.click('online-quick-hand',{...attrs('play'),uid:'spell'});
+  assert.equal(h.game().decision.type,'manaPayment');
+  assert.doesNotMatch(h.root.innerHTML,/data-action="online-quick-hand"/);
+ }finally{h.read('onlineClient.dispose()')}
+});
+test('quick128 online sole target only previews, and cancel sends no move',async()=>{
+ const h=harness();
+ try{
+  await h.login();await h.click('online-create');await h.friend();
+  await h.editGame(s=>{
+   s.phase='attack';s.active=0;s.decision=null;
+   s.players[0].battle=[{cardId:'dm01-108',uid:'only',entered:0,tapped:false}];
+   s.players[1].battle=[];s.players[1].shields=[];
+  });
+  const before=h.game().actions;
+  await h.click('online-card',{uid:'only'});
+  assert.equal(h.read('onlinePending?.action.uid'),'only');
+  assert.match(h.root.innerHTML,/攻撃内容を確認/);
+  await h.click('online-cancel-move');
+  assert.equal(h.game().actions,before);assert.equal(h.read('onlinePending'),null);
  }finally{h.read('onlineClient.dispose()')}
 });

@@ -2,7 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.117';
+import {heroCardRole} from './hero-draw.js?v=0.722.128';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
@@ -185,6 +185,17 @@ export function createStrategicAI(api){
   const own=s.players[p],field=own.battle.find(x=>!x.sealed&&!x.faceDown&&!x.g4WorldUsed&&effective(x,s).newWorld&&(!ready||(x.under?.length||0)>=4));
   return !!field&&['hand','grave'].some(origin=>own[origin].some(x=>faces(card(x)).some(c=>c.effect==='dolsuzakuTurn'&&api.canCast(s,p,c,origin))));
  }
+ // Only visible cards count. During a batch discard the chosen cards
+ // are still in hand until the last choice resolves.
+ function dimensionNeeds(own,selected=[]){
+  const grave=own.grave.filter(x=>!x.faceDown);
+  const root=grave.find(x=>card(x).dimensionParts)||own.hand.find(x=>card(x).dimensionParts);
+  if(!root)return null;
+  const missing=new Set(card(root).dimensionParts);
+  for(const x of grave)missing.delete(x.cardId);
+  for(const x of own.hand)if(selected.includes(x.uid))missing.delete(x.cardId);
+  return missing;
+ }
  function comboPlan(s,p){
   const keep=new Map(),own=s.players[p];let equity=0;
   if(hero(s,p)||!own)return {keep,equity};
@@ -214,6 +225,14 @@ export function createStrategicAI(api){
   const lords=hand.filter(r=>r.c.abyssLordGrave);
   if(!lord&&own.mana.length>=2&&graveAbyss&&lords.length){retain(lords,28);equity+=(own.mana.length>=3?28:4)+Math.min(3,graveAbyss)*3;}
   if(lord)equity+=Math.min(5,graveAbyss)*6;
+  // Preserve one copy per missing part during charge. Reward distinct
+  // progress, but keep the value below that of the summoned creature.
+  const missing=dimensionNeeds(own);
+  if(missing){
+   const root=own.grave.find(x=>!x.faceDown&&card(x).dimensionParts);
+   if(root)equity+=(card(root).dimensionParts.length-missing.size)*3;
+   for(const id of missing)retain(hand.filter(r=>r.x.cardId===id),12);
+  }
   return {keep,equity};
  }
  function engineThreat(s,p,x){
@@ -371,6 +390,10 @@ export function createStrategicAI(api){
   }
   if(!['discard','discardSelect'].includes(task?.op))return rows[0]?.a;
   const own=observe(s,rows[0].a.player).players[rows[0].a.player],combo=comboPlan(s,p).keep;
+  const missing=task.p===p?dimensionNeeds(own,task.selected):null;
+  // The spell being resolved is not in the graveyard yet. Do not
+  // discard another copy when that spell will supply the part itself.
+  if(missing?.has(task.source)&&s.extSpells?.some(x=>x.caster===p&&x.inst?.cardId===task.source))missing.delete(task.source);
   return rows.map(r=>{
    const choice=s.decision.choices[r.a.choice],x=own.hand.find(x=>x.uid===choice?.value);if(!x)return r;
    const c=card(x),copies=own.hand.filter(y=>y.cardId===x.cardId).length;
@@ -380,7 +403,11 @@ export function createStrategicAI(api){
    const jokers=own.battle.filter(y=>/ジョーカーズ/.test(effective(y,s).race)).length;
    const copy=bigOne?(c.effect==='travelHelt'&&s.players[p].deck.length>jokers?jokers*16:
     c.prisonZero&&own.shields===0?35:c.g35Role==='parly'&&own.grave.length?18:0):0;
-   return {...r,value:r.value-(isEngine(c)&&copies===1?40:0)-keepValue(s,r.a.player,x,null,combo)+(copies>1?6:0)+(c.abyssRush||c.graveCast?8:0)+copy};
+   // The same card that should stay out of mana can be the best
+   // discard. Do not select a second copy for the same assembly.
+   const part=missing?.has(x.cardId),reserved=keepValue(s,r.a.player,x,null,combo);
+   const discard=part?(missing.size===1?50:16): -reserved;
+   return {...r,value:r.value-(isEngine(c)&&copies===1?40:0)+discard+(copies>1?6:0)+(c.abyssRush||c.graveCast?8:0)+copy};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0].a;
  }
  function characterDeployment(s,rows,p,t){
@@ -817,7 +844,7 @@ export function createStrategicAI(api){
    }catch{fallbacks++;return null;}
   };
   const choices=candidates(s,rows);
-  for(const row of expert?distinctCharges(s,choices):choices){
+  for(const row of distinctCharges(s,choices)){
    // Unknown reveals cannot be evaluated faithfully; retain a small policy prior.
    let prior=s.phase==='main'?Math.max(-4,Math.min(4,(row.value-5)*.05)):hero(s,p)?Math.max(-6,Math.min(6,(row.value-50)*.15)):0;
    if(expert&&row.a.kind==='charge'){

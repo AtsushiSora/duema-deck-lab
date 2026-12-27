@@ -1,6 +1,6 @@
 import {legendOpeningBonus,legendDrawBonus} from './legend-strategy.js?v=0.722.59';
-import {EXTRA_CHARACTER_IDS} from './character-roster.js?v=0.722.117';
-import {CHARACTER_PLANS} from './character-plans.js?v=0.722.117';
+import {EXTRA_CHARACTER_IDS} from './character-roster.js?v=0.722.128';
+import {CHARACTER_PLANS} from './character-plans.js?v=0.722.128';
 // CPU challenge draw policy. Inputs contain only the CPU's own cards and public
 // battlefield information. No enemy hand identities, shields or deck order.
 export const HERO_IDS=Object.freeze(['shobu','katta','joe','win']);

@@ -858,3 +858,39 @@ async function toggleOperationGuide2879(h){
  await h.click('manual-options');await h.click('battle-guide-set',{guide:'operation',enabled});await h.click('close-dialog');
  assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
 }
+
+test('quick128 direct hand shortcuts keep inspect, payment and physical copy separate',async()=>{
+ for(const mobile of [true,false]){
+  const s=setup();s.phase='charge';give(s,0,'hand',['dm01-108','dm01-108']);
+  const h=harness(s,{mobile,autoPay:false}),[x,y]=s.players[0].hand;
+  const data=(kind,uid)=>({uid,index:String(e.getLegalActions(s).find(a=>a.kind===kind&&a.uid===uid).id),token:h.read('manualNextActionPrompt.token')});
+  try{
+   assert.match(h.root.innerHTML,/data-action="manual-quick-hand"/);
+   const first=data('charge',x.uid);
+   await h.click('manual-quick-hand',{...first,uid:y.uid});assert.equal(s.phase,'charge');
+   await h.click('manual-quick-hand',first);assert.equal(s.phase,'main');assert.equal(s.players[0].hand[0].uid,y.uid);
+   const moves=s.actions;await h.click('manual-quick-hand',first);assert.equal(s.actions,moves);
+   await h.click('hand-card',{uid:y.uid});assert.equal(s.actions,moves);await h.click('manual-clear-hand');
+   await h.click('manual-quick-hand',data('play',y.uid));assert.equal(s.decision?.type,'manaPayment');
+   assert.doesNotMatch(h.root.innerHTML,/data-action="manual-quick-hand"/);
+  }finally{h.read('aiPlayback?.dispose()')}
+ }
+});
+test('quick128 empty hand and empty main require one explicit step each, no automatic turn end',async()=>{
+ const s=setup();s.phase='charge';const h=harness(s,{mobile:true,autoPay:false});
+ for(const phase of ['main','attack']){
+  assert.match(h.root.innerHTML,/data-action="manual-next-phase"/);
+  const step={token:h.read('manualNextActionPrompt.token'),index:String(e.getLegalActions(s)[0].id)};
+  await h.click('manual-next-phase',{...step,token:'old'});assert.notEqual(s.phase,phase);
+  await h.click('manual-next-phase',step);assert.equal(s.phase,phase);
+  await h.click('manual-next-phase',step);assert.equal(s.phase,phase);
+ }
+ assert.equal(s.active,0);h.read('aiPlayback?.dispose()');
+});
+test('quick128 the only attack target opens a preview without declaring an attack',async()=>{
+ const s=setup();s.phase='attack';give(s,0,'battle',['dm01-108']);give(s,1,'shields',[]);
+ const h=harness(s,{mobile:true,autoPay:false}),uid=s.players[0].battle[0].uid;
+ await h.click('manual-creature',{player:'0',uid});
+ assert.equal(h.read('manualUI.attackChoice?.uid'),uid);assert.equal(s.actions,0);
+ await h.click('manual-cancel-attack');assert.equal(s.actions,0);h.read('aiPlayback?.dispose()');
+});

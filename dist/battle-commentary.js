@@ -35,7 +35,8 @@ export function bindCentralCommentary(root,view=globalThis){
  if(!panel||!field)return ()=>{};
  const prompt=parent.querySelector('.battle-next-action');let frame=null,disposed=false;
  const fit=()=>{frame=null;if(disposed)return;const p=parent.getBoundingClientRect(),v=view.visualViewport;
-  const place=()=>centralCommentaryPosition({field:field.getBoundingClientRect(),panel:panel.getBoundingClientRect(),prompt:prompt?.getBoundingClientRect(),viewport:{left:v?.offsetLeft||0,top:v?.offsetTop||0,right:(v?.offsetLeft||0)+(v?.width||view.innerWidth),bottom:(v?.offsetTop||0)+(v?.height||view.innerHeight)}});
+  const area=field.getBoundingClientRect(),rail=field.querySelector?.('.guide-side')?.getBoundingClientRect?.();
+  const place=()=>centralCommentaryPosition({field:rail&&rail.left-area.left>=panel.getBoundingClientRect().width+16?{left:area.left,top:area.top,right:rail.left,bottom:area.bottom}:area,panel:panel.getBoundingClientRect(),prompt:prompt?.getBoundingClientRect(),viewport:{left:v?.offsetLeft||0,top:v?.offsetTop||0,right:(v?.offsetLeft||0)+(v?.width||view.innerWidth),bottom:(v?.offsetTop||0)+(v?.height||view.innerHeight)}});
   panel.classList?.remove('is-compact');let position=place();
   // Short viewports still show a one-line announcement when its full text cannot fit.
   if(!position){panel.classList?.add('is-compact');position=place();}
