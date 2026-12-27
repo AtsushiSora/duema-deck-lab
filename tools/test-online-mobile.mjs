@@ -70,7 +70,7 @@ try{
   const local=line.toString().trim().split(' ').at(-1);
   const origin=domainPublic?'https://duema-deck-lab.com':local;
   assert.match(local,/^http:\/\/127\.0\.0\.1:\d+$/);
-  const arena=useArena?(await import('../tests/arena-fixture.mjs')).setup().arena:undefined;
+  const {arena}=(await import('../tests/arena-fixture.mjs')).setup();
   const handler=createDuelHandler({service,arena,origin:domainPublic?undefined:origin,verifyToken:async uid=>{
     assert(['host','guest'].includes(uid));
     return {uid,name:uid,firebase:{sign_in_provider:'google.com'}};
@@ -99,7 +99,9 @@ try{
         assert(file.startsWith(resolve(domainPublic)+sep));
         return route.fulfill({path:file}).catch(()=>route.abort());
       }
-      if(request.method()==='POST')client.writes.push(request.postDataJSON().op);
+      const statusRead=request.method()==='POST'&&request.postDataJSON().op==='arena'&&request.postDataJSON().task==='status';
+      if(statusRead)client.statusReads=(client.statusReads||0)+1;
+      else if(request.method()==='POST')client.writes.push(request.postDataJSON().op);
       else client.reads++;
       if(client.offline){
         client.missed.push(request.method());
@@ -110,7 +112,7 @@ try{
       const body=await response.text();
       if(!response.ok)errors.push(uid+' '+response.status+' '+JSON.parse(body).error);
       else{
-        if(request.method()==='POST'){
+        if(request.method()==='POST'&&!statusRead){
           ops.push(request.postDataJSON().op);
           if(client.dropReply){
             client.dropReply=false;
@@ -119,7 +121,7 @@ try{
           }
         }
         const reply=JSON.parse(body);
-        if(!reply.unchanged)client.room=reply.room;
+        if(!reply.unchanged && !statusRead)client.room=reply.room;
       }
       return route.fulfill({body,status:response.status,headers:Object.fromEntries(response.headers)});
     });
@@ -133,29 +135,37 @@ try{
     assert.match(await notice.locator('..').innerText(),/ナイトラッシュ.*ジャデンカ/);
   }
   if(useArena){
-    const action=(c,key,arg)=>c.page.locator((key==='tab'?'.ar-tabs ':'')+'[data-action="arena-'+key+'"]'+(arg?'[data-arg="'+arg+'"]':'')+':visible');
-    for(const c of clients)await action(c,'open').click();
-    for(const width of [320,375,430,1024]){
-      await host.page.setViewportSize({width,height:720});
-      for(const tab of ['random','cpu','friends','rank','rooms']){
-        await action(host,'tab',tab).click();
-        await host.page.locator('.arena .ar-head button:enabled').first().waitFor();
-        assert(await host.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&
-          [...document.querySelectorAll('.arena .ar-btn')].every(b=>b.getBoundingClientRect().right<=innerWidth+1)),width+' '+tab);
-      }
+    const count=(c,n)=>button(c,'random').getByText('待ち '+n+'人',{exact:true}).waitFor();
+    for(const c of clients){
+      await count(c,0);
+      assert.equal(c.statusReads,1);
+      assert.deepEqual(c.writes,[]);
+      assert.equal(await button(c,'resume').count(),0);
     }
+    await button(guest,'random').tap();
+    await guest.page.locator('.ar-search').waitFor();
+    await host.page.reload();
+    await count(host,1);
+    for(const width of [320,375,430,768,1024,1280]){
+      await host.page.setViewportSize({width,height:720});
+      assert(await button(host,'random').evaluate(b=>{
+        const rect=b.getBoundingClientRect(),badge=b.querySelector('.online-wait-count').getBoundingClientRect();
+        return document.documentElement.scrollWidth<=innerWidth+1&&b.scrollWidth<=b.clientWidth+1&&
+          badge.right<=rect.right-18&&badge.bottom<b.querySelector('small').getBoundingClientRect().top+2;
+      }),'queue layout '+width);
+      if(process.env.LOBBY_PREVIEW)await host.page.screenshot({path:resolve(process.env.LOBBY_PREVIEW,'queue-'+width+'.png')});
+    }
+    assert.equal(host.statusReads,2);
     await host.page.setViewportSize({width:375,height:667});
-    await action(host,'host').tap();
-    await host.page.locator('.ar-wait').waitFor();
-    await action(guest,'status').tap();
-    await action(guest,'join').tap();
+    await button(host,'random').tap();
+    await guest.page.locator('[data-action="arena-enter"]').tap();
     await guest.page.locator('.online-match').waitFor();
-    await action(host,'enter').tap();
     await host.page.locator('.online-match').waitFor();
     assert.equal(host.room.code,guest.room.code);
     assert.deepEqual(errors,[]);
-    console.log('PASS local arena layout, room, notification and two players');
+    console.log('PASS local queue count, mobile and desktop layout, random match and two players');
   }else{
+  await host.page.locator('#online-friend summary').tap();
   await button(host,'create').tap();
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);
@@ -163,7 +173,7 @@ try{
     await guest.page.goto(origin+'/?view=online&room='+host.room.code);
     await guest.page.locator('#online-code').waitFor();
     assert.equal((await guest.page.locator('#online-code').inputValue()).replace(/\s/g,''),host.room.code);
-  }else await guest.page.locator('#online-code').fill(code);
+  }else {await guest.page.locator('#online-friend summary').click();await guest.page.locator('#online-code').fill(code);}
   const guestAction=async locator=>recovery?locator.click():locator.tap();
   await guestAction(button(guest,'join'));
   for(const c of clients)await c.page.locator('.online-match').waitFor();

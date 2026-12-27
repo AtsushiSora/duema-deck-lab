@@ -55,8 +55,11 @@ test('result cards omit names and X preserves a deck fragment',()=>{
 });
 test('waiting status includes only compatible random entries and no fabricated count',()=>{
  const queue={checkedAt:Date.now(),data:{counts:[{mode:'ranked',format:'original'},{mode:'random',format:'advance'},{mode:'random',format:'original'}]}};
- assert.match(queueStatus(queue,{}),/オリジナルのランダム対戦待ち 1人/);
- assert.equal(queueStatus(null,{}),'');
+ assert.match(queueStatus(queue,{}),/待ち 1人.*オリジナル.*時点/);
+ assert.match(queueStatus(queue,{format:'advance'}),/待ち 1人.*アドバンス/);
+ assert.match(queueStatus({...queue,data:{counts:[]}},{}),/待ち 0人/);
+ assert.doesNotMatch(queueStatus({...queue,data:{}},{}),/待ち [0-9]+人/);
+ assert.match(queueStatus(null,{}),/確認中/);
  assert.doesNotMatch(queueStatus({...queue,error:'x'},{}),/1人/);
 });
 

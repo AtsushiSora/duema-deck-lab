@@ -14,9 +14,9 @@ import {matchups} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
 import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.115';
-import {diagnosticText,reportDiagnostic,duelSummary} from './duel-diagnostic.js?v=0.722.136';
-import {createSimulationStore} from './simulation-progress.js?v=0.722.136';
-import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.136';
+import {diagnosticText,reportDiagnostic,duelSummary} from './duel-diagnostic.js?v=0.722.137';
+import {createSimulationStore} from './simulation-progress.js?v=0.722.137';
+import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.137';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
 import {battleGuideSettingsHTML} from './battle-guide-settings.js';
 import {observeBoardOverview,toggleBoardOverview} from './battle-board-overview.js';
@@ -33,18 +33,18 @@ import {PRACTICE_SCENARIOS,createPracticeBattle} from './practice-scenarios.js';
 import {BEGINNER_DECKS,isBeginnerLesson,createBeginnerBattle,beginnerModel,beginnerHintState,beginnerActionReason,readBeginnerProgress,saveBeginnerCompletion,beginnerMenuHTML,beginnerCoachHTML,highlightBeginnerTargets} from './beginner-practice.js?v=0.722.121';
 import {virtualRuleChip2761,virtualRuleNote2761,virtualDeckNote2761} from './virtual-rule-info2761.js';
 import {externalConditionSettings2750} from './external-condition-settings2750.js';
-import {nextPractice,replayTarget,replayReview,riskHTML,pairHTML,shareImage} from './deck-review.js?v=0.722.136';
+import {nextPractice,replayTarget,replayReview,riskHTML,pairHTML,shareImage} from './deck-review.js?v=0.722.137';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
 import {QR_ABILITIES2713,QR_ABILITY_SOURCE,qrAbilityReading2713,validQrAbilityReading2713} from './qr-ability2713.js';
-import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.136';
+import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.137';
 import {cardPrinting,cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDeckArt} from './card-printings.js';
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
 import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.129';
-import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.136';
+import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.137';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.136';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.137';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.128';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -61,7 +61,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.136';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.137';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
@@ -70,19 +70,19 @@ import {recordManualVictory,recordManualResult,manualResultSummary,isOpponentDef
 import {shortEvent,deckNameForDisplay} from './tournament-deck-names.js';
 import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?v=0.722.120';
 import {shieldCards} from './shield-state.js';
-import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.136';
+import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.137';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.136';
+import {onlineScreenHTML,queueStatus,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.137';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
-import {preferredHandFace,handCardModel} from './hand-ui.js?v=0.722.136';
+import {preferredHandFace,handCardModel} from './hand-ui.js?v=0.722.137';
 import {bindFittedBoard,pageWindow} from './board-fit.js';
 import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} from './battle-visuals.js?v=0.722.42';
-import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.136';
+import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.137';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.136';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.137';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {findMatchingDeck,prepareDeckCopy} from './deck-copy.js';
@@ -1273,7 +1273,7 @@ function runStrongestBuilder(job){
   else if(data.type==='done'){if(!!data.build?.expert!==job.expert||!validStrongestBuild(data.build,job.target,job.learning)){receive({type:'error',message:'構築したデッキの対応状況を確認できませんでした'});return;}strongestWorker?.terminate();strongestWorker=null;job.status='done';saved.strongestCPUBuilds=[data.build,...(saved.strongestCPUBuilds||[]).filter(x=>x.key!==job.key||!!x.expert!==job.expert)].slice(0,6);persist();render();}
   else if(data.type==='error'){strongestWorker?.terminate();strongestWorker=null;job.status='error';job.error=data.message||'構築できませんでした。再構築してください。';render();}
  };
- try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.136',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
+ try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.137',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
 }
 function startStrongestBattle(){
  const d=myDeck(),build=d&&strongestBuildFor(d);if(!d||!build||validateDeck(d).length){toast('デッキの内容を確認してから、専用対策デッキを構築してください');render();return;}
@@ -1727,7 +1727,7 @@ function advanceLocalTournament(){
  const t=activeTournament();if(!t||t.champion||tournamentWorker)return;const observed=tournamentSpectatorCheckpoint();if(observed){startTournamentSpectatorMatch(t.id,observed.matchId);return;}if(tournamentCheckpoint()){startTournamentHumanMatch();return;}
  const round=currentTournamentRound(t),jobs=round.filter(m=>m.winner===null&&!m.players.includes('human')).map(m=>({...m,decks:m.players.map(id=>t.players.find(p=>p.id===id).deck)}));
  if(!jobs.length){startTournamentHumanMatch();return;}
- const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.136',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
+ const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.137',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
  const fail=message=>{if(tournamentWorker!==instance)return;stopTournamentWorker();toast('CPU対戦を進められませんでした：'+message);};
  instance.onmessage=({data})=>{if(tournamentWorker!==instance||activeTournament()?.id!==owner)return;
   if(data.type==='result'){try{const current=activeTournament(),m=current.rounds.flat().find(m=>m.id===data.matchId);if(!m||!([0,1].includes(data.winner)||data.winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(data.outcome?.kind)))throw Error('対戦結果を確認してください');saved.localTournament=recordTournamentMatch(current,m.id,data.winner===null?null:m.players[data.winner],data.reason,data.outcome);persist();if(view==='tournament')render();}catch(e){fail(e.message);}}
@@ -1850,7 +1850,7 @@ function runSimulationWorker(){
  refreshSimulationUI();
  try{
   const lanes=simulationLanes(r.total-r.completed,globalThis.navigator);
-  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.136',import.meta.url),{type:'module'}),lanes,aggregate);
+  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.137',import.meta.url),{type:'module'}),lanes,aggregate);
   worker=instance;
   instance.onmessage=({data})=>{
    if(worker!==instance||running!==r)return;
@@ -2573,6 +2573,23 @@ function updateArenaBanner(){
  const html=view!=='online'&&arena?arenaBanner(arena.state.data,arena.state.error):'';
  if(bar.innerHTML!==html)bar.innerHTML=html;
 }
+function updateOnlineQueue(){
+ const label=$('#online-queue');
+ if(!label)return false;
+ const html=queueStatus(arena?.state,onlineDeck());
+ if(label.innerHTML!==html)label.innerHTML=html;
+ return true;
+}
+async function checkOnlineLobby(){
+ if(view!=='online'||!accountState.user?.uid||onlineState.room||onlineState.busy||arena?.state.open)return;
+ const hub=arenaSession(),result=await hub.update('status',{tab:'rooms'},true);
+ if(!result||view!=='online'||onlineState.room||onlineState.busy||hub.state.open||hub.state.data!==result.lobby)return;
+ if(result.lobby?.current||result.lobby?.waiting){
+  onlineClient.setActive(false);
+  hub.state.open=true;
+  renderOnline();
+ }else updateOnlineQueue(); // A fresh timestamp alone does not trigger the silent poll's refresh.
+}
 function arenaSession(){
  if(!arena){
   arena=arenaController({
@@ -2580,7 +2597,10 @@ function arenaSession(){
    visible:()=>navigator.onLine!==false&&!document.hidden&&(view==='online'&&!onlineState.room?.game||view==='manual'&&arena?.state.open||!!arena?.state.data?.waiting),
    notify:message=>toast(message),
    refresh:()=>{
-    if(view==='online'&&!onlineState.room?.game&&!dialog.open)renderOnline();
+    if(view==='online'&&!onlineState.room?.game&&!dialog.open){
+     // Keep the invitation input, selection and focus intact during a background check.
+     if(arena.state.open||!updateOnlineQueue())renderOnline();
+    }
     updateArenaBanner();
    }
   });
@@ -2771,7 +2791,7 @@ function renderOnline(){const roomForPrompt=onlineState.room,gForPrompt=roomForP
 function usesDedicatedRoomServer(){
  return location.origin==='https://atsushisora.github.io';
 }
-async function initOnline(){arena?.visibility();await initAccount();if(usesDedicatedRoomServer())return;if(!onlineClient)onlineClient=createOnlineClient({friendSource:friendEdition?()=>({metadata,edition:JSON.parse(friendEdition.textContent)}):null,onCatalogue:cards=>{validateFriendDeck=createDeckValidator(cards);},getToken:()=>accountClient.getIdToken(),watchRoom:(code,onUpdate,onError)=>accountClient.watchOnlineRoom(code,onUpdate,onError),onChange:state=>{const old=onlineState.room;onlineState=state;if(old?.revision!==state.room?.revision||old?.code!==state.room?.code){onlinePage=0;onlineSelected=null;onlinePending=null;onlineActionsOpen=!!state.room?.game?.decision&&state.room?.game?.actor===state.room?.seat||['finished','expired'].includes(state.room?.phase);}const room=state.room;
+async function initOnline(){arena?.visibility();await initAccount();if(usesDedicatedRoomServer())return;if(!onlineClient)onlineClient=createOnlineClient({onLobby:checkOnlineLobby,friendSource:friendEdition?()=>({metadata,edition:JSON.parse(friendEdition.textContent)}):null,onCatalogue:cards=>{validateFriendDeck=createDeckValidator(cards);},getToken:()=>accountClient.getIdToken(),watchRoom:(code,onUpdate,onError)=>accountClient.watchOnlineRoom(code,onUpdate,onError),onChange:state=>{const old=onlineState.room;onlineState=state;if(old?.revision!==state.room?.revision||old?.code!==state.room?.code){onlinePage=0;onlineSelected=null;onlinePending=null;onlineActionsOpen=!!state.room?.game?.decision&&state.room?.game?.actor===state.room?.seat||['finished','expired'].includes(state.room?.phase);}const room=state.room;
  if(room?.phase==='finished'&&room.game&&room.seat>=0){saved.onlineHistory||=[];if(!saved.onlineHistory.some(x=>x.code===room.code&&x.uid===accountState.user?.uid)){if(room.seat===0&&([0,1].includes(room.game.winner)||['draw','mutual-loss'].includes(room.game.outcome?.kind)))activity?.mark(true,room.arena?'random':'friend');
  saved.onlineHistory.unshift({code:room.code,...(room.arena?{arenaUntil:room.expiresAt}:{}),uid:accountState.user.uid,board:[room.seat,1-room.seat].map(i=>{const p=room.game.players[i];return [p.shieldCount,p.battle.length,p.mana.length,p.deckCount]}),result:outcomeLabel(room.game)||(room.game.winner===room.seat?'勝ち':[0,1].includes(room.game.winner)?'負け':'中断・未決着'),reason:room.game.reason||'',...(room.game.outcome?{outcome:{...room.game.outcome}}:{}),opponent:room.players[1-room.seat].name,turn:room.game.turn,round:displayTurn(room.game),date:new Date().toISOString()});saved.onlineHistory=saved.onlineHistory.slice(0,HISTORY_BACKUP_LIMIT);persist();}}if(view==='online')renderOnline();syncOnlineDialog();syncOnlineResignConfirmation();}});onlineClient.setIdentity(accountState.user?.uid);onlineClient.setActive(view==='online'&&!arena?.state.open);}
 async function onlineMove(index,confirmed=false,number){
@@ -3080,15 +3100,10 @@ document.addEventListener('click',async event=>{
   }
  }
  else if(action==='online-join'){onlineCode=$('#online-code')?.value||onlineCode;const d=onlineDeck(),who=accountState.user?.uid;if(d){const room=await onlineClient?.join(onlineCode,d);await rememberOnlinePlaymat(room,d,who);}}
- else if(action==='online-refresh'||action==='online-resume'){
-  if(arena?.state.open){await arena.update();return;}
-  await onlineClient?.refresh();if(action==='online-resume'&&view==='online'&&!onlineState.room&&!onlineState.error&&onlineClient&&accountState.user?.uid){
-   const hub=arenaSession(),result=await hub.update();
-   if(!result||view!=='online')return;
-   if(result.lobby.current)await arenaAction('enter','');
-   else if(result.lobby.waiting){onlineClient.setActive(false);hub.state.open=true;renderOnline();}
-   else {renderOnline();toast('進行中の対戦はありません。待ち状況を更新しました');}
-  }}
+ else if(action==='online-refresh'){
+  if(arena?.state.open)await arena.update();
+  else await onlineClient?.refresh();
+ }
  else if(action==='online-cancel'){await onlineClient?.cancel();}
  else if(action==='online-share'){
   const room=onlineState.room;
@@ -3226,7 +3241,7 @@ document.addEventListener('click',async event=>{
  }
  else if(action==='online-confirm-resign')showOnlineResignConfirmation();
  else if(action==='online-resign'){const scope=onlineResignConfirmation;if(scope&&el.dataset.confirmation===scope.token&&onlineResignContextMatches(scope)){closeDialog();await onlineClient?.resign();}}
- else if(action==='online-back'){closeDialog();onlineCode='';onlineClient?.clear();onlineSelected=null;render();}
+ else if(action==='online-back'){closeDialog();onlineCode='';onlineClient?.clear();onlineSelected=null;render();void checkOnlineLobby();}
  else if(action==='online-log')showOnlineDialog('log');
  else if(action==='online-hand-toggle'){onlineHandCollapsed=!onlineHandCollapsed;render();}
  else if(action==='online-zone-view'){const scope=onlineDialog;if(scope&&['cards','list'].includes(el.dataset.mode))showOnlineDialog(scope.kind,{player:scope.player,zone:scope.zone,displayMode:el.dataset.mode});}
@@ -3605,6 +3620,7 @@ document.addEventListener('change',async event=>{const e=event.target;
 
 
 if(e.id==='lab-rank-deck'&&saved.decks.some(x=>x.id===e.value)){saved.selected=e.value;persist();rankMenu();return;}if(e.id==='lab-folder'){folderFilter=e.value;render();return;}if(e.id==='deck-tag-filter'){homeTag=e.value;render();return;}if(e.dataset?.issueField){updateScreenshotIssueField(e);return;}if(e.dataset?.preference){updateDisplaySetting(e);return;}if(e.dataset?.control==='manual-log-filter'){manualUI.logFilter=MANUAL_LOG_FILTERS.some(([id])=>id===e.value)?e.value:'all';manualUI.logLimit=20;refreshManualLog();document.querySelector('#dialog [data-control=manual-log-filter]')?.focus?.({preventScroll:true});return;}if(['match-count','match-first','all-opponents','practice-mode'].includes(e.id))matchOptionsOpen=!!$('.match-options')?.open;if(['tournament-mode','tournament-size','tournament-source','tournament-first'].includes(e.id)){updateTournamentSetup(e);return;}if(e.id==='tournament-own-deck'){if(tournamentDraft?.mode!=='human')return;tournamentDraft.expanded=$('.tournament-participants')?.open||false;tournamentDraft.scroll=$('.dialog-content')?.scrollTop||0;tournamentPickerSlot=0;selectTournamentSlot(e.value||null);$('#tournament-own-deck')?.focus({preventScroll:true});return;}if(e.id==='tournament-picker-source'){tournamentPickerSource=e.value;refreshTournamentPicker();return;}if(e.id==='home-deck-sort'){if(['selected','updated','name'].includes(e.value)){homeOrder=e.value;render();$('#home-deck-sort')?.focus({preventScroll:true});}return;}if(e.id==='deck-sort'){if(['cost','count',...CARD_SORT_OPTIONS.map(([value])=>value)].includes(e.value)){deckSort=e.value;render();$('#deck-sort')?.focus({preventScroll:true});}return;}if(e.id==='online-deck'){onlineDeckId=e.value;if(arena?.state.open)renderOnline();else{
+  updateOnlineQueue();
   const panel=e.closest?.('.online-deck-setup');
   if(panel){panel.dataset.deckMatId=onlineDeckId;playmat.mountDeckCards(root);}
  }return;}if(e.id==='online-code'){onlineCode=e.value;return;}

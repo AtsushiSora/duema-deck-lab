@@ -146,12 +146,13 @@ function reviewSummary(summary){
  return `<details><summary>終了時の盤面を振り返る</summary>${summary.map((row,i)=>`<p>${i?'相手':'自分'}　${['盾','場','マナ','山札'].map((label,j)=>label+' '+(Number.isSafeInteger(row?.[j])?row[j]:'—')).join(' ／ ')}</p>`).join('')}</details>`;
 }
 export function queueStatus(queue,deck){
- if(queue?.error)return '待ち状況を取得できませんでした。時間をおいて再度お試しください。';
- if(!deck||!Array.isArray(queue?.data?.counts)||!queue.checkedAt)return '';
+ if(!deck)return '<small>対戦できるデッキを選んでください</small>';
+ if(queue?.error||queue?.data&&!Array.isArray(queue.data.counts))return '<small>待ち人数を取得できませんでした</small>';
+ if(!queue?.checkedAt||!queue.data)return '<small>待ち人数を確認中…</small>';
  const format=deckFormat(deck);
  const n=queue.data.counts.filter(x=>x.mode==='random'&&x.format===format).length;
  const time=new Date(queue.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
- return time+' 時点 · '+formatLabel(format)+'のランダム対戦待ち '+n+'人';
+ return `<strong class="online-wait-count${n?' has-players':''}">待ち ${n}人</strong><small>${formatLabel(format)} · ${time} 時点</small>`;
 }
 export function onlineScreenHTML(state,{lookupCard=null,user,friendOpen=false,queue=null,arenaHTML='',separateRules=false,actionContext='',decks=[],selectedDeckId,code='',selected=null,page=0,art,actionsOpen=false,pending=null,nextActionPrompt=null,nextPromptHidden=false,nextPromptEnabled=true,centralCommentary=false,boardOverview=null,numberValue='',handCollapsed=false,tabletop=false,guide=false,guideHelp=false,valid=()=>true,history=[],evolutionCard=c=>!!c.evolution}={}){
  const context=`data-context="${esc(actionContext)}"`;
@@ -238,13 +239,9 @@ export function onlineScreenHTML(state,{lookupCard=null,user,friendOpen=false,qu
   </details>
   <button type="button" class="panel online-choice" data-action="online-random" ${busy||!hasDeck?'disabled':''} ${context}>
    ${symbol('M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3-1 5-4m4-5c1-2 2-3 4-3h3m-3-3 3 3-3 3')}
-   <span>ランダム対戦<small>同じ形式の相手をすぐに探す</small></span>
+   <span>ランダム対戦<span id="online-queue" aria-live="polite" aria-atomic="true">${queueStatus(state.error?{error:true}:queue,hasDeck?activeDeck:null)}</span></span>
   </button>
  </div>
- <div class="online-lobby-tools">
-  ${button('online-resume',busy||queue?.busy?'確認中…':'待ち状況・中断した対戦を確認',busy||queue?.busy)}
- </div>
- <p class="small" role="status">${queueStatus(queue,decks.find(d=>d.id===selectedDeckId))}</p>
  <details class="online-help"><summary>対戦の再開・履歴・設定</summary>
   <div class="online-lobby-tools">${button('arena-open','フレンド・公開設定',busy)}</div>
   ${history.length?`<section class="online-recent"><h2>最近の対戦</h2><ul>${history.slice(0,10).map(h=>`<li><strong>${esc(h.result)}</strong><span>${esc(h.opponent)}</span><small>${h.reason?esc(h.reason)+' · ':''}${displayTurn(h)}ターン</small>${reviewSummary(h.board)}${h.arenaUntil>Date.now()&&!arenaHTML?'<button type="button" class="ar-btn" data-action="arena-history-request" data-arg="'+esc(h.code)+'">フレンド申請</button>':''}</li>`).join('')}</ul></section>`:''}

@@ -1,11 +1,11 @@
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.136';
-import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.136';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.137';
+import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.137';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -16,7 +16,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    return verified.rules;
   })().catch(()=>{throw Object.assign(Error('友達対戦のカード情報を確認できません。ページを再読み込みしてください。'),{code:'room/version'});});
  }
- let identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
+ let lobbyPending=true,identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
  const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
  const later=()=>{
@@ -115,7 +115,13 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
     state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
    }
    return null;
-  }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();}}
+  }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();
+   // Check random matchmaking once on entry, after restoring any private room.
+   // Ordinary background board reads must not query the queue.
+   if(active&&state.connected&&!state.room&&(lobbyPending||body?.op==='cancel')){
+    lobbyPending=false;onLobby();
+   }
+  }}
  }
  // Automatic retries only reconcile with GET. Uncertain game moves are never replayed.
  async function refresh({automatic=false,notified=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;
@@ -124,9 +130,10 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
  }
- function reset(){arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ function reset(){lobbyPending=true;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
+  if(active)lobbyPending=true;
   // Invalidate the old background read before reconnecting. Mutations
   // are kept alive and reconciled by revision, never replayed.
   if(!active&&reading&&!state.busy){

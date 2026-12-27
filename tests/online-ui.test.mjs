@@ -45,7 +45,8 @@ test('lobby chooses one shared deck before create or join and removes the AI sho
  assert.ok(html.indexOf('id="online-deck"')<html.indexOf('data-action="online-join"'));
  assert.match(html,/<option value="bad"[^>]*disabled/);
  assert.match(html,/<label for="online-code">/);assert.match(html,/<details class="online-help"><summary>/);
- assert.ok(html.indexOf('data-action="online-resume"')>html.indexOf('data-action="online-join"'));
+ assert.doesNotMatch(html,/online-resume|待ち状況・中断した対戦を確認/);
+ assert.match(html,/data-action="online-random"[^>]*>[^]*?待ち人数を確認中…/);
  assert.match(html,/id="online-friend">/);
  assert.match(html,/友達と対戦/);
  assert.match(html,/ランダム対戦/);
