@@ -821,7 +821,8 @@ test('card previews open only the public guide, keep the printing and leave edit
  const h=harness();
  h.read("location.hostname='duema-deck-lab.com'");
  await h.click('nav',{view:'decks'});
- assert.match(h.root.innerHTML,/class="home-deck-thumb"[^]*?<\/button><a class="card-guide-link"/);
+ assert.match(h.root.innerHTML,/class="home-deck-main"><button class="home-deck-thumb" data-action="view-deck"[^]*?<\/button><div class="home-deck-info">/);
+ assert.doesNotMatch(h.root.innerHTML,/card-guide-link|購入先/);
  await h.click('new-deck');
  const catalog=h.root.innerHTML;
  assert.ok(catalog.includes('class="card-art-button"'));
