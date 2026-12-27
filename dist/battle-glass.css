@@ -4,11 +4,16 @@ body:is(.manual-playing,.online-playing) :is(.battle-next-action,.battle-comment
 body:is(.manual-playing,.online-playing) #dialog[open]{
  --battle-surface:rgba(0,0,0,.56);--battle-raised:rgba(0,0,0,.18);--battle-soft:rgba(255,255,255,.08);
  --battle-ink:#f7fafc;--battle-muted:#dce4e9;--battle-on-soft:#f7fafc;--battle-line:rgba(255,255,255,.42);--battle-color-scheme:dark;
- background:rgba(0,0,0,.56)!important;color:#f7fafc!important;border-color:rgba(255,255,255,.42)!important;
+ background:var(--battle-surface)!important;color:#f7fafc!important;border-color:rgba(255,255,255,.42)!important;
 }
 /* One translucent outer surface; stacked opaque inner sheets would hide the mat. */
 body:is(.manual-playing,.online-playing) :is(.manual-guide,.manual-console-content,.manual-console-footer,.online-controls-head,.online-action-drawer,.mana-payment-footer,.battle-flow-footer,.hand-inspector,.battle-flow,.turn-action-guide,.hand-inspector-ability,.hand-use-actions){background:transparent!important;color:#f7fafc!important;border-color:rgba(255,255,255,.3)!important}
-body:is(.manual-playing,.online-playing) :is(.battle-next-action,.battle-commentary,.manual-console,.online-controls,#dialog[open]){text-shadow:0 1px 2px #0009}
+body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls,#dialog[open]){text-shadow:0 1px 2px #0009}
+/* Leave the board visible behind the two central prompts, even on light mats. */
+body:is(.manual-playing,.online-playing) :is(.battle-next-action,.battle-commentary){
+ --battle-surface:rgba(0,0,0,.35);
+ text-shadow:0 1px 2px #000,0 0 3px #000a;
+}
 body:is(.manual-playing,.online-playing) :is(.mana-payment,.online-mana-payment,.manual-guide h2,.manual-guide p,.manual-console-footer button,.manual-console-footer>span,.hand-inspector-kind,.hand-inspector-head h3,.hand-inspector-head p,.hand-inspector-head button,.hand-inspector-ability>strong,.online-card-detail p,.choice-copy small,.choice-symbol,.mana-payment-summary>span,.mana-payment-help,.mana-payment-source,.mana-zone-summary strong,.selection-empty,.manual-instruction){color:#f7fafc!important}
 body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls,.battle-next-action,#dialog[open]) .btn:not(.primary):not(.danger),
 body:is(.manual-playing,.online-playing) :is(.choice-card,.mana-card,.mana-card-state,.mana-color-status>span,.mana-payment-total>span,.mana-summon-list){background:rgba(0,0,0,.18)!important;color:#f7fafc!important;border-color:rgba(255,255,255,.42)!important}
