@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS activity(
+ day TEXT NOT NULL, browser TEXT NOT NULL, audience TEXT NOT NULL, mode TEXT NOT NULL, game TEXT NOT NULL,
+ PRIMARY KEY(day,browser,game)
+) WITHOUT ROWID;

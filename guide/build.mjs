@@ -691,7 +691,8 @@ function practiceDeck(deck,tip){
   const game=encodeURIComponent(JSON.stringify({name:deck.name,cards}));
   return `<details class="archive"><summary>${e(deck.name)}</summary><p>${e(tip)}</p>
     <ul class="meta-list">${cards.map(({id,count})=>'<li><a href="'+cardPath(id)+'">'+e(byID.get(id).name)+'</a><b>'+count+'枚</b></li>').join('')}</ul>
-    <a href="${e(deck.source)}">公式の構築例 ↗</a><a class="btn try-deck" href="${origin}/#try=${game}">40枚で対戦を試す ↗</a>
+    <a href="${e(deck.source)}">公式の構築例 ↗</a><a class="play-now" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
+    <a class="btn try-deck" href="${origin}/#try=${game}">編集してマイデッキに保存 ↗</a>
     <a class="more" href="${listPath}#${list}">手持ちと比べて不足分を調べる →</a></details>`;
 }
 function beginnerPractice(){

@@ -65,12 +65,13 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
     badges.set(slug,'<span class="civilizations" title="キーカードの文明">'+colors.map(c=>'<span data-color="'+e(c)+'">'+e(c)+'</span>').join('')+'</span>');
     const keyBlock=`<div class="meta-key" data-color="${e(byID.get(d.photo).civ.split('/')[0])}">${photoSlot(byID.get(d.photo),photo)}
       <div><b>キーカード</b>${badges.get(slug)}${keyLinks}</div></div>`;
-    const body=`<div class="meta-body">
-        <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
-        <a class="btn try-deck" href="${origin}/#try=${game}">対戦アプリで試す ↗</a>
+    const body=(detail=false)=>`<div class="meta-body">
+        <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd>${detail?'':`<dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd>`}</dl>
+        <a class="play-now" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
+        <a class="btn try-deck" href="${origin}/#try=${game}">デッキを編集して試す ↗</a>
         <a class="more" href="${origin}/#cpu=${slug}">このデッキを相手にCPU練習 ↗</a>
         <a class="btn" href="/decks/list/#${list}">不足分と購入金額を調べる</a>
-        <small>アプリで編集・保存すると対戦で使えます。</small>
+        <small>すぐ対戦はログイン不要。マイデッキには保存されません。</small>
         <details class="meta-cost" hidden>
           <summary>40枚の予算を試算する</summary>
           <label>価格が未確認のカードの平均単価（円／枚）
@@ -81,7 +82,7 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
         <h3>構築例<span>40枚</span></h3>
         <ul class="meta-list">${recipe}</ul>
       </div>`;
-    recipes.set(slug,keyBlock+body);
+    recipes.set(slug,keyBlock+body());
     const path=metaPath(slug);
     const copies=new Map();
     for(const {count} of rows)copies.set(count,(copies.get(count)||0)+1);
@@ -96,14 +97,15 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
     const schema={'@context':'https://schema.org','@type':'ItemList',name:d.name+'の構築例',url:origin+path,numberOfItems:rows.length,
       itemListElement:rows.map(({id,card,count},i)=>({'@type':'ListItem',position:i+1,url:origin+cardPath(id),name:card.name+'　'+count+'枚'}))};
     const focus=d.focus.map(id=>'《'+byID.get(id).name+'》'+d.cards[id]+'枚').join('、');
-    render(path,title,d.name+'の40枚のレシピ。'+focus+'を採用した構築例で、回し方と弱点、対策を解説します。'+result,
+    render(path,title,d.name+'の対策は？ '+d.counter+' '+focus+'を採用した40枚のレシピと回し方、弱点を解説します。'+result,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>${keyBlock}
+       <aside class="counter-note"><h2>${e(d.name)}の対策</h2><p>${e(d.counter)}</p><p><b>狙いどころ</b>　${e(d.weak)}</p></aside>
        ${entry?`<p>${result}${e(trend(week,entry))} <a href="${e(week.source)}">週間集計 ↗</a></p>${baseline}<small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
        <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
        <h2>40枚の内訳</h2><p>全${rows.length}種類。${breakdown}です。</p>
        <small>出典　<a href="${e(d.url)}">${e(d.source)} ↗</a></small>
-       <section class="meta-deck" aria-label="デッキ解説と40枚の構築例">${body}</section>
+       <section class="meta-deck" aria-label="デッキ解説と40枚の構築例">${body(true)}</section>
        ${compare}
        ${bridge(slug)}
        <a class="more" href="${paths[16]}">環境デッキの入賞数と構築例を比較する →</a>

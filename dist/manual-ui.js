@@ -403,7 +403,7 @@ function mainActions(s,ui,m,h){
  if(m.human&&s.decision?.externalFact2742===true)return `<p class="notice">実際の状況を確認して入力してください。CPUが結果を自動で決めることはありません。</p>${choicesHTML(s,ui,m,h)}`;
  const verdict=s.winner===0?'win':s.winner===1?'loss':'draw';
  const receipt=ui.labResult?`<div class="lab-rank-receipt">${esc(ui.labResult)}</div>`:'';
- const reviewButton=ui.reviewAvailable?'<button class="btn full" data-action="postgame-review">対戦の振り返り・改善案</button>':'';
+ const reviewButton=ui.reviewAvailable?'<button class="btn full" data-action="postgame-review">対戦の振り返り・改善案</button>'+(ui.shareResult?'<button class="btn sm" data-action="share-result">結果を共有</button>':''):'';
  if(gameFinished(s)&&ui.endurance){
   const {wins,best,ended,next,error}=ui.endurance;
   const trophy=!error&&s.winner===0&&wins===100?'<div class="journey-award" role="status">100連勝達成！</div>':'';

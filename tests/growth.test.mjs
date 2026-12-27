@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {activityClient,matchMode} from '../dist/growth.js';
+import {withActivity} from '../guide/activity.mjs';
+import {resultFields,xIntent} from '../dist/result-share.js';
+import {queueStatus} from '../dist/online-ui.js';
+const read=file=>readFileSync(new URL('../guide/'+file,import.meta.url),'utf8');
+
+test('consent, JST boundaries, duplicate suppression and withdrawal',async()=>{
+ const events=[];
+ let time=Date.parse('2026-12-27T14:59:00Z'),value;
+ const client=activityClient({getItem:()=>value,setItem:(_,v)=>value=v},async item=>{events.push(item);return {ok:true}},undefined,()=>time);
+ await client.mark(false);assert.equal(events.length,0);
+ client.set(true);await Promise.all([client.mark(false),client.mark(false)]);
+ await client.mark(true);await client.mark(false);assert.equal(events.length,2);
+ time+=60000;await client.mark(true);assert.equal(events.length,3);
+ await client.mark(false,matchMode({endurance:{wins:1}}));assert.equal(events.at(-1).mode,'streak');
+ client.set(false);assert.equal(value,'null');await client.mark(true);assert.equal(events.length,4);
+});
+test('private SQL reports count devices, guest-only, returning browsers, matches and modes',async()=>{
+ const db=new DatabaseSync(':memory:');
+ db.exec(read('activity-schema.sql'));
+ const env={ACTIVITY:{prepare:query=>({run:()=>db.prepare(query).run(),bind:(...args)=>({run:()=>db.prepare(query).run(...args)})}),batch:statements=>statements.map(s=>s.run())}};
+ const site=withActivity({fetch:()=>new Response('ok')});
+ const root='https://duema-deck-lab.com';
+ const send=(data,origin=root)=>site.fetch(new Request(root+'/api/activity',{method:'POST',headers:{origin,'content-length':String(JSON.stringify(data).length),'content-type':'application/json'},body:JSON.stringify(data)}),env);
+ const body={browser:crypto.randomUUID(),mode:'cpu',game:crypto.randomUUID(),audience:'guest'};
+ assert.equal((await send({...body,uid:'no'})).status,400);
+ assert.equal((await send(body,'https://example.org')).status,403);
+ assert.equal((await site.fetch(new Request(root+'/api/activity'),env)).status,403);
+ assert.equal(await (await site.fetch(new Request(root+'/'),env)).text(),'ok');
+ for(const days of [1,61])db.prepare("INSERT INTO activity VALUES(date('now','+9 hours',?),?,'guest','visit','guest')").run('-'+days+' days',body.browser);
+ for(const e of [body,body,{...body,mode:'visit',game:'member',audience:'member'},{...body,mode:'visit',game:'guest',browser:crypto.randomUUID()}])assert.equal((await send(e)).status,204);
+ const [counts,modes]=read('activity-report.sql').trim().split(';');
+ assert.deepEqual(db.prepare(counts).all().map(x=>Object.values(x)),[[1,2,1,1,1,null],[7,2,1,1,1,50],[30,2,1,1,1,50]]);
+ assert.deepEqual(db.prepare(modes).all().map(x=>Object.values(x)),[['cpu',1,1]]);
+ assert.equal(db.prepare('SELECT count(*) n FROM activity').get().n,4);
+ db.close();
+});
+test('result cards omit names and X preserves a deck fragment',()=>{
+ const url='https://duema-deck-lab.com/#deckz=ABC-_3';
+ assert.equal(new URL(xIntent('A & B',url)).searchParams.get('url'),url);
+ const f=resultFields({winner:0,turn:6,mode:'CPU対戦',name:'private',opponent:'secret'});
+ assert.deepEqual(Object.values(f),['CPU対戦','勝利','6ターンで決着']);
+ assert.equal(resultFields({streak:11}).score,'11連勝');
+});
+test('waiting status includes only compatible random entries and no fabricated count',()=>{
+ const queue={checkedAt:Date.now(),data:{counts:[{mode:'ranked',format:'original'},{mode:'random',format:'advance'},{mode:'random',format:'original'}]}};
+ assert.match(queueStatus(queue,{}),/オリジナルのランダム対戦待ち 1人/);
+ assert.equal(queueStatus(null,{}),'');
+ assert.doesNotMatch(queueStatus({...queue,error:'x'},{}),/1人/);
+});

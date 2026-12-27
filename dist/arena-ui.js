@@ -30,6 +30,8 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
   wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'マッチング中')+'</small><strong><i></i>'+
    (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':wait.mode==='random'?'対戦相手を探しています':modes[wait.mode]+'で待機中')+'</strong>'+
    text(formatLabel(wait.format)+' ・ 選択したデッキで対戦します。')+
+   (!error&&wait.mode==='random'&&Array.isArray(d.counts)&&state.checkedAt?
+    text('同じ形式で待っている他の人 '+d.counts.filter(x=>x.mode==='random'&&x.format===wait.format).length+'人（'+new Date(state.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 時点）'):'')+
    '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('画面を開いている間にお知らせします。通信が途切れると約90秒で待機を解除します。')+'</div>':'';
  if(active)return render(active);
  const last=d.finished?btn('result','前回の対戦結果を見る'):'';

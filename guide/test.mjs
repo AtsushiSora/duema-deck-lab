@@ -1531,6 +1531,8 @@ test('weekly decks keep tied ranks and carry all 40 supported cards to shopping 
     }
     const hash=new URL(part.match(/class="btn try-deck" href="([^"]+)"/)[1]).hash;
     assert(page.includes(hash));
+    const play=hash.replace('#try=','#play=');
+    assert(page.includes(play)&&part.includes(play));
     const parsed=guideRecipe(hash,registry);
     assert.equal(parsed.name,d.name);
     assert.equal(registry.coverage(parsed).supported,40);
@@ -1575,6 +1577,7 @@ test('practice, official coverage, historical winners and meta listings have usa
   for(const id of [17,18]){
     const trials=[...get(paths[id]).matchAll(/class="btn try-deck" href="([^"]+)"/g)];
     assert.equal(trials.length,3);
+    for(const [,link] of trials)assert(get(paths[id]).includes(link.replace('#try=','#play=')));
     for(const [,link] of trials)assert.equal(guideRecipe(new URL(link).hash,registry).cards.reduce((sum,c)=>sum+c.count,0),40);
   }
   assert.equal(get('/decks/').split('大会当時の公式リスト').length-1,records.filter(d=>d.result==='優勝').length);

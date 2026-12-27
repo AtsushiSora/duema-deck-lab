@@ -1,4 +1,6 @@
 import {escapeHTML as e,cardPath,photoSlot} from './assets/shared.js';
+import {origin} from './layout.mjs';
+import {offlineDecks} from '../dist/offline-decks.js';
 import {showcaseCard} from './showcase.mjs';
 
 export function galleryItem(p,card){
@@ -15,6 +17,9 @@ export function galleryItem(p,card){
 }
 
 export function newSet(byID,prints,geld){
+  const sample=offlineDecks.find(d=>d.id==='lab-rp4-13');
+  if(!sample?.cards.some(c=>c.id==='dm26rp4-050'))throw Error('新弾の体験デッキを確認してください');
+  const game=encodeURIComponent(JSON.stringify({name:sample.name,cards:sample.cards.map(({id,count})=>({id,count}))}));
   const total=new Set(prints.map(p=>p.canonicalId)).size;
   const reprints=new Set(prints.filter(p=>!p.canonicalId.startsWith('dm26rp4-')).map(p=>p.canonicalId)).size;
   // Reprints open their exact edition in the gallery. Keep a separate
@@ -39,6 +44,10 @@ export function newSet(byID,prints,geld){
         <a href="#lineup">収録カードを見る ↓</a>
       </div>
     </div>
+    <aside class="counter-note"><b>新弾を使ってみよう</b>
+      <p>《${e(byID.get('dm26rp4-050').name)}》入りの「${e(sample.name)}」。ログイン不要で、デッキを保存せずに遊べます。</p>
+      <a class="btn" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
+    </aside>
     <section class="set-picks">
       <div class="heading"><div><small>PICK UP　｜　4枚で合体</small><h2>境界主クゥオーン・ゲルド</h2></div></div>
       <p>呪文を唱えたり、手札から捨てたりして、下の4種類を1枚ずつ墓地にそろえよう。</p>

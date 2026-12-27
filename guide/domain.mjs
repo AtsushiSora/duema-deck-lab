@@ -11,6 +11,8 @@ import {origin,brandName,paths} from './layout.mjs';
 import {stageRanking} from './ranking-config.mjs';
 import {battlePaths} from './battle-api.mjs';
 
+const activityId=process.env.DECKLAB_ACTIVITY_ID;
+if(activityId&&!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(activityId))throw Error('利用状況専用のD1 IDを確認してください');
 const root=fileURLToPath(new URL('../',import.meta.url));
 const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
 const text=file=>readFileSync(file,'utf8');
@@ -74,7 +76,7 @@ for(const file of appFiles){
 <meta property="og:image" content="${origin}/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
-    const html=app.replace('</head>',()=>tags+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const html=app.replace('</head>',()=>tags+(activityId?'<meta name="decklab-activity" content="1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);
@@ -91,5 +93,12 @@ const config={name:'duema-deck-lab-guide',main:'./worker.mjs',compatibility_date
   routes:[{pattern:new URL(origin).hostname,custom_domain:true}]};
 const namespace=process.env.GUIDE_RANKING_KV_ID;
 const deployConfig=namespace?stageRanking(directory,config,cards,namespace,process.env.GUIDE_PRICE_SYNC==='1'):config;
+if(activityId){
+  deployConfig.d1_databases=[{binding:'ACTIVITY',database_name:'decklab-activity',database_id:activityId}];
+  deployConfig.assets.run_worker_first=[...deployConfig.assets.run_worker_first,'/api/activity'];
+  copyFileSync(join(root,'guide/activity.mjs'),join(directory,'activity.mjs'));
+  copyFileSync(join(directory,'worker.mjs'),join(directory,'site.mjs'));
+  writeFileSync(join(directory,'worker.mjs'),"import site from './site.mjs';import {withActivity} from './activity.mjs';export default withActivity(site);");
+}
 writeFileSync(join(directory,'wrangler.json'),JSON.stringify(deployConfig,null,2)+'\n');
 console.log(directory);

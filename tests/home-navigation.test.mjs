@@ -921,3 +921,24 @@ test('return trail skips editors and unavailable tab storage cannot block naviga
  h.read('globalThis.sessionStorage={getItem(){return null},setItem(){this.written=true}};saveReturnTrail()');
  assert.equal(h.read('sessionStorage.written'),undefined);
 });
+
+test('instant guest duel needs no saved decks, starts with fire and protects an active board',async()=>{
+ const h=harness({empty:true});
+ // Board rendering is exercised separately in the browser and manual tests.
+ h.read("const drawHome=render;render=()=>{if(view!=='manual')drawHome()}");
+ await h.click('quick-play');
+ assert.equal(h.read('view'),'manual');
+ assert.equal(h.read('battle.state.first'),0);
+ assert.equal(h.read('battle.decks[0].id'),'beginner-fire');
+ const game=h.read('battle.manualGame');
+ h.read("view='home';render();instantMatch()");
+ assert.equal(h.read('battle.manualGame'),game);
+ assert.equal(h.read('saved.decks.length'),0);
+ assert.doesNotMatch(h.root.innerHTML,/data-action="quick-play"/);
+});
+test('growth shows latest five, previous five and best streak without altering saved records',()=>{
+ const h=harness();
+ h.read("career.games=Array.from({length:10},(_,i)=>({deck:'own',opponent:'CPU',winner:i<4?0:1}))");
+ assert.match(h.read('progressPanel()'),/最高4連勝/);
+ assert.match(h.read('progressPanel()'),/直近5戦で4勝（前の5戦は0勝）/);
+});

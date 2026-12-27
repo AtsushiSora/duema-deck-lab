@@ -679,6 +679,7 @@ test('a rematch confirms the deck, gets a fresh code and keeps only public count
   await h.click('online-create',{rematch});
   assert.equal(h.read('onlineState.room.phase'),'waiting');
   assert.notEqual(h.read('onlineState.room.code'),first);
+  assert.deepEqual(h.copied,['https://duema-deck-lab.netlify.app/?view=online&room='+h.read('onlineState.room.code')]);
  }finally{h.read('onlineClient.dispose()')}
 });
 

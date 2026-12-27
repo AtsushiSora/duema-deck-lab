@@ -61,3 +61,6 @@ export * from '../dist/lab-career.js';
 export * from '../dist/player-profile.js';
 export {formatPlayTime} from '../dist/play-time.js';
 export * from '../dist/endurance.js';
+
+export * from '../dist/growth.js';
+export * from '../dist/result-share.js';
