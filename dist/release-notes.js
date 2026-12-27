@@ -1,1 +1,1 @@
-export const RELEASE_NOTES={"version":"0.722.126","title":"すぐにCPU対戦","addedCardIds":[],"items":["初めてでもログイン不要。火のデッキで先攻から始められます。","紹介ページの40枚でCPU対戦。結果の画像やデッキも共有できます。","戦績にデッキ別の成長記録、オンライン対戦に待ち状況の確認を追加しました。"]};
+export const RELEASE_NOTES={"version":"0.722.127","title":"ログイン後のホームを整理","addedCardIds":[],"items":["ログイン後はホームと対戦メニューで「すぐにCPU対戦」の案内を非表示にしました。","CPU戦は引き続き「対戦する」から遊べます。"]};

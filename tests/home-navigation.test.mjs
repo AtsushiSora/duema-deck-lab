@@ -924,6 +924,7 @@ test('return trail skips editors and unavailable tab storage cannot block naviga
 
 test('instant guest duel needs no saved decks, starts with fire and protects an active board',async()=>{
  const h=harness({empty:true});
+ h.read("accountState.phase='signed-out';render()");
  // Board rendering is exercised separately in the browser and manual tests.
  h.read("const drawHome=render;render=()=>{if(view!=='manual')drawHome()}");
  await h.click('quick-play');

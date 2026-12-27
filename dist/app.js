@@ -1,5 +1,5 @@
-import {resultFields,resultImage,xIntent} from './result-share.js?v=0.722.126';
-import {siteActivity,matchMode} from './growth.js?v=0.722.126';
+import {resultFields,resultImage,xIntent} from './result-share.js?v=0.722.127';
+import {siteActivity,matchMode} from './growth.js?v=0.722.127';
 import {cleanProfile,playerProfileHTML,profileOptions} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -43,7 +43,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.117';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.126';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.127';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.117';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -60,7 +60,7 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.126';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.127';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
@@ -71,7 +71,7 @@ import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?
 import {shieldCards} from './shield-state.js';
 import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.117';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.126';
+import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.127';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
@@ -81,7 +81,7 @@ import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} fro
 import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.117';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.126';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.127';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {findMatchingDeck,prepareDeckCopy} from './deck-copy.js';
@@ -590,7 +590,11 @@ function instantMatch(deck=BEGINNER_DECKS[0],rival=BEGINNER_DECKS[1]){
  if(reason){toast(reason);return}
  beginManualBattle(clone(deck),clone(rival),{firstPlayer:0});
 }
+function showGuestDuel(state){
+ return !state.user&&['signed-out','unconfigured','error'].includes(state.phase);
+}
 function quickEntry(){
+ if(!showGuestDuel(accountState))return '';
  return `<div class="quick-duel"><button type="button" data-action="quick-play">
  <span>${icon('play',20)}</span><span><strong>すぐにCPU対戦</strong><small>ログイン不要 · 火のデッキで先攻スタート</small></span>${icon('chevron',16)}</button>
  <button type="button" data-action="nav" data-view="beginner">遊び方</button></div>`;
@@ -2788,7 +2792,26 @@ async function transferHonors(source){
  }catch{toast('称号を同期できませんでした。ログインと通信を確認して再度お試しください');}
 }
 async function initAccount(){
- if(!accountClient)accountClient=createAccountClient({registry,onChange:state=>{if(accountState.user?.uid!==state.user?.uid){playtime?.flush();onlineActionScope=null;if(accountDialog||onlineDialog||onlineResignConfirmation||profileSyncUid)closeDialog();profileSyncUid=null;}accountState=state;if(['signed-in','signed-out'].includes(state.phase))activity?.mark(!!state.user);playtimeSync?.setUser(state.user?.uid);arena?.reset(state.user?.uid);onlineClient?.setIdentity(state.user?.uid);if(view==='online')renderOnline();if(view==='account')renderAccount();else if(['decks','deck','editor'].includes(view))render();else{const label=$('[data-account-label]');if(label)label.textContent=state.user?.name||'アカウント';}}});
+ if(!accountClient)accountClient=createAccountClient({registry,onChange:state=>{
+  const guestDuelChanged=showGuestDuel(accountState)!==showGuestDuel(state);
+  if(accountState.user?.uid!==state.user?.uid){
+   playtime?.flush();onlineActionScope=null;
+   if(accountDialog||onlineDialog||onlineResignConfirmation||profileSyncUid)closeDialog();
+   profileSyncUid=null;
+  }
+  accountState=state;
+  if(['signed-in','signed-out'].includes(state.phase))activity?.mark(!!state.user);
+  playtimeSync?.setUser(state.user?.uid);
+  arena?.reset(state.user?.uid);
+  onlineClient?.setIdentity(state.user?.uid);
+  if(view==='online')renderOnline();
+  if(view==='account')renderAccount();
+  else if(['decks','deck','editor'].includes(view)||(guestDuelChanged&&['home','duel'].includes(view)))render();
+  else{
+   const label=$('[data-account-label]');
+   if(label)label.textContent=state.user?.name||'アカウント';
+  }
+ }});
  await accountClient.init();
 }
 function confirmAccountSave(){
