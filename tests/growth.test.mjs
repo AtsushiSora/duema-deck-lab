@@ -27,6 +27,13 @@ test('private SQL reports count devices, guest-only, returning browsers, matches
  const root='https://duema-deck-lab.com';
  const send=(data,origin=root)=>site.fetch(new Request(root+'/api/activity',{method:'POST',headers:{origin,'content-length':String(JSON.stringify(data).length),'content-type':'application/json'},body:JSON.stringify(data)}),env);
  const body={browser:crypto.randomUUID(),mode:'cpu',game:crypto.randomUUID(),audience:'guest'};
+ const streamed=(text,length={})=>site.fetch(new Request(root+'/api/activity',{
+  method:'POST',headers:{origin:root,'content-type':'application/json',...length},body:text
+ }),env);
+ assert.equal((await streamed(JSON.stringify(body))).status,204);
+ assert.equal((await streamed(' '.repeat(241))).status,413);
+ assert.equal((await streamed(' '.repeat(241),{'content-length':'2'})).status,413);
+ assert.equal((await streamed('{')).status,400);
  assert.equal((await send({...body,uid:'no'})).status,400);
  assert.equal((await send(body,'https://example.org')).status,403);
  assert.equal((await site.fetch(new Request(root+'/api/activity'),env)).status,403);

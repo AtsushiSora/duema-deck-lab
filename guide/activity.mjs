@@ -9,9 +9,21 @@ export function withActivity(site){
   if(!env.ACTIVITY||request.method!=='POST'||url.origin!=='https://duema-deck-lab.com'||
     request.headers.get('origin')!==url.origin||request.headers.get('content-type')!=='application/json'||
     request.headers.get('sec-gpc')==='1'||request.headers.get('dnt')==='1')return reply(403);
-  const size=Number(request.headers.get('content-length'));
-  if(!size||size>240)return reply(413);
-  const data=await request.json().catch(()=>null);
+  // A proxy may omit Content-Length. Bound the actual bytes even when it is present.
+  const limit=240;
+  if(Number(request.headers.get('content-length'))>limit)return reply(413);
+  if(!request.body)return reply(400);
+  let data;
+  try{
+   const bytes=new Uint8Array(limit);
+   let n=0;
+   for await(const chunk of request.body){
+    if(n+chunk.byteLength>limit)return reply(413);
+    bytes.set(chunk,n);
+    n+=chunk.byteLength;
+   }
+   data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,n)));
+  }catch{return reply(400)}
   if(!data||Object.keys(data).length!==4||!Object.values(data).every(v=>typeof v==='string'))return reply(400);
   const {browser,audience,game,mode}=data;
   if(!uuid.test(browser)||!['guest','member'].includes(audience)||
