@@ -26,13 +26,13 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
   choose('join',x.format===format?'参加する':'形式違い',{arg:x.key,disabled:x.format!==format})+
   (x.mode!=='host'?btn('decline','辞退',{arg:x.key}):'')+btn('person','…',{arg:x.id}));
  const profile='<div class="ar-id"><span>公開名　<b>'+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
- const active=d.current?'<div class="ar-wait ar-ready" role="status"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
+ const active=d.current?'<div class="ar-wait ar-ready" role="alert"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
   wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'マッチング中')+'</small><strong><i></i>'+
    (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':wait.mode==='random'?'対戦相手を探しています':modes[wait.mode]+'で待機中')+'</strong>'+
    text(formatLabel(wait.format)+' ・ 選択したデッキで対戦します。')+
    (!error&&wait.mode==='random'&&Array.isArray(d.counts)&&state.checkedAt?
     text('同じ形式で待っている他の人 '+d.counts.filter(x=>x.mode==='random'&&x.format===wait.format).length+'人（'+new Date(state.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 時点）'):'')+
-   '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('画面を開いている間にお知らせします。通信が途切れると約90秒で待機を解除します。')+'</div>':'';
+   '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦相手が決まるとCPU戦中もお知らせします。「対戦へ」でCPU戦を中断できます。通信が約90秒途切れると待機が解除されます。')+'</div>':'';
  if(active)return render(active);
  const last=d.finished?btn('result','前回の対戦結果を見る'):'';
  if(!settings)return render(text('現在、待機中の対戦はありません。')+last);
@@ -61,7 +61,7 @@ export function arenaBanner(d,failed){
  if(!d)return '';
  const ready=d.current,invites=d.invitations?.length;
  if(!ready&&!d.waiting&&!invites)return '';
- return '<div class="ar-banner'+(ready?' ar-ready':'')+'" role="status" aria-live="polite">'+button(ready?'enter':'open',ready?'対戦相手が決まりました　対戦へ ›':failed?'通信を再確認中　対戦へ ›':invites?'対戦の招待が届きました ›':'● 対戦待ち　対戦へ ›',{tone:ready?'ar-main':''})+'</div>';
+ return '<div class="ar-banner'+(ready?' ar-ready':'')+'" role="status" aria-atomic="true" aria-live="'+(ready?'assertive':'polite')+'">'+button(ready?'enter':'open',ready?'対戦相手が決まりました　対戦へ ›':failed?'通信を再確認中　対戦へ ›':invites?'対戦の招待が届きました ›':'● 対戦待ち　対戦へ ›',{tone:ready?'ar-main':''})+'</div>';
 }
 export function arenaResult(room){
  const delta=room.arena?.change;

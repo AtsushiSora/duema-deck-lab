@@ -1,11 +1,11 @@
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.137';
-import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.137';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.138';
+import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.138';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -16,14 +16,14 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    return verified.rules;
   })().catch(()=>{throw Object.assign(Error('友達対戦のカード情報を確認できません。ページを再読み込みしてください。'),{code:'room/version'});});
  }
- let lobbyPending=true,identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
+ let nextLobby=0,identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
  const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
  const later=()=>{
   cancel(handle);handle=null;
   if(!active||!identity||state.retry?.automatic===false||arenaCode&&state.room?.phase==='finished')return;
   const room=state.room;
-  const delay=arenaCode?(room?.game?.actor===room?.seat?12000:5000):live?.ready?Math.max(interval,liveInterval):interval;
+  const delay=onLobby&&!room&&!arenaCode?60000:arenaCode?(room?.game?.actor===room?.seat?12000:5000):live?.ready?Math.max(interval,liveInterval):interval;
   handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??delay);
  };
  function stopWatching(){const previous=live;live=null;previous?.stop?.();}
@@ -88,6 +88,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   else if(notified){state.transport={phase:'receiving'};emit();}
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
+   // A lost or cross-room reply is not confirmation that the game ended.
+   if(!body&&code&&(!room||room.code!==code))
+    throw Object.assign(Error('対戦ルームを再確認しています。'),{missingReply:true});
    // A delayed read must not roll back the board or re-enable obsolete moves.
    if(room&&room.code===state.room?.code&&Number.isSafeInteger(state.room.revision)&&
       (!Number.isSafeInteger(room.revision)||room.revision<state.room.revision)){
@@ -116,10 +119,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    }
    return null;
   }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();
-   // Check random matchmaking once on entry, after restoring any private room.
-   // Ordinary background board reads must not query the queue.
-   if(active&&state.connected&&!state.room&&(lobbyPending||body?.op==='cancel')){
-    lobbyPending=false;onLobby();
+   // Share the private-room check's timer. Manual refreshes cannot multiply polls.
+   if(onLobby&&active&&state.connected&&!state.room&&(now()>=nextLobby||body?.op==='cancel')){
+    nextLobby=now()+60000;onLobby();
    }
   }}
  }
@@ -130,10 +132,10 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
  }
- function reset(){lobbyPending=true;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ function reset(){nextLobby=0;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
-  if(active)lobbyPending=true;
+  if(active)nextLobby=0;
   // Invalidate the old background read before reconnecting. Mutations
   // are kept alive and reconciled by revision, never replayed.
   if(!active&&reading&&!state.busy){

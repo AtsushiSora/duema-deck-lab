@@ -952,7 +952,13 @@ function customEffect({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved,top}){
    return ()=>assert.equal(at('battle',id)?.tapped,locked);
   }
   if(t.name==='chooseShield'&&t.to==='grave')return ()=>moved('shields','grave',id,t.owner??p);
-  if(t.name==='slotPick'&&at('deck',id))return ()=>moved('deck','battle',id);
+  if(t.name==='slotPick'&&at('deck',id))return ()=>{
+   if(next()?.op==='g34_Put'){
+    assert.equal(next().origin,'deck');
+    assert.equal(next().target,id);
+    assert.ok(at('deck',id));
+   }else moved('deck','battle',id);
+  };
  }
  if(op==='g34_Custom'&&t.name==='opponentExtreme'&&at('battle',id,a.player))return departure(s,a.player,id,t.to);
  if(op==='g34_Select'&&v?.uid&&v.origin){
@@ -1118,6 +1124,14 @@ function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved}){
      return;
     }
     moved(origin,to,id,who);
+   };
+  }
+  if(op==='g26_Ever'&&/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(original).text)&&e.power(original,false,s)>0){
+   const incarnation=original.incarnation;
+   return ()=>{
+    assert.equal(at('battle',id,who)?.incarnation,incarnation);
+    assert.equal(next()?.op,'g26_TopShield');
+    assert.equal(next().target,id);
    };
   }
   if(origin==='battle'&&original.g26Stay!==undefined){

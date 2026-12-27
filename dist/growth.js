@@ -1,4 +1,5 @@
 // Opt-in per browser, never send account, deck or room identifiers.
+const screens=['home','duel','endurance','offline','records','tournament','deck','account','online','online-match','editor','challenge','strongest','beginner','practice','battle','analysis','history','manual','replay'];
 const key='decklab.activity.v1';
 export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Date.now){
  const read=()=>{try{return JSON.parse(storage.getItem(key))}catch{return null}};
@@ -16,14 +17,24 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     const result=await send({browser:entry.browser,audience,mode,game:mode==='visit'?audience:game||uuid()});
     const current=read();
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
-     const fresh={browser:entry.browser,[unique]:true};
+     const fresh={browser:entry.browser,screens:current.screens===true,[unique]:true};
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
      save(fresh);
     }
    }finally{if(mode==='visit')pending.delete(unique)}
   }catch{/* Metrics must never interrupt play. */}
  }
- return {mark,enabled:()=>!!read()?.browser,set(on){return save(on?{browser:read()?.browser||uuid()}:null)}};
+ // Older consents cover only visits and matches until explicitly extended.
+ let hidden=false;
+ function visibility(isHidden,screen,member){
+  if(!isHidden){hidden=false;return;}
+  if(hidden||read()?.screens!==true||!screens.includes(screen))return;
+  hidden=true;
+  return mark(member,'last-'+screen,'last');
+ }
+ return {mark,visibility,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+  set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true}:null)}};
+
 }
 export function siteActivity(){
  if(!globalThis.document?.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return null;

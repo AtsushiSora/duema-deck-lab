@@ -253,7 +253,8 @@ export function comboExpectation(s,a,e){
  if(op==='revResolve'&&id&&at('battle',id)&&at('hand',t.uid)){
   const attacker=at('battle',id),base=ids(attacker.under||[]),shield=attacker.exLifeShieldUid;
   const hatter=hatterApplies(e.card(at('hand',t.uid)));
-  if((shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)){
+  if((shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
+     /パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(attacker).text)&&e.power(attacker,true,s)>0){
    // A partial departure cannot pay for a complete swap.
    return ()=>{
     assert.ok(at('hand',t.uid));

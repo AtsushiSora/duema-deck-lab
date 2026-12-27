@@ -101,6 +101,13 @@ export function batchExpectation(s,a,e){
   return ()=>{put();assert.ok(at('battle',t.target).tapped&&!at('battle',t.target).under?.length)};
  }
  if(id&&destinations[op])return departure(s,q,id,destinations[op]);
+ if(op==='g26_Deploy'&&id&&at('hand',id)){
+  const enter=move('hand','battle',id),replace=move('hand','mana',id),card=at('hand',id).cardId;
+  return ()=>{
+   if(!events('entryReplace').some(x=>x.cardId===card))return enter();
+   replace();assert.ok(!at('battle',id));
+  };
+ }
  if(id&&transfers[op]){
   const [from,to]=transfers[op];
   if(at(from,id))return move(from,to,id);
@@ -352,7 +359,7 @@ export function batchExpectation(s,a,e){
   const stay=match.filter(star).flatMap(x=>layers(x.under));
   const order=[...t.ids,...match.flatMap(x=>star(x)?[x.uid]:layers([x]))];
   const checks=match.map(x=>departure(s,q,x.uid,'deck'));
-  if(checks.length)return ()=>{
+  if(order.length>1)return ()=>{
    checks.forEach(check=>check());
    // Star evolution moves only the top. The surviving layers may be
    // reconstructed into a creature or sent to the graveyard by state checks.

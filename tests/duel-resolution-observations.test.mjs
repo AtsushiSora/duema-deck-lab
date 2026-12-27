@@ -213,3 +213,36 @@ for(const p of [0,1])test('7777777 orders only the Star top with the revealed ca
  assert.deepEqual(s.decision.task.ids,[...ids,top.uid]);
  s.decision.task.ids.push(base.uid);assert.throws(check,assert.AssertionError);
 });
+
+test('Double Raid must deploy the chosen creature before advancing to the other selection',()=>{
+ for(const result of ['valid','missing','wrong-target']){
+  const s=setup(),[one,two]=give(s,0,'deck',['dm01-108','dm01-108']);
+  const remaining=[one,two].map(x=>({uid:x.uid,face:0}));
+  s.decision={task:{op:'g34_DoubleRaidUse',p:0,remaining},choices:[{value:remaining[0]}]};
+  const check=resolutionExpectation(s,{kind:'extended',player:0,choice:0},e);
+  if(result!=='missing')s.players[0].battle.push(s.players[0].deck.shift());
+  s.decision={task:{op:'g34_Put',origin:'deck',target:result==='wrong-target'?'other':two.uid}};
+  if(result==='valid')check();else assert.throws(check);
+ }
+});
+
+test('declining Viride keeps the hand and battlefield intact',()=>{
+ const s=setup();
+ give(s,0,'hand',['dm01-108']);
+ s.decision={task:{op:'g26_Deploy',p:0,uid:'source'},choices:[{value:null}]};
+ const check=resolutionExpectation(s,{kind:'extended',player:0,choice:0},e);
+ s.decision=null;
+ check();
+ s.players[0].battle.push(s.players[0].hand.pop());
+ assert.throws(check,assert.AssertionError);
+});
+
+test('Galaxy exchange verifies the chosen shield orientation',()=>{
+ const s=setup(),[target]=give(s,0,'hand',['dm01-108']);
+ s.decision={task:{op:'g35_Custom',name:'galaxyFace',p:0,target:target.uid},choices:[{value:false}]};
+ const check=resolutionExpectation(s,{kind:'extended',player:0,choice:0},e);
+ s.decision=null;
+ s.players[0].hand.shift();s.players[0].shields.push(target);
+ target.faceUp=false;check();
+ target.faceUp=true;assert.throws(check,assert.AssertionError);
+});

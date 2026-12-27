@@ -30,7 +30,7 @@ export function zoneExpectation(s,a,e){
  };
  const pendingLeave=(id,who,to)=>{
   if(s.decision?.type!=='leaveReplace'||s.decision.uid!==id)return false;
-  assert.equal(s.decision.player,who);
+  assert.equal(s.decision.owner??s.decision.player,who);
   assert.ok(at('battle',id,who));
   assert.ok(s.leaving.rows.some(r=>r.uid===id&&r.player===who&&r.to===to));
   return true;
@@ -204,6 +204,41 @@ export function zoneExpectation(s,a,e){
   const t=d.task,op=t.op,v=d.choices[a.choice]?.value;
   const id=typeof v==='string'?v:v?.uid;
   const next=()=>s.decision?.task;
+  if(op==='g58_Hayabusa'&&at('battle',id)){
+   const target=at('battle',id);
+   return ()=>{
+    assert.equal(at('battle',id)?.g19Blocker,t.p);
+    assert.ok(logged('grant',target.cardId));
+   };
+  }
+  if(op==='g67_Zombie'||op==='g67_ZombiePick'){
+   const race=op==='g67_Zombie'?v:t.race;
+   const matching=own.grave.filter(x=>e.card(x).type==='creature'&&String(e.card(x).race).includes(race));
+   if(!race||!matching.length)return;
+   const picked=op==='g67_Zombie'?[]:[...t.selected,...(id?[id]:[])];
+   assert.ok(picked.length<=3&&new Set(picked).size===picked.length&&picked.every(uid=>find(matching,uid)));
+   const pending=op==='g67_Zombie'||id&&picked.length<3&&picked.length<matching.length;
+   if(pending)return ()=>{
+    assert.equal(next()?.op,'g67_ZombiePick');
+    assert.equal(next().race,race);
+    assert.deepEqual(next().selected,picked);
+    for(const x of matching)assert.ok(at('grave',x.uid));
+   };
+   if(picked.length)return ()=>{for(const uid of picked)moved('grave','hand',uid);};
+  }
+  if(op==='g35_Custom'&&t.name==='moujaDiscard'&&at('hand',id)){
+   const card=at('hand',id).cardId;
+   return ()=>{assert.ok(logged('discard',card));moved('hand','grave',id);};
+  }
+  if(op==='g26_Order'&&t.selected.some(r=>r.uid===id)){
+   const selected=t.selected.find(r=>r.uid===id);
+   assert.ok(at(selected.origin,id));
+   return ()=>{
+    moved(selected.origin,'battle',id);
+    assert.equal(at('battle',id).cardId,selected.cardId);
+    assert.ok(at('battle',id).incarnation>0);
+   };
+  }
   if(op==='gsDeclare'&&v===true){
    const queue=s.triggers;
    // Each granted copy of G-Strike has its own declaration on the same UID.
@@ -238,6 +273,12 @@ export function zoneExpectation(s,a,e){
    const base=s.attack.attacker;
    assert.ok(at('battle',base)&&at(t.origin,t.uid));
    return ()=>{
+    if(logged('entryReplace',t.source)&&at('mana',t.uid)){
+     moved(t.origin,'mana',t.uid);
+     assert.ok(at('battle',base)&&!at('battle',t.uid));
+     assert.equal(s.attack?.attacker,base);
+     return;
+    }
     assert.ok(logged('invasion',t.source));
     if(!at('battle',t.uid)&&logged('leave',t.source)){
      assert.ok(at('grave',base)&&at('grave',t.uid));
@@ -468,10 +509,10 @@ export function zoneExpectation(s,a,e){
   if(op==='g34_Target'&&['hand','deck','grave','mana'].includes(t.to)&&at('battle',id,v.p)){
    const target=at('battle',id,v.p),before=ids(target.under||[]);
    const shields=e.exLifeShields(s,v.p,target).map(x=>x.uid);
-   const destination=t.to==='grave'&&e.card(target).caddy?'mana':t.to;
+   const destination=t.to==='grave'&&(e.card(target).caddy||t.destroy!==false&&e.card(target).death==='mana')?'mana':t.to;
    const protectedTarget=s.extLimits?.some(l=>l.kind==='g627Stay'&&l.ref.uid===id&&
     l.ref.incarnation===(target.incarnation||0)&&(!l.destroyOnly||t.destroy));
-   if(protectedTarget||/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0){
+   if(protectedTarget||s.g26Extreme?.[v.p]&&v.p!==t.p&&e.card(target).type==='creature'||/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0){
     const incarnation=target.incarnation;
     return ()=>{
      const kept=at('battle',id,v.p);
@@ -496,6 +537,11 @@ export function zoneExpectation(s,a,e){
       assert.ok(!find(at('battle',id,v.p).under,uid));
       assert.ok(at(t.to,uid,v.p),'wrong G-NEO replacement destination');
      }
+    }else if(destination==='hand'&&at('grave',id,v.p)&&logged('discard',target.cardId)){
+     const trail=events().filter(x=>x.player===v.p&&x.cardId===target.cardId);
+     const leave=trail.findIndex(x=>x.type==='leave'&&x.text.includes('手札'));
+     assert.ok(leave>=0&&trail.findIndex(x=>x.type==='discard')>leave);
+     moved('battle','grave',id,v.p);
     }else moved('battle',destination,id,v.p);
    };
   }

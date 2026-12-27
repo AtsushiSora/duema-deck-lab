@@ -73,3 +73,52 @@ test('cohorts show only completed JST windows, no browser identifiers or phantom
  assert.deepEqual(rows.map(x=>Object.values(x).slice(1)),[[1,0,1,null,null],[2,1,1,50,50]]);
  db.close();
 });
+
+test('hidden screen needs explicit consent, suppresses a duplicate pagehide and ignores arbitrary views',async()=>{
+ const sent=[];
+ let value=JSON.stringify({browser:crypto.randomUUID()});
+ const client=activityClient({getItem:()=>value,setItem:(_,v)=>value=v},async event=>{sent.push(event);return {ok:true}});
+ await client.mark(false);
+ await client.visibility(true,'home',false);
+ assert.equal(sent.length,1);
+ assert.equal(client.screensEnabled(),false);
+ client.set(true);
+ await client.visibility(true,'room/private-code',false);
+ await client.visibility(true,'online-match',true);
+ await client.visibility(true,'online-match',true);
+ await client.visibility(false,'home',false);
+ await client.visibility(true,'editor',true);
+ client.set(false);
+ await client.visibility(true,'deck',true);
+ assert.deepEqual(sent.map(e=>e.mode),['visit','last-online-match','last-editor']);
+ assert.equal(sent[1].game,'last');
+});
+
+test('daily and weekly first-seen windows and last screen do not inflate match, audience or cohort counts',async()=>{
+ const db=new DatabaseSync(':memory:');db.exec(read('activity-schema.sql'));
+ const env={ACTIVITY:{prepare:query=>({run:()=>db.prepare(query).run(),bind:(...args)=>({run:()=>db.prepare(query).run(...args)})}),batch:xs=>xs.forEach(s=>s.run())}};
+ const site=withActivity({}),origin='https://duema-deck-lab.com',browser=crypto.randomUUID();
+ const send=(mode,game='last')=>site.fetch(new Request(origin+'/api/activity',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify({browser,mode,game,audience:'guest'})}),env);
+ assert.equal((await send('last-editor')).status,204);
+ assert.equal((await send('last-manual')).status,204);
+ assert.equal((await send('last-editor',crypto.randomUUID())).status,400);
+ assert.equal((await send('last-user-defined')).status,400);
+ assert.equal((await send('random')).status,400);
+ assert.deepEqual(db.prepare('SELECT mode FROM activity').all().map(r=>r.mode),['last-manual']);
+ const sql=read('activity-report.sql').split(';');
+ const rows=i=>db.prepare(sql[i]).all().map(row=>Object.values(row));
+ assert.deepEqual(rows(0),[]);
+ db.exec("UPDATE activity SET day=date('now','+9 hours','-1 day')");
+ for(const [id,offset] of [[browser,9],[browser,2],[browser,1],['b',1],['b',0]])
+  db.prepare("INSERT INTO activity VALUES(date('now','+9 hours',?),?,'guest','visit','guest')").run('-'+offset+' days',id);
+ const usage=rows(3);
+ assert.equal(usage.length,8);
+ assert.deepEqual(usage[0].slice(3),[2,1,1,50]);
+ assert.deepEqual(usage[2].slice(3),[0,0,0,null]);
+ assert.deepEqual(usage[7].slice(3),[2,1,1,50]);
+ assert.deepEqual(rows(4),[['manual',1,1,100]]);
+ assert.deepEqual(rows(1),[]);
+ assert.ok(rows(2).every(r=>r[2]===0));
+ assert.ok(rows(0).every(r=>r[4]===0));
+ db.close();
+});

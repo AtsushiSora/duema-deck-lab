@@ -37,3 +37,18 @@ for(const shako of [false,true])test('report reproduces the last draw with Shako
  report.state.winner=1-state.winner;
  assert.equal(replayLastAction(report).status,'state-mismatch');
 });
+
+import {triage} from '../tools/duel-report-triage.mjs';
+test('local triage distinguishes repeats, failures and summaries without publishing report fields',()=>{
+ const original=report(),bad=structuredClone(original);
+ bad.state.turn++;
+ const summary={format:'duema-summary',formatVersion:1,diagnostic:'repeated-choice',
+  counts:{charge:1,play:0,attack:0,defend:0,effect:0,other:0}};
+ const result=triage([original,{...original,note:'秘密'},bad,summary,null,{...summary,diagnostic:'秘密'}]);
+ assert.deepEqual(result.statuses,{matched:1,'state-mismatch':1,'summary-only':2,invalid:1});
+ assert.equal(result.checked,1);
+ assert.equal(result.duplicates,1);
+ assert.deepEqual(result.diagnostics,{'repeated-choice':1});
+ assert.deepEqual(result.review.map(r=>r.index),[3,4,5,6]);
+ assert.doesNotMatch(JSON.stringify(result),/非公開|秘密|seed|accuracy|cardId/);
+});

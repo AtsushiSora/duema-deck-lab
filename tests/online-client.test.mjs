@@ -188,3 +188,24 @@ for(const mismatch of ['same','other']){
   client.dispose();
  });
 }
+
+test('idle lobby shares a one-minute timer, pauses off screen and never starts a match',async()=>{
+ const clock=retryClock();let t=0,polls=0;
+ const client=createOnlineClient({...clock,now:()=>t,onLobby:()=>polls++,getToken:async()=>'token',
+  fetcher:async(_,o)=>{assert.equal(o.method,'GET');return reply({room:null});}});
+ client.setIdentity('me');client.setActive(true);await tick();
+ assert.equal(polls,1);await client.refresh();assert.equal(polls,1);
+ t=60000;await clock.fire(60000);assert.equal(polls,2);assert.equal(clock.tasks.size,1);
+ client.setActive(false);assert.equal(clock.tasks.size,0);
+ client.setActive(true);await tick();assert.equal(polls,3);
+ client.dispose();
+});
+test('missing or unrelated room during recovery keeps the last board until the correct room returns',async()=>{
+ const room={code:'AAAAAAAAAAAAAAAA',phase:'playing',schemaVersion:1,revision:7};
+ const replies=[room,null,{...room,code:'BBBBBBBBBBBBBBBB'},{...room,revision:8}];
+ const c=createOnlineClient({...timers(),getToken:async()=>'token',fetcher:async()=>reply({room:replies.shift()})});
+ c.setIdentity('me');await c.refresh();
+ for(let i=0;i<2;i++){await c.refresh();assert.equal(c.getState().connected,false);assert.deepEqual(c.getState().room,room);}
+ await c.refresh();assert.equal(c.getState().transport.phase,'restored');assert.equal(c.getState().room.revision,8);
+ c.dispose();
+});

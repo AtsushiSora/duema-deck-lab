@@ -14,11 +14,18 @@ const registry=createCatalogue(snapshot,data.cards,details);
 const signature=d=>JSON.stringify(registry.resolveRows(d.cards).map(x=>[x.id,x.count]).sort());
 const {environment,new:recent,media}=librarySources({environment:resolveEnvironmentDecks(registry),signature,champions:[],saved:{}});
 const assembly=media.filter(d=>d.cards.some(x=>e.card(x.id)?.dimensionParts));
-const decks=[...environment,...recent,...assembly];
+const cs=process.env.DUEL_FIELD==='cs1226';
+const decks=cs?(await import('./fixtures/cs-2026-12-26.json',{with:{type:'json'}})).default:[...environment,...recent,...assembly];
 // The paired sweep covers all built-in decks on both starts without
 // counting a reversed pair twice. Keep the historical full schedule intact.
-const paired=process.env.DUEL_FIELD==='paired';
-if(paired||process.env.DUEL_FIELD==='full'){
+const paired=cs||process.env.DUEL_FIELD==='paired';
+if(cs){
+ assert.equal(new Set(decks.map(d=>d.id)).size,36);
+ for(const d of decks){
+  assert.deepEqual(e.validateDeck(d),[],d.id);
+  assert.equal(registry.coverage(d).unsupported,0,d.name);
+ }
+}else if(paired||process.env.DUEL_FIELD==='full'){
  const {resolveChampions}=await import('../dist/champions.js');
  const {readFileSync}=await import('node:fs');
  const champions=resolveChampions(JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))),registry);

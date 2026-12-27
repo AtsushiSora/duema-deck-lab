@@ -144,6 +144,11 @@ try{
     }
     await button(guest,'random').tap();
     await guest.page.locator('.ar-search').waitFor();
+    const cpu=process.argv.includes('--cpu-wait');
+    if(cpu){
+      await guest.page.locator('[data-action="arena-cpu"]').tap();
+      await guest.page.locator('#arena-banner [data-action="arena-open"]').waitFor();
+    }
     await host.page.reload();
     await count(host,1);
     for(const width of [320,375,430,768,1024,1280]){
@@ -158,9 +163,15 @@ try{
     assert.equal(host.statusReads,2);
     await host.page.setViewportSize({width:375,height:667});
     await button(host,'random').tap();
+    if(cpu){
+      await guest.page.locator('#arena-banner [data-action="arena-enter"]').waitFor();
+      assert.match(await guest.page.title(),/【対戦成立】/);
+      assert.equal(await guest.page.locator('.online-match').count(),0);
+    }
     await guest.page.locator('[data-action="arena-enter"]').tap();
     await guest.page.locator('.online-match').waitFor();
     await host.page.locator('.online-match').waitFor();
+    if(cpu)assert.doesNotMatch(await guest.page.title(),/【対戦成立】/);
     assert.equal(host.room.code,guest.room.code);
     assert.deepEqual(errors,[]);
     console.log('PASS local queue count, mobile and desktop layout, random match and two players');

@@ -1,5 +1,6 @@
 // Reports run privately in D1. No public read endpoint.
 const uuid=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/;
+const screens=['home','duel','endurance','offline','records','tournament','deck','account','online','online-match','editor','challenge','strongest','beginner','practice','battle','analysis','history','manual','replay'];
 const modes=['cpu','legend','streak','strongest','cup','rank','event','friend','random'];
 export function withActivity(site){
  return {...site,async fetch(request,env,ctx){
@@ -26,12 +27,15 @@ export function withActivity(site){
   }catch{return reply(400)}
   if(!data||Object.keys(data).length!==4||!Object.values(data).every(v=>typeof v==='string'))return reply(400);
   const {browser,audience,game,mode}=data;
+  const last=game==='last'&&mode.startsWith('last-')&&screens.includes(mode.slice(5));
   if(!uuid.test(browser)||!['guest','member'].includes(audience)||
-      !(mode==='visit'?game===audience:modes.includes(mode)&&uuid.test(game)))return reply(400);
+      !last&&!(mode==='visit'?game===audience:modes.includes(mode)&&uuid.test(game)))return reply(400);
   try{
    await env.ACTIVITY.batch([
     env.ACTIVITY.prepare("DELETE FROM activity WHERE day < date('now','+9 hours','-59 days')"),
-    env.ACTIVITY.prepare("INSERT OR IGNORE INTO activity VALUES(date('now','+9 hours'),?,?,?,?)").bind(browser,audience,mode,game)
+    env.ACTIVITY.prepare(last?
+     "INSERT INTO activity VALUES(date('now','+9 hours'),?,?,?,?) ON CONFLICT(day,browser,game) DO UPDATE SET mode=excluded.mode, audience=excluded.audience":
+     "INSERT OR IGNORE INTO activity VALUES(date('now','+9 hours'),?,?,?,?)").bind(browser,audience,mode,game)
    ]);
    return reply(204);
   }catch{return reply(503)}

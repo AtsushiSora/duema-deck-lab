@@ -18,6 +18,21 @@ for(const p of [0,1])for(const [mode,policy] of [['normal',e.chooseAI],['easy',c
   assert.ok(e.getLegalActions(s).some(x=>JSON.stringify(x)===JSON.stringify(a)));
   return a;
  };
+ test(prefix+' Dragon’s Sign accounts for EX Life before granting blocker',()=>{
+  const sign='dmr13-016',ex='dm23ex2-016',safe='dmr23-060';
+  for(const left of [1,2]){
+   const s=board(p,left,[sign,ex,safe],Array(5).fill(light));
+   const cast=e.getLegalActions(s).find(a=>a.kind==='play'&&a.cardId===sign);
+   e.step(s,cast);
+   assert.equal(s.decision.task.op,'g2_Sign');
+   const pick=choose(s);
+   assert.equal(pick.cardId,left===1?safe:ex);
+   e.step(s,pick);
+   assert.equal(s.winner,null);
+   assert.equal(s.players[p].deck.length,1);
+   assert.equal(s.players[p].battle.find(x=>x.cardId===pick.cardId).g2Blocker[0].who,p);
+  }
+ });
  for(const [id,existing,needed] of [[vogen,0,13],[vogen,1,26],[nacht,0,2],[nacht,2,6]]){
   test(prefix+' keeps the last card against '+id+' with '+existing+' in play',()=>{
    for(const left of [needed,needed+1]){
@@ -162,3 +177,19 @@ for(const p of [0,1])for(const policy of [chooseBeginnerCPU,e.chooseAI]){
   assert.equal(s.decision,null);
  });
 }
+
+test('avoid casting Sign if every eligible target would spend the last card',()=>{
+ for(const p of [0,1])for(const n of [1,2]){
+  const s=board(p,n,['dmr13-016','dm23ex2-016',nature],Array(5).fill(light));
+  assert.equal(e.chooseAI(s).kind,n===1?'toAttack':'play');
+ }
+});
+for(const p of [0,1])test('Acashic 3 stops recycling twin spells and still recovers useful creatures '+p,()=>{
+ const twin='dm22ex1-081',s=board(p,10,[twin],[],['dm23ex2-009']);
+ give(s,p,'grave',[twin]);
+ assert.equal(e.chooseAI(s).cost,0);
+ for(let n=0;n<3;n++)e.step(s,e.chooseAI(s));
+ assert.equal(e.chooseAI(s).kind,'toAttack');
+ give(s,p,'grave',['dm23ex2-016']);
+ assert.equal(e.chooseAI(s).kind,'play');
+});

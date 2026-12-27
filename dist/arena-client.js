@@ -46,7 +46,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
     throw Error('対戦状況を確認できません。更新してください。');
    }
    failures=0;uncertain=false;
-   if(response.unchanged&&waitKey){state.checkedAt=now();return response;}
+   if(response.unchanged&&waitKey)return response; // Only the ticket, not the player count, was checked.
    state.checkedAt=now();nextFull=now()+30000;
    const old=state.data;
    state.data=response.lobby;

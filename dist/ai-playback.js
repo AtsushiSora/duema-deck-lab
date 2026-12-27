@@ -2,7 +2,7 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.137';
+import {createAIDecision} from './ai-decision.js?v=0.722.138';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
@@ -38,6 +38,10 @@ export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
  const events=s.log.slice(before.logIndex).filter(e=>!opponentOnly||e.player===1);
  return events.map(e=>{
   const privateEvent=(spectator||e.player===1)&&['draw','peek','look','scry','reorder','search'].includes(e.type),cardId=!privateEvent&&publicIds.has(e.cardId)?e.cardId:null;let text=e.text||'能力を処理しました';
+  // A declared invasion can be redirected before the evolution stack is formed.
+  const previous=e.type==='invasion'&&e.cardId&&s.log[e.index-1];
+  if(previous?.type==='entryReplace'&&previous.turn===e.turn&&previous.player===e.player&&previous.cardId===e.cardId)
+   text='置換効果により、侵略するカードは重なりませんでした。';
   if(privateEvent){if(e.type==='draw'){const n=String(e.text).match(/(\d+)枚/);text=n?`カードを${n[1]}枚引いた`:'カードを引きました';}else if(e.type==='search')text='山札からカードを探して手札に加えました';else text='非公開のカードを確認しました';}
   for(const name of privateNames)text=text.split(name).join('非公開のカード');
   // Never attach a private card thumbnail, even if a log contains its internal ID.

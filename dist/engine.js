@@ -24,16 +24,16 @@ import {displayTurn,completeDisplayTurn} from './turn-count.js';
 export {displayTurn} from './turn-count.js';
 import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {deckCopyLimit} from './historical-regulations.js?v=0.722.38';
-import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=0.722.137';
+import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=0.722.138';
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.39';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
-import {createExtendedRules} from './extended-rules.js?v=0.722.137';
-import {createStrategicAI} from './strategic-ai.js?v=0.722.137';
+import {createExtendedRules} from './extended-rules.js?v=0.722.138';
+import {createStrategicAI} from './strategic-ai.js?v=0.722.138';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.461';
+export const AI_VERSION='2.3.462';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -10833,6 +10833,13 @@ function rankActionsForSearch(s,forced){
   // A raid attachment is optional, and is not a draw for Shako.
   if(a.kind==='extended'&&s.decision?.task?.op==='g27_RaidPick'&&me.deckCount===1&&
      s.decision.choices[a.choice].value!=null&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss'))return -1000;
+  // Dragon's Sign must deploy a legal target if one is available.
+  if(a.kind==='play'&&c?.effect==='dragonSign'&&!spellIgnored(v,c)){
+   const targets=me.hand.map(x=>card(x)).filter(body=>body.type==='creature'&&!body.evolution&&!body.sMax&&
+    costValue(body)<=7&&civilizations(body).includes('光')&&String(body.race).includes('ドラゴン')&&
+    canEnterCreature(s,p,body,{origin:'hand',execution:false}));
+   if(targets.length&&targets.every(body=>risksBoardDepletion(v,p,body,s)))return -1000;
+  }
   if(a.kind==='play'&&risksBoardDepletion(v,p,c,s))return -1000;
   if(a.kind==='play'&&c?.type==='spell'&&me.deckCount<=lateSpellEffects[c.effect]?.n&&
      !spellIgnored(v,c)&&!extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
@@ -10881,11 +10888,11 @@ function rankActionsForSearch(s,forced){
     }
    }
   }
-  if(c?.type==='creature'&&task?.origin==='hand'&&
-     (task.op==='g20Select'||task.op==='execute'&&task.deploy)&&
+  if(c?.type==='creature'&&(task?.op==='g2_Sign'||task?.origin==='hand'&&
+     (task.op==='g20Select'||task.op==='execute'&&task.deploy))&&
      !extra.deckSafe(v,p)&&!extra.noLose(s,p,'loss')){
    const budget={remaining:me.deckCount},pick=s.decision.choices[a.choice].value;
-   const chosen=task.op==='g20Select'?[...task.selected,pick]:[pick?.uid];
+   const chosen=task.op==='g20Select'?[...task.selected,pick]:[task.op==='g2_Sign'?pick:pick?.uid];
    for(const uid of chosen){
     const x=me.hand.find(y=>y.uid===uid);
     if(!x)continue;
@@ -12276,7 +12283,15 @@ function rankActionsForSearch(s,forced){
     const win=me.battle.some(x=>effectiveCard(x,v).shako),enemies=them.battle.filter(x=>isCreature(v,x)&&!x.sealed&&extra.targetable(v,p,1-p,x)&&!effectiveCard(x,v).spellUntargetable);
     if(c.g67Role==='grip')return me.deckCount>1?22:win?80:-10;
     if(c.g67Role==='scramble')return me.deckCount>3?27:0;
-    if(c.g67Effect==='Zombie')return canMoveZone(v,p,'grave')&&me.grave.some(x=>card(x).type==='creature')?29:0;
+    if(c.g67Effect==='Zombie'){
+     if(!canMoveZone(v,p,'grave'))return 0;
+     const targets=me.grave.filter(x=>card(x).type==='creature');
+     // Alternating free casts can recover each other's creature face forever.
+     const last=s.log.at(-1);
+     if(a.freeSpell&&last?.turn===s.turn&&last.player===p&&last.type==='gaiaSummon'&&last.cardId===a.cardId&&
+        targets.every(x=>x.cardId===a.cardId))return -1000;
+     return targets.length?29:0;
+    }
     if(c.g67Effect==='Mobius')return me.mana.length<7?23:0;
     if(c.g67Effect==='SuperHand')return superHandTargets().some(x=>costValue(effectiveCard(x,v))<me.deckCount)?32:0;
     if(c.g67Effect==='Castle')return enemies.some(x=>power(x,x.uid===v.attack?.attacker,v)<=3000)?30:enemies.some(x=>!x.tapped)&&me.battle.some(x=>isCreature(v,x)&&!x.tapped&&!effectiveCard(x,v).noAttack&&(x.entered<v.turn||effectiveCard(x,v).speedAttacker||isEvolution(x)))?18:0;
