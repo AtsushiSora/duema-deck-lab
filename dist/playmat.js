@@ -40,6 +40,23 @@ export function createPlaymatController({doc=globalThis.document,store=createPla
   old.observer?.disconnect();
   for(const src of old.urls.values())url.revokeObjectURL(src);
  }
+ // Sample only a tiny local thumbnail. Never persist pixels or change the
+ // player's brightness setting on the actual battle board.
+ const tones=new Map(),customTones=new WeakMap();
+ function thumbnailTone(src,image){
+  const cache=image?customTones:tones,key=image||src;
+  if(cache.has(key))return cache.get(key);
+  const promise=(async()=>{
+   const img=new Image();img.src=src;await img.decode();
+   const canvas=document.createElement('canvas');canvas.width=canvas.height=8;
+   const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,8,8);
+   const pixels=ctx.getImageData(0,0,8,8).data;
+   let light=0;
+   for(let i=0;i<pixels.length;i+=4)light+=(pixels[i]*.213+pixels[i+1]*.715+pixels[i+2]*.072)*pixels[i+3]/255;
+   return light/(64*255);
+  })().catch(()=>{cache.delete(key);return .5;});
+  cache.set(key,promise);return promise;
+ }
  function mountDeckCards(container){
   clearDeckCards(container);
   const nodes=container?.querySelectorAll?.('[data-deck-mat-id]')||[];
@@ -69,6 +86,11 @@ export function createPlaymatController({doc=globalThis.document,store=createPla
     node.style.setProperty('--deck-zoom',String(p.scale/100));
     node.style.setProperty('--deck-light',String(p.brightness/100));
     node.dataset.cardMat=p.preset;
+    if(src&&node.classList?.contains('home-deck-card')&&typeof Image!=='undefined'){
+     const luminance=await thumbnailTone(src,p.preset==='custom'?p.image:null);
+     if(mounts.get(container)===state&&node.isConnected&&node.dataset.deckMatId===id)
+      node.style.setProperty('--deck-veil',String(clamp(.40-p.brightness*.004+luminance*.43,.10,.60,.28)));
+    }
    }catch{ /* Storage may be disabled. Keep the original card. */ }
   }
   const Observer=doc.defaultView?.IntersectionObserver;

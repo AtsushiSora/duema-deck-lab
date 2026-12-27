@@ -65,7 +65,7 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
   const pass=!tutorial&&optionalChargePass(phase,actions);
   return {phase,required:false,...(pass?{skipIndex:pass.id}:{}),label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカード',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
  }
- if(phase==='main')return {phase,required:false,label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
+ if(phase==='main')return {phase,required:false,freePlay:!tutorial&&!!actions?.some(a=>a.kind==='play'),label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
  if(phase==='attack'&&!attacks){
   const endIndex=soleTurnEnd(actions);
   if(endIndex!==null)return {phase,required:false,endIndex,label:'ターンを終了する',description:'今は攻撃できません。ターン終了時の効果があれば処理します。'};
@@ -76,7 +76,11 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
 export function observeNextActionPrompt(previous,{owner,checkpoint,group,model}){
  const sameOwner=previous?.owner===owner;
  if(sameOwner&&previous.checkpoint===checkpoint)return {...previous,model};
- return {owner,checkpoint,group,model,token:globalThis.crypto.randomUUID(),open:!!model&&(!sameOwner||!previous.model||previous.group!==group||!model.required)};
+ // Respect a dismissed optional menu while the player is still in the
+ // same main phase. A new decision or the only remaining step always wins.
+ const stayClosed=sameOwner&&previous.group===group&&previous.model?.phase==='main'&&
+  !previous.open&&previous.model.freePlay&&model?.freePlay;
+ return {owner,checkpoint,group,model,token:globalThis.crypto.randomUUID(),open:!!model&&!stayClosed&&(!sameOwner||!previous.model||previous.group!==group||!model.required)};
 }
 export const matchesNextActionPrompt=(prompt,{owner,checkpoint,token})=>!!prompt?.model&&prompt.owner===owner&&prompt.checkpoint===checkpoint&&prompt.token===token;
 export function consumeNextActionPrompt(prompt){return {...prompt,open:false,token:globalThis.crypto.randomUUID()};}

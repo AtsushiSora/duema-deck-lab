@@ -1,0 +1,204 @@
+/* Keep the player's chosen zoom and the established row height. Never fit
+   the hand to the number of cards. Wide and landscape boards use a column. */
+body:is(.manual-playing,.online-playing) .hand-shelf-cards>.hand-shelf-card{flex-shrink:0!important}
+body:is(.manual-playing,.online-playing) .hand-shelf-cards{overscroll-behavior:contain}
+@media (orientation:portrait){
+ body:is(.manual-playing,.online-playing) .hand-shelf .hand-shelf-cards{
+  flex-wrap:nowrap;overflow-x:auto!important;justify-content:safe center;gap:clamp(5px,1.65vw,12px);
+ }
+ body.tabletop-playing:is(.manual-playing,.online-playing):not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-cards>.hand-shelf-card{
+  flex-basis:max(64px,calc((100% - 16px)/5));min-width:64px
+ }
+ body:is(.manual-playing,.online-playing) .hand-shelf-cards:not(:has(.hand-shelf-card:nth-child(5))){column-gap:clamp(8px,3vw,20px)}
+}
+body:is(.manual-playing,.online-playing) :is(.manual-hand-card.is-playable,.hand-shelf-card.can-use):not(.is-selected):not(:disabled){
+ outline:2px solid #63ffd2!important;outline-offset:-2px;box-shadow:0 0 8px #24e2aa90!important
+}
+body[data-initiative=self]{--turn-glow:#60f4c1;--turn-shade:#124539}
+body[data-initiative=rival]{--turn-glow:#ffc877;--turn-shade:#573619}
+body:is(.manual-playing,.online-playing)[data-initiative]:not([data-initiative=""]) :is(.tabletop-status,.manual-turnbar,.online-match-head,.manual-topbar){
+ background:linear-gradient(106deg,var(--turn-shade),#081820ed 68%)!important;border-bottom-color:var(--turn-glow)!important
+}
+body:is(.manual-playing,.online-playing) :is(.tabletop-status-copy,.manual-heading)>strong{color:var(--turn-glow,#fff)!important}
+body:is(.manual-playing,.online-playing) .play-creature:not(.is-selected,.is-target,.is-attack-origin,.is-attack-destination) .creature-tap:has(.battle-operation-badge.is-available){
+ outline:2px solid #69ffca;outline-offset:-2px
+}
+body:is(.manual-playing,.online-playing) .play-creature:is(.is-resting,.is-tapped):not(.is-selected,.is-target,.is-attack-origin,.is-attack-destination) .creature-tap:not(:has(.battle-operation-badge)){
+ outline:2px dashed #aebed1;outline-offset:-2px
+}
+body:is(.manual-playing,.online-playing) .play-creature.is-resting .creature-tap:not(:has(.battle-operation-badge)){
+ outline-color:#d7adff;outline-style:dotted
+}
+.play-creature.is-resting :is(.battle-availability-badge,.compact-creature-state){background:#382457!important;color:#f6eaff!important}
+.battle-flow .resolving-card,.effect-origin{border-inline-start:3px solid #6fdbc6;padding-inline-start:10px}
+.effect-target-label{font-weight:800;margin:6px 0;font-size:13px}
+.battle-flow .choice-row:has(.choice-card:not(:disabled)){border-inline-start:2px solid #efc973;padding-inline-start:5px}
+body:is(.manual-playing,.online-playing) .battle-next-action:not([data-effect-choice]){padding-block:7px}
+body:is(.manual-playing,.online-playing) .battle-next-action:not([data-effect-choice]) .battle-next-tools{margin-block:0 5px}
+body:is(.manual-playing,.online-playing) .battle-next-action:not([data-effect-choice]) .battle-next-buttons>.btn{min-height:44px;padding-block:6px}
+/* Menus share touch sizes without changing game controls or card artwork. */
+.lab-screen .main :is(.btn,.field):not(.sm,.icon-btn,.route-card){
+ min-height:44px;border-radius:12px;font-size:14px;line-height:1.45;overflow-wrap:anywhere
+}
+.lab-screen .main :is(input.field,select.field){font-size:16px}
+.lab-screen .main :is(.btn.primary,.summary-save){font-weight:800}
+.lab-screen .main .btn.ghost{background:transparent;border-color:transparent}
+.lab-screen .main .page-head h1{line-height:1.3;text-wrap:balance;overflow-wrap:anywhere}
+.lab-screen .main .page-head p{line-height:1.65}
+.lab-app :is(button,a,input,select,summary):focus-visible{outline:3px solid #fcc760;outline-offset:2px}
+.lab-screen .details-loading{display:grid;justify-items:center;gap:10px;text-align:center;padding:36px 18px}
+.lab-screen .details-loading:not(:has(button)):before{content:"";width:28px;height:28px;border-radius:50%;border:3px solid #94b7d242;border-top-color:var(--accent,#83e7d6)}
+@media(prefers-reduced-motion:no-preference){.details-loading:before{animation:lab-wait .9s linear infinite}}
+@keyframes lab-wait{to{transform:rotate(1turn)}}
+.lab-screen .duel-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(9px,2vw,17px)}
+.lab-screen .duel-mode-grid>.route-card{grid-column:auto;min-width:0;height:auto}
+.lab-screen[data-screen=duel] .main>.btn:has(~.duel-mode-grid){margin-top:0;margin-bottom:14px}
+.lab-screen .duel-mode-grid .route-copy{min-width:0;overflow-wrap:anywhere;text-wrap:balance}
+@media(min-width:601px){
+ .lab-screen .duel-mode-grid>.route-card.has-creature .route-copy>strong{font-size:clamp(16px,1.8vw,20px);line-height:1.45}
+ .lab-screen .duel-mode-grid>.route-card.has-creature .route-copy>small{font-size:clamp(12px,1.2vw,14px);line-height:1.55}
+}
+.lab-screen .duel-mode-grid .route-card:nth-child(-n+2){border-color:#ffda81;box-shadow:inset 0 -3px #dfb85a,0 6px 18px #0004}
+.lab-screen .duel-mode-grid .route-card:nth-child(-n+2) .route-creature-art{opacity:.94}
+.lab-screen .lesson-entry{margin-top:16px}
+.lab-screen .lesson-entry .route-card{width:100%;min-height:96px}
+.lab-screen .quick-duel:has(>button:only-child){grid-template-columns:1fr}
+@media(max-width:600px){
+ .lab-screen .duel-mode-grid>.route-card.has-creature .route-copy{padding-top:56px;margin:0;text-align:left;width:100%;max-width:100%}
+ .lab-screen .duel-mode-grid .route-card .route-arrow{display:none}
+ .lab-screen .duel-mode-grid .route-card.has-creature .route-copy>strong{font-size:clamp(14px,3.85vw,17px);line-height:1.42}
+ .lab-screen .duel-mode-grid .route-card.has-creature .route-copy>small{font-size:11px;line-height:1.4}
+ .lab-screen .duel-mode-grid .route-nowrap{display:inline-block;white-space:nowrap}
+ .lab-screen .duel-mode-grid .route-copy>strong{word-break:auto-phrase}
+ .lab-screen .duel-mode-grid>.route-card.has-creature{padding:11px;justify-content:flex-end}
+}
+@media(max-width:365px){
+ .lab-screen .duel-mode-grid>.route-card.has-creature:not(.route-primary){padding-inline:8px}
+ .lab-screen .duel-mode-grid>.route-card.has-creature .route-copy>strong{letter-spacing:-.04em;font-size:13.5px}
+ .lab-screen .duel-mode-grid .route-nowrap{max-width:100%;white-space:normal}
+}
+.home-screen .home-continue{margin:0 0 14px;min-width:0}
+.home-continue>details{color:#dccaa3;margin-top:2px}
+.home-continue>details>summary{min-height:40px;padding:9px 8px;text-align:right;font-size:13px;cursor:pointer}
+.home-continue .resume-entry{margin-block:0;min-width:0;overflow-wrap:anywhere}
+.home-continue details .resume-entry{margin-block:6px}
+.home-continue>.resume-entry{border-left:3px solid #edca7e}
+.home-continue .resume-entry>span{min-width:0}
+.home-continue .resume-entry small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* The live count belongs to the sticky app bar and stays visible above the
+   deck name and catalogue. */
+.lab-screen[data-screen=editor] .site-title{font-size:clamp(14px,3.75vw,19px);min-width:0}
+.edit-counter{display:grid;grid-template-columns:auto auto;align-items:center;gap:2px 8px;flex:none;margin-left:auto;color:#bfffee;font-size:12px;font-variant-numeric:tabular-nums}
+.edit-counter b{font-size:15px;color:#fff}
+.edit-counter[data-full=true]{color:#ffde94}
+.edit-counter progress{border:0;border-radius:4px;height:4px;width:100%;grid-column:1/-1;overflow:hidden;background:#6a838c66;accent-color:currentColor;color:inherit}
+.edit-counter progress::-webkit-progress-bar{background:#6a838c66}
+.edit-counter progress::-webkit-progress-value{background:currentColor;border-radius:4px}
+.lab-screen[data-screen=editor] .site-header-actions{margin-left:0}
+@media(max-width:460px){
+ .lab-screen[data-screen=editor] .site-header-inner{padding-inline:0;gap:4px}
+ .lab-screen[data-screen=editor] .site-title{flex:1;white-space:normal;line-height:1.25;text-wrap:balance}
+ .edit-counter{display:flex;flex-direction:column;line-height:1.2;gap:1px;font-size:11px}
+ .edit-counter progress{width:56px}
+ .edit-counter b{font-size:13px}
+}
+@media(max-width:370px){
+ .lab-screen[data-screen=editor] .site-title{font-size:13px}
+ .lab-screen[data-screen=editor] .site-header{padding-inline:6px}
+ .lab-screen[data-screen=editor] .site-header-actions{gap:2px}
+}
+.lab-screen .editor-layout .stepper button{min-height:44px;min-width:40px;touch-action:manipulation}
+.lab-screen .editor-layout .stepper button:disabled{opacity:.46}
+.lab-screen .editor-layout .deck-list-row{display:flex;gap:6px;align-items:center}
+.lab-screen .editor-layout .deck-list-row .grow{min-width:0;overflow-wrap:anywhere}
+.summary-stepper{display:flex;align-items:center;flex:none;margin:0}
+.summary-stepper span{min-width:20px;text-align:center}
+.lab-screen .editor-layout .deck-content-edit .stepper{flex:1 1 120px;min-width:0}
+.lab-screen .editor-layout .deck-content-edit{flex-wrap:wrap}
+.lab-screen .editor-layout .deck-content-edit .stepper span{min-width:28px;padding:0}
+.lab-screen .home-deck-card .home-deck-thumb{flex:0 0 clamp(66px,19vw,88px);width:clamp(66px,19vw,88px);height:auto;align-self:flex-start}
+.lab-screen .home-deck-heading h2 button{font-size:clamp(17px,4.7vw,21px);line-height:1.4;text-align:left;overflow-wrap:anywhere;white-space:normal}
+.lab-screen .home-deck-main{align-items:flex-start;gap:12px}
+.lab-screen .home-deck-info,.lab-screen .home-deck-heading h2{min-width:0}
+.lab-screen .home-deck-card[data-card-mat]::after{
+ background:linear-gradient(105deg,#02131bd6,#02131b75 66%,#02131b38),linear-gradient(0deg,#01141bcb,transparent 60%),rgb(0 8 16 / var(--deck-veil,.28))
+}
+@media(max-width:380px){
+ .lab-screen .home-deck-main{gap:9px}
+ .lab-screen .home-deck-card .home-deck-thumb{width:62px;flex-basis:62px}
+ .lab-screen .home-deck-heading{flex-wrap:wrap;gap:3px}
+ .lab-screen .home-deck-heading h2{flex:1 1 100px}
+}
+
+
+/* Match results stay inside the existing scrollable console. */
+.finish-panel{
+ --finish:#a4cbfd;display:flex;gap:14px;align-items:center;justify-content:center;
+ padding:12px;border:1px solid var(--finish);border-radius:14px;color:#f5fbff;text-align:left;
+ background:linear-gradient(112deg,#11283b,#091322);margin:8px 0;overflow-wrap:anywhere
+}
+.finish-panel[data-finish=win]{--finish:#ffda87;background:linear-gradient(115deg,#214744,#093134 52%,#101828)}
+.finish-panel[data-finish=loss]{--finish:#ffb6ae;background:linear-gradient(115deg,#4e2834,#221626 64%,#101828)}
+.finish-panel>div{min-width:0}
+.finish-panel b,.finish-panel small,.finish-panel strong{display:block}
+.finish-panel b{color:var(--finish);font:900 clamp(21px,5vw,32px)/1.15 system-ui;letter-spacing:.1em}
+.finish-panel small{font-weight:700;color:#dae5ff;margin:3px 0}
+.finish-panel strong{font-size:15px;line-height:1.35;color:var(--finish)}
+.finish-panel p{margin:4px 0 0;color:white;font-size:13px;line-height:1.4}
+.finish-art{flex:0 0 clamp(54px,17vw,84px);aspect-ratio:5/7;transform:rotate(-4deg);filter:drop-shadow(2px 4px 4px #0007)}
+.finish-art :is(img,.art-card,.official-card-image){width:100%;height:100%;object-fit:contain;display:block}
+.finish-review{margin:8px 0;min-width:0}
+.finish-review>summary{padding:12px 6px;min-height:44px;cursor:pointer;font-weight:700}
+.manual-result .manual-secondary>.btn.primary{grid-column:1/-1}
+.duel-flash{
+ position:fixed;top:32%;left:50%;transform:translate(-50%,-50%);z-index:1200;
+ pointer-events:none;user-select:none;text-align:center;width:min(91vw,460px);
+ padding:12px 20px;letter-spacing:.1em;font-weight:900;font-size:clamp(16px,4vw,23px);
+ color:#ffde92;background:linear-gradient(105deg,#0d2133e8,#081420f7 45%,#122943eb);
+ border-block:2px solid currentColor;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+ animation:duel-cue .84s both
+}
+.duel-flash[data-event=shield]{color:#98deff}
+.duel-flash[data-event=summon]{color:#abffdc}
+.duel-flash[data-event=record]{color:#ffe398;background:linear-gradient(105deg,#492c10,#201220,#492c10)}
+@keyframes duel-cue{
+ 0%{opacity:0;transform:translate(-50%,-38%)}16%,72%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-62%)}
+}
+html[data-motion=reduced] .duel-flash{animation:none}
+html[data-motion=light] .duel-flash{display:none}
+@media(prefers-reduced-motion:reduce){.duel-flash{animation:none}}
+
+
+/* Let the full-size starting five use the gutters on a phone. */
+@media(orientation:portrait) and (max-width:649px){
+ body.guide-playing:is(.manual-playing,.online-playing) .hand-shelf .hand-shelf-cards:has(>.hand-shelf-card:nth-child(5)){
+  gap:clamp(1px,calc((100% - 372px)/4),5px);padding-inline:0
+ }
+ body.tabletop-playing:is(.manual-playing,.online-playing):not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-cards{
+  padding-inline:3px
+ }
+}
+@media(orientation:landscape) and (min-width:650px){
+ body.tabletop-playing:is(.manual-playing,.online-playing):not(.guide-playing) .hand-shelf:not(.spectator-hands) .hand-shelf-card{
+  min-width:min(64px,100%)!important;min-height:90px!important
+ }
+ body.tabletop-playing:is(.manual-playing,.online-playing) .hand-shelf-head>small{display:none}
+ body.tabletop-playing:is(.manual-playing,.online-playing) .hand-shelf-cards{padding-block:6px 22px}
+}
+body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls):has(.finish-panel){
+ background:#0a1922f7!important;border-color:#799eaa!important
+}
+.manual-result .finish-panel[data-finish] strong{font-size:15px;color:var(--finish)}
+.manual-result .finish-panel[data-finish] p{font-size:13px;color:#fff}
+@media(forced-colors:active){.finish-panel,.duel-flash{border:1px solid CanvasText}}
+
+
+/* A full card including the quick action should fit on a short landscape screen. */
+@media(min-width:480px) and (max-width:1100px) and (max-height:600px) and (orientation:landscape){
+ body.manual-playing .manual-stage .manual-hand:not(.spectator-hands){max-height:clamp(150px,34dvh,170px)}
+}
+@media(min-width:1000px),(min-width:480px) and (orientation:landscape) and (max-height:600px){
+ body.manual-playing:not(.tabletop-playing):has(.manual-action-body .charge-flow .battle-flow-footer [data-action=battle-step]:not(:disabled)) .battle-next-action[data-next-state=full]:not([data-effect-choice]){display:none}
+}
