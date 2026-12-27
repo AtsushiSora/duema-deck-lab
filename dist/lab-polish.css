@@ -76,9 +76,10 @@ body.manual-playing .manual-side :is(.manual-hand-card,.choice-card)>strong{over
 .lab-board-report{display:block;margin:12px 0;padding:10px;background:#183543;color:#fff;border-radius:8px;font-size:13px}
 .lab-board-report small{display:block;line-height:1.6;margin-top:6px;color:#bbe4eb}
 
-/* Make the action prompt legible even over bright mats and card rules. */
+/* Keep the shared translucent black surface from battle-glass.css on both prompts. */
 @media(forced-colors:none){
- body:is(.manual-playing,.online-playing) .battle-next-action:not(.is-collapsed){background:rgba(6,29,29,.96)!important}
+ body:is(.manual-playing,.online-playing) .battle-commentary>small{color:inherit}
+ body:is(.manual-playing,.online-playing) .battle-next-tools>button{text-shadow:inherit}
  body:is(.manual-playing,.online-playing) :is(.battle-next-tools,.manual-guide,.online-controls-head) .battle-state-badge.is-waiting{color:#99f6d7}
 }
 @media(max-width:620px) and (orientation:portrait){
