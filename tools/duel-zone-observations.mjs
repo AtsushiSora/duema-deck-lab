@@ -1,3 +1,4 @@
+import {comboExpectation} from './duel-combo-observations.mjs';
 import assert from 'node:assert/strict';
 
 const find=(zone,id)=>zone?.find(x=>x.uid===id);
@@ -26,6 +27,13 @@ export function zoneExpectation(s,a,e){
   assert.ok(!at(from,id,who),from+' still contains '+id);
   assert.ok(at(to,id,who),to+' missing '+id);
  };
+ const pendingLeave=(id,who,to)=>{
+  if(s.decision?.type!=='leaveReplace'||s.decision.uid!==id)return false;
+  assert.equal(s.decision.player,who);
+  assert.ok(at('battle',id,who));
+  assert.ok(s.leaving.rows.some(r=>r.uid===id&&r.player===who&&r.to===to));
+  return true;
+ };
  const check=()=>{
   if(['play','evolve','triggerEvolve'].includes(a.kind)){
    const {uid,cardId,baseUid,origin='hand'}=a;
@@ -43,7 +51,16 @@ export function zoneExpectation(s,a,e){
     }
     if(a.kind==='triggerEvolve')assert.ok(logged('trigger',cardId));
     else{
-     assert.ok(logged('play',cardId),'missing play event for '+cardId);
+     const task=s.decision?.task;
+     const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
+     if(champion||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+      assert.equal(task.source,cardId);
+      assert.ok(at(origin,uid));
+      assert.equal(count(),before);
+      return;
+     }
+     const free=a.freeSummon||a.freeSpell||d?.playAction?.freeSummon;
+     assert.ok(logged(free?'gaiaSummon':'play',cardId),'missing play event for '+cardId);
      assert.ok(count()>before,'unrecorded play');
     }
     assert.equal(e.physicalCards(s).filter(x=>x.uid===uid).length,1,'lost or duplicated played card');
@@ -59,6 +76,43 @@ export function zoneExpectation(s,a,e){
       if(part.uid!==uid)assert.ok(under(uid,part.uid),'missing dimension part');
      }
     }
+   };
+  }
+  if(a.kind==='replaceJashin'&&d?.type==='leaveReplace'){
+   assert.ok(at('battle',d.uid));
+   return ()=>{
+    assert.equal(s.decision?.type,'leaveHand');
+    assert.equal(s.decision.uid,d.uid);
+    assert.deepEqual(s.decision.chosen,[]);
+   };
+  }
+  if(a.kind==='leaveHand'&&d?.type==='leaveHand'){
+   const selected=[...d.chosen,a.uid],host=d.uid;
+   const exchange=s.leaving.rows.find(r=>r.uid===host&&r.player===p)?.exchange;
+   const swap=exchange&&s.extTasks.find(t=>t.op==='swapFinish'&&t.old===host&&t.origin==='hand');
+   assert.ok(at('hand',a.uid)&&!d.chosen.includes(a.uid));
+   return ()=>{
+    assert.ok(at('battle',host),'replacement lost the protected creature');
+    if(s.decision?.type==='leaveHand'&&s.decision.uid===host){
+     assert.deepEqual(s.decision.chosen,selected);
+     for(const uid of selected)assert.ok(at('hand',uid));
+    }else if(s.leaving?.rows.some(r=>r.uid===host&&r.plan?.kind==='jashin')){
+     assert.deepEqual(s.leaving.rows.find(r=>r.uid===host).plan.cards,selected);
+    }else if(swap){
+     // Replacing either side cancels the exchange before costs are paid.
+     assert.ok(at('hand',swap.uid));
+     for(const uid of selected)assert.ok(at('hand',uid),'paid for a cancelled exchange');
+    }else if(exchange)return false;
+    else for(const uid of selected)moved('hand','grave',uid);
+   };
+  }
+  if(a.kind==='hyper'&&at('battle',a.uid)){
+   return ()=>{
+    const cost=s.decision?.task;
+    if(cost?.op!=='hyperCost')return false;
+    assert.equal(cost.uid,a.uid);
+    assert.equal(cost.p,p);
+    assert.deepEqual(cost.selected,[]);
    };
   }
   if(a.kind==='charge'&&a.origin==='grave'){
@@ -109,7 +163,24 @@ export function zoneExpectation(s,a,e){
    assert.equal(picked.length,d.count);
    assert.equal(new Set(picked).size,picked.length);
    for(const id of picked)assert.ok(at('shields',id,who));
+   const breaker=at('battle',s.breakContext?.sourceUid);
+   if(breaker&&e.card(breaker).g37Role==='adamski'&&!s.breakContext.burn&&!s.breakContext.reverse){
+    const top=ids(s.players[who].deck.slice(0,2*picked.length));
+    return ()=>{
+     assert.ok(logged('breakReplace',breaker.cardId));
+     assert.ok(!events().some(x=>x.type==='break'));
+     for(const id of picked)assert.ok(at('shields',id,who));
+     for(const uid of top)moved('deck','grave',uid,who);
+    };
+   }
    return ()=>{
+    if(['g9Kaku','g8_DragonShield'].includes(s.decision?.task?.op)&&s.breakContext?.g19Prepared){
+     assert.equal(s.breakContext.player,p);
+     assert.equal(s.decision.task.source,s.breakContext.source);
+     assert.deepEqual(s.breakContext.g2457PendingUids,picked);
+     for(const id of picked)assert.ok(at('shields',id,who));
+     return;
+    }
     assert.ok(events().some(x=>x.type==='break'),'missing simultaneous break');
     for(const id of picked)assert.ok(!at('shields',id,who),'chosen shield still present');
    };
@@ -229,6 +300,8 @@ export function zoneExpectation(s,a,e){
    const top=ids(own.deck.slice(0,3));
    return ()=>{for(const uid of top)moved('deck','grave',uid);};
   }
+  const combo=comboExpectation(s,a,e);
+  if(combo)return combo;
   if(!id)return;
   if(['g19Held','g20Deploy','g34_Put'].includes(op)&&at('battle',id)){
    const top=t.target||t.uid;
@@ -242,7 +315,9 @@ export function zoneExpectation(s,a,e){
    return ()=>{assert.ok(logged('gaiaSummon',source));assert.ok(!at('hand',id));};
   }
   if(op==='g4_Airvo'&&at('battle',v.top,v.player)){
-   if(id===v.top)return ()=>moved('battle','hand',id,v.player);
+   if(id===v.top)return ()=>{
+    if(!pendingLeave(id,v.player,'hand'))moved('battle','hand',id,v.player);
+   };
    if(find(at('battle',v.top,v.player).under,id))return ()=>{
     assert.ok(at('hand',id,v.player));
     assert.ok(!find(at('battle',v.top,v.player)?.under,id));
@@ -255,9 +330,9 @@ export function zoneExpectation(s,a,e){
     else for(const uid of picked)moved('deck','battle',uid);
    };
   }
-  if(['g25_Order','g27_Order','g28_Order','bottomOrder','g34_Order','g35_Order'].includes(op)){
+  if(['g25_Order','g27_Order','g28_Order','bottomOrder','g34_Order','g35_Order','g78_BottomOrder'].includes(op)){
    if(t.top||t.rest&&t.rest!=='bottom')return;
-   const pool=t.uids||t.ids;
+   const pool=op==='g78_BottomOrder'?ids(t.rows).filter(uid=>!t.ordered.includes(uid)):t.uids||t.ids;
    if(!pool?.includes(id)||!at('deck',id))return;
    const remaining=pool.filter(x=>x!==id);
    const staged=Array.isArray(t.ordered);
@@ -265,7 +340,14 @@ export function zoneExpectation(s,a,e){
    if(remaining.length===1)order.push(remaining[0]);
    return ()=>{
     if(remaining.length>1&&staged)assert.deepEqual(next()?.ordered,order);
-    else assert.deepEqual(ids(s.players[p].deck.slice(-order.length)),order,'wrong bottom order');
+    else{
+     // A chained effect can put another creature underneath this batch.
+     const deck=s.players[p].deck;
+     const after=deck.slice(deck.findIndex(x=>x.uid===order[0])+order.length);
+     const departures=events().filter(x=>x.type==='leave'&&x.player===p&&x.text.includes('山札の下'));
+     assert.deepEqual(after.map(x=>x.cardId),departures.map(x=>x.cardId),'unexpected cards after bottom batch');
+     assert.deepEqual(ids(deck.slice(-order.length-after.length,deck.length-after.length)),order,'wrong bottom order');
+    }
    };
   }
   if(op==='g34_LookPick'&&t.stages[t.stage]?.to==='hand'){
@@ -308,10 +390,22 @@ export function zoneExpectation(s,a,e){
     const pending=next();
     if(pending?.op===op&&pending.source===t.source&&at(from,id)){
      assert.deepEqual(pending.selected,picked);
+    }else if(pending?.op==='g48_HandBases'&&to==='battle'&&pending.target===id){
+     assert.ok(!at(from,id)&&!at(to,id));
+     assert.equal(pending.inst.uid,id);
+     assert.equal(pending.entryOptions.origin,from);
+     assert.deepEqual(pending.selected,[]);
     }else if(pending?.op==='g22Replace'&&!at(to,id)){
      assert.equal(pending.entryUid,id);
+    }else if(to==='battle'&&!at(from,id)&&!at(to,id)&&
+      s.extTasks?.some(r=>r.op==='g20Deploy'&&r.p===p&&r.source===t.source&&r.uid===id)){
+     assert.ok(picked.slice(0,-1).some(uid=>at('battle',uid)),'first deployment still missing');
+     assert.equal(e.physicalCards(s).filter(x=>x.uid===id).length,1);
     }else if(['g20Deploy','g34_Put'].includes(pending?.op)&&!at(to,id)){
      assert.equal(pending.uid,id);
+    }else if(to==='battle'&&at('grave',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('grave',id).cardId&&x.text.includes('墓地へ'))){
+     assert.ok(!at('battle',id));
+     if(from!=='grave')moved(from,'grave',id);
     }else if(to==='battle'&&at('mana',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('mana',id).cardId)){
      moved(from,'mana',id);
     }else if(bounce&&to==='battle'&&at('hand',id)&&logged('leave',at('hand',id).cardId)){
@@ -324,7 +418,7 @@ export function zoneExpectation(s,a,e){
    return ()=>assert.ok(at('battle',id,v.p)?.tapped);
   }
   if(op==='g34_Target'&&['hand','deck','grave','mana'].includes(t.to)&&at('battle',id,v.p)){
-   const target=at('battle',id,v.p),before=ids(target.under||[]);
+   const target=at('battle',id,v.p),before=ids(target.under||[]),shield=target.exLifeShieldUid;
    const protectedTarget=s.extLimits?.some(l=>l.kind==='g627Stay'&&l.ref.uid===id&&
     l.ref.incarnation===(target.incarnation||0)&&(!l.destroyOnly||t.destroy));
    if(protectedTarget){
@@ -336,6 +430,13 @@ export function zoneExpectation(s,a,e){
     };
    }
    return ()=>{
+    if(pendingLeave(id,v.p,t.to))return;
+    if(shield&&logged('exLifeReplace',target.cardId)){
+     assert.ok(at('battle',id,v.p)&&!at('battle',id,v.p).exLifeShieldUid);
+     assert.deepEqual(ids(at('battle',id,v.p).under||[]),before);
+     moved('shields','grave',shield,v.p);
+     return;
+    }
     if(at('battle',id,v.p)&&events().some(x=>x.type==='gNeoReplace')){
      assert.ok(before.length);
      for(const uid of before){
@@ -348,6 +449,13 @@ export function zoneExpectation(s,a,e){
   if(transfers.has(op)){
    const [from,to,opponent]=transfers.get(op),who=opponent?1-p:p;
    if(at(from,id,who))return ()=>{
+    if(op==='discard'&&next()?.op==='discardChosen'&&at('hand',id,who)){
+     assert.equal(next().uid,id);
+     assert.equal(next().source,t.source);
+     assert.equal(next().p,who);
+     assert.equal(next().causedBy,t.causedBy);
+     return;
+    }
     moved(from,to,id,who);
     if(op==='g34_StayCost2721')assert.ok(at('battle',t.uid)?.tapped,'unpaid Stay Burst cost');
    };
@@ -356,6 +464,6 @@ export function zoneExpectation(s,a,e){
  const verify=check();
  if(verify)return ()=>{
   if(['manaPayment','deckMove1365','drawReplacement'].includes(s.decision?.type))return false;
-  verify();
+  return verify();
  };
 }

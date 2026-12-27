@@ -13,7 +13,10 @@ const signature=d=>JSON.stringify(registry.resolveRows(d.cards).map(x=>[x.id,x.c
 const {environment,new:recent,media}=librarySources({environment:resolveEnvironmentDecks(registry),signature,champions:[],saved:{}});
 const assembly=media.filter(d=>d.cards.some(x=>e.card(x.id)?.dimensionParts));
 const decks=[...environment,...recent,...assembly];
-if(process.env.DUEL_FIELD==='full'){
+// The paired sweep covers all built-in decks on both starts without
+// counting a reversed pair twice. Keep the historical full schedule intact.
+const paired=process.env.DUEL_FIELD==='paired';
+if(paired||process.env.DUEL_FIELD==='full'){
  const {resolveChampions}=await import('../dist/champions.js');
  const {readFileSync}=await import('node:fs');
  const champions=resolveChampions(JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))),registry);
@@ -22,6 +25,21 @@ if(process.env.DUEL_FIELD==='full'){
   const key=signature(d);
   if(!seen.has(key)){decks.push(d);seen.add(key);}
  }
+ if(paired){
+  const {PRESETS}=await import('../dist/decks.js');
+  const {resolveStarter25Decks}=await import('../dist/starter25.js');
+  const {resolveHeroDecks,resolveRivalDecks}=await import('../dist/hero-challenge.js');
+  const {resolveCharacterDecks}=await import('../dist/character-challenge.js');
+  const load=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'-decks.json',import.meta.url)));
+  decks.push(...PRESETS,...resolveStarter25Decks(registry),
+   ...resolveHeroDecks(load('hero'),registry),...resolveRivalDecks(load('rival'),registry),
+   ...resolveCharacterDecks(load('character'),registry));
+  assert.equal(new Set(decks.map(d=>d.id)).size,decks.length,'duplicate deck ID');
+  for(const d of decks){
+   assert.deepEqual(e.validateDeck(d),[],d.id);
+   assert.equal(registry.coverage(d).unsupported,0,d.name);
+  }
+ }
 }
 if(process.env.DUEL_LIST==='1'){console.log(JSON.stringify(decks.map(d=>d.id)));process.exit(0);}
 const checks={},unverified={},errors=[];
@@ -29,8 +47,9 @@ assert.ok(environment.length>1&&recent.length>0&&assembly.length>0);
 const identities=s=>e.physicalCards(s).map(x=>x.uid).sort();
 // Optional zero-based shard and shard count split long runs without changing seeds.
 const shard=Number(process.argv[2]??0),shards=Number(process.argv[3]??1);
-assert.ok(Number.isInteger(shard)&&Number.isInteger(shards)&&shard>=0&&shard<shards&&shards<=2*decks.length);
-// Each additional round changes both the opponent and shuffle. Keep both starts paired.
+const pairs=Math.ceil(decks.length/2);
+assert.ok(Number.isInteger(shard)&&Number.isInteger(shards)&&shard>=0&&shard<shards&&shards<=(paired?pairs:2*decks.length));
+// Paired mode only changes the shuffle. Other modes also rotate opponents.
 const round=Number(process.env.DUEL_ROUND??0);
 assert.ok(Number.isInteger(round)&&round>=0&&round<decks.length-1);
 const plays={};
@@ -38,15 +57,17 @@ let resumes=0;
 let count=0,failed=0,moves=0,firstWins=0;
 const ids=new Set(process.argv.slice(4));
 for(const id of ids)assert.ok(decks.some(d=>d.id===id),'Unknown deck '+id);
+// For an odd pool the first deck appears twice so the last has an opponent.
 for(const [i,d] of decks.entries()){
- if(ids.size&&!ids.has(d.id))continue;
+ if(paired&&i>=pairs)break;
+ const pool=round?decks:environment;
+ const rival=paired?decks[(i+pairs)%decks.length]:pool[(i+1+(Math.floor(environment.length/3)+round*7)%(pool.length-1))%pool.length];
+ if(ids.size&&!ids.has(d.id)&&!(paired&&ids.has(rival.id)))continue;
  assert.deepEqual(e.validateDeck(d),[],d.name);
  assert.equal(registry.coverage(d).unsupported,0,d.name);
- const pool=round?decks:environment;
- const rival=pool[(i+1+(Math.floor(environment.length/3)+round*7)%(pool.length-1))%pool.length];
  assert.notEqual(d.id,rival.id);
  for(const first of [0,1]){
-  if((2*i+first)%shards!==shard)continue;
+  if((paired?i:2*i+first)%shards!==shard)continue;
   const seed=128000+i+1000*round;
   let s=e.createGame([d,rival],{first,seed});
   const initial=identities(s);

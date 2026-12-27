@@ -33,7 +33,29 @@ test('Tripper taps mono and face-down mana from all origins and its ability is i
 test('Clock skips all remaining choices and deferred attack effects immediately',()=>{const s=setup();give(s,0,'battle',[X]);give(s,1,'shields',[K,N,N,N,N]);attack(s);act(s,'noBlock');act(s,'breakShields',a=>a.shields.includes(s.players[1].shields[0].uid));act(s,'useTrigger');drain(s);assert.equal(s.active,1);assert.equal(s.phase,'charge');assert.equal(s.attack,null);assert.ok(!s.g23After?.length);});
 test('Gareck chooses three modes sequentially and a creature milled by mode2 may revive in mode3',()=>{const s=setup();give(s,0,'deck',[T,N,N,...Array(10).fill(N)]);cast(s,G);pick(s,'mill');pick(s,'revive');pick(s,v=>v===s.players[0].grave.find(x=>x.cardId===T).uid);pick(s,'mill');assert.ok(s.players[0].battle.some(x=>x.cardId===T));assert.equal(s.players[0].grave.length,5);});
 test('Balchuris declares on the second attack and enters after that attack, only once per turn',()=>{const s=setup();give(s,0,'battle',[N,N]);give(s,0,'hand',[V,V]);attack(s,s.players[0].battle[0].uid);act(s,'noBlock');attack(s,s.players[0].battle[1].uid);assert.equal(s.decision.task.op,'g23_Declare');pick(s,true);pick(s,true);drain(s);assert.equal(s.players[0].battle.filter(x=>x.cardId===V).length,1);assert.equal(s.g23BalEntered[0],s.turn);});
-test('No23 AI matches all27 ready opponents with deterministic replay and80 physical cards',()=>{for(const other of opponents)for(let seed=1;seed<=4;seed++){const s=e.createGame([target,other],{seed:seed*397,first:seed%2});while(s.winner===null&&s.actions<2500){const a=e.chooseAI(s);assert.ok(a,'deadlock '+other.id);e.step(s,a);conserve(s);}assert.notEqual(s.winner,null,other.id+' seed'+seed);assert.deepEqual(e.runGame([target,other],{seed:seed*397,first:seed%2}),s);}});
+// Split by opponent so each shard keeps both starts and all four replays.
+// Without the environment options the original full sweep still runs.
+test('No23 AI matches ready opponents with deterministic replay and 80 physical cards',()=>{
+ const index=Number(process.env.REDZONE_SHARD??0),count=Number(process.env.REDZONE_SHARDS??1);
+ assert.ok(Number.isInteger(count)&&count>0&&count<=opponents.length);
+ assert.ok(Number.isInteger(index)&&index>=0&&index<count);
+ const slice=opponents.filter((_,i)=>i%count===index);
+ let matches=0;
+ for(const other of slice)for(let seed=1;seed<=4;seed++){
+  const options={seed:seed*397,first:seed%2};
+  const s=e.createGame([target,other],options);
+  while(s.winner===null&&s.actions<2500){
+   const a=e.chooseAI(s);
+   assert.ok(a,'deadlock '+other.id);
+   e.step(s,a);
+   conserve(s);
+  }
+  assert.notEqual(s.winner,null,other.id+' seed'+seed);
+  assert.deepEqual(e.runGame([target,other],options),s);
+  matches++;
+ }
+ if(count>1)console.log(JSON.stringify({index,count,total:opponents.length,opponents:slice.map(x=>x.id),matches}));
+});
 test('No23 random choices preserve80 unique cards and legal decisions through JSON',()=>{for(let seed=1;seed<=27;seed++){const s=e.createGame([target,opponents[seed%opponents.length]],{seed:seed*401,first:seed%2}),rng={rng:seed};for(let n=0;n<800&&s.winner===null;n++){const actions=e.getLegalActions(s);assert.ok(actions.length);e.step(s,actions[Math.floor(e.random(rng)*actions.length)]);conserve(s);const v=JSON.parse(JSON.stringify(s));assert.deepEqual(e.getLegalActions(v),e.getLegalActions(s));assert.deepEqual(e.chooseAI(v),e.chooseAI(s));}}});
 test('No23 production worker completes270 matches across all27 ready opponents',async()=>{const messages=[];globalThis.self={};globalThis.postMessage=x=>messages.push(structuredClone(x));try{await import('../dist/worker.js?red23');await self.onmessage({data:{cards:data.cards,deck:target,opponents,count:10,first:'random',seed:3923}});assert.ok(!messages.some(x=>x.type==='error'),JSON.stringify(messages.filter(x=>x.type==='error')));const done=messages.filter(x=>x.type==='done');assert.equal(done.length,1);assert.equal(done[0].results.length,opponents.length);for(const r of done[0].results){assert.equal(r.stats.completed,10,JSON.stringify(r));assert.equal(r.stats.unresolved,0);}}finally{delete globalThis.self;delete globalThis.postMessage;}});
 test('Pandora from the same extra zone pays2 without moving or drawing again (QA40823)',()=>{const s=setup();give(s,0,'extra',[X]);const x=s.players[0].extra[0],serial=x.zoneSerial||0;const n=s.players[0].deck.length;act(s,'pandora');assert.equal(s.players[0].extra[0].uid,x.uid);assert.equal(s.players[0].extra[0].zoneSerial||0,serial);assert.equal(s.players[0].deck.length,n);assert.equal(s.players[0].hand.length,0);assert.equal(s.decision,null);});
