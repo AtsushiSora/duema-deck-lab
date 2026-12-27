@@ -65,3 +65,41 @@ test('the deck editor entry identifies its mat and deck-specific settings have n
  const f=fixture(keyedStore());await f.controller.ready;await f.controller.setDecks('a');await f.controller.save({preset:'retail-gp-clock'});assert.match(f.controller.deckEntryHTML(),/data-action="deck-playmat-settings"/);assert.match(f.controller.deckEntryHTML(),/終末の時計/);const html=f.controller.html({deckName:'<img onerror="bad">'});assert.match(html,/data-playmat-single-deck/);assert.ok(!html.includes('playmat-side-switch'));assert.ok(!html.includes('data-playmat-side='));assert.match(html,/&lt;img/);assert.ok(!html.includes('<img onerror'));assert.match(html,/このデッキに1枚保存できます/);
 });
 test('copying a deck can inherit its mat once without linking future edits or overwriting an existing destination',async()=>{const f=fixture(keyedStore());await f.controller.ready;await f.controller.setDecks('a');await f.controller.save({preset:'forest'});await f.controller.copyDeck('a','copy');await f.controller.setDecks('copy');assert.equal(f.controller.snapshot().preset,'forest');await f.controller.save({preset:'ocean'});await f.controller.copyDeck('a','copy');assert.equal(f.controller.snapshot().preset,'ocean');await f.controller.setDecks('a');assert.equal(f.controller.snapshot().preset,'forest');});
+
+function matCard(id){
+ const css={};
+ return {isConnected:true,dataset:{deckMatId:id},css,style:{
+  setProperty:(k,v)=>{css[k]=v;},removeProperty:k=>{delete css[k];}
+ }};
+}
+const painted=()=>new Promise(resolve=>setImmediate(resolve));
+test('deck summaries use independent local settings without rebinding either battle seat',async()=>{
+ const image=new Blob(['pic'],{type:'image/png'});
+ const store=keyedStore({'deck:"active"':{preset:'ocean'},'deck:"other"':{preset:'ember'},
+  'deck:"a"':{preset:'custom',image,scale:140,x:23,y:86,brightness:57},
+  'deck:"b"':{preset:'retail-dogiragon-redzone',image},'deck:"c"':{preset:'standard',image},
+  'deck:"d"':{preset:'custom'},'deck:"e"':{preset:'forest'}});
+ const f=fixture(store),m=f.controller;
+ await m.setDecks('active','other');
+ const nodes=['a','b','c','d','e','unset','a'].map(matCard);
+ const list={querySelectorAll:()=>nodes},dialogNode=matCard('a'),dialog={querySelectorAll:()=>[dialogNode]};
+ m.mountDeckCards(list);await painted();
+ assert.deepEqual(nodes.map(n=>n.dataset.cardMat),['custom','retail-dogiragon-redzone',undefined,undefined,'forest',undefined,'custom']);
+ assert.deepEqual(nodes[0].css,{'--deck-art':'url("blob:test-1")','--deck-zoom':'1.4','--deck-x':'23%','--deck-y':'86%','--deck-light':'0.57'});
+ assert.match(nodes[1].css['--deck-art'],/assets\/playmats\/dogiragon-redzone\.jpg/);
+ assert.equal(f.created.length,1);
+ assert.equal(m.snapshot().preset,'ocean');assert.equal(m.snapshot('opponent').preset,'ember');
+ m.mountDeckCards(dialog);await painted();m.clearDeckCards(dialog);
+ assert.deepEqual(f.revoked,['blob:test-2']);assert.equal(store.writes.length,0);
+ store.rows.set('deck:"a"',{preset:'standard',image});m.mountDeckCards(list);await painted();
+ assert.equal(nodes[0].dataset.cardMat,undefined);assert.equal(nodes[0].css['--deck-art'],undefined);
+ assert.deepEqual(f.revoked,['blob:test-2','blob:test-1']);
+});
+test('list navigation discards late background reads and blocked storage leaves cards plain',async()=>{
+ let finish;const first=new Promise(resolve=>{finish=resolve;});
+ const f=fixture({read:key=>key==='deck:"old"'?first:Promise.reject(Error('blocked'))});
+ const node=matCard('old'),list={querySelectorAll:()=>[node]};
+ f.controller.mountDeckCards(list);node.dataset.deckMatId='new';f.controller.mountDeckCards(list);
+ finish({preset:'custom',image:new Blob(['x'],{type:'image/jpeg'})});await painted();
+ assert.equal(node.dataset.cardMat,undefined);assert.deepEqual(f.created,[]);
+});

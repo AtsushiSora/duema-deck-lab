@@ -30,6 +30,60 @@ export function createPlaymatController({doc=globalThis.document,store=createPla
  const configFor=(side,id=deckContext[side])=>normalizePlaymat(id&&deckSettings.get(id));
  async function loadDeck(id){if(!id||deckSettings.has(id))return;if(deckLoads.has(id))return deckLoads.get(id);const job=Promise.resolve().then(()=>store.read(deckKey(id))).then(v=>{deckSettings.set(id,v?normalizePlaymat(v):null);}).finally(()=>deckLoads.delete(id));deckLoads.set(id,job);return job;}
  function setDecks(own=null,opponent=null){if(validId(own)===deckContext.own&&validId(opponent)===deckContext.opponent&&[own,opponent].every(id=>!validId(id)||deckSettings.has(id)))return Promise.resolve();deckContext={own:validId(own),opponent:validId(opponent)};apply();return Promise.all([loadDeck(deckContext.own),loadDeck(deckContext.opponent)]).then(()=>{apply();onChange();});}
+ // List artwork is local to the rendered cards. Never switch the battle
+ // seats while reading a list, or reuse a seat's temporary preview URL.
+ const mounts=new Map();
+ function clearDeckCards(container){
+  const old=mounts.get(container);
+  if(!old)return;
+  mounts.delete(container);
+  old.observer?.disconnect();
+  for(const src of old.urls.values())url.revokeObjectURL(src);
+ }
+ function mountDeckCards(container){
+  clearDeckCards(container);
+  const nodes=container?.querySelectorAll?.('[data-deck-mat-id]')||[];
+  if(!nodes.length)return;
+  const state={urls:new Map(),reads:new Map()};
+  mounts.set(container,state);
+  async function show(node){
+   const id=validId(node.dataset.deckMatId);
+   if(!id||mounts.get(container)!==state)return;
+   try{
+    // Share requests per render. Do not permanently retain all custom
+    // image blobs from a long collection in the battle settings cache.
+    if(!state.reads.has(id))state.reads.set(id,deckSettings.has(id)?deckSettings.get(id):store.read(deckKey(id)));
+    const value=await state.reads.get(id);
+    if(mounts.get(container)!==state||!node.isConnected||node.dataset.deckMatId!==id)return;
+    const p=normalizePlaymat(deckSettings.has(id)?deckSettings.get(id):value);
+    if(p.preset==='standard'||p.preset==='custom'&&!p.image)return;
+    const retail=RETAIL_PLAYMATS.find(r=>r.id===p.preset);
+    let src=retail?.local;
+    if(p.preset==='custom'){
+     if(!state.urls.has(id))state.urls.set(id,url.createObjectURL(p.image));
+     src=state.urls.get(id);
+    }
+    if(src)node.style.setProperty('--deck-art','url("'+src+'")');
+    node.style.setProperty('--deck-x',p.x+'%');
+    node.style.setProperty('--deck-y',p.y+'%');
+    node.style.setProperty('--deck-zoom',String(p.scale/100));
+    node.style.setProperty('--deck-light',String(p.brightness/100));
+    node.dataset.cardMat=p.preset;
+   }catch{ /* Storage may be disabled. Keep the original card. */ }
+  }
+  const Observer=doc.defaultView?.IntersectionObserver;
+  if(Observer)state.observer=new Observer(entries=>{
+   for(const {target,isIntersecting} of entries)if(isIntersecting){
+    state.observer.unobserve(target);void show(target);
+   }
+  },{rootMargin:'240px'});
+  for(const node of nodes){
+   delete node.dataset.cardMat;
+   node.style.removeProperty('--deck-art');
+   if(state.observer)state.observer.observe(node);
+   else void show(node);
+  }
+ }
  const imageURLs={own:{image:null,url:null},opponent:{image:null,url:null}};
  function apply(value=null,previewSide=null){const root=doc.documentElement,configs={own:snapshot(),opponent:snapshot('opponent')};
   if(value){if(previewSide)configs[previewSide]=normalizePlaymat(value);else{configs.own=normalizePlaymat(value);configs.opponent=normalizePlaymat(value.opponent??configs.opponent);}}
@@ -58,5 +112,5 @@ export function createPlaymatController({doc=globalThis.document,store=createPla
   container.addEventListener('input',event=>{const el=event.target;if(el.hasAttribute?.('data-playmat-search')){filter();return;}const key=el.dataset.playmatControl;if(busy||!key)return;apply({...snapshot(side),[key]:Number(el.value)},side);container.querySelector(`[data-playmat-output="${key}"]`).textContent=el.value+'%';});
   container.addEventListener('change',event=>{if(busy)return;const el=event.target,key=el.dataset.playmatControl;if(key){const value=Number(el.value);commit(()=>save({[key]:value},side));}if(el.hasAttribute('data-playmat-file')){const file=el.files?.[0];el.value='';if(file)commit(async()=>{const image=await prepareImage(file);await save({image,preset:'custom',scale:100,x:50,y:50},side);});}});
  }
- return {ready,snapshot,save,apply,html,mount,setDecks,deckEntryHTML,copyDeck,randomizeDeck};
+ return {ready,snapshot,save,apply,html,mount,mountDeckCards,clearDeckCards,setDecks,deckEntryHTML,copyDeck,randomizeDeck};
 }

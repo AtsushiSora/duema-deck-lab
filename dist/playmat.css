@@ -1,8 +1,8 @@
 /* Only the image layers rotate. Card text, controls and hit targets stay upright. */
 .play-board .own-field,.playmat-preview[data-playmat-preview="own"]{--mat-shade:var(--own-playmat-shade,.35);--mat-scale:var(--own-playmat-scale,1);--mat-x:var(--own-playmat-x,50%);--mat-y:var(--own-playmat-y,50%);--mat-rotation:0deg}
-html[data-playmat="forest"] .play-board .own-field,html[data-playmat="forest"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:radial-gradient(ellipse at 50% 50%,transparent 20%,#97e1af40 21%,transparent 22%,transparent 31%,#a2d79f38 32%,transparent 33%),repeating-conic-gradient(from 45deg at 50% 50%,#123f34 0deg 45deg,#17312e 45deg 90deg)}
-html[data-playmat="ocean"] .play-board .own-field,html[data-playmat="ocean"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:repeating-radial-gradient(ellipse at 50% 50%,#102d48 0 24px,#254e68 25px 27px,#102e47 28px 52px)}
-html[data-playmat="ember"] .play-board .own-field,html[data-playmat="ember"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:repeating-conic-gradient(from 25deg at 50% 50%,#6a2928 0deg 15deg,#361e2c 15deg 30deg)}
+[data-card-mat="forest"],html[data-playmat="forest"] .play-board .own-field,html[data-playmat="forest"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:radial-gradient(ellipse at 50% 50%,transparent 20%,#97e1af40 21%,transparent 22%,transparent 31%,#a2d79f38 32%,transparent 33%),repeating-conic-gradient(from 45deg at 50% 50%,#123f34 0deg 45deg,#17312e 45deg 90deg)}
+[data-card-mat="ocean"],html[data-playmat="ocean"] .play-board .own-field,html[data-playmat="ocean"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:repeating-radial-gradient(ellipse at 50% 50%,#102d48 0 24px,#254e68 25px 27px,#102e47 28px 52px)}
+[data-card-mat="ember"],html[data-playmat="ember"] .play-board .own-field,html[data-playmat="ember"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:repeating-conic-gradient(from 25deg at 50% 50%,#6a2928 0deg 15deg,#361e2c 15deg 30deg)}
 html[data-playmat="custom"] .play-board .own-field,html[data-playmat="custom"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:var(--own-playmat-image)}
 html[data-playmat^="retail-"] .play-board .own-field,html[data-playmat^="retail-"] .playmat-preview[data-playmat-preview="own"]{--mat-pattern:var(--own-playmat-retail-image)}
 .play-board .opponent-field,.playmat-preview[data-playmat-preview="opponent"]{--mat-shade:var(--opponent-playmat-shade,.35);--mat-scale:var(--opponent-playmat-scale,1);--mat-x:var(--opponent-playmat-x,50%);--mat-y:var(--opponent-playmat-y,50%);--mat-rotation:180deg}
@@ -71,3 +71,37 @@ dialog:has(.playmat-settings) .dialog-head button{color:#c3dfd0}
 .deck-playmat-entry:hover{border-color:#c4e4ab}.deck-playmat-entry:focus-visible{outline:3px solid #f5d98d;outline-offset:3px}
 @media(max-width:420px){.deck-playmat-entry{grid-template-columns:70px minmax(0,1fr) 14px;gap:10px;padding:12px}.deck-playmat-entry .deck-playmat-thumb{height:54px}.deck-playmat-copy strong{font-size:15px}}
 .editor-name-and-mat{display:grid;align-content:start;gap:12px;min-width:0}.editor-name-and-mat .deck-playmat-entry{margin:0}
+
+/* One local mat per deck summary. No extra layer for the standard setting. */
+[data-card-mat]{
+ position:relative;isolation:isolate;overflow:clip;
+ text-shadow:0 1px 3px #020c16;
+}
+[data-card-mat]::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:var(--deck-art,var(--mat-pattern)) var(--deck-x) var(--deck-y)/cover no-repeat;
+ transform:scale(var(--deck-zoom));transform-origin:var(--deck-x) var(--deck-y);
+}
+[data-card-mat]::after{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(105deg,#03151ed6 0%,#03151e95 42%,#02101b19 74%,#02101b76),
+  linear-gradient(0deg,#020e18e8,#02121d36 56%,#02121d52),
+  rgb(0 8 16 / calc(.52 - var(--deck-light) * .56));
+}
+[data-card-mat]:is(.home-deck-card.selected,.match-deck.opponent-selected,.opponent.active)::after{
+ box-shadow:inset 3px 0 0 var(--accent,#82dbcb);
+}
+[data-card-mat]:is([data-card-mat="forest"],[data-card-mat="ocean"],[data-card-mat="ember"])::after{
+ background:linear-gradient(100deg,#03151e78,transparent 85%),rgb(0 8 16 / calc(.48 - var(--deck-light)*.5));
+}
+[data-card-mat] :is(.btn,.icon-btn,.field,.badge){text-shadow:none}
+[data-card-mat] :is(.home-deck-meta,.deck-origin,.deck-player,.lab-deck-info,.small,small){color:#e4eef4}
+[data-card-mat] .home-deck-utilities .icon-btn{background:#051522b8}
+[data-card-mat] .home-deck-status{color:#fff}
+[data-card-mat] .home-deck-heading h2 button{color:white;text-shadow:0 1px 4px #000}
+[data-card-mat]:is(.editor-name-and-mat,.matchup-side,.tournament-own-deck,.library-count,.deck-preview-count){
+ border-radius:12px;padding:12px;
+}
+@media(forced-colors:active){
+ [data-card-mat]::before,[data-card-mat]::after{display:none}
+}

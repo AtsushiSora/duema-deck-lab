@@ -214,7 +214,8 @@ export function onlineScreenHTML(state,{lookupCard=null,user,friendOpen=false,qu
  const choices=decks.map(d=>`<option value="${esc(d.id)}" ${d.id===selectedDeckId?'selected':''} ${!valid(d)?'disabled':''}>${esc(d.name)}${d.format===ADVANCE?' · '+formatLabel(d.format):''}${!valid(d)?'（対戦未対応）':''}</option>`).join(''),hasDeck=decks.some(valid);
  const differences=separateRules?'<p class="small mt8">オンライン対戦では《「俺」の頂 ライオネル GS》のマナ数、ナイトラッシュの支払い、《邪龍 ジャデンカ》の手札交換がCPU対戦と異なります。<a href="/updates/#issues" target="_blank" rel="noopener">違いを確認 ↗</a></p>':'';
  const head=`<div class="page-head online-lobby-head"><div class="page-title"><h1>オンライン対戦</h1></div><span class="badge green online-account">${esc(user.name||'Googleアカウント')} でログイン中</span></div>${notice}`;
- const deckPicker=`<section class="panel online-lobby online-deck-setup" aria-labelledby="online-deck-title">
+ const activeDeck=decks.find(d=>d.id===selectedDeckId)||decks.find(valid);
+ const deckPicker=`<section class="panel online-lobby online-deck-setup" aria-labelledby="online-deck-title"${activeDeck?` data-deck-mat-id="${esc(activeDeck.id)}"`:''}>
   <h2 class="online-step-heading" id="online-deck-title"><label for="online-deck">使うデッキ</label></h2>${differences}
   <select class="field" id="online-deck" aria-label="オンライン対戦に使うデッキ">${choices||'<option>デッキがありません</option>'}</select>
   ${!hasDeck?`<p class="online-deck-warning" role="status">40枚すべての効果に対応したデッキが必要です。</p>${button('nav','マイデッキへ',false,'data-view="decks"')}`:''}
