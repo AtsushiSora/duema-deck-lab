@@ -68,3 +68,25 @@ test('an invalid synchronous CPU reply pauses instead of repeating forever',()=>
  c.start();assert.ok(c.snapshot().paused);assert.equal(c.snapshot().cue.stage,'error');
  assert.equal(s.actions,0);c.dispose();
 });
+test('alternating decisions pause before another cycle and a reset clears the history',()=>{
+ const s=setup();s.active=1;
+ const a=e.getLegalActions(s)[0],choices=[a,{...a,id:123}];
+ const clock=createAIPlayback({getState:()=>s,choose:()=>choices[s.actions%2],legal:()=>choices,execute(){s.actions++;}});
+ for(let i=0;i<26;i++)clock.next();
+ assert.equal(s.actions,12);assert.equal(clock.snapshot().cue.stage,'error');assert.equal(e.gameFinished(s),false);
+ clock.reset();clock.next();clock.next();assert.equal(s.actions,13);clock.dispose();
+});
+test('long alternating effects with a changing remaining count keep resolving',()=>{
+ const s=setup();s.active=1;
+ const a=e.getLegalActions(s)[0];s.decision={type:'extended',player:1,remaining:30};
+ const clock=createAIPlayback({getState:()=>s,choose:()=>a,legal:()=>[a],execute(){s.actions++;s.decision.remaining--;}});
+ for(let i=0;i<36;i++)clock.next();
+ assert.equal(s.actions,18);clock.dispose();
+});
+test('an eight-step loop pauses before starting its seventh cycle',()=>{
+ const s=setup();s.active=1;
+ const a=e.getLegalActions(s)[0],choices=Array.from({length:8},(_,id)=>({...a,id}));
+ const clock=createAIPlayback({getState:()=>s,choose:()=>choices[s.actions%8],legal:()=>choices,execute(){s.actions++;}});
+ for(let i=0;i<98;i++)clock.next();
+ assert.equal(s.actions,48);assert.equal(clock.snapshot().cue.stage,'error');clock.dispose();
+});

@@ -7,6 +7,12 @@ export function solePhaseMove(phase,actions){
  const a=actions?.length===1?actions[0]:null;
  return kind&&a?.kind===kind&&Number.isSafeInteger(a.id)&&a.id>=0?a:null;
 }
+// Keep the chooser for grave charges, costs and any nonstandard action.
+export function optionalChargePass(phase,actions){
+ if(phase!=='charge'||!actions?.some(a=>a.kind==='charge')||!actions.every(a=>a.kind==='skipCharge'||a.kind==='charge'&&(!a.origin||a.origin==='hand')))return null;
+ const passes=actions.filter(a=>a.kind==='skipCharge');
+ return solePhaseMove(phase,passes);
+}
 export function singleAttack(actions,uid){
  const moves=actions.filter(a=>a.kind==='attack'&&a.uid===uid);
  return moves.length===1?moves[0]:null;
@@ -39,7 +45,7 @@ export function soleTurnEnd(actions){
  const move=actions?.length===1?actions[0]:null;
  return move?.kind==='endTurn'&&Number.isSafeInteger(move.id)&&move.id>=0?move.id:null;
 }
-export function nextActionPromptModel({human=false,finished=false,spectator=false,payment=false,complete=false,phase,decision=false,decisionTitle='',attacks=0,actions,grave}={}){
+export function nextActionPromptModel({human=false,finished=false,spectator=false,payment=false,complete=false,tutorial=false,phase,decision=false,decisionTitle='',attacks=0,actions,grave}={}){
  if(!human||finished||spectator||payment||complete)return null;
  if(decision){
   const pass=phase==='attack'&&soleDefensePass(actions);
@@ -54,7 +60,8 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
   description:phase==='charge'?'マナに置けるカードがありません。':'今は使えるカードがありません。攻撃ステップに進みます。'};
  if(phase==='charge'){
   const charge=actions?chargeGuide(actions,grave):null;
-  return {phase,required:false,label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカード',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
+  const pass=!tutorial&&optionalChargePass(phase,actions);
+  return {phase,required:false,...(pass?{skipIndex:pass.id}:{}),label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカード',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
  }
  if(phase==='main')return {phase,required:false,label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
  if(phase==='attack'&&!attacks){
@@ -87,7 +94,7 @@ export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled
  const primary=`${prefix}-next-${prompt.model.passIndex!=null?'pass':prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
  const index=direct?` data-index="${moveIndex}"`:'';
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
+ return `<section class="battle-next-action" data-next-state="full"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button>${overviewControl&&prompt.model.skipIndex!=null?`<button class="btn" data-action="${prefix}-next-phase" data-index="${prompt.model.skipIndex}" ${attrs}${disabled?' disabled':''}>置かずに進む</button>`:`<button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button>`}</div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.

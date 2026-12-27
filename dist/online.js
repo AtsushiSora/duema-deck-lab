@@ -1,7 +1,7 @@
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.42';
-import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.105';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.131';
+import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.131';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
@@ -42,7 +42,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   // Notifications may arrive while the HTTP service is unreachable.
   // They must not move the retry deadline forward on every board change.
   const schedulePoll=()=>{if(!state.retry)later();};
-  const failed=()=>{if(!current())return;scope.failed=true;scope.ready=false;scope.pending=false;scope.stop?.();scope.stop=null;schedulePoll();};
+  const failed=()=>{if(!current())return;if(scope.failed)return;scope.failed=true;scope.retryAt=now()+60000;scope.ready=false;scope.pending=false;scope.stop?.();scope.stop=null;schedulePoll();};
   try{
    const stop=watchRoom(room.code,hint=>{
     if(!current()||scope.failed)return;
@@ -115,6 +115,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
  }
  // Automatic retries only reconcile with GET. Uncertain game moves are never replayed.
  async function refresh({automatic=false,notified=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;
+  if(automatic&&live?.failed&&now()>=live.retryAt&&active&&!reading&&!state.busy)stopWatching();
   // A lost create/join reply may have replaced a previously finished room.
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
@@ -122,7 +123,12 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
  function reset(){arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
-  if(!active&&arenaCode&&reading&&!state.busy){epoch++;controller?.abort();reading=false;verifiedRules=false;}
+  // Invalidate the old background read before reconnecting. Mutations
+  // are kept alive and reconciled by revision, never replayed.
+  if(!active&&reading&&!state.busy){
+   epoch++;controller?.abort();reading=false;verifiedRules=false;state.connected=false;
+   if(state.transport?.phase==='receiving')state.transport=null;
+  }
   if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;
   // A move selected on a disconnected board must never reach a newer revision.

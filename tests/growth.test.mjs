@@ -59,3 +59,14 @@ test('waiting status includes only compatible random entries and no fabricated c
  assert.equal(queueStatus(null,{}),'');
  assert.doesNotMatch(queueStatus({...queue,error:'x'},{}),/1人/);
 });
+
+test('cohorts show only completed JST windows, no browser identifiers or phantom zero retention',()=>{
+ const db=new DatabaseSync(':memory:');db.exec(read('activity-schema.sql'));
+ const insert=db.prepare("INSERT INTO activity VALUES(date('now','+9 hours',?),?,'guest',?,?)");
+ for(const [id,days] of [['a',[8,7,1]],['b',[8]],['c',[1]],['d',[0]]])
+  for(const n of days)insert.run('-'+n+' days',id,'visit','guest');
+ insert.run('-8 days','a','cpu','game');
+ const rows=db.prepare(read('activity-report.sql').split(';')[2]).all();
+ assert.deepEqual(rows.map(x=>Object.values(x).slice(1)),[[1,0,1,null,null],[2,1,1,50,50]]);
+ db.close();
+});

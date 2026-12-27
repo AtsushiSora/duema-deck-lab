@@ -19,7 +19,7 @@ const args={environment:resolveEnvironmentDecks(registry),starter:resolveStarter
 const groups=librarySources(args);
 const index=libraryIndex(groups,signature);
 test('the library preserves official lists and annotates exactly matching weekly results',()=>{
- assert.deepEqual(Object.values(groups).map(a=>a.length),[44,9,31,38,25,0,3,1,1]);
+ assert.deepEqual(Object.values(groups).map(a=>a.length),[48,9,33,38,25,0,3,1,1]);
  for(const d of Object.values(groups).flat()){
   assert.equal(d.cards.reduce((s,r)=>s+r.count,0),40);
   assert.deepEqual(registry.validate(d),[],d.name);
@@ -66,7 +66,7 @@ test('filters and rate follow the selected forty, preserve draws and reflect cha
 
 test('each reviewed media recipe is playable and distinct from the original catalog',()=>{
  const media=index.filter(r=>r.groups.includes('media'));
- assert.equal(media.length,31);
+ assert.equal(media.length,33);
  for(const row of media){
   assert.deepEqual(row.groups,['media']);
   assert.equal(row.deck.format,'original');
@@ -114,5 +114,5 @@ test('tournament, expansion and media lists have planned openers, partners and f
   assert.ok(keep.get(2)>tacticalKeep(plan,hand.slice(2),[],2).get(2));
   assert.equal(tacticalKeep(plan,[...hand,{...hand[2],uid:3}],[],2).get(2),keep.get(2)/2);
  }
- assert.equal(plans.size,84);
+ assert.equal(plans.size,90);
 });

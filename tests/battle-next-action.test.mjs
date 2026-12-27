@@ -63,3 +63,10 @@ test('quick130 only the sole defense pass bypasses the choice sheet',()=>{
  const ordered=html([{kind:'orderEffect'},{kind:'orderEffect'}]);
  assert.match(ordered,/効果の順番を選ぶ/);assert.match(ordered,/data-effect-choice/);assert.match(ordered,/manual-next-open/);
 });
+test('quick131 charge skip stays explicit and excludes tutorials and grave choices',()=>{
+ const a=[{kind:'charge',id:0,uid:'c'},{kind:'skipCharge',id:1}];
+ const html=(actions,tutorial=false)=>nextActionPromptHTML(observe(null,{model:model('charge',{actions,tutorial})}),{prefix:'manual',overviewControl:'盤面全体を見る'});
+ assert.match(html(a),/manual-next-phase" data-index="1".*置かずに進む/);
+ assert.match(html(a),/manual-next-open/);
+ for(const x of [html(a,true),html([...a,a[1]]),html([...a,{kind:'charge',origin:'grave'}]),html([a[0]])])assert.doesNotMatch(x,/manual-next-phase/);
+});

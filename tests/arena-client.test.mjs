@@ -76,3 +76,15 @@ test('only actual matchmaking sessions need a return banner, never public counts
  assert.match(menu,/&lt;script&gt;/);
  assert.doesNotMatch(menu,/<script>/);
 });
+test('a stale heartbeat cannot poll a replacement queue and transient failures recover before expiry',async()=>{
+ const c=client();void c.hub.open();await c.reply({waiting:{key:'first'}});
+ const old=[...c.timers.values()][0];c.visible(false);old.cb();assert.equal(c.requests.length,0);
+ c.visible(true);await c.reply({waiting:{key:'next'}});
+ old.cb();assert.equal(c.requests.length,0);
+ for(let i=0;i<3;i++){
+  const t=[...c.timers.values()][0];t.cb();
+  const r=c.requests.shift();assert.equal(r.task,'status');r.reject(new TypeError('network'));await new Promise(resolve=>setImmediate(resolve));
+  assert.ok([...c.timers.values()][0].delay<=15000);
+ }
+ c.hub.entered();
+});

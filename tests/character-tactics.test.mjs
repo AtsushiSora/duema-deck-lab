@@ -41,3 +41,16 @@ test('new attack planning ignores private identities, hidden order and random st
  const s=position('kira');give(s,1,'battle',[SH,SH,SM]);give(s,0,'battle',[B]);give(s,0,'shields',Array(2).fill(SM));const before=structuredClone(s),a=e.chooseAI(s),t=structuredClone(s);t.seed=8;t.rng=913;
  t.players[0].hand.forEach(x=>x.cardId=W);for(const p of t.players){p.deck.reverse();p.deck.forEach(x=>x.cardId=W);p.shields.forEach(x=>x.cardId=W);}assert.deepEqual(e.chooseAI(t),a);assert.deepEqual(s,before);
 });
+test('finish plan agrees with exhaustive play including optional blockers and zero breaks',()=>{
+ function wins(a,b,n){
+  return a.filter(x=>{
+   const rest=a.filter(y=>x!==y);
+   if(n>0&&!wins(rest,b,Math.max(0,n-x.damage)).length)return false;
+   return b.every(y=>!x.blockers.includes(y)||wins(rest,b.filter(z=>z!==y),n).length);
+  }).map(x=>x.uid);
+ }
+ for(let i=0;i<256;i++){
+  const b=[1,2],a=Array.from({length:4},(_,j)=>({uid:j,damage:(i+j)%4,blockers:b.filter(y=>(i>>(2*j))&y)}));
+  for(let n=0;n<6;n++)assert.deepEqual([...visibleFinishRoutes(a,b,n).winning],wins(a,b,n));
+ }
+});

@@ -76,3 +76,12 @@ test('同じ収録版の売り切れは店舗別に保存し、他店の販売�
     assert.throws(()=>soldListings({a:{...first,otherListings:[row]}}));
   }
 });
+
+test('カード別売上には計測IDと購入商品URLが両方一致した集計だけを使う',async()=>{
+ const {attributedSales}=await import('./product-report.mjs');
+ const r={measurement:'decklab',orders:1,yen:100,productUrl:'https://example.org/item'};
+ const products=[{id:'dm01-001',productUrl:r.productUrl}];
+ assert.deepEqual(attributedSales([r,r,{...r,measurement:null},{...r,productUrl:'other'}],products),
+  {cards:[{id:'dm01-001',orders:2,yen:200}],unassignedOrders:2});
+ assert.throws(()=>attributedSales([{...r,buyer:'not allowed'}],products));
+});

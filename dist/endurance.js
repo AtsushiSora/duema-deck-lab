@@ -84,3 +84,14 @@ export function saveBook(storage,book,next){
  catch{throw Error('連勝チャレンジを保存できません。端末の空き容量を確認してください。');}
  return updated;
 }
+
+// Derived only from the saved local log. An abandoned run is not a loss.
+export function streakReport(history){
+ const matches=(Array.isArray(history)?history:[]).slice(0,30).filter(r=>['勝利','敗北','引き分け'].includes(r?.result));
+ const wins=matches.filter(r=>r.result==='勝利').length,losses=matches.filter(r=>r.result==='敗北');
+ const byOpponent=new Map();
+ for(const {opponent} of losses)if(typeof opponent==='string'&&opponent)byOpponent.set(opponent,(byOpponent.get(opponent)||0)+1);
+ const [opponent,count]=[...byOpponent].sort((a,b)=>b[1]-a[1])[0]||[];
+ return {wins,losses:losses.length,draws:matches.length-wins-losses.length,
+  rate:wins+losses.length?Math.round(100*wins/(wins+losses.length)):null,opponent:count>=2?opponent:null,count:count||0};
+}

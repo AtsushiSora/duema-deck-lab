@@ -335,3 +335,6 @@ npm run --silent guide:metrics -- guide/metrics-2026-11.private.json
 ```
 
 `npm run --silent guide:metrics -- guide/metrics-2026-12.private.json` で集計します。楽天クリック数とPVの比率は同じ期間だけを比較します。計測IDの切り替え中は全商品を集計できません。`node guide/measurement-priority.mjs` で未切替件数も確認します。通常検索は広告の対象外です。注文とクリックの比率は期間内の件数の比較で、購入した訪問者の割合とは異なります。
+
+### 商品別の計測と掲載チェック
+`node guide/product-report.mjs` は掲載原文を開かずに、広告画像、対応商品URL、計測IDの有無を照合する。在庫は別に `npm run guide:stock` で照合する。楽天の計測ID別レポートから商品ごとに集計できる場合のみ、同じ月の集計配列を非公開ファイルとして指定できる。例は `node guide/product-report.mjs guide/orders.private.json`。各行のキーは measurement（計測ID名）、productUrl（購入商品の通常URL）、orders（件数）、yen（売上円）。顧客情報や明細は使用しない。計測IDが decklab で、購入商品が登録済みのカードと一致する場合のみカード別に集計する。

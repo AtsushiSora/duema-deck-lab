@@ -2,7 +2,7 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.130';
+import {createAIDecision} from './ai-decision.js?v=0.722.131';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
@@ -53,9 +53,25 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  let currentSpeed=AI_SPEEDS[speed]?speed:'normal',paused=false,cue=null,queue=[],plan=null,handle=null,generation=0,disposed=false,position=0,total=0,thinking=false,thinkingGeneration=0;
  // Stop at an action boundary on repeated choices. A legal but long
  // sequence can be continued manually. Never award a win or skip an effect.
- let repeated=0,lastChoice='';
+ const recent=[];
+ function cycling(token){
+  // Require at least twelve moves, including six complete repeats for longer loops.
+  // A different phase, public board or decision progress breaks the pattern.
+  if(recent.length===49)recent.shift();
+  recent.push(token);
+  const end=recent.length-1;
+  for(let period=1;period<=8;period++){
+   const sample=Math.max(12,period*6);
+   if(end<sample||token!==recent[end-period])continue;
+   let i=end;
+   const start=end-sample+period;
+   while(i>=start&&recent[i]===recent[i-period])i--;
+   if(i<start)return true;
+  }
+  return false;
+ }
  function stalled(s,text){
-  clear();plan=null;thinking=false;paused=true;repeated=0;lastChoice='';
+  clear();plan=null;thinking=false;paused=true;recent.length=0;
   cue={label:'対戦を一時停止',text,keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};
   notify();return false;
  }
@@ -76,13 +92,17 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
    if(!a){queue=[];cue=null;notify();schedule();return false;}
    const before=aiPublicSnapshot(s);
    const token=JSON.stringify([s.turn,s.phase,s.decision?.type,s.decision?.task?.op,s.decision?.selected,s.decision?.remaining,pending.signature,before.players]);
-   repeated=lastChoice===token?repeated+1:1;lastChoice=token;
-   if(repeated>12)return stalled(s,'同じ選択が続いています。ログを確認して、続ける場合は再生を押してください。');
+   if(cycling(token))return stalled(s,'同じ選択が続いています。ログを確認して、続ける場合は再生を押してください。');
    execute(s,a);queue=aiResultCues(before,s,{spectator});total=queue.length;position=queue.length?1:0;
    cue=queue.shift()||{label:spectator?'CPU '+(a.player+1)+'の行動の結果':'相手の行動の結果',text:spectator?'CPUの選択を処理しました':'相手の選択を処理しました',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'result'};
   }else if(queue.length){cue=queue.shift();position++;}
   else if(aiTurn()){
-   let result;try{result=pick(s);}catch{return stalled(s,retry);}
+   let result;try{
+    // Forced passes have no strategic choice. Avoid cloning the entire match
+    // into a worker, but still announce and revalidate before execution.
+    const moves=chooser&&!s.decision?legal(s):null;
+    result=moves?.length===1&&['toAttack','skipCharge','endTurn'].includes(moves[0].kind)?moves[0]:pick(s);
+   }catch{return stalled(s,retry);}
    if(result&&typeof result.then==='function'){
     const token=++thinkingGeneration,actions=s.actions;thinking=true;cue={label:spectator?'CPU '+((s.decision?.player??s.active)+1)+'の行動':'相手の行動',text:spectator?'CPUが考えています…':'相手が考えています…',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'thinking'};position=0;total=0;notify();
     Promise.resolve(result).then(a=>{
@@ -112,9 +132,9 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
   setSpeed(value){if(!AI_SPEEDS[value])return;currentSpeed=value;notify();schedule();},
   togglePause(){paused=!paused;if(paused)cancelThinking();notify();if(!paused&&!cue&&aiTurn())advance();else schedule();},
   next(){if(!active()||isBlocked())return;paused=true;if(!advance())notify();},
-  reset(){clear();cancelThinking();repeated=0;lastChoice='';queue=[];plan=null;cue=null;position=0;total=0;},
-  recordHuman(before){clear();cancelThinking();repeated=0;lastChoice='';plan=null;queue=aiResultCues(before,getState(),{opponentOnly:true});total=queue.length;position=total?1:0;cue=queue.shift()||null;},
-  dispose(){clear();cancelThinking();chooser?.dispose();disposeChoose();disposed=true;queue=[];plan=null;cue=null;}
+  reset(){clear();cancelThinking();recent.length=0;queue=[];plan=null;cue=null;position=0;total=0;},
+  recordHuman(before){clear();cancelThinking();recent.length=0;plan=null;queue=aiResultCues(before,getState(),{opponentOnly:true});total=queue.length;position=total?1:0;cue=queue.shift()||null;},
+  dispose(){clear();cancelThinking();chooser?.dispose();disposeChoose();disposed=true;recent.length=0;queue=[];plan=null;cue=null;}
  };
 }
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

@@ -1,7 +1,10 @@
 // Shared presentation only; engine/server legal actions remain authoritative.
 export const escapeBattleText=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function availabilityHTML(reason,{available=false}={}){return reason?`<p class="battle-availability ${available?'is-available':'is-unavailable'}" role="status"><strong>${available?'選べる操作':'使用条件'}</strong><span>${escapeBattleText(reason)}</span></p>`:'';}
-export function availabilityBadge(reason){return reason?`<span class="battle-availability-badge" title="${escapeBattleText(reason)}">${escapeBattleText(reason)}</span>`:'';}
+export function availabilityBadge(reason){
+ const brief=reason?.startsWith('攻撃は盤面')?'攻撃中':reason?.startsWith('相手の操作中')?'相手の操作中':reason?.startsWith('効果の選択中')?'選択中':null;
+ if(brief)return `<span class="battle-availability-badge is-context" title="${escapeBattleText(reason)}"><span class="sr-only">${escapeBattleText(reason)}</span><span aria-hidden="true">${brief}</span></span>`;
+ return reason?`<span class="battle-availability-badge" title="${escapeBattleText(reason)}">${escapeBattleText(reason)}</span>`:'';}
 
 // The caller supplies current engine/server legality, never guessed card abilities.
 export function operationBadge({selected=false,available=false,kind='use'}={}){

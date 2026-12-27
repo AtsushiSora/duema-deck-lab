@@ -115,7 +115,7 @@ test('battle menu combines distinct environment lists, filters by event and keep
  assert.deepEqual(ids(),expected);
  assert.equal(h.read('new Set(offlineOpponents().map(deckSignature)).size'),expected.length);
  assert.doesNotMatch(h.root.innerHTML,/data-action="offline-play"[^>]*disabled/);
- assert.match(h.root.innerHTML,/すべての大会（44件）/);
+ assert.match(h.root.innerHTML,/すべての大会（48件）/);
  await h.change('offline-event','DMGP2026-2nd');
  assert.equal(ids().length,13);
  await h.click('offline-tab',{id:'new'});
@@ -592,7 +592,7 @@ test('new sets and starters are available in random, tournament and streak pools
   assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
  }
  assert.equal(h.read('pools[2].some(d=>d.id==="private")'),false);
- assert.equal(h.read("tournamentCandidates('environment').length"),44);
+ assert.equal(h.read("tournamentCandidates('environment').length"),48);
  assert.equal(h.read("tournamentSources.some(([id])=>id==='sample')"),false);
  assert.equal(h.read("pools.flat().some(d=>d.id.startsWith('photo-october'))"),false);
 });
@@ -602,7 +602,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
  h.read("view='offline';render();renderManual=()=>{}");
  await h.click('offline-tab',{id:'media'});
  const results=()=>h.read("libraryRows(pageLibrary).list.map(r=>r.id)");
- assert.equal(results().length,31);
+ assert.equal(results().length,33);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-event"/);
  await h.change('offline-media','video');
  assert.equal(results().length,5);
@@ -614,7 +614,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   await h.click('library-back');
  }
  await h.change('offline-media','web');
- assert.equal(results().length,26);
+ assert.equal(results().length,28);
  for(const id of results()){
   await h.click('offline-list',{id});
   assert.match(h.dialog.innerHTML,/href="https:\/\/(tcg-portal\.jp|note\.com)\//);
@@ -622,7 +622,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   await h.click('library-back');
  }
  await h.change('offline-media','');
- assert.equal(h.read("tournamentCandidates('media').length"),31);
+ assert.equal(h.read("tournamentCandidates('media').length"),33);
  for(const id of results()){
   await h.click('offline-play',{id});
   assert.equal(h.read("battle.decks[1].id"),id);
@@ -631,7 +631,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   h.read("battle=null;view='offline';render()");
  }
  await h.click('offline-tab',{id:'environment'});
- assert.equal(results().length,44);
+ assert.equal(results().length,48);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
 });
 
@@ -701,13 +701,13 @@ test('only account shows an earned title, time and all legend chapters are retro
  const h=harness();
  h.read("playtimeSnapshot=()=>({totalMs:100*3600000,storageOK:true});saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));view='account';render()");
  assert.match(h.root.innerHTML,/称号コレクション/);
- assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),14);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),15);
  assert.ok(h.read("career.achievements.includes('heroes-100')"));
  assert.ok(h.read("career.achievements.includes('legendBosses-18')"));
  assert.ok(!h.read("career.achievements.includes('mastered-1')"));
  h.read("saved.legendMastered=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,true]));render()");
  assert.ok(h.read("career.achievements.includes('mastered-100')"));
- assert.equal(h.read("career.achievements.filter(id=>id.startsWith('mastered-')).length"),21);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('mastered-')).length"),22);
  h.read("saved.legendMastered={}");
  assert.ok(h.read("career.achievements.includes('heroes-46')"));
  assert.ok(h.read("career.achievements.includes('hours-100')"));

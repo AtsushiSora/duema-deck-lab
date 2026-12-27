@@ -15,8 +15,8 @@ const record=(book,b)=>updateRun(book,b,gameOutcome(b.state),encodeBattleData);
 
 test('event and lab decks have legal, supported lists and identifiable sources',()=>{
  const registry=createCatalogue(snapshot,data.cards,details);
- assert.equal(new Set(offlineDecks.map(d=>d.id)).size,29);
- assert.equal(offlineDecks.filter(d=>d.source).length,20);
+ assert.equal(new Set(offlineDecks.map(d=>d.id)).size,33);
+ assert.equal(offlineDecks.filter(d=>d.source).length,24);
  assert.equal(offlineDecks.filter(d=>!d.source).length,9);
  for(const d of offlineDecks){
   assert.equal(d.cards.reduce((n,c)=>n+c.count,0),40,d.name);
@@ -128,4 +128,11 @@ test('streak records follow the exact deck across renaming and retirement',()=>{
  assert.equal(deckBest(next,d),0);
  const loss=match(next);loss.state.winner=1;loss.state.reason='山札切れ';
  assert.equal(updateRun(next,loss,'win',encodeBattleData).last.reason,'山札切れ');
+});
+test('streak trends ignore draws in the win rate and group repeated defeats',async()=>{
+ const {streakReport}=await import('../dist/endurance.js');
+ const loss={result:'敗北',opponent:'火'};
+ assert.equal(streakReport([{result:'引き分け'}]).rate,null);
+ assert.equal(streakReport([loss]).opponent,null);
+ assert.deepEqual(streakReport([loss,null,loss,{result:'勝利'},{result:'引き分け'}]),{wins:1,losses:2,draws:1,rate:33,opponent:'火',count:2});
 });

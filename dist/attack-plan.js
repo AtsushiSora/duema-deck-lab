@@ -3,10 +3,20 @@
 export function visibleFinishRoutes(attackers,blockers,shields,{protectedPlayer=false,maxNodes=1800}={}){
  const winning=new Set(),memo=new Map();let nodes=0;
  if(protectedPlayer||attackers.length>12||blockers.length>5||shields>10)return {winning,nodes};
+ // A player hit must remain after the last shield. When even the best
+ // unblocked order falls short, no branch below this position can win.
+ const masks=attackers.map(a=>blockers.reduce((bits,b,j)=>a.blockers.includes(b)?bits|(1<<j):bits,0));
  const visit=(am,bm,n)=>{
   if(!am)return false;
   const key=am+':'+bm+':'+n;if(memo.has(key))return memo.get(key);
   if(nodes++>=maxNodes)return false;
+  if(n>0){
+   let sum=0,least=Infinity;
+   for(let i=0;i<attackers.length;i++)if(am&(1<<i)){
+    const d=attackers[i].damage;sum+=d;least=Math.min(least,d);
+   }
+   if(sum-least<n){memo.set(key,false);return false;}
+  }
   for(let i=0;i<attackers.length;i++)if(am&(1<<i))if(take(i,am,bm,n)){memo.set(key,true);return true;}
   memo.set(key,false);return false;
  };
@@ -14,7 +24,7 @@ export function visibleFinishRoutes(attackers,blockers,shields,{protectedPlayer=
   const a=attackers[i],rest=am&~(1<<i);
   if(n>0&&!visit(rest,bm,Math.max(0,n-a.damage)))return false;
   // The defending player chooses whether and with what to block.
-  for(let j=0;j<blockers.length;j++)if(bm&(1<<j)&&a.blockers.includes(blockers[j])&&!visit(rest,bm&~(1<<j),n))return false;
+  for(let b=masks[i]&bm;b;b&=b-1)if(!visit(rest,bm&~(b&-b),n))return false;
   return true;
  };
  const am=(1<<attackers.length)-1,bm=(1<<blockers.length)-1;

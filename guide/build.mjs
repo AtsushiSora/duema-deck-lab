@@ -405,7 +405,14 @@ function detail(c){
   const related=new Map();
   for(const {main} of examples)for(const key of main.keys())if(key!==id)related.set(key,(related.get(key)||0)+1);
   const companions=new Map();
-  for(const [key,n] of [...related].sort((a,b)=>b[1]-a[1]).slice(0,3))companions.set(key,'同時採用 '+n+' / '+examples.length+'件');
+  // Prefer repeated pairings. Resolve ties using the latest actual list, then its copies.
+  const partnersByUse=[...related].map(([key,n])=>{
+    const recent=examples.find(({main})=>main.has(key));
+    return {key,n,year:recent.d.year,copies:recent.main.get(key)};
+  }).sort((a,b)=>b.n-a.n||b.year-a.year||b.copies-a.copies||a.key.localeCompare(b.key));
+  for(const {key,n,year,copies} of partnersByUse.slice(0,3)){
+    companions.set(key,`同時採用 ${n} / ${examples.length}件 ・ ${year}年度の採用例で${copies}枚`);
+  }
   for(const [a,b,label] of combos)if(a===id||b===id)companions.set(a===id?b:a,label);
   const comparison=comparisons.get(id);
   const substitutes=new Map();
@@ -462,16 +469,17 @@ function detail(c){
   const stats=faces.map(f=>[f.civilizationText||civ,f.costText?'コスト'+f.costText:'',f.typeText].filter(Boolean).join('・')).join(' / ');
   const adoption=examples.length?`掲載した大会デッキ${records.length}件のうち${examples.length}件で採用。`:mention;
   const printing=prints.length?`収録番号${versions.length}種類の絵柄と購入先を確認できます。`:'収録番号は'+(c.number||id).toUpperCase()+'です。';
-  const common=[...related].sort((a,b)=>b[1]-a[1])[0];
+  const highest=partnersByUse[0],common=highest&&[highest.key,highest.n];
   const observed=common?`<p>大会での組み合わせ　<a href="${cardPath(common[0])}">${e(byID.get(common[0]).name)}</a>と同時採用されたのは、このカードを使った${examples.length}件中${common[1]}件です。<a href="#adoptions">採用例を確認</a></p>`:'';
   const identity=[...new Set([...c.tags,...faces.flatMap(f=>(f.race||'').split('/'))].filter(Boolean))].slice(0,3);
   const keywordNote=identity.length?'特徴は'+identity.join('・')+'。':'';
   const historyList=editionsFor(c);
   const partner=common?.[0]||focusLinks[0]?.other||companions.keys().next().value;
-  const together=partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
+  const together=highest?`《${byID.get(highest.key).name}》と大会デッキ${highest.n}件で同時採用。`:
+    partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
   const topics=['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    name+'（'+stats+'）。'+(example?example+'採用。':'')+together+keywordNote+adoption+printing,
+    name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
       <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>

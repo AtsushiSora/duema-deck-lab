@@ -2167,5 +2167,61 @@ export const CHARACTER_PLANS=Object.freeze({
       "アーマード・ファイアー・バード"
     ],
     "style": "tempo"
+  },
+  "lab-tideway-1": {
+    "setup": [
+      "dmex18-029",
+      "dm22rp2-S7",
+      "dmr14-019"
+    ],
+    "bridge": [
+      "dmbd10-010",
+      "dm22ex1-037",
+      "dmrp17-028"
+    ],
+    "engine": [
+      "dm22rp1-7A",
+      "dmrp15-km1"
+    ],
+    "races": [
+      "ジャイアント・ドラゴン"
+    ],
+    "style": "tempo"
+  },
+  "lab-tideway-2": {
+    "setup": [
+      "dmex10-012",
+      "dm26rp4-062"
+    ],
+    "bridge": [
+      "dm22rp2-S5",
+      "dm23rp2-005"
+    ],
+    "engine": [
+      "dm23ex1-004",
+      "dm23rp2-OR02"
+    ],
+    "races": [
+      "アビスドラゴン"
+    ],
+    "style": "grave"
+  },
+  "lab-tideway-3": {
+    "setup": [
+      "dmrp20-055",
+      "dm26ex1-N025"
+    ],
+    "bridge": [
+      "dm26rp1-047",
+      "dm26rp4-S011"
+    ],
+    "engine": [
+      "dmex12-s16",
+      "dm23ex2-009"
+    ],
+    "races": [
+      "ドリームメイト・ドラゴン"
+    ],
+    "style": "control"
   }
 });

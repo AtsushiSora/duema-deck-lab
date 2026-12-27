@@ -1,15 +1,20 @@
 // The queue survives changes of screen. It never sends an in-game action
 // or discards a local CPU game just because a match has been found.
 export function arenaController({send,refresh,notify,visible,timer=setTimeout,cancel=clearTimeout,now=Date.now}){
- let failures=0,polling=0,uncertain=false,nextFull=0,detailUntil=0,identity=null,epoch=0,handle,request=0;
+ let transient=false,failures=0,polling=0,uncertain=false,nextFull=0,detailUntil=0,identity=null,epoch=0,handle,request=0;
  const state={checkedAt:null,open:false,tab:'rooms',style:'any',data:null,busy:false,error:''};
  const emit=()=>refresh(state);
  const clear=()=>{cancel(handle);handle=null;};
  function schedule(){
   clear();
   if(!identity||!visible()||!state.open&&!state.data?.waiting)return;
-  const delay=state.error?Math.min(60000,5000*2**failures):state.data?.waiting?5000:30000;
-  handle=timer(()=>void update('status',{},true),delay);
+  // A waiting ticket expires in about 90s. Recheck quickly after a
+  // transient loss, but never accelerate rate-limited responses.
+  const delay=state.error?Math.min(state.data?.waiting&&transient?15000:60000,5000*2**failures):state.data?.waiting?5000:30000;
+  const generation=request,account=epoch;
+  handle=timer(()=>{
+   if(generation===request&&account===epoch&&visible()&&(state.open||state.data?.waiting))void update('status',{},true);
+  },delay);
  }
  function reset(uid){
   if(identity===uid)return;
@@ -25,6 +30,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
      (state.data?.waiting||state.data?.current))return null;
   // After a lost mutation reply, reconcile first. Never automatically replay it.
   if(uncertain&&task!=='status'){notify('前の操作を確認しています。確認後にもう一度お試しください。');await update();return null;}
+  if(silent&&!visible())return null;
   clear();
   const version=epoch,n=++request;
   polling=silent?n:0;
@@ -40,7 +46,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
     throw Error('対戦状況を確認できません。更新してください。');
    }
    failures=0;uncertain=false;
-   if(response.unchanged&&waitKey)return response;
+   if(response.unchanged&&waitKey){state.checkedAt=now();return response;}
    state.checkedAt=now();nextFull=now()+30000;
    const old=state.data;
    state.data=response.lobby;
@@ -56,6 +62,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    return response;
   }catch(e){
    if(epoch===version&&request===n){
+    transient=!e.status||e.status===502||e.status===504;
     failures=Math.min(failures+1,4);
     if(task!=='status'&&(!e.status||e.status>=500))uncertain=true;
     state.error=uncertain?'操作の反映を確認中です。通信が戻ると自動で確認します。':e.code==='request/schema'?'ランダム対戦はサーバー更新後に使えます。友達と対戦は利用できます。':e.message||'通信を確認してください。';

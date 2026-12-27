@@ -148,11 +148,11 @@ test('legend series hide filters and unlock expert play only for the completed s
  assert.equal(h.read('battle.state.legendExpert'),true);
  assert.equal(h.read('battle.challengeId'),'shobu');
 });
-test('legend previews show the art, name, copies and eligible guide link for all 100 decks',()=>{
+test('legend previews show the art, name, copies and eligible guide link for all 103 decks',()=>{
  const h=harness();seedCharacterSources(h);
  h.read("view='challenge';location.hostname='duema-deck-lab.com'");
  const decks=h.read('[...heroDecks,...rivalDecks,...characterDecks]');
- assert.equal(decks.length,100);
+ assert.equal(decks.length,103);
  for(const d of decks){
   h.read('showLegendDeck('+JSON.stringify(d.id)+')');
   const html=h.dialog.innerHTML,tiles=[...html.matchAll(/<li class="card-guide-tile legend-deck-card">([\s\S]*?)<\/li>/g)];

@@ -2,8 +2,8 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.128';
-import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
+import {heroCardRole} from './hero-draw.js?v=0.722.131';
+import {visibleFinishRoutes} from './attack-plan.js?v=0.722.131';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.
@@ -92,6 +92,12 @@ const recipes=[
  ['combo','dmrp08-005','dmrp08-s04','dmrp08-072','dm23rp3-015'], // 青魔導具
  ['tempo','dm23ex1-058','dm23ex1-005','dm23ex1-024'], // 赤白サムライ
  ['guard','dm24ex4-089','dm23rp3-S03','dmsd21-011'], // 青黒デスパペット
+ ['combo','dmrp20-055','dm23ex2-009','dmex12-s16','dm25rp4-010'],
+ ['grave','dm26rp4-032','dm25rp1-S10','dm22rp1-017','dm20-013'],
+ ['combo','dmsd20-015','dm25rp4-S07','dmrp22-013','dmrp22-025'],
+ ['grave','dm26rp4-032','dm25rp1-S10','dm22rp1-017','dm25rp4-OR1'],
+ ['tempo','dmex18-029','dm22rp1-7A','dm22ex1-037','dmbd10-010'],
+ ['grave','dmex10-012','dm23ex1-004','dm23rp2-005','dm26rp4-024'],
 ];
 const strategies=new WeakMap();
 export function deckTactic(known){
@@ -716,7 +722,9 @@ export function createStrategicAI(api){
    if(revealed.some(y=>y.rev?.race&&c.race?.includes(y.rev.race)&&c.cost>=(y.rev.min||0)))changeBases.add(x.uid);
   }
   const burst=opp.hand.length>0&&revealed.some(c=>faces(c).some(f=>f.speedAttacker&&f.cost<=opp.mana.length+1));
-  return {combo,swarm,grave,fast,discardPunish,changeBases,burst,lightGrave:opp.grave.length<3};
+  const own=root.players[p],tactic=own.tactic;
+  const keep=tacticalKeep(tactic,own.hand,own.battle,own.mana.length);
+  return {combo,swarm,grave,fast,discardPunish,changeBases,burst,keep,tactic,lightGrave:opp.grave.length<3};
  }
  // Compare shield pressure for three combat steps. This is a forecast from
  // visible attackers and standing guards, not a claim about unknown draws.
@@ -727,11 +735,12 @@ export function createStrategicAI(api){
    if(x.faceDown||x.sealed||!isCreature(state,x))continue;
    const c=effective(x,state);
    if(c.noPlayerAttack||c.noShieldBreak||x.tapped&&!api.canUntap(x))continue;
-   hits.push(damage(c));
+   hits.push({damage:damage(c),free:!!(c.unblockable||x.unblocked)});
   }
   if(!hits.length)return 4;
-  const guards=opp.battle.filter(x=>!x.tapped&&!x.faceDown&&!x.sealed&&effective(x,state).blocker).length;
-  const open=hits.sort((a,b)=>b-a).slice(guards);
+  const guards=opp.battle.filter(x=>!x.tapped&&!x.faceDown&&!x.sealed&&isCreature(state,x)&&effective(x,state).blocker).length;
+  let leftGuards=guards;
+  const open=hits.sort((a,b)=>b.damage-a.damage).filter(h=>h.free||leftGuards--<=0).map(h=>h.damage);
   let left=opp.shields.length;
   for(let turn=1;turn<=3;turn++)for(const n of open){
    if(!left)return turn;
@@ -761,6 +770,13 @@ export function createStrategicAI(api){
   // A fast follow-up is possible, not certain. Save a guard when all
   // remaining shields could already be broken by visible attackers.
   if(plan.burst&&shieldCount<=2&&!defenders.length&&opp.battle.some(x=>canHit(next,1-p,x)))score-=12;
+  // With a turn to spare, distinguish a stalled board from a two-turn clock.
+  // Count only creatures, not hidden cards. Do not override a forced finish.
+  if(!state.attack&&own.battle.length&&opp.battle.length&&shieldCount<=4){
+   const ours=raceTurns(state,p),theirs=raceTurns(next,1-p);
+   if(theirs===2&&ours>theirs)score-=plan.fast||plan.swarm?16:9;
+   if(ours===2&&theirs>ours)score+=plan.tactic?.style==='rush'?14:8;
+  }
   return score;
  }
  function expertValue(state,p,plan){
@@ -898,6 +914,13 @@ export function createStrategicAI(api){
    if(expert&&row.a.kind==='charge'){
     const c=card(row.a.cardId);
     const own=root.players[p],opp=root.players[1-p];
+    // Keep the only payoff and its partner together. If a revealed rush
+    // threatens a quick finish, an affordable blocker takes precedence.
+    if(plan.keep.has(row.a.uid)&&plan.tactic&&[plan.tactic.payoff,plan.tactic.partner].includes(c.id)){
+     prior-=plan.keep.get(row.a.uid)*.35;
+    }
+    if((plan.fast||plan.swarm)&&own.shields.length<=2&&c.blocker&&c.cost<=own.mana.length+1&&
+       !own.hand.some(x=>x.uid!==row.a.uid&&card(x).blocker&&card(x).cost<=own.mana.length+1))prior-=16;
     if(c.effect==='redClock')prior+=8;
     const rush=own.hand.find(x=>card(x).speedAttacker&&card(x).opponentManaTap);
     if(rush&&own.mana.length<3){

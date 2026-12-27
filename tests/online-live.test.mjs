@@ -110,3 +110,15 @@ test('live SDK subscription rejects invalid room paths and prevents hints after 
 for(const event of ['signout','switch','dispose'])test('live account wrapper '+event+' detaches listeners and discards callbacks from the old session',async()=>{
  let notify,watch;const c=createAccountClient({fetchConfig:async()=>config,createAdapter:async()=>({watch:cb=>{notify=cb;return()=>{};},read:async()=>null,watchRoom:(code,next,error)=>{watch={code,next,error,stopped:0};return()=>watch.stopped++;}})});await c.init();await notify({uid:'a',name:'A'});const hints=[],errors=[];c.watchOnlineRoom('AAAAAAAAAAAAAAAA',x=>hints.push(x),e=>errors.push(e));watch.next({revision:1,fromCache:false});assert.equal(hints.length,1);if(event==='dispose')c.dispose();else await notify(event==='signout'?null:{uid:'b',name:'B'});watch.next({revision:2,fromCache:false});watch.error(Error('late'));assert.equal(watch.stopped,1);assert.equal(hints.length,1);assert.equal(errors.length,0);c.dispose();
 });
+test('a delayed background read cannot block reconnection or replace the resumed board',async()=>{
+ let release;
+ const h=harness({fetcher:async c=>{
+  if(c.reads===2)return new Promise(resolve=>{release=()=>resolve(reply({...c.room,revision:1}));});
+  return reply(c.room);
+ }});
+ await h.start();await h.hint(1);
+ h.client.setActive(false);h.room={...h.room,revision:3};h.client.setActive(true);await tick();
+ assert.equal(h.client.getState().room.revision,3);
+ release();await tick();assert.equal(h.client.getState().room.revision,3);
+ assert.equal(h.posts,0);assert.equal(h.reads,3);h.client.dispose();
+});
