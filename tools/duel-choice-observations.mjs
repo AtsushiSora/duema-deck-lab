@@ -362,7 +362,7 @@ function drawAndModes({s,t,op,p,q,v,id,next,at,logged,moved,top,draw}){
    assert.equal(next().source,t.source);
   };
  }
- if(['g9Karaku','g18_MusashiDraw','g34_DrawUpTo','s6FumiDraw','g23_DrawUpTo'].includes(op)&&v===true)return draw(1);
+ if(['g9Karaku','g18_MusashiDraw','g34_DrawUpTo','s6FumiDraw','g23_DrawUpTo','g49_Draw'].includes(op)&&v===true)return draw(1);
  if(op==='g7ValSelect'){
   const selected=[...t.selected,...id?[id]:[]];
   if(!selected.length)return;

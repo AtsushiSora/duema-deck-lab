@@ -1,5 +1,6 @@
 import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
+import {sequenceExpectation} from './duel-sequence-observations.mjs';
 import {resolutionExpectation} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
@@ -90,7 +91,7 @@ export function expectation(s,a,e){
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
  const prior=zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
- if(!prior)return resolutionExpectation(s,a,e);
+ if(!prior)return resolutionExpectation(s,a,e)??sequenceExpectation(s,a,e);
  // Only use a second contract when the primary explicitly defers. An
  // assertion failure must always propagate, even if another check could pass.
  const op=s.decision?.task?.op??a.kind;

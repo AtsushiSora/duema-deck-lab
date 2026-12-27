@@ -1,4 +1,4 @@
-import {departure} from './duel-resolution-observations.mjs';
+import {departure,oriotisBottom} from './duel-resolution-observations.mjs';
 import {comboExpectation} from './duel-combo-observations.mjs';
 import assert from 'node:assert/strict';
 
@@ -259,7 +259,7 @@ export function zoneExpectation(s,a,e){
   if(op==='g32_ComplexAttack'&&id){
    const layer=under(t.uid,id);
    assert.ok(layer);
-   const creature=e.card(layer).type==='creature';
+   const creature=e.card(layer).type==='creature',bottom=oriotisBottom(s,p,layer,e);
    return ()=>{
     assert.ok(!under(t.uid,id));
     if(!creature)return assert.ok(at('grave',id));
@@ -268,7 +268,8 @@ export function zoneExpectation(s,a,e){
      assert.ok(s.g22Entries.some(x=>x.p===p&&x.inst.uid===id&&x.options.origin==='grave'));
     }else if(next()?.op==='g32_Put'&&next().target===id){
      assert.ok(at('grave',id));
-    }else if(logged('entryReplace',layer.cardId)){
+    }else if(bottom&&at('deck',id))bottom();
+    else if(logged('entryReplace',layer.cardId)){
      assert.ok(!at('battle',id)&&['mana','hand','deck','grave','extra'].some(zone=>at(zone,id)));
     }else assert.ok(at('battle',id));
    };
@@ -405,6 +406,7 @@ export function zoneExpectation(s,a,e){
    const bounce=s.players[1-p].battle.some(c=>!c.sealed&&!c.faceDown&&e.card(c).g1112UnpaidBounce);
    if(!at(from,id)||from===to)return;
    const picked=[...t.selected,id];
+   const wasTapped=at(from,id).tapped;
    return ()=>{
     const pending=next();
     if(pending?.op===op&&pending.source===t.source&&at(from,id)){
@@ -429,7 +431,12 @@ export function zoneExpectation(s,a,e){
      assert.ok(!at('battle',id));
      if(from!=='grave')moved(from,'grave',id);
     }else if(to==='battle'&&at('mana',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('mana',id).cardId)){
-     moved(from,'mana',id);
+     if(from==='mana'){
+      // Mana-to-mana replacement leaves the same card in its original state.
+      assert.ok(!at('battle',id));
+      assert.equal(at('mana',id).tapped,wasTapped);
+      assert.equal(s.players[p].mana.filter(x=>x.uid===id).length,1);
+     }else moved(from,'mana',id);
     }else if(bounce&&to==='battle'&&at('hand',id)&&logged('leave',at('hand',id).cardId)){
      assert.ok(!at('battle',id));
      if(from!=='hand')moved(from,'hand',id);

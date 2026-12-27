@@ -306,7 +306,7 @@ export function comboExpectation(s,a,e){
   return ()=>{assert.equal(next()?.op,'g2_DamdTo');assert.equal(next().target,id);};
  }
  if(op==='g2_DamdTo'&&['grave','mana','hand'].includes(v)&&at('battle',t.target,q)){
-  return ()=>moved('battle',v,t.target,q);
+  return departure(s,q,t.target,v);
  }
  if(op==='g2_Invade'&&v===true){
   const base=s.attack.attacker;

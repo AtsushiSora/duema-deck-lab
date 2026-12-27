@@ -84,6 +84,20 @@ export function departure(s,who,id,to){
  };
 }
 
+// A successful entry and an immediate trip to the bottom of the deck
+// can occur in the same step. Check both the trigger and the physical card.
+export function oriotisBottom(s,p,card,e){
+ if(!card||e.card(card).cost<=s.players[p].mana.length||
+    !s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).name==='制御の翼 オリオティス'))return;
+ const {uid,cardId}=card,start=s.log.length;
+ return ()=>{
+  const own=s.players[p];
+  assert.equal(own.deck.at(-1)?.uid,uid);
+  assert.ok(!own.battle.some(x=>x.uid===uid));
+  assert.ok(s.log.slice(start).some(x=>x.type==='leave'&&x.player===p&&x.cardId===cardId));
+ };
+}
+
 export function resolutionExpectation(s,a,e){
  const d=s.decision,t=d?.task??d??{},op=t.op??a.kind,v=d?.choices?.[a.choice]?.value;
  const p=t.p??a.player,q=1-p,id=uid(v)??a.uid??a.shield??(op==='allowLeave'?t.uid:undefined);
@@ -254,7 +268,16 @@ export function resolutionExpectation(s,a,e){
  };
  if(['g25_Put','g25_PegEnter','g15_Deploy','putCreature'].includes(op)&&v!==null){
   const host=t.target??t.uid;
+  const origin=op==='putCreature'&&t.origin&&at(t.origin,host);
+  const base=id&&at('battle',id);
+  const baseSerial=base?.incarnation;
   if(host)return ()=>{
+   if(origin&&base&&at('mana',host)&&events('entryReplace').some(x=>x.player===p&&x.cardId===origin.cardId)){
+    assert.ok(!at('battle',host)&&at('battle',id));
+    assert.equal(at('battle',id).incarnation,baseSerial);
+    if(t.origin!=='mana')assert.ok(!at(t.origin,host));
+    return;
+   }
    const creature=at('battle',host);assert.ok(creature);
    if(id)assert.ok(creature.under?.some(c=>c.uid===id)&&!still());
   };
@@ -480,6 +503,13 @@ export function resolutionExpectation(s,a,e){
  }
  if(op==='g3_BabaDeploy'&&v)return moved('grave','battle',[t.uid]);
  if(op==='g34_ShieldEnter2613'&&picks.length<2)return ()=>assert.deepEqual(next().selected,[...selected,v]);
+ if(op==='g37Blue'&&v&&at('hand',t.uid)){
+  const bottom=oriotisBottom(s,p,at('hand',t.uid),e);
+  if(bottom)return ()=>{
+   assert.ok(!at('hand',t.uid)&&events('gaiaSummon').some(x=>x.cardId===t.source&&x.player===p));
+   bottom();
+  };
+ }
  if(['discardChosen','g37Blue','g14_MMM','g10_RevDeclare','g34_ShieldEnter2613'].includes(op)&&v)
   return moved('hand','battle',[t.uid]);
  if(op==='g13_GravePlayer'||op==='g16RecyclePlayer'){
@@ -642,6 +672,13 @@ export function resolutionExpectation(s,a,e){
  if(op==='modes'&&t.remaining===1&&selected.every(x=>x===v)){
   if(t.family==='ater'&&v===0&&!s.players[q].battle.some(x=>e.isCreature(s,x)))
    return ()=>assert.ok(next().op!=='powerMinus'&&!events('leave').length);
+  if(t.family==='icicle'&&v===0&&!s.players[q].battle.length){
+   const limits=s.extLimits?.length??0;
+   return ()=>{
+    assert.notEqual(next().op,'attackBlock');
+    assert.ok(!s.extLimits?.slice(limits).some(x=>x.kind==='attack'||x.kind==='block'));
+   };
+  }
   if(t.family==='icicle'&&v===2&&s.players[p].hand.every(x=>e.card(x).cost>2))
    return ()=>assert.ok(next().op!=='execute'&&!events('deploy').length);
  }
