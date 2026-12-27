@@ -786,3 +786,22 @@ test('resume recovers a random queue after reload and cancellation restores both
  assert.equal(h.read('onlineState.room.phase'),'waiting');
  h.read('onlineClient.dispose()');
 });
+
+test('sole end turn submits once directly on the current online prompt',async()=>{
+ const h=harness();
+ try{
+  await h.login();await h.click('online-create');await h.friend();
+  await h.editGame(s=>{s.phase='attack';s.active=0;s.decision=null;s.players[0].battle=[]});
+  const end={index:moveIndex(h,'endTurn'),token:h.read('onlineNextActionPrompt.token'),context:h.read('onlineActionScope.token'),revision:String(h.read('onlineState.room.revision'))};
+  assert.match(h.root.innerHTML,/data-action="online-next-end"[^>]*>ターンを終了する</);
+  const before=h.game().actions;
+  await h.dispatch('online-next-end',{...end,revision:'-1'});
+  await h.dispatch('online-next-end',{...end,context:'stale'});
+  assert.equal(h.game().actions,before);
+  await h.click('online-next-end',end);
+  assert.equal(h.game().active,1);
+  assert.equal(h.game().actions,before+1);
+  await h.dispatch('online-next-end',end);
+  assert.equal(h.game().actions,before+1);
+ }finally{h.read('onlineClient.dispose()')}
+});

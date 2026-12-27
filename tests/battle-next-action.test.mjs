@@ -34,3 +34,13 @@ test('collapse2860 header collapses or reopens only visible guidance with curren
 test('guides2869 restored header uses the same escaped operation caption and has no move index',async()=>{
  const {nextActionCollapseHTML}=await import('../dist/battle-next-action.js'),p=observe(null,{model:{label:'<img onerror="bad()">'}}),html=nextActionCollapseHTML({...p,open:false},{prefix:'manual'});assert.match(html,/manual-next-restore/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|data-index/);
 });
+
+test('direct turn end requires a sole legal move and never skips a pending decision',()=>{
+ const end={kind:'endTurn',id:0};
+ const actions=[end];
+ const html=(args,prefix='manual')=>nextActionPromptHTML(observe(null,{model:model('attack',{actions,...args})}),{prefix,revision:3,context:'scope'});
+ assert.match(html({}),/data-action="manual-next-end" data-index="0"[^>]*>ターンを終了する</);
+ assert.match(html({},'online'),/data-action="online-next-end"[^>]*data-revision="3"/);
+ for(const args of [{decision:true},{attacks:1},{actions:[]},{actions:[end,{kind:'attack',id:1}]},{actions:[{kind:'endTurn'}]},{actions:[end,{kind:'use',id:1}]},{payment:true},{human:false},{spectator:true},{finished:true},{complete:true}])
+  assert.doesNotMatch(html(args),/-next-end/);
+});

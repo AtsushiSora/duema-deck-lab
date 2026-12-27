@@ -22,7 +22,7 @@ import {observeBoardOverview,toggleBoardOverview} from './battle-board-overview.
 import {readCentralCommentary,saveCentralCommentary,bindCentralCommentary} from './battle-commentary.js';
 import {createCardFinder,cardFinderHTML,finderCards} from './card-finder.js';
 import {createResultCues,resultSnapshot,bindResultCues} from './battle-result-cues.js';
-import {nextActionPromptModel,observeNextActionPrompt,matchesNextActionPrompt,consumeNextActionPrompt,createNextActionDrag,readNextActionVisibility,saveNextActionVisibility} from './battle-next-action.js';
+import {soleTurnEnd,nextActionPromptModel,observeNextActionPrompt,matchesNextActionPrompt,consumeNextActionPrompt,createNextActionDrag,readNextActionVisibility,saveNextActionVisibility} from './battle-next-action.js';
 import {bindBeginnerArrows} from './beginner-arrows.js';
 import {beginnerCPUOptions} from './beginner-cpu.js';
 import {nextBattleLayoutMode,readBattleLayoutMode,saveBattleLayoutMode,readGuideIntro,saveGuideIntro,battleLayoutPickerHTML,bindGuideScreen} from './battle-layout-modes.js';
@@ -3094,6 +3094,18 @@ document.addEventListener('click',async event=>{
   onlineNextActionPrompt={...onlineNextActionPrompt,open:true,token:uid()};
   if(boardOverviewState?.active)boardOverviewState={...boardOverviewState,active:false,token:uid()};
   render();document.querySelector('.battle-next-action .primary')?.focus({preventScroll:true});
+ }
+ else if(action==='manual-next-end'){
+  if(!nextPromptEnabled||!manualNextPromptMatches(el)||!manualNextActionPrompt.open||manualNextActionPrompt.model.endIndex!==a)return;
+  const s=battle.state;
+  if(s.phase!=='attack'||s.decision||battle.spectator||soleTurnEnd(getLegalActions(s))!==a)return;
+  await humanAction(a);
+ }
+ else if(action==='online-next-end'){
+  if(!nextPromptEnabled||!onlineNextPromptMatches(el)||!onlineActionContextMatches(el)||!onlineNextActionPrompt.open||onlineNextActionPrompt.model.endIndex!==a)return;
+  const g=onlineState.room.game;
+  if(g?.phase!=='attack'||g.decision||g.waitingForChoice||g.manaPayment||g.selectionProgress||soleTurnEnd(g.actions)!==a)return;
+  await onlineMove(a);
  }
  else if(action==='manual-next-open'||action==='manual-next-board'){
   if(!nextPromptEnabled||!manualNextPromptMatches(el))return;
