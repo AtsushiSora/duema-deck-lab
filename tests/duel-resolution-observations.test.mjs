@@ -1,0 +1,136 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,give,e} from './target-fixture.mjs';
+import {expectation} from '../tools/duel-observations.mjs';
+import {resolutionExpectation} from '../tools/duel-resolution-observations.mjs';
+
+function begin(player){
+ const s=setup();s.turn=5;s.active=player;
+ for(const i of [0,1])give(s,i,'deck',Array(12).fill('dm01-108'));
+ return s;
+}
+function offer(s,op,source,value,extra={}){
+ const p=s.active;
+ s.decision={type:'extended',player:p,task:{op,p,source,controller:p,...extra},choices:[{label:'選択',value,score:1}]};
+}
+function step(s,value){
+ const a=e.getLegalActions(s).find(x=>x.kind==='extended'&&s.decision.choices[x.choice].value===value);
+ assert.ok(a);
+ const check=expectation(s,a,e);assert.equal(typeof check,'function');
+ e.step(s,a);assert.notEqual(check(),false);
+ return check;
+}
+for(const p of [0,1]){
+ test('same printed card, different instance in discard and draw / seat '+p,()=>{
+  const s=begin(p),[x,y]=give(s,p,'hand',['dm01-108','dm01-108']);
+  offer(s,'g24_Loot','dmrp11-s07',y.uid);
+  const check=step(s,y.uid);
+  assert.equal(s.players[p].hand.length,3);
+  s.players[p].grave=[x];
+  assert.throws(check,assert.AssertionError);
+ });
+ test('Shutter carries the first selection then taps both / seat '+p,()=>{
+  const s=begin(p),[x,y,z]=give(s,1-p,'battle',Array(3).fill('dm01-100'));
+  offer(s,'g21Shutter','dmex06-024',x.uid,{selected:[]});
+  const partial=step(s,x.uid);
+  s.decision.task.selected[0]=z.uid;
+  assert.throws(partial,assert.AssertionError);
+  s.decision.task.selected[0]=x.uid;
+  const check=step(s,y.uid);
+  assert.ok(!z.tapped);
+  x.tapped=false;assert.throws(check,assert.AssertionError);
+ });
+ test('power loss is tied to the target and expires at end of turn / seat '+p,()=>{
+  const s=begin(p),[x]=give(s,1-p,'battle',['dm26rp1-S002']);
+  offer(s,'g23_Minus','dm22rp2-S5',x.uid);
+  const check=step(s,x.uid);
+  x.powerModifiers.at(-1).amount=-1000;
+  assert.throws(check,assert.AssertionError);
+ });
+ test('declined summon must leave the mana card in place / seat '+p,()=>{
+  const s=begin(p),[x]=give(s,p,'mana',['dm01-100']);
+  offer(s,'g1_SkyDeploy','dmex06-011',null);
+  const check=step(s,null);
+  s.players[p].mana=[];s.players[p].battle.push(x);
+  assert.throws(check,assert.AssertionError);
+ });
+ test('four mana choices must include the last one / seat '+p,()=>{
+  const s=begin(p),cards=give(s,p,'mana',Array(5).fill('dm01-108'));
+  for(const x of cards)x.tapped=true;
+  offer(s,'g49_Kent','dm25ex2-084',cards[0].uid,{selected:[]});
+  let check;
+  for(const x of cards.slice(0,4))check=step(s,x.uid);
+  assert.ok(cards[4].tapped);
+  cards[3].tapped=true;assert.throws(check,assert.AssertionError);
+ });
+}
+test('Watch returns one creature while EX Life shields the other',()=>{
+ const s=begin(0),[x,y]=give(s,1,'battle',['dmrp17-s07','dm01-100']);
+ const shields=s.players[1].shields,linked=shields[2],other=shields[1];
+ x.exLifeShieldUid=linked.uid;
+ offer(s,'g1_WatchBounce','dmex06-011',y.uid,{selected:[x.uid]});
+ const check=step(s,y.uid);
+ assert.ok(s.players[1].hand.some(c=>c.uid===y.uid));
+ assert.ok(s.players[1].grave.some(c=>c.uid===linked.uid));
+ s.players[1].grave=[other];
+ assert.throws(check,assert.AssertionError);
+});
+test('G-NEO sacrifice accounts for all cards underneath',()=>{
+ const s=begin(0),[x,...under]=give(s,0,'battle',['dm25rp4-S07','dm01-100','dm01-108']);
+ s.players[0].battle=[x];x.under=under;
+ offer(s,'g24_EnemySacrifice','dmrp11-s07',x.uid);
+ const check=step(s,x.uid);
+ assert.equal(s.players[0].battle[0].uid,x.uid);
+ assert.deepEqual(s.players[0].grave.map(y=>y.uid).sort(),under.map(y=>y.uid).sort());
+ s.players[0].grave.pop();
+ assert.throws(check,assert.AssertionError);
+});
+test('unknown choices and unrecognized confirmations stay unverified',()=>{
+ const s=begin(0),a={kind:'extended',choice:0,player:0};
+ offer(s,'unknown','dm01-101',null);
+ assert.equal(expectation(s,a,e),undefined);
+ offer(s,'g35_Custom','dm01-101',null,{name:'unrecognized'});
+ assert.equal(resolutionExpectation(s,a,e),undefined);
+ offer(s,'g1_WatchBounce','dmex06-011',null,{selected:['missing']});
+ assert.equal(resolutionExpectation(s,a,e),undefined);
+});
+
+test('a repeated G-Strike consumes exactly one declaration per choice',()=>{
+ const s=begin(0),source='dm24ex1-051',[x]=give(s,0,'hand',[source]);
+ const queue=s.triggers={gsUndeclared:[x.uid,x.uid],gsDeclared:[]};
+ offer(s,'gsDeclare',source,true,{uid:x.uid});
+ const a=e.getLegalActions(s).find(a=>a.kind==='extended');
+ const check=expectation(s,a,e);
+ s.log.push({type:'gStrike',cardId:source,player:0});
+ assert.throws(check,assert.AssertionError);
+ queue.gsUndeclared.shift();queue.gsDeclared.push(x.uid);
+ check();
+ queue.gsUndeclared.shift();
+ assert.throws(check,assert.AssertionError);
+});
+test('Party returns only the chosen graveyard to the bottom of its deck',()=>{
+ const s=begin(0),own=give(s,0,'grave',['dm01-108']),cards=give(s,1,'grave',['dm01-100','dm01-108']);
+ const bottom=cards.map(x=>x.uid).sort();
+ offer(s,'g47_Party','dmrp22-044',1);
+ const check=step(s,1);
+ assert.deepEqual(s.players[1].deck.slice(-2).map(x=>x.uid).sort(),bottom);
+ assert.equal(s.players[0].grave.length,1);
+ s.players[1].deck.push(own[0]);
+ assert.throws(check,assert.AssertionError);
+});
+test('Dark King Zero pays three plus three before milling four and choosing a revival',()=>{
+ const s=begin(0),ids=['dm01-090','dm01-054','dm01-055'];
+ give(s,0,'mana',[]);
+ const hand=[...give(s,0,'hand',[...ids,'dmex15-b016'])],battle=[...give(s,0,'battle',ids)];
+ const a=e.getLegalActions(s).find(x=>x.kind==='play'&&x.role==='zero');
+ assert.ok(a);
+ const start=expectation(s,a,e);e.step(s,a);start();
+ assert.equal(s.players[0].grave.length,0);
+ const cards=[...hand.slice(0,3),...battle];
+ let check;
+ for(const x of cards)check=step(s,x.uid);
+ assert.equal(s.players[0].grave.length,10);
+ assert.equal(s.decision.task.op,'g34_Select');
+ s.players[0].grave.pop();
+ assert.throws(check,assert.AssertionError);
+});

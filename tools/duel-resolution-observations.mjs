@@ -1,0 +1,573 @@
+import assert from 'node:assert/strict';
+
+// Operation contracts for resolving extended choices. Capture identity before
+// step(), including the owner when the chooser is acting on the other player.
+const groups=rows=>new Map(Object.entries(rows).flatMap(([value,ops])=>ops.split(' ').map(op=>[op,value])));
+const zones={H:'hand',B:'battle',G:'grave',D:'deck',M:'mana',S:'shields'};
+const transfers=groups({
+ HB:'g14_MMMPut deployEvolve g13_SB g15_LightEvolution g19SelectDeploy g28_Execute g33_FinalPick g50_RxEvolve urEvolve',
+ BG:'allowLeave g31_Heavy g33_Destroy g38_Yabadan g3_Fight g40_BadDebt g44_SchoolOpponent g49_HumptyDestroy g50_Feather darkFight g17_Scarlet destroyCost',
+ BH:'g3_Bounce g17_Bounce elementBounce g48_MercuryBounce g48_Bounce s6Bounce',
+ GH:'g24_GraveHand g38_Sycrill g49_JaouReturn',
+ HG:'g13_Murder g24_Loot g34_HandFollow584 g34_KatsuLoot321 g37Cho g37Testa g38_DoryumCost g50_GodDiscard s6Inspect',
+ MH:'g17_ReturnMana g1_ManaHand g27_Recover g2_ReturnCreature g36Recover g48_ManaHand g5Siren g81_Saiphos',
+ SH:'g19AmeliaReturn g19Dran g26_Saint g31_Oni g34_Break497 g34_ShieldHandFollow1017 g40_Break g48_EmeralTake g49_Jaou jadowShield judgeBreak replaceEscape',
+ HS:'g37ShieldHand g48_Emeral g48_Pakrio g56_Emeral',
+ HM:'g47_HandMana g5HandMana',
+ BM:'g16ManaTarget g1_Sky',
+ MB:'g1_SkyDeploy g21MinoAttack',
+ DH:'g14_Prison g28_TakaPick g3_Katsu g47_LookPick g82_SearchPick search',
+ DB:'g8_FinalNext g12Next g17_Mekraid g18_Mekraid g19MekraidLook g27_WestUse g34_DoubleRaidUse revealEvolve',
+ GB:'evolve g3_JaouDeploy g45_BruceRevive g45_SagaPick',
+ BS:'g10_Shield g8_Zeos',
+ BD:'g15_Korail',HD:'g27_HandTop g2_Zard g48_TopHand g50_Storie',
+ SG:'replaceCryShield2633',MG:'g34_ExtremeMetalMana2642',GM:'g21MinoRecover',SM:'g38_Esmer'
+});
+const multi=new Set('g14_G3Pick g8_FinalPick g38_DoryumCost g48_TopHand g34_DoubleRaidPick g12Select g17_YukiCharge g1_WatchBounce g20Shuffle g21Shutter g24_UraReplace g27_Recover g27_Tap g28_Modes g34_GravePick598 g34_MarshalExchange1648 g37ChoTargets g39_Pointer g3_FinalSelect g44_SchoolSelect g49_InterviewTargets g7Select g91_NatsukiPick g34_Break497'.split(' '));
+const topMoves=groups({
+ hand:'g14_Helt g19SheketDraw g23_DrawUpTo g48_Flower g50_GodEnd',
+ mana:'g16OptionalRamp g25_Pegasus g27_Golgy',
+ shields:'g19Shield g26_TopShield g36DNA'
+});
+const declined=groups({
+   hand:'execute g34_Execute g47_Execute g18_Bui g18_Generate g15_AQ g15_LightSeed g15_StarEvo g17_YukiCharge g20Select g34_DiscardFor248 g50_RxEvolve urEvolve g35_Custom g14_MMMPut skipDeploy skipGaiaSummon',
+   grave:'g13_FootRecover g20Takeback g38_Sycrill g45_SagaPick g49_JaouReturn s6MaryRevive recycleSelect',
+   shields:'g49_Jaou g34_ShieldHandFollow1017',
+   mana:'g1_SkyDeploy g28_ManaDeploy g34_CrystalManaDown1175',
+   deck:'g11_Search g13_Mill g34_DrawUpTo g34_RaidPick g28_PizzaPick optionalDrawOne optionalLoot g8_FinalPick g12Dragon',
+   battle:'destroyCost g31_Heavy g50_JoEnd s6Sacrifice g3_Bounce g1_WatchBounce g10_Shield g34_Target g26_Ever g17_Heavy g75_Dolzark g29_Arc g40_Fiona g13_Lord g9Hime g38_Party g48_Max',
+   battleEvent:'g34_FightPair586 g34_FightEnemy240 g35_Fight g50_Battle darkFight',
+   reveal:'g17_RevealHand',skipTurn:'g1_Skip',ramp:'g17_TermMana',end:'endJagan',cast:'g24_Timp'
+  });
+const follow={
+ g13_Makua:'g13_GravePlayer',g13_WMek:'g13_MekPick',g15_Slotton:'g15_LightEvolution',g15_Rune:'execute',
+ g17_RevealCost:'g17_LakeBounce',g17_Terminal:'g17_TermDraw',g18_ChooseFreeCross927:'g18_FreeCross',
+ g19Mekraid:'g19MekraidLook',g1_Kiinary:'g1_KiinaryBounce',g20Sharappu:'g20Shuffle',g23_Gareck:'revive',
+ g27_West:'g27_WestUse',g2_FireCost:'destroyCost',g31_Metal:'g34_ExtremeMetalMana2642',
+ g33_Mirror:'g33_MirrorShield',g34_Peek585:'g34_Picador2730',g37GalaxyMax:'g37ShieldHand',
+ g38_Ukidu:'g38_UkiduReplace',g40_Sonkun:'g40_Break',g42_BigGuard:'g34_Put',g48_Loot:'discard',
+ g5Courage:'destroyPower',g8_DragonShield:'g8_DragonShieldStack',g8_Savak:'g8_SavakShield',g9FireModes:'execute',
+ replaceEver:'everShields',replaceGraveBottom1202:'graveBottomStay1202',replaceMana:'leaveMana',stopJudge:'judgeBreak'
+};
+const uid=x=>x?.uid??x;
+// A move may still be awaiting the replacement decision. Otherwise
+// account for the same incarnation and every card actually spent to stay.
+export function departure(s,who,id,to){
+ const get=(zone,x)=>s.players[who]?.[zone]?.find(c=>c.uid===x);
+ const target=get('battle',id);
+ if(!target)return;
+ const {incarnation,cardId,exLifeShieldUid:shield}=target;
+ const under=target.under?.map(uid)??[],start=s.log.length;
+ const logged=type=>s.log.slice(start).some(x=>x.type===type&&x.cardId===cardId&&x.player===who);
+ return ()=>{
+  const current=get('battle',id);
+  if(!current)return assert.ok(get(to,id),id+' expected in '+to);
+  assert.equal(current.incarnation,incarnation);
+  if(s.leaving?.rows.some(r=>r.uid===id&&r.player===who&&r.to===to))return;
+  if(shield&&logged('exLifeReplace')){
+   assert.ok(!get('shields',shield)&&get('grave',shield)&&!current.exLifeShieldUid);
+   return;
+  }
+  assert.ok(under.length&&logged('gNeoReplace'),id+' missing replacement');
+  for(const x of under)assert.ok(get(to,x)&&!current.under?.some(y=>y.uid===x));
+ };
+}
+
+export function resolutionExpectation(s,a,e){
+ const d=s.decision,t=d?.task??d??{},op=t.op??a.kind,v=d?.choices?.[a.choice]?.value;
+ const p=t.p??a.player,q=1-p,id=uid(v)??a.uid??a.shield??(op==='allowLeave'?t.uid:undefined);
+ const at=(zone,id,who=p)=>s.players[who]?.[zone]?.find(c=>c.uid===id);
+ const owner=(zone,id)=>[p,q].find(i=>at(zone,id,i));
+ const next=()=>s.decision?.task??s.decision??{};
+ const expectNext=name=>()=>assert.equal(next().op??next().type,name,op);
+ const start=s.log.length,events=type=>s.log.slice(start).filter(x=>x.type===type);
+ const moved=(zone,to,ids,who=p)=>{
+  if(!ids.length||!ids.every(x=>at(zone,x,who)))return;
+  return ()=>{for(const x of ids){
+   assert.ok(!at(zone,x,who),op+' retained '+x+' in '+zone);
+   assert.ok(at(to,x,who),op+' expected '+x+' in '+to);
+  }};
+ };
+ const top=(to,n=1,who=p)=>moved('deck',to,s.players[who].deck.slice(0,n).map(uid),who);
+ const selected=Array.isArray(t.selected)?t.selected:[],picks=selected.map(uid);
+ if(op==='breakShields'&&a.shields?.length)return moved('shields','hand',a.shields,q);
+ if(multi.has(op)&&Array.isArray(t.selected)&&v!=null){
+  const expected=structuredClone([...selected,v]),ids=expected.map(uid);
+  const plan={
+   g37ChoTargets:['battle','grave',q],g44_SchoolSelect:['battle','grave',p],
+   g27_Recover:['mana','hand',p],
+   g34_GravePick598:['grave','deck',t.owner],g49_InterviewTargets:['battle','grave',q]
+  }[op];
+  const bounce=op==='g1_WatchBounce'&&ids.map(x=>departure(s,owner('battle',x),x,'hand'));
+  const verify=plan&&moved(plan[0],plan[1],ids,plan[2]);
+  const broken=op==='g34_Break497'?owner('shields',id):undefined;
+  const shields=s.players[broken]?.shields.map(uid);
+  const remaining=t.ids?.filter(x=>!ids.includes(x));
+  return ()=>{
+   if(next().op===op&&next().selected?.length===expected.length){
+    assert.deepEqual(next().selected,expected,op);
+    return;
+   }
+   if(op==='g14_G3Pick'){
+    for(const x of ids)assert.ok(at('battle',x)?.g14G?.some(row=>row.turn===s.turn));
+    return;
+   }
+   if(bounce){
+    for(const check of bounce){assert.ok(check);check();}
+    return;
+   }
+   if(verify)return verify();
+   if(op==='g48_TopHand')return assert.deepEqual(s.players[p].deck.slice(0,ids.length).map(uid),ids);
+   if(op==='g38_DoryumCost')return assert.ok(ids.every(x=>at('grave',x)));
+   if(op==='g34_Break497'&&shields){
+    for(const x of shields){
+     const hit=t.keep==null?ids.includes(x):!ids.includes(x);
+     assert.ok(at(hit?'hand':'shields',x,broken));
+    }
+   }else if(op==='g28_Modes'){
+    assert.equal(next().op,'g28_Execute');assert.deepEqual(next().selected,expected);
+   }else if(op==='g34_DoubleRaidPick'||op==='g12Select'){
+    assert.equal(next().op,op==='g12Select'?'g12Next':'g34_DoubleRaidUse');
+    assert.deepEqual(next().remaining,expected);
+   }else if(op==='g7Select'){
+    assert.equal(next().op,'g7Next');assert.deepEqual(s.decision.choices.map(c=>c.value),expected);
+   }else if(op==='g24_UraReplace'){
+    for(const x of ids)assert.ok(at('deck',x));assert.ok(events('uraReplace').length);
+   }else if(op==='g91_NatsukiPick'){
+    assert.ok(at('shields',ids[0])&&at('mana',ids[1])&&at('grave',remaining[0]));
+   }else if(op==='g21Shutter'||op==='g27_Tap'){
+    for(const x of ids){
+     const card=at('battle',x,q);assert.ok(card?.tapped);
+     if(op==='g21Shutter')assert.ok(card.skipUntap);
+    }
+   }else if(op==='g39_Pointer'){
+    for(const x of ids)assert.ok(s.leaving?.rows.some(r=>r.uid===x&&r.to==='deck')||at('deck',x,owner('deck',x)));
+   }else return false;
+  };
+ }
+ if(op==='g34_LookPick'&&t.ids?.includes(id)&&t.stages?.[t.stage]&&Array.isArray(t.chosen)){
+  const verify=moved('deck',t.stages[t.stage].to,[...t.chosen.map(uid),id]);
+  return ()=>{
+   if(next().op===op&&next().chosen?.length&&next().stage===t.stage)
+    assert.deepEqual(next().chosen,[...t.chosen,id]);
+   else if(verify)verify();
+   else return false;
+  };
+ }
+ if(op==='g1_Look'&&['hand','mana'].includes(v))return top(v);
+ if(op==='s6Slash'&&Array.isArray(v))return v[0]===0?top('hand',3):expectNext('revive');
+ if(op==='useRamp'){
+  const ids=s.players[p].deck.slice(0,4).map(uid);
+  if(ids.length===4)return ()=>{
+   for(const x of ids)assert.ok(at('mana',x)?.tapped);
+   expectNext('manaTop')();assert.equal(next().count,2);
+  };
+ }
+ if(op==='g17_TermDraw'&&v===true)return top('hand',s.players[p].hand.length);
+ if(op==='g14_MomoShield'&&id)return moved('shields','hand',[id]);
+ if((op==='g14_MomoShield'||op==='g7Terminal')&&v===null){
+  const shields=s.players[p].shields.map(uid);
+  return ()=>{
+   assert.deepEqual(s.players[p].shields.map(uid),shields);
+   if(op==='g7Terminal')assert.ok(!s.g7TerminalUsed?.[p]);
+   assert.notEqual(next().op,op);
+  };
+ }
+ if(topMoves.has(op)&&(v===true||Number.isInteger(v)&&v>0))
+  return top(topMoves.get(op),v===true?1:v);
+ if(follow[op]&&v!==null){
+  const mode={g13_Makua:'grave',g15_Slotton:'deploy',g23_Gareck:'revive',g37GalaxyMax:'both',
+   g40_Sonkun:3,g5Courage:1,g8_DragonShield:'stack',g9FireModes:0}[op];
+  if(mode===undefined||mode===v){
+   const move=op==='g15_Rune'?top('grave',3):op==='g48_Loot'?top('hand'):undefined;
+   if(op==='g34_Peek585'&&!t.g2730Picador)return;
+   return ()=>{
+    expectNext(follow[op])();
+    move?.();
+    if(op==='g20Sharappu')assert.equal(next().owner,v);
+    if(op==='g38_Ukidu')assert.deepEqual(next().target,v);
+    if(op==='g34_Peek585')assert.equal(next().shieldUid,id);
+    if(op==='g8_Savak'||op==='g1_Kiinary')assert.equal(next().target,id);
+    if(op==='g17_Terminal')assert.ok(s.g7TerminalUsed[p]);
+   };
+  }
+ }
+ const field=owner('battle',id),target=at('battle',id,field),still=()=>at('battle',id,field);
+ if(op==='g34_GravePick598'&&Number.isInteger(v))return ()=>{
+  assert.equal(next().op,op);assert.equal(next().owner,v);
+ };
+ if(op==='g15_LightEvolution'&&id)return ()=>{
+  if(next().op==='g15_Deploy')assert.equal(next().uid,id);
+  else assert.ok(at('battle',id));
+ };
+ if(['g25_Put','g25_PegEnter','g15_Deploy','putCreature'].includes(op)&&v!==null){
+  const host=t.target??t.uid;
+  if(host)return ()=>{
+   const creature=at('battle',host);assert.ok(creature);
+   if(id)assert.ok(creature.under?.some(c=>c.uid===id)&&!still());
+  };
+ }
+ if(op==='replaceEscape'&&a.shield)return ()=>{
+  const row=s.leaving?.rows.find(r=>r.uid===t.uid);
+  if(row)assert.deepEqual(row.plan,{kind:'escape',shield:a.shield});
+  else assert.ok(at('battle',t.uid)&&at('hand',a.shield));
+ };
+ if(op==='replaceSavak')return ()=>assert.ok(at('battle',t.uid)&&at('grave',a.shieldCard,a.owner));
+ if(op==='replaceGneo'){
+  const row=s.leaving?.rows.find(r=>r.uid===t.uid);
+  const under=at('battle',t.uid)?.under?.map(uid);
+  if(row&&under?.length)return ()=>assert.ok(at('battle',t.uid)&&under.every(x=>at(row.to,x)));
+ }
+ if(target&&['g1_Orugate','g3_Bounce','g17_Bounce','g48_MercuryBounce','g48_Bounce','s6Bounce','elementBounce','destroyCost'].includes(op))
+  return departure(s,field,id,op==='destroyCost'?'grave':'hand');
+ if(op==='g7Next'&&id)return ()=>assert.ok(at('battle',id));
+ if(op==='g23_Unseal'&&id)return ()=>assert.ok(at('grave',id));
+ if(op==='g15_Keep'&&target)return ()=>assert.ok(still()&&t.kept.every(x=>at('battle',uid(x),owner('battle',uid(x)))));
+ if(op==='g19VenerakLeave'&&target)return ()=>assert.ok(still()?.skipUntap);
+ if(['dragonTap','g15_Tap','g7EnemyTap'].includes(op)&&target)return ()=>assert.ok(still()?.tapped);
+ if(op==='g159C_Nyani'&&v==='tap'){
+  const ids=s.players[q].battle.filter(x=>!x.sealed&&e.card(x).type==='creature').map(uid);
+  return ()=>assert.ok(ids.every(x=>at('battle',x,q)?.tapped)&&next().op!==op);
+ }
+ if(op==='g9Peecap'&&target)return ()=>assert.ok(still()?.g9Speed?.some(x=>x.spellSource===t.source));
+ if(op==='attackBlock'||op==='g17_Lock'){
+  const turn=s.turn;
+  return ()=>{
+  if(s.turn!==turn&&s.active===p)return assert.ok(!s.extLimits.some(x=>x.uid===id&&x.who===p&&x.expires==='start'));
+  for(const kind of ['attack','block'])assert.ok(s.extLimits?.some(x=>x.kind===kind&&x.uid===id&&x.player===field&&x.expires==='start'));
+  };
+ }
+ if(['g23_Minus','powerMinus'].includes(op)&&target){
+  const amount=op==='g23_Minus'?-3000:-4000,n=target.powerModifiers?.length??0;
+  return ()=>assert.ok(at('grave',id,field)||still()?.powerModifiers?.slice(n).some(x=>x.amount===amount&&x.expires==='end'));
+ }
+ if(op==='g14_Order'||op==='g18_Order'||op==='g29_Order'){
+  const rest=(t.remaining??t.ids).filter(x=>x!==id);
+  return ()=>{
+   if(rest.length>1&&next().op===op)assert.deepEqual(next().ids??next().remaining,rest);
+   else assert.deepEqual(s.players[p].deck.slice(-rest.length-1).map(uid),[id,...rest]);
+  };
+ }
+ if(op==='g15_Peace'&&v==='look'){
+  const ids=s.players[p].deck.slice(0,2).filter(x=>/[光水]/.test(e.card(x).civ)).map(uid);
+  return moved('deck','hand',ids);
+ }
+ if(op==='g20Shuffle'&&v===null&&picks.length)return moved('grave','deck',picks,t.owner);
+ if(op==='g3_FinalSelect'&&v===null&&picks.length)return ()=>{for(const x of picks)assert.ok(at('battle',x));};
+ if(op==='g34_MarshalExchange1648'&&v===null&&picks.length)return moved('hand','shields',picks);
+ if(op==='discardSelect'&&v===null&&picks.length)return moved('hand','grave',picks);
+ if(op==='g35_Custom'&&t.name==='alternative'&&v===null&&picks.length)return ()=>{
+  assert.ok(at('battle',t.uid));for(const x of picks)assert.ok(at('hand',x));
+ };
+ if(op==='g34_PayOnce464'&&v===null)return ()=>assert.ok(at('battle',t.args[0])&&events('play').some(x=>x.cardId===t.source));
+ if(op==='judgeCost')return ()=>assert.equal(s.judge?.costs?.[p],a.cost);
+ if(['g34_GraveSpell594','g38_Plaisir','g47_Execute','g2_Zard','g159S_ElbolomEnd','g28_Execute','g33_FinalPick'].includes(op)&&id){
+  const origin=v.origin??(['g34_GraveSpell594','g38_Plaisir','g47_Execute'].includes(op)?'grave':'hand');
+  if(at(origin,id))return ()=>{
+   assert.ok(!at(origin,id));
+   if(['g28_Execute','g33_FinalPick'].includes(op)&&at('battle',id))return;
+   const spell=s.extSpells?.find(x=>x.inst.uid===id);
+   if(op==='g2_Zard'&&!spell)return assert.ok(at('deck',id));
+   assert.equal(spell?.caster,p);
+   if(op==='g2_Zard')assert.equal(spell.to,'deck');
+  };
+ }
+ // Declining an optional effect must leave its possible targets untouched.
+ // A confirmation with prior picks is a resolution, never a decline.
+ if(op==='g17_YukiCharge'&&picks.length&&v===null)return moved('hand','mana',picks);
+ if(op==='g50_JoEnd'&&v===null){
+  const kept=t.track.map(uid).filter(x=>at('battle',x));
+  return ()=>assert.ok(kept.every(x=>at('battle',x))&&!events('reconstruct').length);
+ }
+ if((v===null&&!picks.length&&!t.chosen?.length)||['skipDeploy','skipGaiaSummon'].includes(op)){
+  const skip=declined.get(op);
+  if(!skip)return;
+  if(op==='g35_Custom'&&!['brandDiscard','gerachoSwap','punisher','rebirth'].includes(t.name))return;
+  const players=skip==='battle'?[p,q]:[p];
+  const kept=players.flatMap(i=>(s.players[i][skip]??[]).map(c=>[i,c.uid,!!c.tapped,!!c.faceDown]));
+  const turn=s.turn,topId=s.players[p].deck[0]?.uid;
+  return ()=>{
+   const current=next();
+   if(current.op===op&&current.source===t.source&&current.uid===t.uid)return false;
+   if(skip==='battleEvent')return assert.equal(events('battle').length,0);
+   if(skip==='ramp')return assert.ok(!at('mana',topId));
+   if(skip==='end')return assert.ok(s.turn>turn&&s.active===q);
+   if(skip==='cast')return assert.equal(events('gaiaSummon').length,0);
+   if(['reveal','skipTurn'].includes(skip))return assert.equal(events(skip).length,0);
+   for(const [i,x,tapped,down] of kept){
+    if(skip==='deck'&&s.turn>turn&&s.active===p&&topId===x&&at('hand',x))continue;
+    const card=at(skip,x,i);assert.ok(card,op+' lost '+x);
+    if(skip==='mana')assert.equal(!!card.faceDown,down);
+    if(skip==='battle'&&t.tap&&turn===s.turn)assert.equal(!!card.tapped,tapped);
+   }
+   if(!kept.length)assert.equal(events('gaiaSummon').length+events('deploy').length,0);
+  };
+ }
+ if(op==='g34_Choose'){
+  const mode=t.modes?.[v]?.defs?.[0];
+  switch(mode?.op){
+   case 'ShieldTop':return top('shields');
+   case 'Ramp':return top('mana');
+   case 'Draw':return top('hand',mode.n);
+   case 'Select':return expectNext('g34_Select');
+   case 'PhysicalReturn2174':return moved('battle','hand',s.players[q].battle.filter(x=>e.card(x).cost<=mode.max).map(uid),q);
+   case 'CountPower561':{
+    const limit=s.players[p].grave.length*1000;
+    const ids=s.players[q].battle.filter(x=>e.card(x).power>0&&e.card(x).power<=limit).map(uid);
+    return moved('battle','grave',ids,q);
+   }
+   case 'HandCycle460':return moved('hand','grave',s.players[p].hand.map(uid));
+  }
+ }
+ if(op==='g34_Offer'&&v===true){
+  const def=t.defs?.[0];
+  if(def?.op==='Look')return expectNext('g34_LookPick');
+  if(def?.op==='Raid767')return expectNext('g34_RaidPick');
+  if(['ExactMove','Target'].includes(def?.op)&&def.to==='hand'){
+   const ids=s.players[q].battle.map(uid);return ()=>assert.ok(ids.some(x=>at('hand',x,q)));
+  }
+  if(def?.op==='GroupUntap'){
+   const ids=s.players[p].battle.filter(x=>e.card(x).race?.includes(def.filter.race)).map(uid);
+   return ()=>assert.ok(ids.every(x=>at('battle',x)?.tapped===false)&&next().op!==op);
+  }
+  if(def?.name==='graveAllMana')return ()=>assert.equal(s.players[p].grave.length,0);
+ }
+ if(op==='g34_Target'&&t.power<0&&target){
+  const n=target.powerModifiers?.length??0;
+  return ()=>assert.ok(at('grave',id,field)||still()?.powerModifiers?.slice(n).some(x=>x.amount===t.power));
+ }
+ if(op==='g34_Target'&&t.to&&target)return moved('battle',t.to,[id],field);
+ if(op==='g34_Picador2730'&&['hand','deploy'].includes(v)){
+  const card=t.shieldUid;
+  if(!s.players[p].shields.some(x=>x.uid===card||x.shieldStack?.some(y=>y.uid===card)))return;
+  return ()=>{
+   if(v==='deploy'&&next().op==='g34_Put')assert.equal(next().target,card);
+   else assert.ok(at(v==='deploy'?'battle':'hand',card));
+  };
+ }
+ if(op==='g35_Custom'&&t.name==='containerRevive'&&v===true)return moved('grave','battle',[t.target]);
+ if(op==='g34_Custom'&&t.name==='alternative'&&t.role==='zero'&&typeof v==='string'){
+  const ids=[...picks,v],destroy=t.stage==='destroy';
+  if(ids.length>3||new Set(ids).size!==ids.length||!ids.every(x=>at(destroy?'battle':'hand',x)))return;
+  const hand=destroy?[...t.hand]:ids,topFour=s.players[p].deck.slice(0,4).map(uid);
+  return ()=>{
+   if(ids.length<3||!destroy){
+    const task=next();
+    assert.equal(task.uid,t.uid);assert.equal(task.role,'zero');
+    assert.ok(at('hand',t.uid));
+    if(ids.length<3){
+     assert.equal(task.stage,t.stage);assert.deepEqual(task.selected,ids);
+    }else{
+     assert.equal(task.stage,'destroy');assert.deepEqual(task.selected,[]);
+    }
+    if(destroy||ids.length===3)assert.deepEqual(task.hand,hand);
+    for(const x of hand)assert.ok(at('hand',x));
+    if(destroy)for(const x of ids)assert.ok(at('battle',x));
+    return;
+   }
+   assert.ok(!at('hand',t.uid));
+   for(const x of [...hand,...ids,...topFour])assert.ok(at('grave',x),'missing cost or mill '+x);
+   assert.ok(s.extSpells?.some(x=>x.inst.uid===t.uid&&x.caster===p));
+   assert.equal(next().op,'g34_Select');assert.equal(next().origin,'grave');
+   assert.ok(next().deploy&&next().filter.creature&&next().filter.color==='闇');
+  };
+ }
+ if(op==='g34_Draw'&&v===0)return ()=>assert.ok(events('draw').some(x=>/を0枚/.test(x.text)));
+ if(op==='g34_HandCycle460'&&v)return moved('hand','grave',s.players[p].hand.map(uid));
+ if(op==='g34_PayCount499'&&v)return expectNext('discard');
+ if(op==='g34_SelfSacrifice407'&&v)return moved('battle','grave',[t.uid]);
+ if(op==='g31_Reduce')return moved('hand','battle',[t.args[0]]);
+ if(op==='g34_Chance417'||op==='g40_LastBurst')return ()=>assert.ok(s.extSpells?.some(x=>x.inst.uid===t.uid&&x.caster===p));
+ if(op==='effect'&&a.targets?.length===1&&t.source==='dm01-101')return moved('battle','grave',[a.targets[0].uid],q);
+ if(op==='kakuReturn'&&v==='deck')return moved('battle','deck',[t.uid]);
+ if(op==='g16NachtReturn'&&v)return moved('mana','hand',[t.uid]);
+ if(op==='g17_TermMana'&&v)return top('mana');
+ if(op==='g38_YabadanMill'||op==='s6MaryEntry')return top('grave');
+ if(op==='g42_MinoAttack')return top('mana');
+ if(op==='g8_DragonShield'&&v==='new')return top('shields');
+ if(op==='g38_UkiduReplace'&&v){
+  const shield=s.players[t.target.p].deck[0]?.uid;
+  return ()=>assert.ok(at('grave',t.target.uid,t.target.p)&&at('shields',shield,t.target.p));
+ }
+ if(op==='g3_BabaDeploy'&&v)return moved('grave','battle',[t.uid]);
+ if(op==='g34_ShieldEnter2613'&&picks.length<2)return ()=>assert.deepEqual(next().selected,[...selected,v]);
+ if(['discardChosen','g37Blue','g14_MMM','g10_RevDeclare','g34_ShieldEnter2613'].includes(op)&&v)
+  return moved('hand','battle',[t.uid]);
+ if(op==='g13_GravePlayer'||op==='g16RecyclePlayer'){
+  const ids=s.players[v].grave.map(uid);return moved('grave','deck',ids,v);
+ }
+ if(op==='g27_KanDeath'){
+  const cards=t.cards.map(uid);
+  return ()=>{
+   const base=at('shields',cards[0]);
+   if(v==='shield')assert.ok(base&&cards.slice(1).every(x=>base.shieldStack?.some(y=>y.uid===x)));
+   else for(const x of cards)assert.ok(still()?.under?.some(y=>y.uid===x));
+  };
+ }
+ if(op==='g1_Skip'&&v)return ()=>assert.ok(events('skipTurn').length);
+ if(op==='g26_Zaze'&&v==='stay')return ()=>assert.equal(at('battle',t.uid)?.g26Stay,p);
+ if(['g1027CrestShield','g34_DiamondStack2639','g34_JudgeAssign2265','g8_SavakShield','g71_Plus','g33_MirrorShield','g8_DragonShieldStack'].includes(op)){
+  const who=owner('shields',id);
+  const add=op==='g8_SavakShield'?t.target:op==='g34_JudgeAssign2265'?picks[0]:
+   ['g1027CrestShield','g34_DiamondStack2639'].includes(op)?t.uid:s.players[p].deck[0]?.uid;
+  return ()=>assert.ok(at('shields',id,who)?.shieldStack?.some(x=>x.uid===add));
+ }
+ const event=(type,source)=>()=>assert.ok(events(type).some(x=>!source||x.cardId===source),op+' missing '+type);
+ if(op==='stealSpell'&&v){
+  const card=at('grave',t.uid,t.owner);
+  if(card)return ()=>{
+   if(s.extSpells?.some(x=>x.inst.uid===t.uid&&x.caster===p))return;
+   event('gaiaSummon',card.cardId)();
+  };
+ }
+ if(op==='g47_Party'&&[0,1].includes(v)){
+  const cards=s.players[v].grave.map(uid),before=s.players[v].deck.map(uid);
+  return ()=>{
+   const deck=s.players[v].deck.map(uid);
+   if(cards.length){
+    assert.deepEqual(deck.slice(-cards.length).sort(),cards.slice().sort());
+    assert.ok(cards.every(x=>!at('grave',x,v)));
+   }else{
+    // Empty graveyard. Any ramp or reveal is a separate queued effect.
+    assert.deepEqual(deck,before.filter(x=>!at('mana',x,v)));
+    assert.ok(next().op!==op);
+   }
+  };
+ }
+ if(op==='g7Held'&&id)return ()=>assert.ok(at('battle',t.uid)?.under?.some(x=>x.uid===id));
+ if(op==='g34_FaceUpGrave1805'&&v){
+  const rows=[...selected,v];
+  return ()=>{
+   if(rows.length<t.n&&next().op===op)return assert.deepEqual(next().selected,rows);
+   for(const x of rows)assert.ok(at('grave',x.uid,q)&&!at(x.origin,x.uid,q));
+  };
+ }
+ if(op==='g34_Custom'&&t.name==='nightmare'&&v){
+  const base=s.players[p].deck.at(-1);
+  if(!base)return;
+  const card=e.card(base),blocked=s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g26Poppi);
+  if(blocked)return ()=>assert.ok(at('grave',base.uid)&&at('hand',t.uid));
+  if(!card.evolution&&card.race?.includes('デーモン・コマンド'))
+   return ()=>assert.ok(at('battle',t.uid)?.under?.some(x=>x.uid===base.uid));
+ }
+ if(op==='g1_Copy'&&v)return event('copyEntry');
+ if(op==='g14_G3'&&v)return expectNext('g14_G3Pick');
+ if(op==='g14_Breaker'&&v==='normal'&&s.attack?.target==='player'&&!s.players[q].shields.length)
+  return ()=>assert.equal(s.winner,p);
+ if(op==='g8_FinalPick'&&v===null&&picks.length)return ()=>{
+  assert.equal(next().op,'g8_FinalNext');assert.deepEqual(next().selected,picks);
+ };
+ if(op==='g12ManaRest'&&v==='top')return ()=>{
+  assert.deepEqual(s.players[p].deck.slice(0,t.uids.length).map(uid),t.uids);
+  assert.ok(!s.players[p].g12Reveals?.some(x=>t.uids.includes(x)));
+ };
+ if(op==='g13_Borrow'&&id)return ()=>{
+  expectNext('g13_BorrowAbility')();assert.equal(next().target,id);
+ };
+ if(op==='g13_BorrowAbility')return event('borrowEntry');
+ if(op==='g13_Seal'&&target){
+  const card=s.players[field].deck[0]?.uid;
+  return ()=>assert.ok(still()?.sealed&&!at('deck',card,field)&&events('seal').length);
+ }
+ if(op==='g14_Zero'&&v)return ()=>assert.ok(s.extLimits.some(x=>x.kind==='travelIgnore'&&x.controller===p));
+ if(op==='g18_FreeCross'&&id)return ()=>assert.ok(events('crossGear').some(x=>x.target===id));
+ if(op==='g1_KiinaryBounce'&&v)return moved('battle','hand',[t.target],q);
+ if(op==='g28_Balance'&&v===1){
+  const ids=s.players[p].battle.filter(x=>e.isCreature(s,x)).map(uid);
+  return ()=>assert.ok(ids.every(x=>at('battle',x)?.tapped===false));
+ }
+ if(op==='g2_End'&&v){
+  const draw=top('hand');
+  return ()=>{
+   if(next().op==='destroyPower')return assert.equal(next().max,5500);
+   if(!draw)return false;
+   draw();
+  };
+ }
+ if(op==='g34_CrystalSwitch1175'&&v)return ()=>{event('dSwitch',t.source)();event('untapMana',t.source)();};
+ if(op==='g34_Custom'&&t.name==='happouSummon'&&v)return event('gaiaSummon',t.source);
+ if(op==='g34_Custom'&&t.name==='justiceBreak'&&id)return moved('shields','hand',[id],q);
+ if(op==='g34_FightBuff241'&&target)return ()=>{
+  assert.ok(still()?.powerModifiers?.some(x=>x.amount===t.power&&x.expires==='end'));
+  expectNext('g34_FightEnemy240')();
+ };
+ if(op==='g34_KatsuFight321'&&v)return event('battle');
+ if(op==='g34_ManaDown426'&&id)return ()=>assert.ok(at('mana',id)?.faceDown);
+ if(op==='g34_ManaReveal1087'&&id)return event('reveal',at('hand',id)?.cardId);
+ if(op==='g34_Select'&&id&&t.origin==='battle')return ()=>{
+  if(next().op!=='g34_JudgeAssign2265')return false;
+  assert.ok(next().selected.includes(id));
+ };
+ if(op==='g34_Target'&&t.g971AttackTarget&&target){
+  const ref=id+'@'+target.incarnation;
+  return ()=>assert.ok(s.extLimits.some(x=>x.kind==='g971AttackTarget'&&x.player===p&&x.refs.includes(ref)));
+ }
+ if(['g34_Smash320','g37Smash'].includes(op)&&v)return event('play');
+ if(op==='g35_Custom'){
+  if(t.name==='alternative'&&v==='cancel')return ()=>assert.ok(at('hand',t.uid)&&!at('battle',t.uid));
+  if(t.name==='copyEntry'&&v===0)return ()=>{
+   if(next().op==='g34_LookPick')event('reveal')();
+   else {event('draw')();expectNext('discard')();}
+  };
+  if(t.name==='hyperBolshackPut'&&v)return moved('deck','battle',[t.top]);
+  if(['mobiusWin','mobiusChosen'].includes(t.name)&&v){
+   const first=s.players[q].shields[0]?.uid;
+   if(!first)return ()=>assert.equal(events('break').length,0);
+   return ()=>assert.ok(events('break').length&&!at('shields',first,q));
+  }
+  if(t.name==='sinberosRecover'&&v)return moved('grave','hand',[t.target]);
+  if(t.name==='punisher'&&id)return ()=>assert.ok(events('trigger').length&&(at('grave',id)||s.extSpells?.some(x=>x.inst.uid===id)));
+ }
+ if(op==='g36Love'&&v===1)return event('zoneShuffle');
+ if(op==='g393SG_Battle'&&id)return ()=>{event('battleReplace')();event('battle')();};
+ if(op==='g3_CycleRepeat'&&v)return event('gaiaSummon',at('grave',t.spell)?.cardId);
+ if(op==='g3_Jaouga'&&v){
+  const ids=s.players[p].shields.map(uid);
+  return ()=>assert.ok(ids.every(x=>at('hand',x))&&!s.players[p].shields.length&&!events('trigger').length);
+ }
+ if(op==='g42_MinoReturn'&&v)return moved('grave','hand',[t.uid]);
+ if(op==='g49_HumptyCost'&&t.discardedCosts.includes(v)){
+  const matches=s.players[1-t.actor].battle.filter(x=>e.isCreature(s,x)&&e.card(x).cost===v);
+  if(!matches.length)return ()=>assert.ok(next().op!=='g49_HumptyDestroy'&&!events('leave').length);
+ }
+ if(op==='g49_Kent'){
+  const ids=[...picks,id],n=Math.min(4,s.players[p].mana.length);
+  return ()=>ids.length<n?assert.deepEqual(next().selected,ids):assert.ok(ids.every(x=>at('mana',x)?.tapped===false));
+ }
+ if(op==='g50_JoEnd'&&v){
+  const host=t.track.find(x=>at('battle',x.uid));
+  if(host)return ()=>assert.ok(at('grave',host.uid)&&events('reconstruct').length);
+ }
+ if(op==='g50_Rev0Offer'&&v)return event('reveal',t.source);
+ if(op==='g80_Genji'&&target){
+  const shield=target.exLifeShieldUid;
+  return ()=>assert.ok(at('grave',id,field)||(shield&&at('grave',shield,field)&&still()));
+ }
+ if(op==='guardman'&&target)return ()=>{event('guardman',target.cardId)();event('battle')();};
+ if(op==='modes'&&t.remaining===1&&selected.every(x=>x===v)){
+  if(t.family==='ater'&&v===0&&!s.players[q].battle.some(x=>e.isCreature(s,x)))
+   return ()=>assert.ok(next().op!=='powerMinus'&&!events('leave').length);
+  if(t.family==='icicle'&&v===2&&s.players[p].hand.every(x=>e.card(x).cost>2))
+   return ()=>assert.ok(next().op!=='execute'&&!events('deploy').length);
+ }
+ if(op==='tensaiCost'&&!s.players[q].battle.some(x=>e.isCreature(s,x)&&e.playFaces(e.card(x)).some(c=>c.cost===v))){
+  const before=s.extLimits?.length??0;
+  return ()=>assert.ok(!s.extLimits?.slice(before).some(x=>x.kind==='attack'||x.kind==='block'));
+ }
+ if(['revDeclare','g14_DashDeclare'].includes(op)&&v&&t.remaining.length===1){
+  const card=uid(t.remaining[0]),serial=s.effectSerial,origin=t.remaining[0].origin??'hand';
+  if(!at(origin,card))return;
+  return ()=>{
+   if(next().op==='revResolve'||next().op==='g14_DashResolve')return assert.equal(next().uid,card);
+   assert.ok(s.effectSerial>serial&&at(origin,card));
+   if(op==='revDeclare')assert.ok(s.attack?.attacker===t.attacker&&s.decision?.type==='block');
+  };
+ }
+ let path=transfers.get(op);
+ if((op==='deployEvolve'&&a.origin==='mana')||(op==='g33_FinalPick'&&v?.origin==='mana'))path='MB';
+ if(path&&typeof id==='string'){
+  const from=zones[path[0]],to=zones[path[1]],who=owner(from,id);
+  if(who===undefined)return;
+  return moved(from,to,[id],who);
+ }
+}

@@ -1,3 +1,4 @@
+import {departure} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const ids=rows=>rows.map(x=>x.uid);
@@ -57,6 +58,7 @@ function directAction({s,a,e,d,p,q,events,at,logged,moved,top,draw}){
   const serial=target?.incarnation||0;
   const to={destroyWeakerLimitNextTurn:'grave',destroy:'grave',bounce:'hand',bounceOptional:'hand'}[d.effect];
   if(!to||!target)return;
+  const checkDeparture=departure(s,player,uid,to);
   return ()=>{
    if(s.decision?.type==='leaveReplace'&&s.decision.uid===uid){
     assert.ok(s.leaving.rows.some(x=>x.uid===uid&&x.to===to));
@@ -64,7 +66,7 @@ function directAction({s,a,e,d,p,q,events,at,logged,moved,top,draw}){
    }
    if(stays){
     assert.equal(at('battle',uid,player)?.incarnation,serial);
-   }else moved('battle',to,uid,player);
+   }else checkDeparture();
    if(d.effect==='destroyWeakerLimitNextTurn')assert.ok(logged('entryLimit'));
   };
  }
@@ -613,7 +615,7 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  if(op==='g26_Zaze'&&v==='tap')return ()=>assert.equal(next()?.op,'g26_Tap');
  if(op==='g26_Tap'&&at('battle',id,q))return ()=>assert.ok(at('battle',id,q)?.tapped);
  if(op==='g5DestroyElement'&&v?.zone==='battle')return ()=>moved('battle','grave',id,q);
- if(op==='g24_EnemySacrifice'&&id&&at('battle',id,a.player))return ()=>moved('battle','grave',id,a.player);
+ if(op==='g24_EnemySacrifice'&&id)return departure(s,a.player,id,'grave');
  if(op==='g35_Fight'&&id&&at('battle',id,q)){
   const name=e.card(at('battle',id,q)).name;
   return ()=>assert.ok(events().some(x=>x.type==='battle'&&x.text.includes(name)));

@@ -1,5 +1,6 @@
 import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
+import {resolutionExpectation} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
 // checked move once. An unrecognized action is never a passing observation.
@@ -88,5 +89,15 @@ export function expectation(s,a,e){
   assert.equal(choice?.type,'dddSummon');
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
- return zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
+ const prior=zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
+ if(!prior)return resolutionExpectation(s,a,e);
+ // Only use a second contract when the primary explicitly defers. An
+ // assertion failure must always propagate, even if another check could pass.
+ const op=s.decision?.task?.op??a.kind;
+ if(!['judgeCost','optionalDrawOne','revDeclare','g48_MercuryBounce','destroyCost','g34_Select','modes','s6Bounce','attackBlock','elementBounce'].includes(op))return prior;
+ const alternate=resolutionExpectation(s,a,e);
+ if(!alternate)return prior;
+ return ()=>{
+  if(prior()===false)return alternate();
+ };
 }

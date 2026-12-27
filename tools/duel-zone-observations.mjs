@@ -53,7 +53,8 @@ export function zoneExpectation(s,a,e){
     else{
      const task=s.decision?.task;
      const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
-     if(champion||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+     const alternative=a.alternative==='sixPhoto'&&task?.op==='g34_Custom'&&task.name==='alternative'&&task.uid===uid&&task.role===a.role;
+     if(champion||alternative||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
       assert.equal(task.source,cardId);
       assert.ok(at(origin,uid));
       assert.equal(count(),before);
@@ -191,9 +192,11 @@ export function zoneExpectation(s,a,e){
   const next=()=>s.decision?.task;
   if(op==='gsDeclare'&&v===true){
    const queue=s.triggers;
-   assert.ok(queue.gsUndeclared.includes(t.uid));
+   // Each granted copy of G-Strike has its own declaration on the same UID.
+   const pending=queue.gsUndeclared.slice(),index=pending.indexOf(t.uid);
+   assert.ok(index>=0);pending.splice(index,1);
    return ()=>{
-    if(s.triggers===queue)assert.ok(!queue.gsUndeclared.includes(t.uid));
+    if(s.triggers===queue)assert.deepEqual(queue.gsUndeclared,pending);
     assert.ok(logged('gStrike',t.source),'missing G-Strike declaration');
    };
   }
