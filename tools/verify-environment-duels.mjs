@@ -43,6 +43,18 @@ if(paired||process.env.DUEL_FIELD==='full'){
 }
 if(process.env.DUEL_LIST==='1'){console.log(JSON.stringify(decks.map(d=>d.id)));process.exit(0);}
 const checks={},unverified={},errors=[];
+const checkResume=process.env.DUEL_VERIFY_RESUME==='1';
+let replayedUnverified=0;
+// Save consistency is useful for moves with no independent rule assertion.
+// Never add these replays to checks, moves or the match count.
+function replayUnverified(before,a,after){
+ const restored=decodeBattleData(before);
+ const legal=e.getLegalActions(restored).find(x=>x.id===a.id&&x.kind===a.kind);
+ assert.deepEqual(legal,a,'selected action changed on resume');
+ e.step(restored,legal);
+ assert.ok(encodeBattleData(restored)===encodeBattleData(after),'outcome changed on resume');
+ replayedUnverified++;
+}
 assert.ok(environment.length>1&&recent.length>0&&assembly.length>0);
 const identities=s=>e.physicalCards(s).map(x=>x.uid).sort();
 // Optional zero-based shard and shard count split long runs without changing seeds.
@@ -88,10 +100,14 @@ for(const [i,d] of decks.entries()){
     plays[a.kind]=(plays[a.kind]||0)+1;
     if(a.alternative==='combatKing'&&e.card(a.cardId)?.dimensionParts)assemblies++;
     const op=s.decision?.task?.op||a.kind,verify=expectation(s,a,e);
+    const before=checkResume?encodeBattleData(s):null;
     e.step(s,a);n++;moves++;
     try{
      if(verify&&verify()!==false)checks[a.kind]=(checks[a.kind]||0)+1;
-     else unverified[op]=(unverified[op]||0)+1;
+     else{
+      unverified[op]=(unverified[op]||0)+1;
+      if(checkResume)replayUnverified(before,a,s);
+     }
     }catch(error){errors.push({id:d.id,first,seed,n,kind:a.kind,op,card:a.cardId,error:error.message.slice(0,140)});}
     if(!s.decision&&!s.attack&&s.phase==='charge')assert.deepEqual(identities(s),initial);
    }
@@ -108,6 +124,6 @@ for(const [i,d] of decks.entries()){
  }
 }
 if(errors.length){console.error(JSON.stringify(errors.slice(0,4)));process.exitCode=1;}
-console.log(JSON.stringify({checks,unverified,errors:errors.length,decks:decks.length}));
+console.log(JSON.stringify({checks,unverified,...(checkResume?{replayedUnverified}:{}),errors:errors.length,decks:decks.length}));
 console.log(JSON.stringify({ai:e.AI_VERSION,round,resumes,shard,shards,environment:environment.length,new:recent.length,assembly:assembly.length,count,failed,moves,firstWins,kinds:Object.keys(plays).length}));
 if(failed)process.exitCode=1;

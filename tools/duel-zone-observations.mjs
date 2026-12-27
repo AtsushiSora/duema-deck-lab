@@ -415,7 +415,18 @@ export function zoneExpectation(s,a,e){
    };
   }
   if(op==='g34_Target'&&t.tap&&at('battle',id,v.p)){
-   return ()=>assert.ok(at('battle',id,v.p)?.tapped);
+   // A discounted GaGaGa can leave in the same step, untapping the whole
+   // team after the shield trigger. Require the actual host and speed grant.
+   const team=s.players[v.p].battle.filter(x=>e.card(x).g40Gagaga).map(x=>({uid:x.uid,cardId:x.cardId}));
+   const turn=s.turn;
+   return ()=>{
+    const target=at('battle',id,v.p);
+    const reset=team.some(x=>at('grave',x.uid,v.p)&&logged('reconstruct',x.cardId));
+    if(reset){
+     assert.equal(target?.gospelSpeed,turn);
+     assert.equal(target.tapped,false);
+    }else assert.ok(target?.tapped);
+   };
   }
   if(op==='g34_Target'&&['hand','deck','grave','mana'].includes(t.to)&&at('battle',id,v.p)){
    const target=at('battle',id,v.p),before=ids(target.under||[]),shield=target.exLifeShieldUid;

@@ -37,6 +37,8 @@ export function comboExpectation(s,a,e){
   return ()=>assert.ok(events().some(x=>x.type==='copyEntry'&&x.cardId===copied&&x.player===p));
  }
  if(op==='revive'&&id&&at('grave',id)){
+  const creature=at('grave',id),before=creature.incarnation||0;
+  const bounce=s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g1112UnpaidBounce);
   return ()=>{
    if(next()?.op==='putCreature'&&next().uid===id){
     assert.equal(next().origin,'grave');
@@ -46,14 +48,22 @@ export function comboExpectation(s,a,e){
     return;
    }
    if(next()?.op==='g22Replace'&&next().entryUid===id)return false;
-   moved('grave','battle',id);
+   if(bounce&&events().some(x=>x.type==='leave'&&x.cardId===creature.cardId&&x.text.includes('手札へ'))){
+    moved('grave','hand',id);
+    assert.ok(at('hand',id).incarnation>before);
+   }else moved('grave','battle',id);
   };
  }
  if(op==='elementBounce'&&id&&at('battle',id,q)){
   const original=at('battle',id,q),target=original.cardId;
-  const base=e.card(original).starEvolution&&original.under?.[0]?.uid;
+  const base=e.card(original).starEvolution&&original.under?.[0]?.uid,shield=original.exLifeShieldUid;
   return ()=>{
    const log=events(),leave=log.findIndex(x=>x.type===(base?'reconstruct':'leave')&&x.cardId===target&&x.text.includes('手札へ'));
+   if(shield&&log.some(x=>x.type==='exLifeReplace'&&x.cardId===target)){
+    moved('shields','grave',shield,q);
+    assert.ok(at('battle',id,q)&&!at('battle',id,q).exLifeShieldUid);
+    return;
+   }
    if(leave<0&&s.decision?.type==='leaveReplace'&&s.decision.uid===id)return false;
    if(base)assert.ok(at('battle',base,q),'star evolution did not restore its base');
    assert.ok(leave>=0);

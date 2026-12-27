@@ -14,7 +14,21 @@ test('Gospel recovers a chosen subset of grave spells, excluding ordinary creatu
 test('Gospel attacks can cast a cost99 spell without mana payment and skip all Dolsuzaku summons',()=>{const s=setup();give(s,0,'battle',[G]);give(s,0,'hand',[R]);s.phase='attack';act(s,'attack');pick(s,{uid:s.players[0].hand[0].uid,face:0});assert.equal(s.extraTurns[0].player,0);assert.equal(s.metrics[0].triggers,0);assert.ok(s.players[0].grave.some(x=>x.cardId===R));assert.equal(s.decision.type,'block');act(s,'noBlock');drain(s);end(s);assert.equal(s.active,0);assert.equal(s.players[0].turns,2);});
 test('Dolsuzaku selections are committed before summons and allow hand and grave with eighty-card conservation',()=>{addDolsuzaku();try{const s=setup();give(s,0,'hand',[DOL,DOL]);give(s,0,'grave',[DOL]);const all=[...s.players[0].hand.map(x=>({origin:'hand',uid:x.uid})),{origin:'grave',uid:s.players[0].grave[0].uid}],count=e.physicalCards(s).length;free(s,R);pick(s,all[0]);assert.equal(s.players[0].battle.length,0);pick(s,all[2]);assert.equal(s.players[0].battle.length,0);pick(s,null);assert.equal(s.players[0].battle.length,2);assert.equal(s.players[0].hand.length,1);assert.equal(s.players[0].g5Holding.length,0);assert.equal(e.physicalCards(s).length,count+1);assert.equal(s.extraTurns.length,1);}finally{e.setCards(data.cards);}});
 test('Galyumizu still grants a turn if entry restrictions forbid every Dolsuzaku and extra turns use normal draws',()=>{const s=setup();give(s,1,'battle',['dm26rp1-S008']);give(s,0,'grave',[GEN]);free(s,R);assert.equal(s.players[0].battle.length,0);const deck=s.players[0].deck.length;end(s);assert.equal(s.active,0);assert.equal(s.players[0].deck.length,deck-1);assert.equal(s.players[0].grave.some(x=>x.cardId===GEN),true);});
-test('multiple extra turns are preserved, with active player turns before opponent turns from the same turn',()=>{const s=setup();awake(s,'g5ExtraTurn',1,R);awake(s,'g5ExtraTurn',0,R);awake(s,'g5ExtraTurn',1,R);assert.deepEqual(s.extraTurns.map(x=>x.player),[0,1,1]);end(s);assert.equal(s.active,0);end(s);assert.equal(s.active,1);end(s);assert.equal(s.active,1);end(s);assert.equal(s.active,0);});
+// https://dm.takaratomy.co.jp/rule/qa/34397/ and /rule/qa/39062/
+// The non-active player's extra turns precede, and do not consume, their normal turn.
+for(const p of [0,1])test('multiple extra turns preserve the original normal turn, active seat '+p,()=>{
+ const s=setup(),q=1-p;
+ s.active=p;
+ awake(s,'g5ExtraTurn',q,R);
+ awake(s,'g5ExtraTurn',p,R);
+ awake(s,'g5ExtraTurn',q,R);
+ assert.deepEqual(s.extraTurns.map(x=>x.player),[p,q,q]);
+ for(const [player,extra] of [[p,true],[q,true],[q,true],[q,false],[p,false]]){
+  end(s);
+  assert.equal(s.active,player);
+  assert.equal(s.g31ExtraTurn,extra);
+ }
+});
 test('an extra turn does not bypass draw defeat or extend next-summon effects beyond the current turn',()=>{const s=setup();cast(s,KIRI);awake(s,'g5ExtraTurn',0,R);give(s,0,'deck',['dm01-108']);end(s);assert.equal(s.winner,1);assert.equal(s.g5NextSummons.length,0);});
 test('Kirimomi and TTT discounts stack, grant speed only to the next summon, and free summons consume them',()=>{addDolsuzaku();try{const s=setup();cast(s,KIRI);s.phase='main';cast(s,TTT);pick(s,2);assert.equal(e.summonCost(s,0,e.card(G)),3);give(s,0,'grave',['dm01-108']);awake(s,'revive',0,G,{max:8});pick(s,s.players[0].grave[0].uid);assert.equal(s.g5NextSummons.length,2);s.players[0].hand.push(inst(DOL));awake(s,'g5Dolsuzaku',0,R,{selected:[]});pick(s,{origin:'hand',uid:s.players[0].hand[0].uid});if(s.decision)pick(s,null);assert.equal(s.g5NextSummons.length,0);assert.equal(e.effectiveCard(s.players[0].battle.find(x=>x.cardId===DOL),s).speedAttacker,true);}finally{e.setCards(data.cards);}});
 test('TTT third mode under Diamond is wholly ineffective even after Diamond leaves',()=>{const s=setup();give(s,1,'battle',['dmrp22-027']);cast(s,TTT);pick(s,2);assert.equal((s.g5NextSummons||[]).length,0);give(s,1,'battle',[]);cast(s,'dm01-108');const x=s.players[0].battle[0];assert.equal(e.effectiveCard(x,s).speedAttacker,undefined);});

@@ -1,3 +1,4 @@
+import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
 import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
@@ -87,5 +88,5 @@ export function expectation(s,a,e){
   assert.equal(choice?.type,'dddSummon');
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
- return zoneExpectation(s,a,e);
+ return zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
 }
