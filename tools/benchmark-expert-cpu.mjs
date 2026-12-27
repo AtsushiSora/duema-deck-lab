@@ -45,21 +45,22 @@ for(const [i,id] of ids.entries()){
   const s=e.createGame([p,build.deck],{seed,first});
   arrangeStrongestCPU(s,expert?build.profile:null);
   s.strongestCPU={key:build.key,version:STRONGEST_BUILD_VERSION,learningRevision:build.learningRevision,expert,orderAdjusted:true};
-  const checks=args.includes('--verify')?{}:null;
+  const checks=args.includes('--verify')?{}:null,unverified={};
   let time=0,decisions=0;
   while(!e.gameFinished(s)&&s.turn<160&&s.actions<2500){
    const t=performance.now(),a=e.chooseAI(s),elapsed=performance.now()-t;
    assert.ok(a,id+' '+seed);
    if(a.player===1){time+=elapsed;decisions++;}
-   const check=checks&&expectation(s,a,e);
+   const op=s.decision?.task?.op||a.kind,check=checks&&expectation(s,a,e);
    e.step(s,a);
-   if(check){check();checks[a.kind]=(checks[a.kind]||0)+1;}
+   if(check&&check()!==false)checks[a.kind]=(checks[a.kind]||0)+1;
+   else if(checks)unverified[op]=(unverified[op]||0)+1;
    const cards=e.physicalCards(s);
    assert.equal(cards.length,80);
    assert.equal(new Set(cards.map(x=>x.uid)).size,80);
   }
   assert.ok(['win','draw','mutual-loss'].includes(gameOutcome(s)),id+' '+seed);
-  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,outcome:gameOutcome(s),turn:s.turn,actions:s.actions,think:Math.round(time),decisions,...(checks?{checks}:{})}));
+  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,outcome:gameOutcome(s),turn:s.turn,actions:s.actions,think:Math.round(time),decisions,...(checks?{checks,unverified}:{})}));
   if(!args.includes('--retry')||trial||s.winner!==0)break;
   const battle={decks:[p,build.deck],state:s,manualGame:'trial-'+seed,strongestCPU:build};
   const learning=learnStrongestDefeat(null,battle);

@@ -24,7 +24,7 @@ if(process.env.DUEL_FIELD==='full'){
  }
 }
 if(process.env.DUEL_LIST==='1'){console.log(JSON.stringify(decks.map(d=>d.id)));process.exit(0);}
-const checks={},errors=[];
+const checks={},unverified={},errors=[];
 assert.ok(environment.length>1&&recent.length>0&&assembly.length>0);
 const identities=s=>e.physicalCards(s).map(x=>x.uid).sort();
 // Optional zero-based shard and shard count split long runs without changing seeds.
@@ -66,12 +66,12 @@ for(const [i,d] of decks.entries()){
     assert.ok(a&&legal.some(x=>x.id===a.id&&x.kind===a.kind&&x.player===a.player&&x.uid===a.uid&&x.target===a.target&&x.shield===a.shield),'CPU did not choose a current legal move');
     plays[a.kind]=(plays[a.kind]||0)+1;
     if(a.alternative==='combatKing'&&e.card(a.cardId)?.dimensionParts)assemblies++;
-    const verify=expectation(s,a,e);
+    const op=s.decision?.task?.op||a.kind,verify=expectation(s,a,e);
     e.step(s,a);n++;moves++;
-    if(verify){
-     checks[a.kind]=(checks[a.kind]||0)+1;
-     try{verify();}catch(error){errors.push({id:d.id,first,seed,n,kind:a.kind,card:a.cardId,error:error.message.slice(0,140)});}
-    }
+    try{
+     if(verify&&verify()!==false)checks[a.kind]=(checks[a.kind]||0)+1;
+     else unverified[op]=(unverified[op]||0)+1;
+    }catch(error){errors.push({id:d.id,first,seed,n,kind:a.kind,op,card:a.cardId,error:error.message.slice(0,140)});}
     if(!s.decision&&!s.attack&&s.phase==='charge')assert.deepEqual(identities(s),initial);
    }
    assert.ok(['win','draw','mutual-loss'].includes(gameOutcome(s)),s.reason||'incomplete');
@@ -87,6 +87,6 @@ for(const [i,d] of decks.entries()){
  }
 }
 if(errors.length){console.error(JSON.stringify(errors.slice(0,4)));process.exitCode=1;}
-console.log(JSON.stringify({checks,errors:errors.length,decks:decks.length}));
+console.log(JSON.stringify({checks,unverified,errors:errors.length,decks:decks.length}));
 console.log(JSON.stringify({ai:e.AI_VERSION,round,resumes,shard,shards,environment:environment.length,new:recent.length,assembly:assembly.length,count,failed,moves,firstWins,kinds:Object.keys(plays).length}));
 if(failed)process.exitCode=1;

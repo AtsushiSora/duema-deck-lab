@@ -28,7 +28,7 @@ for(const left of rows)for(const right of rows)for(let n=1;n<=7;n++){
    assert.ok(a,'missing choice');
    const check=expectation(s,a,e);
    e.step(s,a);
-   if(check){check();checks[a.kind]=(checks[a.kind]||0)+1;}
+   if(check&&check()!==false){checks[a.kind]=(checks[a.kind]||0)+1;}
   }
   assert.ok(!e.gameFinished(s),s.reason);
   if(s.metrics[1].triggers===2)bothUsed++;

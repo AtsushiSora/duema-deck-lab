@@ -1,0 +1,361 @@
+import assert from 'node:assert/strict';
+
+const find=(zone,id)=>zone?.find(x=>x.uid===id);
+const ids=zone=>zone.map(x=>x.uid);
+const transfers=new Map([
+ ['g28_PizzaPick',['hand','battle']],['g28_ManaDeploy',['mana','battle']],
+ ['g28_Dagra',['shields','mana']],['g40_ShieldPick',['shields','hand']],
+ ['g55_ShieldHand',['shields','hand']],['g34_ShieldExchange446',['hand','shields']],
+ ['g47_ManaHand',['mana','hand']],['g50_ManaReturn',['mana','hand']],
+ ['g4_Gon',['deck','hand']],['g50_Egg',['deck','hand']],['g12ManaLook',['deck','mana']],
+ ['g34_SacrificeAlly413',['battle','grave']],['discard',['hand','grave']],
+ ['g34_StayCost2721',['hand','grave']],['g34_DiscardDraw',['hand','grave']],
+ ['g49_HumptyDiscard',['hand','grave',true]],['g34_InspectHand',['hand','grave',true]],
+]);
+
+// Capture identities before step, then read the live zones again (manual
+// payment and replay can replace the entire player object). A deferred
+// payment/replacement is not evidence that the underlying move resolved.
+export function zoneExpectation(s,a,e){
+ const p=a.player,d=s.decision,n=s.log.length,own=s.players[p];
+ const events=()=>s.log.slice(n);
+ const logged=(type,id)=>events().some(x=>x.type===type&&x.cardId===id);
+ const at=(zone,id,who=p)=>find(s.players[who][zone],id);
+ const under=(host,id)=>find(at('battle',host)?.under,id);
+ const moved=(from,to,id,who=p)=>{
+  assert.ok(!at(from,id,who),from+' still contains '+id);
+  assert.ok(at(to,id,who),to+' missing '+id);
+ };
+ const check=()=>{
+  if(['play','evolve','triggerEvolve'].includes(a.kind)){
+   const {uid,cardId,baseUid,origin='hand'}=a;
+   if(!uid||!cardId||!at(origin,uid))return;
+   const count=()=>s.metrics[p].played[cardId]||0,before=count();
+   const parts=a.alternative==='combatKing'?a.parts:null;
+   if(parts)for(const part of parts)assert.ok(at(part.origin,part.uid));
+   if(baseUid&&!at('battle',baseUid))return;
+   return ()=>{
+    if(a.kind==='play'&&s.decision?.type==='evolution'&&!logged('play',cardId)){
+     assert.equal(s.decision.uid,uid);
+     assert.ok(at(origin,uid));
+     assert.equal(count(),before);
+     return;
+    }
+    if(a.kind==='triggerEvolve')assert.ok(logged('trigger',cardId));
+    else{
+     assert.ok(logged('play',cardId),'missing play event for '+cardId);
+     assert.ok(count()>before,'unrecorded play');
+    }
+    assert.equal(e.physicalCards(s).filter(x=>x.uid===uid).length,1,'lost or duplicated played card');
+    // A cast from the graveyard can return there on resolution.
+    if(origin!=='grave')assert.ok(!at(origin,uid),'played card left in '+origin);
+    if(baseUid&&at('battle',uid)){
+     assert.ok(under(uid,baseUid),'missing evolution base');
+     assert.ok(!at('battle',baseUid));
+    }
+    if(parts&&at('battle',uid)){
+     for(const part of parts){
+      assert.ok(!at(part.origin,part.uid));
+      if(part.uid!==uid)assert.ok(under(uid,part.uid),'missing dimension part');
+     }
+    }
+   };
+  }
+  if(a.kind==='charge'&&a.origin==='grave'){
+   const count=s.metrics[p].charges;
+   assert.ok(at('grave',a.uid));
+   return ()=>{assert.equal(s.metrics[p].charges,count+1);moved('grave','mana',a.uid);};
+  }
+  if(a.kind==='tapAbility'&&a.g2721StayBurst){
+   assert.ok(!at('battle',a.uid).tapped);
+   return ()=>{
+    assert.ok(!at('battle',a.uid).tapped&&logged('ability',a.cardId));
+    assert.equal(s.decision?.task?.op,'g34_StayCost2721');
+    assert.equal(s.decision.task.uid,a.uid);
+   };
+  }
+  if(a.kind==='skipFight'&&d?.type==='fight'){
+   return ()=>{assert.ok(logged('skip',d.source));assert.notEqual(s.decision,d);};
+  }
+  if(a.kind==='effect'&&a.targets?.length===1){
+   const {player,uid}=a.targets[0];
+   if(!at('battle',uid,player))return;
+   if(d.effect==='manaRemoval')return ()=>moved('battle','mana',uid,player);
+   if(d.effect==='destroyBattleCard3'){
+    const target=at('battle',uid,player);
+    const to=!target.sealed&&!target.faceDown&&e.card(target).caddy?'mana':'grave';
+    return ()=>moved('battle',to,uid,player);
+   }
+   if(d.effect==='shieldEntryTapLock')return ()=>assert.ok(at('battle',uid,player)?.tapped);
+  }
+  if(a.kind==='infinityCount'&&a.n>0&&d?.type==='infinityCount'){
+   return ()=>{
+    assert.equal(s.decision?.type,'infinityShields');
+    assert.equal(s.decision.count,a.n);
+    assert.deepEqual(s.decision.chosen,[]);
+   };
+  }
+  const infinity=a.kind==='infinityShield'&&d?.type==='infinityShields'&&!a.exLifeHit;
+  if(infinity||(a.kind==='breakShields'&&d?.type==='breakChoice'&&!a.exLifeHits)){
+   const picked=infinity?[...d.chosen,a.shield]:a.shields.slice(),who=d.defender;
+   if(infinity&&picked.length<d.count){
+    assert.ok(!d.chosen.includes(a.shield)&&at('shields',a.shield,who));
+    return ()=>{
+     assert.equal(s.decision?.type,'infinityShields');
+     assert.deepEqual(s.decision.chosen,picked);
+     for(const uid of picked)assert.ok(at('shields',uid,who));
+    };
+   }
+   assert.equal(picked.length,d.count);
+   assert.equal(new Set(picked).size,picked.length);
+   for(const id of picked)assert.ok(at('shields',id,who));
+   return ()=>{
+    assert.ok(events().some(x=>x.type==='break'),'missing simultaneous break');
+    for(const id of picked)assert.ok(!at('shields',id,who),'chosen shield still present');
+   };
+  }
+  if(a.kind!=='extended'||d?.type!=='extended')return;
+  const t=d.task,op=t.op,v=d.choices[a.choice]?.value;
+  const id=typeof v==='string'?v:v?.uid;
+  const next=()=>s.decision?.task;
+  if(op==='gsDeclare'&&v===true){
+   const queue=s.triggers;
+   assert.ok(queue.gsUndeclared.includes(t.uid));
+   return ()=>{
+    if(s.triggers===queue)assert.ok(!queue.gsUndeclared.includes(t.uid));
+    assert.ok(logged('gStrike',t.source),'missing G-Strike declaration');
+   };
+  }
+  if(op==='gsTarget'&&(id||v===null)){
+   const target=id&&at('battle',id,1-p);
+   if(id)assert.ok(target);
+   return ()=>{
+    const entry=events().find(x=>x.type==='gStrike'&&x.player===p&&x.cardId===(target?.cardId||t.source));
+    assert.ok(entry);
+    assert.equal(entry.targetUid,id);
+    if(id&&at('battle',id,1-p)?.incarnation===target.incarnation&&s.turn===entry.turn){
+     assert.ok(s.extLimits.some(l=>l.reason==='gStrike'&&l.kind==='attack'&&l.player===1-p&&l.uid===id&&l.expires==='end'));
+    }
+   };
+  }
+  if(op==='g23_Declare'&&v===true){
+   const row=t.remaining[0];
+   assert.ok(at(row.origin,row.uid));
+   return ()=>{
+    assert.ok(logged('redDeclare',row.source));
+    if(next()?.op===op)assert.ok(!next().remaining.some(x=>x.uid===row.uid));
+   };
+  }
+  if(op==='g23_Invade'&&v===true){
+   const base=s.attack.attacker;
+   assert.ok(at('battle',base)&&at(t.origin,t.uid));
+   return ()=>{
+    assert.ok(logged('invasion',t.source));
+    assert.ok(under(t.uid,base),'wrong invasion stack');
+    assert.ok(!at('battle',base));
+   };
+  }
+  if(op==='g23_BalPut'&&v===true&&t.origin==='hand'){
+   assert.ok(at('hand',t.uid));
+   return ()=>moved('hand','battle',t.uid);
+  }
+  if(op==='g32_AddTop'&&v===true&&own.deck.length){
+   const top=own.deck[0].uid;
+   assert.ok(at('battle',t.uid));
+   return ()=>{assert.ok(!at('deck',top));assert.ok(under(t.uid,top));};
+  }
+  if(op==='g32_ComplexAttack'&&id){
+   const layer=under(t.uid,id);
+   assert.ok(layer);
+   const creature=e.card(layer).type==='creature';
+   return ()=>{
+    assert.ok(!under(t.uid,id));
+    if(!creature)return assert.ok(at('grave',id));
+    // The opponent may still have to select an entry replacement.
+    if(next()?.op==='g22Replace'&&next().entryUid===id){
+     assert.ok(s.g22Entries.some(x=>x.p===p&&x.inst.uid===id&&x.options.origin==='grave'));
+    }else if(next()?.op==='g32_Put'&&next().target===id){
+     assert.ok(at('grave',id));
+    }else if(logged('entryReplace',layer.cardId)){
+     assert.ok(!at('battle',id)&&['mana','hand','deck','grave','extra'].some(zone=>at(zone,id)));
+    }else assert.ok(at('battle',id));
+   };
+  }
+  if(op==='g22Replace'&&Number.isInteger(v)){
+   const entry=s.g22Entries?.find(x=>x.inst.uid===t.entryUid);
+   const choice=entry?.choices[v];
+   if(!choice||!['hand','mana','grave','extra'].includes(choice.to))return;
+   const who=choice.toOwnerHand||choice.toOwnerMana||choice.toOwnerGrave||choice.toOwnerExtra
+    ?entry.inst.cardOwner??entry.p:entry.p;
+   return ()=>{
+    assert.ok(!s.g22Entries?.some(x=>x.inst.uid===t.entryUid));
+    assert.ok(at(choice.to,t.entryUid,who),'wrong entry replacement destination');
+    assert.ok(logged('entryReplace',entry.inst.cardId));
+   };
+  }
+  if(op==='g47_Attach'&&id&&t.targetRef){
+   const target=t.targetRef.uid;
+   assert.ok(at('battle',id)&&at('battle',target));
+   return ()=>{assert.ok(!at('battle',target));assert.ok(under(id,target));};
+  }
+  if(op==='g4_Store'&&id){
+   const [host,incarnation]=id.split('@');
+   assert.equal(String(at('battle',host)?.incarnation),incarnation);
+   return ()=>assert.ok(under(host,t.uid),'spell not stored under selected field');
+  }
+  if(['g34_Draw','g34_Ramp','g34_Mill'].includes(op)){
+   const count=v===true?t.n:v;
+   if(!Number.isInteger(count)||count<1||own.deck.length<=count)return;
+   const top=ids(own.deck.slice(0,count));
+   const to={g34_Draw:'hand',g34_Ramp:'mana',g34_Mill:'grave'}[op];
+   return ()=>{
+    for(const uid of top){
+     moved('deck',to,uid);
+     if(to==='mana'&&t.tapped)assert.ok(at(to,uid).tapped);
+    }
+   };
+  }
+  if(op==='g40_Dachi'&&Number.isInteger(v)&&v>0){
+   const count=s.g40Dachi?.length||0;
+   return ()=>{
+    assert.equal(s.g40Dachi.length,count+1);
+    assert.deepEqual(s.g40Dachi.at(-1),{p:t.p,turn:s.turn,n:v});
+   };
+  }
+  if(op==='g23_Gareck'&&v==='minus'){
+   return ()=>{assert.equal(next()?.op,'g23_Minus');assert.equal(next().source,t.source);};
+  }
+  if(op==='g23_Gareck'&&v==='mill'&&own.deck.length>3){
+   const top=ids(own.deck.slice(0,3));
+   return ()=>{for(const uid of top)moved('deck','grave',uid);};
+  }
+  if(!id)return;
+  if(['g19Held','g20Deploy','g34_Put'].includes(op)&&at('battle',id)){
+   const top=t.target||t.uid;
+   return ()=>{
+    assert.ok(under(top,id),'wrong base for effect evolution');
+    assert.ok(!at('battle',id));
+   };
+  }
+  if((op==='g47_Execute'||op==='g4_World')&&v.origin==='hand'){
+   const source=at('hand',id).cardId;
+   return ()=>{assert.ok(logged('gaiaSummon',source));assert.ok(!at('hand',id));};
+  }
+  if(op==='g4_Airvo'&&at('battle',v.top,v.player)){
+   if(id===v.top)return ()=>moved('battle','hand',id,v.player);
+   if(find(at('battle',v.top,v.player).under,id))return ()=>{
+    assert.ok(at('hand',id,v.player));
+    assert.ok(!find(at('battle',v.top,v.player)?.under,id));
+   };
+  }
+  if(op==='g28_RadioPick'&&t.ids.includes(id)){
+   const picked=[...t.selected,id];
+   return ()=>{
+    if(next()?.op===op)assert.deepEqual(next().selected,picked);
+    else for(const uid of picked)moved('deck','battle',uid);
+   };
+  }
+  if(['g25_Order','g27_Order','g28_Order','bottomOrder','g34_Order','g35_Order'].includes(op)){
+   if(t.top||t.rest&&t.rest!=='bottom')return;
+   const pool=t.uids||t.ids;
+   if(!pool?.includes(id)||!at('deck',id))return;
+   const remaining=pool.filter(x=>x!==id);
+   const staged=Array.isArray(t.ordered);
+   const order=[...(t.ordered||[]),id];
+   if(remaining.length===1)order.push(remaining[0]);
+   return ()=>{
+    if(remaining.length>1&&staged)assert.deepEqual(next()?.ordered,order);
+    else assert.deepEqual(ids(s.players[p].deck.slice(-order.length)),order,'wrong bottom order');
+   };
+  }
+  if(op==='g34_LookPick'&&t.stages[t.stage]?.to==='hand'){
+   assert.ok(t.ids.includes(id)&&at('deck',id));
+   const picked=[...t.chosen,id];
+   return ()=>{
+    if(at('deck',id)){
+     assert.equal(next()?.op,op);
+     assert.deepEqual(next().chosen,picked);
+    }else for(const uid of picked)moved('deck','hand',uid);
+   };
+  }
+  if(op==='g47_LookPick'&&t.mode==='blue'){
+   assert.ok(t.ids.includes(id)&&at('deck',id));
+   return ()=>moved('deck','hand',id);
+  }
+  if(op==='g35_Custom'&&t.name==='majin'&&['mana','hand'].includes(v.to)){
+   assert.ok(t.ids.includes(id)&&at('deck',id));
+   return ()=>moved('deck',v.to,id);
+  }
+  if(op==='discardSelect'||(op==='g35_Custom'&&t.name==='untapMana')||(op==='g34_Select'&&t.g210ManaUntap)){
+   const discard=op==='discardSelect',zone=discard?'hand':'mana';
+   const picked=[...t.selected,id];
+   assert.ok(at(zone,id)&&!t.selected.includes(id));
+   return ()=>{
+    if(next()?.op===op&&next().source===t.source&&picked.length<t.n){
+     assert.deepEqual(next().selected,picked);
+    }else for(const uid of picked){
+     if(discard)moved('hand','grave',uid);
+     else assert.equal(at('mana',uid)?.tapped,false);
+    }
+   };
+  }
+  if(op==='g20Select'||(op==='g34_Select'&&(t.deploy||t.to==='mana'))){
+   const from=t.origin,to=t.to||'battle';
+   const bounce=s.players[1-p].battle.some(c=>!c.sealed&&!c.faceDown&&e.card(c).g1112UnpaidBounce);
+   if(!at(from,id)||from===to)return;
+   const picked=[...t.selected,id];
+   return ()=>{
+    const pending=next();
+    if(pending?.op===op&&pending.source===t.source&&at(from,id)){
+     assert.deepEqual(pending.selected,picked);
+    }else if(pending?.op==='g22Replace'&&!at(to,id)){
+     assert.equal(pending.entryUid,id);
+    }else if(['g20Deploy','g34_Put'].includes(pending?.op)&&!at(to,id)){
+     assert.equal(pending.uid,id);
+    }else if(to==='battle'&&at('mana',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('mana',id).cardId)){
+     moved(from,'mana',id);
+    }else if(bounce&&to==='battle'&&at('hand',id)&&logged('leave',at('hand',id).cardId)){
+     assert.ok(!at('battle',id));
+     if(from!=='hand')moved(from,'hand',id);
+    }else moved(from,to,id);
+   };
+  }
+  if(op==='g34_Target'&&t.tap&&at('battle',id,v.p)){
+   return ()=>assert.ok(at('battle',id,v.p)?.tapped);
+  }
+  if(op==='g34_Target'&&['hand','deck','grave','mana'].includes(t.to)&&at('battle',id,v.p)){
+   const target=at('battle',id,v.p),before=ids(target.under||[]);
+   const protectedTarget=s.extLimits?.some(l=>l.kind==='g627Stay'&&l.ref.uid===id&&
+    l.ref.incarnation===(target.incarnation||0)&&(!l.destroyOnly||t.destroy));
+   if(protectedTarget){
+    const incarnation=target.incarnation;
+    return ()=>{
+     const kept=at('battle',id,v.p);
+     assert.ok(kept&&kept.incarnation===incarnation,'protected target left the battle zone');
+     assert.deepEqual(ids(kept.under||[]),before);
+    };
+   }
+   return ()=>{
+    if(at('battle',id,v.p)&&events().some(x=>x.type==='gNeoReplace')){
+     assert.ok(before.length);
+     for(const uid of before){
+      assert.ok(!find(at('battle',id,v.p).under,uid));
+      assert.ok(at(t.to,uid,v.p),'wrong G-NEO replacement destination');
+     }
+    }else moved('battle',t.to,id,v.p);
+   };
+  }
+  if(transfers.has(op)){
+   const [from,to,opponent]=transfers.get(op),who=opponent?1-p:p;
+   if(at(from,id,who))return ()=>{
+    moved(from,to,id,who);
+    if(op==='g34_StayCost2721')assert.ok(at('battle',t.uid)?.tapped,'unpaid Stay Burst cost');
+   };
+  }
+ };
+ const verify=check();
+ if(verify)return ()=>{
+  if(['manaPayment','deckMove1365','drawReplacement'].includes(s.decision?.type))return false;
+  verify();
+ };
+}

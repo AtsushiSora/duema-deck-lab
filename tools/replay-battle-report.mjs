@@ -22,7 +22,7 @@ export function replayLastAction(report){
   return {status:last.error&&last.error===String(error.message||error)?'reproduced-error':'unexpected-error'};
  }
  if(last.error)return {status:'error-not-reproduced'};
- try{check?.();}catch{return {status:'postcondition-failed'};}
+ try{if(check?.()===false)check=null;}catch{return {status:'postcondition-failed'};}
  const comparable=s=>decodeBattleData(encodeBattleData(s));
  if(!isDeepStrictEqual(comparable(state),comparable(report.state)))return {status:'state-mismatch'};
  const outcome=gameOutcome(state);

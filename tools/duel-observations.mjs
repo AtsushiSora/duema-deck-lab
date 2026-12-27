@@ -1,3 +1,4 @@
+import {zoneExpectation} from './duel-zone-observations.mjs';
 import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
 // checked move once. An unrecognized action is never a passing observation.
@@ -86,4 +87,5 @@ export function expectation(s,a,e){
   assert.equal(choice?.type,'dddSummon');
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
+ return zoneExpectation(s,a,e);
 }
