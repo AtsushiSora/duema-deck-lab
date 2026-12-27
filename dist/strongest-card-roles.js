@@ -1,4 +1,4 @@
-import {civilizations,playFaces} from './engine.js?v=0.722.128';
+import {civilizations,playFaces} from './engine.js?v=0.722.130';
 
 // Read compiled abilities, rather than matching names or incidental rules text.
 export function strongestCardRoles(c){

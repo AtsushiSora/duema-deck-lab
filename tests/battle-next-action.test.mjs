@@ -55,3 +55,11 @@ test('quick128 shortcuts never choose a method, evolution base, split face or at
  assert.equal(singleAttack([{...a,kind:'attack'},{...a,kind:'attack',id:1}],'u'),null);
  assert.equal(solePhaseMove('charge',[{kind:'skipCharge',id:0},{kind:'charge',origin:'grave',id:1}]),null);
 });
+test('quick130 only the sole defense pass bypasses the choice sheet',()=>{
+ const pass={kind:'noBlock',id:0},html=(actions,phase='attack')=>nextActionPromptHTML(observe(null,{model:model(phase,{decision:true,actions})}),{prefix:'manual'});
+ assert.match(html([pass]),/manual-next-pass/);
+ for(const actions of [[pass,{kind:'block'}],[{...pass,targetUids:['a']}],[{...pass,id:-1}],[{...pass,uid:'a'}]])assert.match(html(actions),/manual-next-open/);
+ assert.match(html([pass],'main'),/manual-next-open/);
+ const ordered=html([{kind:'orderEffect'},{kind:'orderEffect'}]);
+ assert.match(ordered,/効果の順番を選ぶ/);assert.match(ordered,/data-effect-choice/);assert.match(ordered,/manual-next-open/);
+});

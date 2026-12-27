@@ -8,7 +8,8 @@ export function centralCommentaryToggleHTML(enabled=false){return `<button type=
 export function centralCommentaryHTML({enabled=false,hidden=false,title='',message='',overviewControl='',kind='result'}={}){
  if(!enabled||hidden||!message)return '';
  // The header becomes a restore hint; announce the public event from its central location.
- return `<aside class="battle-commentary" role="status" aria-live="polite" aria-atomic="true" aria-label="中央の実況"><small>${battleStateBadgeHTML(kind)} ${esc(title)}</small><strong>${esc(message)}</strong>${overviewControl?`<div class="battle-commentary-tools">${overviewControl}</div>`:''}</aside>`;
+ const resolving=kind==='result'&&/効果|発動|唱え|トリガー|能力/.test(message);
+ return `<aside class="battle-commentary"${resolving?' data-effect-result="true"':''} role="status" aria-live="polite" aria-atomic="true" aria-label="中央の実況"><small>${battleStateBadgeHTML(kind)} ${esc(title)}</small><strong>${esc(message)}</strong>${overviewControl?`<div class="battle-commentary-tools">${overviewControl}</div>`:''}</aside>`;
 }
 export function onlineCommentaryMessage(state,fallback=''){
  const items=state.feedback?.items||[],index=Math.max(0,Math.min(Number(state.feedback?.index)||0,items.length-1));

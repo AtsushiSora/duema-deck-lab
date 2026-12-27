@@ -57,7 +57,7 @@ test('real app end-turn guard can be cancelled and confirmation advances exactly
 
 test('attack preview can be cancelled and retargeted, and stale confirmations cannot execute another action',async()=>{
  const s=setup();give(s,0,'battle',['dm01-108']);give(s,1,'battle',['dm01-075']);s.players[1].battle[0].tapped=true;s.phase='attack';const h=harness(s,{mobile:true}),own=s.players[0].battle[0],opp=s.players[1].battle[0];
- await h.click('manual-creature',{uid:own.uid,player:'0'});await h.click('manual-creature',{uid:opp.uid,player:'1'});assert.equal(s.actions,0);const original=h.read('manualUI.attackChoice.id');
+ await h.click('manual-creature',{uid:own.uid,player:'0'});await h.click('manual-creature',{uid:opp.uid,player:'1'});assert.equal(s.actions,0);assert.match(h.root.innerHTML,/is-attack-origin/);assert.match(h.root.innerHTML,/is-attack-destination/);assert.match(h.root.innerHTML,/攻撃元/);const original=h.read('manualUI.attackChoice.id');
  await h.click('manual-cancel-attack');assert.equal(s.actions,0);assert.equal(h.read('manualUI.attackChoice'),null);assert.equal(h.read('manualUI.attacker'),own.uid);
  const shield=e.getLegalActions(s).find(a=>a.kind==='attack'&&a.shield);await h.click('battle-step',{index:String(shield.id)});assert.equal(s.actions,0);assert.ok(h.root.innerHTML.includes('相手のシールド'));
  await h.click('manual-confirm-attack',{index:String(original)});assert.equal(s.actions,0);assert.equal(h.read('manualUI.attackChoice'),null);
@@ -385,7 +385,7 @@ for(const group of ['hero','rival'])test('finished '+group+' battle can change d
  h.read("saved.decks=[{...structuredClone(PRESETS[0]),id:'deck-a',name:'最初のデッキ'},{...structuredClone(fixtureDecks[0]),id:'deck-b',name:'別のデッキ'},{id:'bad',name:'未完成',cards:[]}];saved.selected='deck-a';battle.decks=structuredClone([saved.decks[0],fixtureOpponent]);battle.challengeId=fixtureOpponent.hero.id;battle.challengeGame='finished';battle.practice=false;battle.state.winner=0;battle.state.reason='勝利';render()");
  assert.match(h.root.innerHTML,/デッキを変えて挑戦/);assert.match(h.root.innerHTML,/この相手との通算/);assert.match(h.root.innerHTML,/このデッキで 1勝 0敗/);
  const before=h.read('JSON.stringify(battle)'),progress=h.read('JSON.stringify(saved.manualResults)');
- await h.click('manual-change-deck');assert.match(h.read('dialog.innerHTML'),/別のデッキ/);assert.match(h.read('dialog.innerHTML'),/data-id="bad" disabled/);assert.equal(h.read('JSON.stringify(battle)'),before);
+ await h.click('manual-change-deck');assert.match(h.read('dialog.innerHTML'),/別のデッキ/);assert.match(h.read('dialog.innerHTML'),/data-id="bad"[^>]*\sdisabled(?=[\s>])/);assert.equal(h.read('JSON.stringify(battle)'),before);
  await h.click('close-dialog');assert.equal(h.read('JSON.stringify(saved.manualResults)'),progress);assert.equal(h.read('JSON.stringify(battle)'),before);
  await h.click('manual-change-deck');await h.click('manual-retry-deck',{id:'bad'});assert.equal(h.read('JSON.stringify(battle)'),before);
  await h.click('manual-retry-deck',{id:'deck-b'});
@@ -893,4 +893,27 @@ test('quick128 the only attack target opens a preview without declaring an attac
  await h.click('manual-creature',{player:'0',uid});
  assert.equal(h.read('manualUI.attackChoice?.uid'),uid);assert.equal(s.actions,0);
  await h.click('manual-cancel-attack');assert.equal(s.actions,0);h.read('aiPlayback?.dispose()');
+});
+test('quick130 a sole defense pass is one deliberate tap on mobile',async()=>{
+ const s=setup();s.active=1;s.phase='attack';give(s,1,'battle',['dm01-097']);give(s,0,'battle',[]);give(s,0,'shields',[]);
+ e.step(s,e.getLegalActions(s).find(x=>x.kind==='attack'&&x.target==='player'));
+ const h=harness(s,{mobile:true,autoPay:false});
+ try{
+  assert.match(h.root.innerHTML,/manual-next-pass/);
+  const attrs={token:h.read('manualNextActionPrompt.token'),index:String(e.getLegalActions(s)[0].id)};
+  await h.click('manual-next-pass',{...attrs,token:'old'});assert.notEqual(s.winner,1);
+  await h.click('manual-next-pass',attrs);assert.equal(s.winner,1);
+ }finally{h.read('aiPlayback?.dispose()');}
+});
+test('quick130 simultaneous effects stay selectable and visible in the open panel',()=>{
+ const s=setup();s.active=0;s.phase='attack';
+ give(s,0,'battle',['dmrp03-s03','dmrp03-s03']);give(s,0,'deck',Array(6).fill('dm01-108'));
+ e.step(s,e.getLegalActions(s).find(a=>a.kind==='endTurn'));
+ const h=harness(s,{mobile:true});
+ try{
+  assert.equal(s.decision.type,'effectOrder');
+  assert.equal(e.getLegalActions(s).length,2);
+  assert.match(h.root.innerHTML,/is-effect">効果処理/);
+  assert.doesNotMatch(h.root.innerHTML,/manual-next-pass/);
+ }finally{h.read('aiPlayback?.dispose()');}
 });

@@ -47,3 +47,24 @@ test('a repeated CPU action pauses at the boundary and never invents an outcome'
  clock.next();clock.next();
  assert.equal(calls,13);clock.dispose();
 });
+test('restoring an identical position invalidates the old announced move',()=>{
+ let s=setup();s.active=1;let calls=0;
+ const c=createAIPlayback({getState:()=>s,choose:x=>e.getLegalActions(x)[0],execute:()=>calls++});
+ c.next();s=structuredClone(s);c.next();assert.equal(calls,0);
+ c.next();c.next();assert.equal(calls,1);c.dispose();
+});
+for(const rejected of [false,true])test('replaced position reschedules CPU after stale '+(rejected?'error':'reply'),async()=>{
+ let s=setup();s.active=1;let fire,calls=0;
+ const c=createAIPlayback({getState:()=>s,timer:fn=>{fire=fn;return 1;},cancelTimer(){},choose:async x=>{
+  if(++calls===1&&rejected)throw Error('stale');return e.getLegalActions(x)[0];
+ }});
+ c.start();s=structuredClone(s);await new Promise(r=>setImmediate(r));
+ assert.equal(c.snapshot().paused,false);assert.equal(c.snapshot().pending,0);
+ fire();await new Promise(r=>setImmediate(r));assert.equal(calls,2);assert.equal(c.snapshot().pending,1);c.dispose();
+});
+test('an invalid synchronous CPU reply pauses instead of repeating forever',()=>{
+ const s=setup();s.active=1;
+ const c=createAIPlayback({getState:()=>s,choose:()=>({...e.getLegalActions(s)[0],id:-1})});
+ c.start();assert.ok(c.snapshot().paused);assert.equal(c.snapshot().cue.stage,'error');
+ assert.equal(s.actions,0);c.dispose();
+});

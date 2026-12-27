@@ -2,7 +2,7 @@ import {escapeBattleText as esc} from './battle-interaction-ui.js';
 
 // Presentation only. Callers supply the current legal selection or public result.
 export function battleStateBadgeHTML(kind='waiting'){
- const labels={result:'結果',waiting:'選択待ち',review:'確定前',opponent:'相手の操作中',finished:'対戦終了'};
+ const labels={effect:'効果処理',result:'結果',waiting:'選択待ち',review:'確定前',opponent:'相手の操作中',finished:'対戦終了'};
  const key=Object.hasOwn(labels,kind)?kind:'waiting';
  return `<span class="battle-state-badge is-${key}">${labels[key]}</span>`;
 }

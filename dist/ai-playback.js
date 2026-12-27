@@ -2,7 +2,7 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.41';
+import {createAIDecision} from './ai-decision.js?v=0.722.130';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
@@ -66,13 +66,13 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  const notify=()=>onChange(snapshot());
  const cancelThinking=()=>{thinkingGeneration++;if(!thinking)return;thinking=false;cue=null;chooser?.cancel();cancelChoose();};
  const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},AI_SPEEDS[currentSpeed].delay);};
- const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={signature:JSON.stringify(a),actions:s.actions};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
+ const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
  function advance(){
   clear();if(!active()||isBlocked()||thinking)return false;
   const s=getState();
   if(plan){
    const pending=plan;plan=null;
-   const a=s.actions===pending.actions?legal(s).find(a=>(spectator||a.player===1)&&JSON.stringify(a)===pending.signature):null;
+   const a=s===pending.state&&s.actions===pending.actions&&aiTurn()?legal(s).find(a=>(spectator||a.player===1)&&JSON.stringify(a)===pending.signature):null;
    if(!a){queue=[];cue=null;notify();schedule();return false;}
    const before=aiPublicSnapshot(s);
    const token=JSON.stringify([s.turn,s.phase,s.decision?.type,s.decision?.task?.op,s.decision?.selected,s.decision?.remaining,pending.signature,before.players]);
@@ -88,17 +88,20 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
     Promise.resolve(result).then(a=>{
      if(token!==thinkingGeneration)return;
      thinking=false;cue=null;
-     if(!active()||isBlocked()||getState()!==s||s.actions!==actions||!aiTurn())return;
+     if(!active()||isBlocked())return;
+     if(getState()!==s||s.actions!==actions||!aiTurn()){notify();schedule();return;}
      if(!a||!legal(s).some(x=>(spectator||x.player===1)&&JSON.stringify(x)===JSON.stringify(a)))return stalled(s,retry);
      announce(s,a);
      notify();schedule();
     }).catch(()=>{
      if(token!==thinkingGeneration)return;
      thinking=false;if(!active())return;
+     if(getState()!==s||s.actions!==actions||!aiTurn()){cue=null;notify();schedule();return;}
      paused=true;cue={label:spectator?'CPUの行動':'相手の行動',text:spectator?'CPUの思考を再開してください':'相手の思考を再開してください',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};notify();
     });return true;
    }
-   if(!announce(s,result))return stalled(s,retry);
+   // The synchronous fallback must reject stale choices just like the worker.
+   if(!result||!legal(s).some(x=>JSON.stringify(x)===JSON.stringify(result))||!announce(s,result))return stalled(s,retry);
   }else return false;
   notify();schedule();return true;
  }

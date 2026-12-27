@@ -98,3 +98,52 @@ body:is(.manual-playing,.online-playing) .battle-next-action{max-height:calc(100
  body.guide-playing .battle-commentary>strong{text-wrap:balance}
  body.guide-playing .battle-next-tools{flex-wrap:wrap}
 }
+
+/* Differentiate the two ends of an attack without covering the card artwork. */
+body:is(.manual-playing,.online-playing) .play-creature:is(.is-attack-origin,.is-attack-destination){
+ --route-color:#72f4e3;
+}
+body:is(.manual-playing,.online-playing) .play-creature.is-attack-destination{--route-color:#ffcf74}
+body:is(.manual-playing,.online-playing) .play-creature:is(.is-attack-origin,.is-attack-destination) .creature-tap{
+ outline:2px solid var(--route-color);outline-offset:-2px;
+ box-shadow:inset 0 0 0 4px #071627,0 0 0 1px #071627;
+}
+body:is(.manual-playing,.online-playing) .play-creature.is-attack-destination .creature-tap{outline-style:dashed}
+body:is(.manual-playing,.online-playing) .play-creature:is(.is-attack-origin,.is-attack-destination) .compact-creature-state{
+ color:var(--route-color);background:#081622f5;text-align:center;font-weight:800;
+ display:block!important;position:absolute;inset:3px 3px auto auto;z-index:6;pointer-events:none;
+ padding:1px 1px;border-radius:3px;font-size:10px;line-height:1.25;
+ max-width:calc(100% - 6px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+/* Leave the middle of the board clear for the attack arrow. */
+body:is(.manual-playing,.online-playing) .own-field .play-creature:is(.is-attack-origin,.is-attack-destination) .compact-creature-state{
+ top:auto;bottom:20px;
+}
+body.tabletop-playing:is(.manual-playing,.online-playing) .own-field .play-creature:is(.is-attack-origin,.is-attack-destination) .compact-creature-state{
+ bottom:3px;
+}
+body:is(.manual-playing,.online-playing) .play-creature:is(.is-attack-origin,.is-attack-destination) :is(.arrival-tag,.battle-operation-badge){display:none!important}
+body:is(.manual-playing,.online-playing) .shield-tile:is(.is-attack-target,.is-attack-destination){
+ outline:2px solid #ffcf74;outline-offset:-2px;box-shadow:0 0 0 1px #071627;
+}
+body:is(.manual-playing,.online-playing) .battle-next-action[data-effect-choice]{
+ border-color:#ffdc97;
+}
+.battle-state-badge.is-effect{
+ background:#302410ed;color:#ffe09c;border-color:#ffdc97;text-shadow:none;
+}
+body:is(.manual-playing,.online-playing) .battle-next-action .battle-next-buttons>.btn:not(.primary){
+ background:rgba(0,0,0,.42)!important;
+}
+@media(prefers-reduced-motion:no-preference){
+ .battle-state-badge.is-effect, .battle-commentary[data-effect-result] .battle-state-badge{
+  animation:effect-resolve 540ms ease-out;
+ }
+}
+.battle-commentary[data-effect-result] .battle-state-badge{
+ color:#ffe09c;background:#302410ed;border-color:#ffdc97;
+}
+@keyframes effect-resolve{
+ from{box-shadow:0 0 0 1px #ffe09ca8}
+ to{box-shadow:0 0 0 7px #ffe09c00}
+}

@@ -35,3 +35,9 @@ test('placement2864 short viewports retain compact commentary and restore full t
  const stop=bindCentralCommentary({querySelector:()=>panel},view);assert.equal(classes.has('is-compact'),true);assert.equal(panel.style.visibility,'');assert.equal(panel.style.top,'12px');
  box.bottom=650;box.height=600;parent.offsetHeight=600;observers[0].f();assert.equal(classes.has('is-compact'),false);assert.equal(panel.style.visibility,'');stop();
 });
+test('quick130 highlights only a public effect result without altering the message',()=>{
+ const show=(message,kind)=>centralCommentaryHTML({enabled:true,message,kind});
+ assert.match(show('能力を発動'),/data-effect-result="true".*能力を発動/);
+ assert.doesNotMatch(show('能力を発動','waiting'),/data-effect-result/);
+ assert.doesNotMatch(show('攻撃を終了'),/data-effect-result/);
+});

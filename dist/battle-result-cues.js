@@ -38,7 +38,8 @@ export function bindResultCues(root,cues,{seat=0,view=globalThis.window}={}){
   const ownHand=item.zone==='hand'&&item.player===seat?[...root.querySelectorAll('.hand-shelf')].find(visible):null;
   const fallback=item.zone==='hand'?field?.querySelector('.expanded-counts')||field?.querySelector('.guide-side'):field?.querySelector('.play-creatures');
   const target=ownHand||(item.uid?cards.find(el=>el.dataset.visualKey===`creature:${item.player}:${item.uid}`||el.dataset.uid===item.uid&&el.closest('.play-creatures')):candidates.find(el=>(el.dataset.playbackZone===`${item.player}:${item.zone}`||el.dataset.player===String(item.player)&&el.dataset.zone===item.zone)&&visible(el)))||fallback||field;
-  if(!target)return null;const chip=doc.createElement('span');chip.className='battle-result-cue';
+  if(!target||item.zone==='battle'&&item.uid&&target.closest?.('.is-attack-origin,.is-attack-destination'))return null;
+  const chip=doc.createElement('span');chip.className='battle-result-cue';
   // Highlight only observable changes. A departure need not mean destruction.
   if(item.zone==='battle'&&item.uid)chip.setAttribute('data-event','enter');
   else if(item.zone==='battle'&&item.delta<0)chip.setAttribute('data-event','leave');

@@ -586,13 +586,15 @@ export function createStrategicAI(api){
   const posture=hero(s,p)?null:deckTactic(s.players[p].knownDeck)?.style;
   const defensiveHero=['hakuoh','kira'].includes(hero(s,p))||['gate','gods'].includes(legendProfile(hero(s,p))?.style);
   const reserve=new Set();let counterView=null,counterGuards=[];
-  if(!lethal&&(me.shields.length<=2||posture==='guard')){
+  if(!lethal&&them.battle.length>(me.shields.length?1:0)&&
+     me.battle.some(x=>!x.tapped&&effective(x,ctx).blocker)){
    // Estimate only the visible counterattack after untapping. Existing attack
    // locks still apply, so this does not invent threats from a hidden hand.
    const future={...ctx,active:1-p,turn:ctx.turn+1,players:ctx.players.map((own,i)=>({...own,battle:own.battle.map(x=>i===1-p&&api.canUntap(x)?{...x,tapped:false}:x)}))};
    const attacks=future.players[1-p].battle.filter(x=>canHit(future,1-p,x)).map(x=>({uid:x.uid,damage:effective(x,future).noShieldBreak?0:damage(effective(x,future)),blockers:api.blockersFor(future,p,x)}));
    const guards=me.battle.filter(x=>!x.tapped&&effective(x,ctx).blocker&&isCreature(ctx,x)).map(x=>x.uid);
-   if(guards.length&&attacks.length&&visibleFinishRoutes(attacks,guards,me.shields.length).winning.size===0){
+   if(guards.length&&attacks.length&&attacks.reduce((n,a)=>n+a.damage,0)>=me.shields.length&&
+      !api.directAttackProtected(future,p)&&visibleFinishRoutes(attacks,guards,me.shields.length).winning.size===0){
     counterView=future;counterGuards=guards;
     for(const uid of guards){const c=effective(find(p,uid),ctx);if(c.samuraiEndUntap||c.flare)continue;
      if(visibleFinishRoutes(attacks,guards.filter(x=>x!==uid),me.shields.length).winning.size)reserve.add(uid);
@@ -660,9 +662,16 @@ export function createStrategicAI(api){
    return {...r,value:score};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0].a;
  }
- function immediateDirectAttack(s,rows,p){
+ function immediateFinish(s,rows,p){
   const advanceRow=rows.find(r=>r.a.kind==='toAttack');
-  if(s.decision||s.phase!=='main'||!advanceRow||s.players[1-p].shields.length||!s.players[p].battle.length)return null;
+  if(s.decision||s.phase!=='main'||!advanceRow||!s.players[p].battle.length)return null;
+  const shields=s.players[1-p].shields.length;
+  // With shields this is a visible route, never a guarantee against hidden responses.
+  // Avoid extra projections if even unblocked attackers cannot finish.
+  if(shields){
+   const ready=s.players[p].battle.filter(x=>!x.tapped&&!x.sealed&&!x.faceDown);
+   if(ready.length<2||ready.reduce((n,x)=>n+damage(effective(x,s)),0)<=shields)return null;
+  }
   if(s.players[p].hand.length>12||s.players.some(x=>x.battle.length>12))return null;
   // Resolve the phase transition on public information before claiming a hit.
   // Fresh/tapped bodies, attack locks, loss protection and legal blockers still
@@ -671,7 +680,19 @@ export function createStrategicAI(api){
   if(!advanceAction)return null;
   try{step(next,advanceAction);}catch{return null;}
   if(gameOutcome(next))return gameOutcome(next)==='win'&&next.winner===p?advanceRow.a:null;
-  if(next.decision||next.active!==p||next.phase!=='attack'||next.players[1-p].shields.length||api.directAttackProtected(next,1-p))return null;
+  if(next.decision||next.active!==p||next.phase!=='attack'||api.directAttackProtected(next,1-p))return null;
+  if(next.players[1-p].shields.length){
+   const attacks=new Map(),guards=new Set();
+   for(const {a,value} of rank(next)){
+    if(a.kind!=='attack'||a.target!=='player'||value<=-1000||attacks.has(a.uid))continue;
+    const x=next.players[p].battle.find(x=>x.uid===a.uid),c=effective(x,next);
+    const blockers=api.blockersFor(next,1-p,x);
+    for(const uid of blockers)guards.add(uid);
+    attacks.set(x.uid,{uid:x.uid,damage:c.noShieldBreak?0:damage(c),blockers});
+   }
+   const routes=visibleFinishRoutes([...attacks.values()],[...guards],next.players[1-p].shields.length);
+   return routes.winning.size?advanceRow.a:null;
+  }
   const direct=rank(next).some(r=>r.a.kind==='attack'&&r.a.target==='player'&&r.value>-1000&&
    !api.blockersFor(next,1-p,next.players[p].battle.find(x=>x.uid===r.a.uid)).length);
   return direct?advanceRow.a:null;
@@ -791,6 +812,32 @@ export function createStrategicAI(api){
    seen.add(id);return true;
   });
  }
+ // Reward moving toward a specific play while preserving both halves of a
+ // combo. A spare copy may fund the play. Never assume a particular next draw.
+ function chargePlan(root,p){
+  const own=root.players[p],n=own.mana.length;
+  if(n>=6||own.hand.length<2||hero(root,p))return ()=>0;
+  const colors=new Set(own.mana.flatMap(x=>api.colors(card(x))));
+  const hand=own.hand.map(x=>({uid:x.uid,id:x.cardId,c:card(x)}));
+  const tactic=own.tactic;
+  const lines=[];
+  for(const {uid,c} of hand)for(const f of faces(c)){
+   const gate=f.effect==='heavensGate',sign=f.effect==='dragonSign';
+   if(!gate&&!sign)continue;
+   const targets=hand.filter(y=>y.uid!==uid&&body(y.c)&&!y.c.evolution&&api.colors(y.c).includes('光')&&
+    (gate?y.c.blocker:cap(y.c.cost)<=7&&/ドラゴン/.test(y.c.race)));
+   if(targets.length&&n<f.cost)lines.push({uid,targets});
+  }
+  const starters=tactic?hand.filter(x=>x.id===tactic.setup).flatMap(x=>faces(x.c).filter(f=>f.cost>=n+1&&f.cost<=n+2)
+    .map(f=>({uid:x.uid,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
+  return a=>{
+   if(a.kind!=='charge')return 0;
+   const supply=api.colors(card(a.cardId));
+   const funds=lines.some(line=>a.uid!==line.uid&&line.targets.some(x=>x.uid!==a.uid)&&(colors.has('光')||supply.includes('光')));
+   const starts=starters.some(x=>x.uid!==a.uid&&x.needs.length&&x.needs.every(k=>supply.includes(k)));
+   return (funds?10:0)+(starts?8:0);
+  };
+ }
  function analyze(s){
   const rows=rank(s,true);if(rows.length===1)return {action:rows[0].a,nodes:0,fallbacks:0};
   if(!rows.length)return {action:null,nodes:0,fallbacks:0};
@@ -798,7 +845,7 @@ export function createStrategicAI(api){
   if(!s.decision&&s.phase==='attack')return {action:attackChoice(s,rows,p),nodes:0,fallbacks:0};
   if(s.decision)return {action:decisionChoice(s,rows),nodes:0,fallbacks:0};
   if(!['charge','main'].includes(s.phase)||rows.length===1)return {action:baseline,nodes:0,fallbacks:0};
-  const finish=immediateDirectAttack(s,rows,p);if(finish)return {action:finish,nodes:1,fallbacks:0};
+  const finish=immediateFinish(s,rows,p);if(finish)return {action:finish,nodes:1,fallbacks:0};
   // Large payment/target combinations already require substantial rules work.
   // Bound planning by position size as well as node count, without wall-clock
   // cutoffs that would make seeded replays depend on the device's speed.
@@ -843,10 +890,11 @@ export function createStrategicAI(api){
     return {state:next,action:origin||row.a,score,prior};
    }catch{fallbacks++;return null;}
   };
-  const choices=candidates(s,rows);
+  const choices=candidates(s,rows),funding=s.phase==='charge'?chargePlan(root,p):null;
   for(const row of distinctCharges(s,choices)){
    // Unknown reveals cannot be evaluated faithfully; retain a small policy prior.
    let prior=s.phase==='main'?Math.max(-4,Math.min(4,(row.value-5)*.05)):hero(s,p)?Math.max(-6,Math.min(6,(row.value-50)*.15)):0;
+   if(funding)prior+=funding(row.a);
    if(expert&&row.a.kind==='charge'){
     const c=card(row.a.cardId);
     const own=root.players[p],opp=root.players[1-p];

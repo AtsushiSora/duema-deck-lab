@@ -29,13 +29,25 @@ export function handTile({classes,inspect,body,badge,name,uid,quick,prompt,onlin
  return `<div class="${classes} quick-hand-tile">${body}<button type="button" class="quick-inspect" ${inspect}></button><span class="quick-slot"><button type="button" class="quick-use" data-action="${online?'online':'manual'}-quick-hand" data-uid="${esc(uid)}" data-index="${quick.id}" data-token="${esc(prompt.token)}" ${attrs} aria-label="${esc(name)}を${quick.label}${quick.label==='マナへ'?'置く':''}">${quick.label}</button></span></div>`;
 }
 
+// Only a single, target-free defense pass can be acknowledged here.
+// A redirect, a real blocker or a simultaneous ability still opens the chooser.
+export function soleDefensePass(actions){
+ const a=actions?.length===1?actions[0]:null;
+ return a?.kind==='noBlock'&&Number.isSafeInteger(a.id)&&a.id>=0&&!a.uid&&!a.targetUids?.length?a:null;
+}
 export function soleTurnEnd(actions){
  const move=actions?.length===1?actions[0]:null;
  return move?.kind==='endTurn'&&Number.isSafeInteger(move.id)&&move.id>=0?move.id:null;
 }
 export function nextActionPromptModel({human=false,finished=false,spectator=false,payment=false,complete=false,phase,decision=false,decisionTitle='',attacks=0,actions,grave}={}){
  if(!human||finished||spectator||payment||complete)return null;
- if(decision)return {phase,required:true,label:'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};
+ if(decision){
+  const pass=phase==='attack'&&soleDefensePass(actions);
+  if(pass)return {phase,required:true,passIndex:pass.id,label:pass.label||'ブロックしない',description:'このまま攻撃の処理を進めます。'};
+  const order=actions?.length>1&&actions.every(a=>['orderEffect','orderEntry','battleWinOrder'].includes(a.kind));
+  return {phase,required:true,effect:!!order||!!actions?.some(a=>['extended','effect','useTrigger','draw'].includes(a.kind)),
+   label:order?'効果の順番を選ぶ':'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};
+ }
  const step=solePhaseMove(phase,actions);
  if(step)return {phase,required:false,stepIndex:step.id,
   label:phase==='charge'?'マナを置かずに進む':'攻撃ステップへ',
@@ -71,11 +83,11 @@ export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
  if(!prompt?.model||!prompt.open||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
- const moveIndex=prompt.model.endIndex??prompt.model.stepIndex,direct=moveIndex!=null;
- const primary=`${prefix}-next-${prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
+ const moveIndex=prompt.model.passIndex??prompt.model.endIndex??prompt.model.stepIndex,direct=moveIndex!=null;
+ const primary=`${prefix}-next-${prompt.model.passIndex!=null?'pass':prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
  const index=direct?` data-index="${moveIndex}"`:'';
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML()}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
+ return `<section class="battle-next-action" data-next-state="full"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
