@@ -35,11 +35,12 @@ export function handTile({classes,inspect,body,badge,name,uid,quick,prompt,onlin
  return `<div class="${classes} quick-hand-tile">${body}<button type="button" class="quick-inspect" ${inspect}></button><span class="quick-slot"><button type="button" class="quick-use" data-action="${online?'online':'manual'}-quick-hand" data-uid="${esc(uid)}" data-index="${quick.id}" data-token="${esc(prompt.token)}" ${attrs} aria-label="${esc(name)}を${quick.label}${quick.label==='マナへ'?'置く':''}">${quick.label}</button></span></div>`;
 }
 
-// Only a single, target-free defense pass can be acknowledged here.
+// Only a single, target-free pass during an attack can be acknowledged here.
 // A redirect, a real blocker or a simultaneous ability still opens the chooser.
 export function soleDefensePass(actions){
  const a=actions?.length===1?actions[0]:null;
- return a?.kind==='noBlock'&&Number.isSafeInteger(a.id)&&a.id>=0&&!a.uid&&!a.targetUids?.length?a:null;
+ return (a?.kind==='noBlock'||a?.kind==='skipDDDSummon')&&Number.isSafeInteger(a.id)&&a.id>=0&&
+  !a.uid&&!a.target&&!a.baseUid&&!a.targetUids?.length?a:null;
 }
 export function soleTurnEnd(actions){
  const move=actions?.length===1?actions[0]:null;
@@ -49,10 +50,11 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
  if(!human||finished||spectator||payment||complete)return null;
  if(decision){
   const pass=phase==='attack'&&soleDefensePass(actions);
+  if(pass?.kind==='skipDDDSummon')return {phase,required:true,passIndex:pass.id,label:'召喚せずに進む',description:'D・D・Dで召喚できないため、カードを元のゾーンに残します。'};
   if(pass)return {phase,required:true,passIndex:pass.id,label:pass.label||'ブロックしない',description:'このまま攻撃の処理を進めます。'};
-  const order=actions?.length>1&&actions.every(a=>['orderEffect','orderEntry','battleWinOrder'].includes(a.kind));
+  const order=actions?.length>1&&actions.every(a=>['orderEffect','orderEntry','orderTrigger','orderGS','battleWinOrder'].includes(a.kind));
   return {phase,required:true,effect:!!order||!!actions?.some(a=>['extended','effect','useTrigger','draw'].includes(a.kind)),
-   label:order?'効果の順番を選ぶ':'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};
+   label:order?'効果の順番を選ぶ':actions?.some(a=>a.kind==='useTrigger')?'S・トリガーを選ぶ':actions?.some(a=>a.kind==='summonDDD')?'D・D・Dの召喚を選ぶ':'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};
  }
  const step=solePhaseMove(phase,actions);
  if(step)return {phase,required:false,stepIndex:step.id,

@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {e,PRESETS,setup,give} from './target-fixture.mjs';
+import {createBattleReport,recordBattleAction,encodeBattleData,decodeBattleData} from '../dist/battle-insights.js';
+import {replayLastAction} from '../tools/replay-battle-report.mjs';
+function report(){
+ const state=e.createGame([PRESETS[0],PRESETS[1]],{seed:732,first:0}),battle={state};
+ recordBattleAction(battle,e.getLegalActions(state).find(a=>a.kind==='charge'),{manualMana:true},e.step);
+ return decodeBattleData(encodeBattleData(createBattleReport(battle,{engineVersion:e.ENGINE_VERSION,note:'非公開メモ'})));
+}
+test('replay one reported action locally without leaking or mutating the report',()=>{
+ const r=report(),original=structuredClone(r);
+ assert.deepEqual(replayLastAction(r),{status:'matched',checked:true,outcome:null});
+ assert.deepEqual(r,original);
+ r.state.turn++;assert.deepEqual(replayLastAction(r),{status:'state-mismatch'});
+ r.engineVersion='old';assert.equal(replayLastAction(r).status,'version-mismatch');
+ r.recentActions=[];assert.equal(replayLastAction(r).status,'invalid');
+});
+test('a saved exception that no longer occurs is not reported as a match',()=>{
+ const r=report();r.recentActions.at(-1).error='private text';
+ assert.deepEqual(replayLastAction(r),{status:'error-not-reproduced'});
+});
+
+for(const shako of [false,true])test('report reproduces the last draw with Shako '+shako,()=>{
+ const state=setup(),battle={state};state.active=0;
+ give(state,0,'deck',['dm01-108']);
+ give(state,0,'hand',['dm29-050']);
+ if(shako)give(state,0,'battle',['dmrp03-s03']);
+ const play=e.getLegalActions(state).find(a=>a.kind==='play'&&a.cardId==='dm29-050');
+ assert.ok(play);recordBattleAction(battle,play,{manualMana:false},e.step);
+ assert.equal(state.winner,shako?0:1);
+ const report=decodeBattleData(encodeBattleData(createBattleReport(battle,{engineVersion:e.ENGINE_VERSION})));
+ const replay=replayLastAction(report);
+ assert.equal(replay.status,'matched');assert.equal(replay.outcome,'win');
+ report.state.winner=1-state.winner;
+ assert.equal(replayLastAction(report).status,'state-mismatch');
+});

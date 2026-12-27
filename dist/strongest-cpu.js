@@ -1,10 +1,10 @@
-import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.132';
-import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.132';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.132';
+import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.133';
+import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.133';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.133';
 export const STRONGEST_BUILD_VERSION=4;
 // Rebuild expert counter-decks lazily while retaining defeat feedback,
 // current matches and normal opponents under their existing deck key.
-const EXPERT_POLICY=4;
+const EXPERT_POLICY=5;
 const finite=n=>Number.isFinite(Number(n))?Number(n):30;
 const rowsSignature=rows=>{const counts=new Map();for(const r of rows||[])counts.set(r.id,(counts.get(r.id)||0)+r.count);return JSON.stringify([...counts].sort(([a],[b])=>a.localeCompare(b)));};
 export function strongestDeckKey(deck){return JSON.stringify([STRONGEST_BUILD_VERSION,ONLINE_COMPATIBILITY.engineVersion,ONLINE_COMPATIBILITY.rulesHash,deck?.format||'original',deck?.historicalId||'',rowsSignature(deck?.cards)]);}
@@ -685,6 +685,16 @@ export function arrangeStrongestCPU(s,expertProfile=null){
  // Keep a second attacker available if the first Command is removed.
  // When a free follow-up is ready, defer the paid attacker by one draw.
  const backup=invasionLine||expertProfile?.counts?.discardDeploy>=4||expertProfile?.weights?.grave>=.85;
+ // Cover the next turn against attackers that ignore attack locks. Keep
+ // the redirect in hand while checking payment for a guard with removal.
+ const cover=new Set();
+ if(denyShields&&expertProfile.counts.attackLockBypass&&hand.some(x=>card(x).deckRedirect)){
+  const sources=hand.filter(y=>!card(y).deckRedirect);
+  for(const id of new Set(rest.map(x=>x.cardId))){
+   const c=card(id);
+   if(!seen.has(id)&&c.blocker&&c.effect==='vamBounce'&&manaPayment(sources,c))cover.add(id);
+  }
+ }
  for(let turn=2;rest.length;turn++){
   const backupTurn=backup&&(turn===3||turn===4)&&turn===(hand.concat(order).some(y=>card(y).balchuris)?4:3);
   const score=x=>{const f=info.get(x.cardId),n=Math.min(turn+1,9);const c=card(x);
@@ -694,7 +704,7 @@ export function arrangeStrongestCPU(s,expertProfile=null){
     return base.speedAttacker&&base.race?.includes('コマンド')&&c.invasion.colors?.some(k=>civilizations(base).includes(k));
    });
    const followUp=backupTurn&&c.speedAttacker&&c.opponentManaTap;
-   return (followUp?34:0)+(tempo&&turn===3&&c.balchuris?40:0)+(command?22+(c.breaker||1)*4:0)+(tempo&&c.speedAttacker&&c.opponentManaTap?30:0)+30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
+   return (turn===2&&cover.has(x.cardId)?22:0)+(followUp?34:0)+(tempo&&turn===3&&c.balchuris?40:0)+(command?22+(c.breaker||1)*4:0)+(tempo&&c.speedAttacker&&c.opponentManaTap?30:0)+30-Math.abs(f.cost-n)*5+(f.ramp&&!hasRamp&&turn<=4?24:0)+(f.attacker?5:0)+(f.draw?4:0)+(turn<=4&&card(x).g619Tax&&!seen.has(x.cardId)?10:0)-(seen.get(x.cardId)||0)*8+(turn<=4&&f.colors.length===1?4:0);};rest.sort((a,b)=>score(b)-score(a)||a.cardId.localeCompare(b.cardId)||a.uid.localeCompare(b.uid));const x=rest.shift();order.push(x);seen.set(x.cardId,(seen.get(x.cardId)||0)+1);hasRamp||=info.get(x.cardId).ramp;}
  own.hand=hand;own.deck=order;
  return {opening:hand.map(x=>x.cardId),order:order.map(x=>x.cardId)};
 }

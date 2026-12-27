@@ -70,3 +70,18 @@ test('quick131 charge skip stays explicit and excludes tutorials and grave choic
  assert.match(html(a),/manual-next-open/);
  for(const x of [html(a,true),html([...a,a[1]]),html([...a,{kind:'charge',origin:'grave'}]),html([a[0]])])assert.doesNotMatch(x,/manual-next-phase/);
 });
+
+test('DDD and trigger prompts only bypass a single target-free forced pass',()=>{
+ const skip={kind:'skipDDDSummon',id:0};
+ for(const prefix of ['manual','online']){
+  const html=actions=>nextActionPromptHTML(observe(null,{model:model('attack',{decision:true,actions})}),{prefix,revision:4});
+  assert.ok(html([skip]).includes(prefix+'-next-pass'));
+  assert.match(html([skip]),/召喚せずに進む/);
+  assert.match(html([skip,{kind:'summonDDD',id:1}]),/D・D・Dの召喚を選ぶ/);
+  for(const moves of [[skip,{kind:'summonDDD',id:1}],[{...skip,target:'a'}],[{kind:'skipTrigger',id:0}]]){
+   assert.ok(html(moves).includes(prefix+'-next-open'));
+  }
+  assert.match(html([{kind:'orderTrigger'},{kind:'orderGS'}]),/効果の順番を選ぶ/);
+  assert.match(html([{kind:'useTrigger'},{kind:'skipTrigger'}]),/S・トリガーを選ぶ/);
+ }
+});

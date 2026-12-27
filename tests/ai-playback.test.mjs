@@ -83,10 +83,25 @@ test('long alternating effects with a changing remaining count keep resolving',(
  for(let i=0;i<36;i++)clock.next();
  assert.equal(s.actions,18);clock.dispose();
 });
-test('an eight-step loop pauses before starting its seventh cycle',()=>{
+for(const period of [8,12,16])test(period+'-step loop pauses before starting its seventh cycle',()=>{
  const s=setup();s.active=1;
- const a=e.getLegalActions(s)[0],choices=Array.from({length:8},(_,id)=>({...a,id}));
- const clock=createAIPlayback({getState:()=>s,choose:()=>choices[s.actions%8],legal:()=>choices,execute(){s.actions++;}});
- for(let i=0;i<98;i++)clock.next();
- assert.equal(s.actions,48);assert.equal(clock.snapshot().cue.stage,'error');clock.dispose();
+ const a=e.getLegalActions(s)[0],choices=Array.from({length:period},(_,id)=>({...a,id}));
+ const clock=createAIPlayback({getState:()=>s,choose:()=>choices[s.actions%period],legal:()=>choices,execute(){s.actions++;}});
+ for(let i=0;i<period*12+2;i++)clock.next();
+ assert.equal(s.actions,period*6);assert.equal(clock.snapshot().cue.stage,'error');clock.dispose();
+});
+test('an identical choice on a shrinking queue is progress',()=>{
+ const s=setup();s.active=1;
+ const a=e.getLegalActions(s)[0];s.pendingEffects=Array(25).fill({player:1});
+ const clock=createAIPlayback({getState:()=>s,choose:()=>a,legal:()=>[a],execute(){s.actions++;s.pendingEffects.pop();}});
+ for(let i=0;i<40;i++)clock.next();
+ assert.equal(s.actions,20);clock.dispose();
+});
+
+test('growing a stack beneath the same creature is progress, not a cycle',()=>{
+ const s=setup();s.active=1;give(s,1,'battle',['dm01-108']);
+ const a=e.getLegalActions(s)[0],stack=s.players[1].battle[0].under=[];
+ const clock=createAIPlayback({getState:()=>s,choose:()=>a,legal:()=>[a],execute(){s.actions++;stack.push(inst('dm01-108'));}});
+ for(let i=0;i<40;i++)clock.next();
+ assert.equal(stack.length,20);clock.dispose();
 });

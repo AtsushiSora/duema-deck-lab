@@ -41,6 +41,39 @@ export function expectation(s,a,e){
   assert.equal(s.active,a.player);
   return ()=>assert.ok(e.gameFinished(s)||s.turn>turn||s.decision||s.phase==='end','turn did not advance');
  }
+ if(a.kind==='useTrigger'||a.kind==='skipTrigger'){
+  const queue=s.triggers,choice=s.decision,uid=choice?.uid;
+  assert.equal(choice?.type,'trigger');assert.equal(choice.player,a.player);
+  assert.ok(uid&&queue.undeclared[0]===uid);
+  const use=a.kind==='useTrigger';
+  if(use){assert.equal(a.uid,uid);assert.equal(a.cardId,choice.source);}
+  const prior=queue.declared.slice(),next=queue.undeclared[1];
+  return ()=>{
+   assert.notEqual(s.decision,choice);
+   if(s.triggers===queue){
+    assert.ok(!queue.undeclared.includes(uid));
+    if(next){
+     assert.equal(queue.undeclared[0],next);
+     assert.deepEqual(queue.declared,use?[...prior,uid]:prior);
+     if(use)assert.equal(queue.faceByUid[uid],a.face||0);
+    }
+   }
+  };
+ }
+ if(a.kind==='orderTrigger'||a.kind==='orderGS'){
+  const queue=a.kind==='orderGS'?s.triggers.gsDeclared:s.triggers.declared;
+  assert.equal(s.decision?.type,'triggerOrder');assert.equal(s.decision.player,a.player);
+  const before=queue.filter(id=>id===a.uid).length;
+  assert.ok(before>0);
+  return ()=>assert.ok(queue.filter(id=>id===a.uid).length<before,'selected trigger was not consumed');
+ }
+ if(a.kind==='orderEntry'||a.kind==='orderEffect'){
+  const entry=a.kind==='orderEntry',queue=entry?s.triggers.entries:s.pendingEffects;
+  assert.equal(s.decision?.type,entry?'entryOrder':'effectOrder');
+  const selected=queue.find(x=>x.effectId===a.effectId);
+  assert.ok(selected&&selected.player===a.player&&selected.source===a.cardId);
+  return ()=>assert.ok(!queue.includes(selected),'selected effect was not consumed');
+ }
  if(a.kind==='declareDDD'||a.kind==='skipDDD'){
   const source=s.decision?.source;
   const picked=s.decision?.uid;

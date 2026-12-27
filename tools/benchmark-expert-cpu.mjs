@@ -8,6 +8,7 @@ import {resolveStarter25Decks} from '../dist/starter25.js';
 import {librarySources} from '../dist/deck-library.js';
 import {readFileSync} from 'node:fs';
 import {resolveCharacterDecks} from '../dist/character-challenge.js';
+import {gameOutcome} from '../dist/game-outcome.js';
 import assert from 'node:assert/strict';
 import {expectation} from './duel-observations.mjs';
 
@@ -46,7 +47,7 @@ for(const [i,id] of ids.entries()){
   s.strongestCPU={key:build.key,version:STRONGEST_BUILD_VERSION,learningRevision:build.learningRevision,expert,orderAdjusted:true};
   const checks=args.includes('--verify')?{}:null;
   let time=0,decisions=0;
-  while(s.winner===null&&s.turn<160&&s.actions<2500){
+  while(!e.gameFinished(s)&&s.turn<160&&s.actions<2500){
    const t=performance.now(),a=e.chooseAI(s),elapsed=performance.now()-t;
    assert.ok(a,id+' '+seed);
    if(a.player===1){time+=elapsed;decisions++;}
@@ -57,8 +58,8 @@ for(const [i,id] of ids.entries()){
    assert.equal(cards.length,80);
    assert.equal(new Set(cards.map(x=>x.uid)).size,80);
   }
-  assert.ok([0,1].includes(s.winner),id+' '+seed);
-  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,turn:s.turn,actions:s.actions,think:Math.round(time),decisions,...(checks?{checks}:{})}));
+  assert.ok(['win','draw','mutual-loss'].includes(gameOutcome(s)),id+' '+seed);
+  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,outcome:gameOutcome(s),turn:s.turn,actions:s.actions,think:Math.round(time),decisions,...(checks?{checks}:{})}));
   if(!args.includes('--retry')||trial||s.winner!==0)break;
   const battle={decks:[p,build.deck],state:s,manualGame:'trial-'+seed,strongestCPU:build};
   const learning=learnStrongestDefeat(null,battle);

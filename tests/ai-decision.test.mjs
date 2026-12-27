@@ -72,3 +72,18 @@ test('a stalled worker falls back once and late replies are ignored',async()=>{
  assert.equal(calls,1);
  ai.dispose();
 });
+test('forced defense and DDD passes avoid worker copies and recheck the action before executing',()=>{
+ const saved=globalThis.Worker;let workers=0;
+ globalThis.Worker=class {constructor(){workers++;return fakeWorker();}};
+ try{
+  for(const [type,kind] of [['block','noBlock'],['dddSummon','skipDDDSummon']]){
+   const s=setup();s.phase='attack';s.decision={type,player:1};
+   let available=[{player:1,kind,id:0}],executed=0;
+   const clock=createAIPlayback({cards:[],getState:()=>s,legal:()=>available,execute:()=>executed++});
+   clock.next();assert.equal(clock.snapshot().cue.stage,'before');
+   available=[];clock.next();assert.equal(executed,0);
+   available=[{player:1,kind,id:0}];clock.next();clock.next();
+   assert.equal(executed,1);assert.equal(workers,0);clock.dispose();
+  }
+ }finally{if(saved===undefined)delete globalThis.Worker;else globalThis.Worker=saved;}
+});

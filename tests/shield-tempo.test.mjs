@@ -129,3 +129,19 @@ test('expert keeps and plays a payable counter even if hidden cards change',()=>
   assert.equal(play.cardId,redirect);
  }
 });
+
+test('expert reserves a playable bounce blocker for a second line against lock bypass',()=>{
+ const cards=[chakra,red,pp,water,light,dark,'dm01-097','dm01-100','dm01-108','dm22ex1-037'].map(id=>({id,count:4}));
+ const profile=analyzeStrongestTarget({name:'blind',cards});
+ const s=setup();s.active=1;
+ give(s,1,'hand',[water,dark,light,vt,redirect]);
+ give(s,1,'deck',[water,dark,guard,water,light,dark,vt,'dm25rp2-002']);
+ const original=structuredClone(s.players[0]),ids=e.physicalCards(s).map(x=>x.uid).sort();
+ arrangeStrongestCPU(s,profile);
+ const hand=s.players[1].hand;
+ assert.ok(hand.some(x=>x.cardId===redirect));
+ assert.ok(hand.some(x=>x.cardId===guard)||s.players[1].deck[0].cardId===guard);
+ assert.ok(e.manaPayment(hand.filter(x=>![guard,redirect].includes(x.cardId)),e.card(guard)));
+ assert.deepEqual(s.players[0],original);
+ assert.deepEqual(e.physicalCards(s).map(x=>x.uid).sort(),ids);
+});

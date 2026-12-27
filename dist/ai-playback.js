@@ -2,7 +2,7 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.132';
+import {createAIDecision} from './ai-decision.js?v=0.722.133';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
@@ -26,6 +26,7 @@ export function aiActionCue(s,a,{spectator=false}={}){
  else if(a.kind==='skipCharge')text=subject+'がマナに置かずに進みます';
  else if(a.kind==='toAttack')text=subject+'が攻撃のステップに進みます';
  else if(a.kind==='endTurn')text=subject+'がターンを終えます';
+ else if(a.kind==='skipDDDSummon')text=subject+'はD・D・Dで召喚せずに進みます';
  else if(a.kind==='noBlock')text=subject+'はブロックせずに攻撃を受けます';
  const defense=['block','guardman'].includes(a.kind)&&s.attack&&actor===1-s.active&&s.players[actor].battle.some(x=>x.uid===a.uid&&visible(x))?{kind:a.kind,player:actor,uid:a.uid,attacker:s.attack.attacker,actions:s.actions}:null;
  return {label:subject+'の行動',text,cardId,keys,zones,turn:s.turn,round:displayTurn(s),stage:'before',...(defense?{attackDefense:defense}:{})};
@@ -53,14 +54,26 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  let currentSpeed=AI_SPEEDS[speed]?speed:'normal',paused=false,cue=null,queue=[],plan=null,handle=null,generation=0,disposed=false,position=0,total=0,thinking=false,thinkingGeneration=0;
  // Stop at an action boundary on repeated choices. A legal but long
  // sequence can be continued manually. Never award a win or skip an effect.
- const recent=[];
+ const recent=[],maxPeriod=16;
+ let recentTurn=null;
+ function progressKey(s,signature,players){
+  // Turn numbers never repeat in a continuous sequence. Drop the previous
+  // turn's history and retain compact tuples instead of whole snapshots.
+  if(recentTurn!==s.turn){recent.length=0;recentTurn=s.turn;}
+  const d=s.decision,t=s.triggers;
+  return JSON.stringify([s.phase,d?.type,d?.task?.op,d?.selected,d?.remaining,d?.task?.remaining,
+   s.pendingEffects?.length,t?.undeclared?.length,t?.declared?.length,t?.entries?.length,signature,
+   players.map(({cards,deck,hand,mana,grave,shields,battle},i)=>[deck,hand,mana,grave,shields,battle,
+    cards.map(c=>[c.zone,c.uid,c.cardId]),
+    s.players[i].battle.filter(visible).map(x=>[!!x.tapped,x.under?.length])])]);
+ }
  function cycling(token){
   // Require at least twelve moves, including six complete repeats for longer loops.
   // A different phase, public board or decision progress breaks the pattern.
-  if(recent.length===49)recent.shift();
+  if(recent.length===6*maxPeriod+1)recent.shift();
   recent.push(token);
   const end=recent.length-1;
-  for(let period=1;period<=8;period++){
+  for(let period=1;period<=maxPeriod;period++){
    const sample=Math.max(12,period*6);
    if(end<sample||token!==recent[end-period])continue;
    let i=end;
@@ -91,7 +104,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
    const a=s===pending.state&&s.actions===pending.actions&&aiTurn()?legal(s).find(a=>(spectator||a.player===1)&&JSON.stringify(a)===pending.signature):null;
    if(!a){queue=[];cue=null;notify();schedule();return false;}
    const before=aiPublicSnapshot(s);
-   const token=JSON.stringify([s.turn,s.phase,s.decision?.type,s.decision?.task?.op,s.decision?.selected,s.decision?.remaining,pending.signature,before.players]);
+   const token=progressKey(s,pending.signature,before.players);
    if(cycling(token))return stalled(s,'同じ選択が続いています。ログを確認して、続ける場合は再生を押してください。');
    execute(s,a);queue=aiResultCues(before,s,{spectator});total=queue.length;position=queue.length?1:0;
    cue=queue.shift()||{label:spectator?'CPU '+(a.player+1)+'の行動の結果':'相手の行動の結果',text:spectator?'CPUの選択を処理しました':'相手の選択を処理しました',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'result'};
@@ -100,23 +113,33 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
    let result;try{
     // Forced passes have no strategic choice. Avoid cloning the entire match
     // into a worker, but still announce and revalidate before execution.
-    const moves=chooser&&!s.decision?legal(s):null;
-    result=moves?.length===1&&['toAttack','skipCharge','endTurn'].includes(moves[0].kind)?moves[0]:pick(s);
+    const moves=chooser&&(!s.decision||s.decision.type==='block'||s.decision.type==='dddSummon')?legal(s):null;
+    const only=moves?.length===1?moves[0]:null;
+    const forced=only&&(!s.decision?['toAttack','skipCharge','endTurn'].includes(only.kind):
+     (s.decision.type==='block'&&only.kind==='noBlock')||
+     (s.decision.type==='dddSummon'&&only.kind==='skipDDDSummon'));
+    result=forced?only:pick(s);
    }catch{return stalled(s,retry);}
    if(result&&typeof result.then==='function'){
     const token=++thinkingGeneration,actions=s.actions;thinking=true;cue={label:spectator?'CPU '+((s.decision?.player??s.active)+1)+'の行動':'相手の行動',text:spectator?'CPUが考えています…':'相手が考えています…',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'thinking'};position=0;total=0;notify();
+    // Only a replaced match needs a new clock. A move on the current
+    // match already owns its next timer. Never queue one from a stale reply.
+    const stale=()=>{
+     const replaced=getState()!==s;
+     if(!replaced&&s.actions===actions&&aiTurn())return false;
+     cue=null;notify();if(replaced)schedule();return true;
+    };
     Promise.resolve(result).then(a=>{
      if(token!==thinkingGeneration)return;
      thinking=false;cue=null;
      if(!active()||isBlocked())return;
-     if(getState()!==s||s.actions!==actions||!aiTurn()){notify();schedule();return;}
+     if(stale())return;
      if(!a||!legal(s).some(x=>(spectator||x.player===1)&&JSON.stringify(x)===JSON.stringify(a)))return stalled(s,retry);
      announce(s,a);
      notify();schedule();
     }).catch(()=>{
      if(token!==thinkingGeneration)return;
-     thinking=false;if(!active())return;
-     if(getState()!==s||s.actions!==actions||!aiTurn()){cue=null;notify();schedule();return;}
+     thinking=false;cue=null;if(!active()||isBlocked()||stale())return;
      paused=true;cue={label:spectator?'CPUの行動':'相手の行動',text:spectator?'CPUの思考を再開してください':'相手の思考を再開してください',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};notify();
     });return true;
    }
