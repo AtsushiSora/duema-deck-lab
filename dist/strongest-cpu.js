@@ -1,10 +1,10 @@
-import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.131';
-import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.131';
-import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.131';
+import {card,playFaces,civilizations,validateDeck,manaPayment,manaValue} from './engine.js?v=0.722.132';
+import {strongestCardRoles,strongestCardSupport,strongestOpeningSupport} from './strongest-card-roles.js?v=0.722.132';
+import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.132';
 export const STRONGEST_BUILD_VERSION=4;
 // Rebuild expert counter-decks lazily while retaining defeat feedback,
 // current matches and normal opponents under their existing deck key.
-const EXPERT_POLICY=3;
+const EXPERT_POLICY=4;
 const finite=n=>Number.isFinite(Number(n))?Number(n):30;
 const rowsSignature=rows=>{const counts=new Map();for(const r of rows||[])counts.set(r.id,(counts.get(r.id)||0)+r.count);return JSON.stringify([...counts].sort(([a],[b])=>a.localeCompare(b)));};
 export function strongestDeckKey(deck){return JSON.stringify([STRONGEST_BUILD_VERSION,ONLINE_COMPATIBILITY.engineVersion,ONLINE_COMPATIBILITY.rulesHash,deck?.format||'original',deck?.historicalId||'',rowsSignature(deck?.cards)]);}
@@ -318,8 +318,14 @@ const features=c=>{
  // Only route candidates and seed support need the compiled ability walk.
  f.roles=()=>roles??=strongestCardRoles(c);f.spellHate||=!!c.g1698FlySpellLock;return f;
 };
+// Shield gain that also freezes defenders can undo a whole turn of pressure.
+// A deck-to-grave replacement is symmetric: avoid it against grave strategies.
+function shieldTempo(profile){
+ const c=profile?.counts;
+ return c?.shieldTap>=2&&c.shieldBuilders>=3&&c.grave<6&&c.cheap>=16;
+}
 export function analyzeStrongestTarget(deck){
- const counts={discardDeploy:0,commands:0,cheap:0,lowCostElements:0,smallMultiBody:0,fast:0,fastEntry:0,machEntry:0,spell:0,spellOnly:0,openingBoost:0,grave:0,cheat:0,large:0,body:0,discard:0,tiny:0,smallBody:0,lowCostBodies:0,lowPowerBodies:0,under4000:0,blocks:0,earlyDeployment:0,offHandEntry:0,targetRemoval:0,nonMultiBody:0,cheapSupport:0,repeatedBodies:0,repeatedLightNatureSpells:0,batchDeployment:0,gear:0,largeSupport:0,shieldBuilders:0,multiExecution:0,earlyMultiExecution:0,invasion:0,changeEntry:0,seedOnly:0,noncreatureExecution:0},costs=new Map();
+ const counts={shieldTap:0,attackLockBypass:0,discardDeploy:0,commands:0,cheap:0,lowCostElements:0,smallMultiBody:0,fast:0,fastEntry:0,machEntry:0,spell:0,spellOnly:0,openingBoost:0,grave:0,cheat:0,large:0,body:0,discard:0,tiny:0,smallBody:0,lowCostBodies:0,lowPowerBodies:0,under4000:0,blocks:0,earlyDeployment:0,offHandEntry:0,targetRemoval:0,nonMultiBody:0,cheapSupport:0,repeatedBodies:0,repeatedLightNatureSpells:0,batchDeployment:0,gear:0,largeSupport:0,shieldBuilders:0,multiExecution:0,earlyMultiExecution:0,invasion:0,changeEntry:0,seedOnly:0,noncreatureExecution:0},costs=new Map();
  const shieldTriggers={all:0,spell:0,creature:0},earlyReducers=[];
  let cost=0;
  for(const r of deck.cards){const f=features(card(r.id));cost+=f.cost*r.count;
@@ -327,6 +333,8 @@ export function analyzeStrongestTarget(deck){
   if(f.faces.some(face=>face.type==='gear'))counts.gear+=r.count;
   if(f.faces.some(face=>['seed','field'].includes(face.type)&&finite(face.cost)>=4))counts.largeSupport+=r.count;
   if(f.faces.some(addsShields618))counts.shieldBuilders+=r.count;
+  if(f.faces.some(face=>face.shieldEntryTapLock&&face.cost<=4))counts.shieldTap+=r.count;
+  if(f.faces.some(face=>face.ignoreAttackLocks))counts.attackLockBypass+=r.count;
   if(f.faces.some(face=>face.discardDeploy))counts.discardDeploy+=r.count;
   if(f.faces.some(face=>face.invasion))counts.invasion+=r.count;
   if(f.faces.some(face=>face.rev||face.invasion))counts.changeEntry+=r.count;
@@ -484,6 +492,13 @@ export function buildStrongestCPU(target,seeds,implemented,{expert=false,onProgr
  // Score interruptions that can be in play before the opponent's chain.
  // Entry from a discard is still from hand, so a hand-only lock is not a counter.
  const answers=new Map();
+ if(expert&&shieldTempo(profile)){
+  for(const c of implemented){
+   if(c.deckRedirect&&c.cost<=3)answers.set(c.id,45);
+   // Attack prevention alone is unreliable against creatures ignoring locks.
+   if(profile.counts.attackLockBypass&&c.stopEntryAttack&&!c.blocker)answers.set(c.id,-16);
+  }
+ }
  // Cheap defensive creatures also inflate the rush score. Retain the
  // shield-breaking plan against dedicated shield builders.
  const swarm=profile.weights.rush>=.8&&profile.weights.cheat>=.5&&profile.counts.body>=28&&profile.counts.shieldBuilders<6;
@@ -591,8 +606,22 @@ export function arrangeStrongestCPU(s,expertProfile=null){
    }
   }
  }
+ const denyShields=shieldTempo(expertProfile)&&pool.some(x=>card(x).deckRedirect);
+ // Store a single strategic preference, never the opponent's deck or draws.
+ if(denyShields)s.cpuShieldDenial=true;
+ else delete s.cpuShieldDenial;
  const quality=hand=>{
   let v=0;
+  if(denyShields){
+   const counter=hand.find(x=>card(x).deckRedirect&&card(x).cost<=3);
+   if(counter){
+    const sources=hand.filter(x=>x!==counter);
+    v+=24;
+    // A second source of its color lets us keep the counter in hand.
+    const face=card(counter);
+    if(sources.some(x=>info.get(x.cardId).colors.length===1&&manaValue(card(x))>0)&&manaPayment(sources,face))v+=30;
+   }
+  }
   // Avoid a starting hand overloaded with identical ramp spells against rush.
   if(expertProfile?.weights?.rush>=.65){
    const seen=new Map();

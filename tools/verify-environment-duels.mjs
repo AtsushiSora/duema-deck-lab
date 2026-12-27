@@ -1,3 +1,4 @@
+import {expectation} from './duel-observations.mjs';
 // Offline smoke run. Completeness of a match does not prove the text of every card.
 import {encodeBattleData,decodeBattleData} from '../dist/battle-insights.js';
 import assert from 'node:assert/strict';
@@ -20,38 +21,6 @@ if(process.env.DUEL_FIELD==='full'){
  for(const d of [...media,...champions.records.filter(r=>r.playable).map(r=>r.deck)]){
   const key=signature(d);
   if(!seen.has(key)){decks.push(d);seen.add(key);}
- }
-}
-// Compare concrete transitions with their expected postconditions. Count each
-// checked move once. An unrecognized action is never a passing observation.
-function expectation(s,a){
- const own=s.players[a.player],turn=s.turn;
- if(!s.decision&&['toAttack','skipCharge'].includes(a.kind)){
-  const target=a.kind==='toAttack'?'attack':'main';
-  return ()=>{assert.equal(s.phase,target);assert.equal(s.turn,turn);assert.equal(s.active,a.player);};
- }
- if(a.kind==='charge'&&a.origin!=='grave'&&!s.decision){
-  const x=own.hand.find(c=>c.uid===a.uid);assert.ok(x);
-  const count=s.metrics[a.player].charges,printed=e.card(x),colors=e.manaCivilizations(printed);
-  // Compare the printed hand-to-mana trigger independently of the engine flag.
-  const untaps=/自分の手札からマナゾーンに置いた時、アンタップする/.test(printed.text);
-  return ()=>{
-   assert.equal(s.metrics[a.player].charges,count+1);
-   assert.equal(own.hand.some(c=>c.uid===a.uid),false);
-   if(turn===1&&s.players.every(p=>!p.battle.length)&&!s.decision){
-    const mana=own.mana.find(c=>c.uid===a.uid);
-    assert.ok(mana);assert.equal(!!mana.tapped,colors.length>1&&!untaps,printed.name);
-   }
-  };
- }
- if(a.kind==='attack'&&!s.decision){
-  const source=own.battle.find(x=>x.uid===a.uid);assert.ok(source);
-  if(a.target!=='player')assert.ok(s.players[1-a.player].battle.some(c=>c.uid===a.target));
-  const prior=s.actions;
-  return ()=>{
-   if(s.attack){assert.equal(s.active,a.player);assert.equal(s.turn,turn);}
-   assert.ok(s.actions>prior);
-  };
  }
 }
 if(process.env.DUEL_LIST==='1'){console.log(JSON.stringify(decks.map(d=>d.id)));process.exit(0);}
@@ -97,7 +66,7 @@ for(const [i,d] of decks.entries()){
     assert.ok(a&&legal.some(x=>x.id===a.id&&x.kind===a.kind&&x.player===a.player&&x.uid===a.uid&&x.target===a.target&&x.shield===a.shield),'CPU did not choose a current legal move');
     plays[a.kind]=(plays[a.kind]||0)+1;
     if(a.alternative==='combatKing'&&e.card(a.cardId)?.dimensionParts)assemblies++;
-    const verify=expectation(s,a);
+    const verify=expectation(s,a,e);
     e.step(s,a);n++;moves++;
     if(verify){
      checks[a.kind]=(checks[a.kind]||0)+1;

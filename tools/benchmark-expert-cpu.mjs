@@ -9,6 +9,7 @@ import {librarySources} from '../dist/deck-library.js';
 import {readFileSync} from 'node:fs';
 import {resolveCharacterDecks} from '../dist/character-challenge.js';
 import assert from 'node:assert/strict';
+import {expectation} from './duel-observations.mjs';
 
 const registry=createCatalogue(snapshot,data.cards,details),env=resolveEnvironmentDecks(registry);
 const g=librarySources({beginner:PRESETS,environment:env,starter:resolveStarter25Decks(registry),champions:[],characters:[],saved:{decks:[],friends:[]},signature:d=>JSON.stringify(registry.resolveRows(d.cards).sort((a,b)=>a.id.localeCompare(b.id)))});
@@ -43,18 +44,21 @@ for(const [i,id] of ids.entries()){
   const s=e.createGame([p,build.deck],{seed,first});
   arrangeStrongestCPU(s,expert?build.profile:null);
   s.strongestCPU={key:build.key,version:STRONGEST_BUILD_VERSION,learningRevision:build.learningRevision,expert,orderAdjusted:true};
+  const checks=args.includes('--verify')?{}:null;
   let time=0,decisions=0;
   while(s.winner===null&&s.turn<160&&s.actions<2500){
    const t=performance.now(),a=e.chooseAI(s),elapsed=performance.now()-t;
    assert.ok(a,id+' '+seed);
    if(a.player===1){time+=elapsed;decisions++;}
+   const check=checks&&expectation(s,a,e);
    e.step(s,a);
+   if(check){check();checks[a.kind]=(checks[a.kind]||0)+1;}
    const cards=e.physicalCards(s);
    assert.equal(cards.length,80);
    assert.equal(new Set(cards.map(x=>x.uid)).size,80);
   }
   assert.ok([0,1].includes(s.winner),id+' '+seed);
-  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,turn:s.turn,actions:s.actions,think:Math.round(time),decisions}));
+  console.log(JSON.stringify({i,j,trial,name:p.name,seed,first,expert,winner:s.winner,turn:s.turn,actions:s.actions,think:Math.round(time),decisions,...(checks?{checks}:{})}));
   if(!args.includes('--retry')||trial||s.winner!==0)break;
   const battle={decks:[p,build.deck],state:s,manualGame:'trial-'+seed,strongestCPU:build};
   const learning=learnStrongestDefeat(null,battle);

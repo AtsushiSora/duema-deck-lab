@@ -2,8 +2,8 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.131';
-import {visibleFinishRoutes} from './attack-plan.js?v=0.722.131';
+import {heroCardRole} from './hero-draw.js?v=0.722.132';
+import {visibleFinishRoutes} from './attack-plan.js?v=0.722.132';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.
@@ -782,6 +782,15 @@ export function createStrategicAI(api){
  function expertValue(state,p,plan){
   const own=state.players[p],opp=state.players[1-p];
   let score=finishScore(state,p,plan);
+  if(plan.denyShields&&own.battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,state).deckRedirect)){
+   const exposed=opp.battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,state).shieldEntryTapLock);
+   const attackers=opp.battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(state,x)).length;
+   // A visible deck deployment spell can refill the board even after a bounce.
+   const deploy=[...opp.mana,...opp.grave].some(x=>!x.faceDown&&card(x).effect==='bandeRadio');
+   const guarded=own.battle.some(x=>!x.tapped&&!x.faceDown&&!x.sealed&&effective(x,state).blocker);
+   score+=attackers>=2&&!guarded?12:exposed?52:38;
+   if(deploy&&guarded)score+=30;
+  }
   const colors=new Set(own.mana.flatMap(x=>api.colors(card(x))));
   const playableSoon=own.hand.some(x=>faces(card(x)).some(c=>c.cost<=own.mana.length+1&&
     (c.speedAttacker||c.opponentManaTap)&&api.colors(c).every(color=>colors.has(color))));
@@ -870,6 +879,7 @@ export function createStrategicAI(api){
   const complexity=1+s.players[p].mana.length+s.players[p].hand.length+s.players.reduce((n,x)=>n+x.battle.length*3,0);
   // Opt-in only. Spend more nodes on the same public projection. Never consult the opponent's hand.
   const expert=expertSeat(s)===p,plan=expert?expertPlan(root,p):null;
+  if(expert&&s.cpuShieldDenial)plan.denyShields=true;
   const width=expert?5:4;
   const budget=expert?Math.max(9,Math.min(96,Math.floor(1580/complexity**1.4))):Math.max(4,Math.min(hero(s,p)?80:64,Math.floor((hero(s,p)?1500:900)/complexity**1.4)));
   // Projected root actions are stable. Match by the complete action key
@@ -914,6 +924,13 @@ export function createStrategicAI(api){
    if(expert&&row.a.kind==='charge'){
     const c=card(row.a.cardId);
     const own=root.players[p],opp=root.players[1-p];
+    // Do not spend a unique anti-shield answer as mana before its window.
+    if(plan.denyShields&&c.deckRedirect&&own.mana.length<=c.cost&&
+       own.hand.filter(x=>x.cardId===c.id).length===1&&
+       // Preserve a turn-one engine if it needs the counter as its only mana.
+       [...own.hand,...own.mana].some(x=>x.uid!==row.a.uid&&(own.mana.length||card(x).cost>1)&&
+         api.colors(card(x)).some(k=>api.colors(c).includes(k)))&&
+       !own.battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,root).deckRedirect))prior-=24;
     // Keep the only payoff and its partner together. If a revealed rush
     // threatens a quick finish, an affordable blocker takes precedence.
     if(plan.keep.has(row.a.uid)&&plan.tactic&&[plan.tactic.payoff,plan.tactic.partner].includes(c.id)){
