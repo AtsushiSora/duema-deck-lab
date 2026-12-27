@@ -2,7 +2,7 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.133';
+import {createAIDecision} from './ai-decision.js?v=0.722.134';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
@@ -83,9 +83,9 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
   }
   return false;
  }
- function stalled(s,text){
+ function stalled(s,text,diagnostic='invalid-choice'){
   clear();plan=null;thinking=false;paused=true;recent.length=0;
-  cue={label:'対戦を一時停止',text,keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};
+  cue={label:'対戦を一時停止',text,diagnostic,keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};
   notify();return false;
  }
  const retry='操作を確認できませんでした。再生で再試行できます。繰り返す場合はログから不具合をご報告ください。';
@@ -105,8 +105,12 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
    if(!a){queue=[];cue=null;notify();schedule();return false;}
    const before=aiPublicSnapshot(s);
    const token=progressKey(s,pending.signature,before.players);
-   if(cycling(token))return stalled(s,'同じ選択が続いています。ログを確認して、続ける場合は再生を押してください。');
-   execute(s,a);queue=aiResultCues(before,s,{spectator});total=queue.length;position=queue.length?1:0;
+   if(cycling(token))return stalled(s,'同じ選択が続いています。ログを確認して、続ける場合は再生を押してください。','repeated-choice');
+   try{execute(s,a);}catch{
+    queue=[];
+    return stalled(s,'操作中にエラーが起きました。ログから不具合報告用の記録を保存できます。','action-error');
+   }
+   queue=aiResultCues(before,s,{spectator});total=queue.length;position=queue.length?1:0;
    cue=queue.shift()||{label:spectator?'CPU '+(a.player+1)+'の行動の結果':'相手の行動の結果',text:spectator?'CPUの選択を処理しました':'相手の選択を処理しました',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'result'};
   }else if(queue.length){cue=queue.shift();position++;}
   else if(aiTurn()){
@@ -140,7 +144,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
     }).catch(()=>{
      if(token!==thinkingGeneration)return;
      thinking=false;cue=null;if(!active()||isBlocked()||stale())return;
-     paused=true;cue={label:spectator?'CPUの行動':'相手の行動',text:spectator?'CPUの思考を再開してください':'相手の思考を再開してください',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};notify();
+     paused=true;cue={label:spectator?'CPUの行動':'相手の行動',diagnostic:'invalid-choice',text:spectator?'CPUの思考を再開してください':'相手の思考を再開してください',keys:[],zones:[],turn:s.turn,round:displayTurn(s),stage:'error'};notify();
     });return true;
    }
    // The synchronous fallback must reject stale choices just like the worker.

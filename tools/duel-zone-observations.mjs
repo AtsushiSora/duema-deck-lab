@@ -1,3 +1,4 @@
+import {departure} from './duel-resolution-observations.mjs';
 import {comboExpectation} from './duel-combo-observations.mjs';
 import assert from 'node:assert/strict';
 
@@ -52,9 +53,13 @@ export function zoneExpectation(s,a,e){
     if(a.kind==='triggerEvolve')assert.ok(logged('trigger',cardId));
     else{
      const task=s.decision?.task;
+     if(s.leaving&&s.extTasks?.some(x=>x.op==='g34_BadsFinish2016'&&x.uid===uid)){
+      assert.ok(!at(origin,uid)&&!at('battle',uid)&&s.leaving.rows.some(r=>r.to==='mana'));
+      return;
+     }
      const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
      const alternative=a.alternative==='sixPhoto'&&task?.op==='g34_Custom'&&task.name==='alternative'&&task.uid===uid&&task.role===a.role;
-     if(champion||alternative||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+     if(champion||alternative||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
       assert.equal(task.source,cardId);
       assert.ok(at(origin,uid));
       assert.equal(count(),before);
@@ -182,6 +187,15 @@ export function zoneExpectation(s,a,e){
      for(const id of picked)assert.ok(at('shields',id,who));
      return;
     }
+    const order=s.decision?.task;
+    if(order?.op==='bottomOrder'&&logged('reverseBurn',order.source)){
+     assert.equal(order.p,who);
+     assert.deepEqual(order.uids,picked);
+     assert.deepEqual(ids(s.players[who].deck.slice(-picked.length)),picked);
+     assert.ok(!events().some(x=>x.type==='break'));
+     for(const id of picked)assert.ok(!at('shields',id,who));
+     return;
+    }
     assert.ok(events().some(x=>x.type==='break'),'missing simultaneous break');
     for(const id of picked)assert.ok(!at('shields',id,who),'chosen shield still present');
    };
@@ -225,6 +239,10 @@ export function zoneExpectation(s,a,e){
    assert.ok(at('battle',base)&&at(t.origin,t.uid));
    return ()=>{
     assert.ok(logged('invasion',t.source));
+    if(!at('battle',t.uid)&&logged('leave',t.source)){
+     assert.ok(at('grave',base)&&at('grave',t.uid));
+     return;
+    }
     assert.ok(under(t.uid,base),'wrong invasion stack');
     assert.ok(!at('battle',base));
    };
@@ -318,9 +336,7 @@ export function zoneExpectation(s,a,e){
    return ()=>{assert.ok(logged('gaiaSummon',source));assert.ok(!at('hand',id));};
   }
   if(op==='g4_Airvo'&&at('battle',v.top,v.player)){
-   if(id===v.top)return ()=>{
-    if(!pendingLeave(id,v.player,'hand'))moved('battle','hand',id,v.player);
-   };
+   if(id===v.top)return departure(s,v.player,id,'hand');
    if(find(at('battle',v.top,v.player).under,id))return ()=>{
     assert.ok(at('hand',id,v.player));
     assert.ok(!find(at('battle',v.top,v.player)?.under,id));
@@ -405,7 +421,10 @@ export function zoneExpectation(s,a,e){
      assert.ok(picked.slice(0,-1).some(uid=>at('battle',uid)),'first deployment still missing');
      assert.equal(e.physicalCards(s).filter(x=>x.uid===id).length,1);
     }else if(['g20Deploy','g34_Put'].includes(pending?.op)&&!at(to,id)){
-     assert.equal(pending.uid,id);
+     if(pending.op==='g34_Put'&&pending.selected?.length){
+      assert.deepEqual(pending.selected,picked);
+      assert.ok(picked.includes(pending.target)&&at(from,id));
+     }else assert.equal(pending.uid??pending.target,id);
     }else if(to==='battle'&&at('grave',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('grave',id).cardId&&x.text.includes('墓地へ'))){
      assert.ok(!at('battle',id));
      if(from!=='grave')moved(from,'grave',id);
@@ -432,10 +451,12 @@ export function zoneExpectation(s,a,e){
    };
   }
   if(op==='g34_Target'&&['hand','deck','grave','mana'].includes(t.to)&&at('battle',id,v.p)){
-   const target=at('battle',id,v.p),before=ids(target.under||[]),shield=target.exLifeShieldUid;
+   const target=at('battle',id,v.p),before=ids(target.under||[]);
+   const shields=e.exLifeShields(s,v.p,target).map(x=>x.uid);
+   const destination=t.to==='grave'&&e.card(target).caddy?'mana':t.to;
    const protectedTarget=s.extLimits?.some(l=>l.kind==='g627Stay'&&l.ref.uid===id&&
     l.ref.incarnation===(target.incarnation||0)&&(!l.destroyOnly||t.destroy));
-   if(protectedTarget){
+   if(protectedTarget||/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0){
     const incarnation=target.incarnation;
     return ()=>{
      const kept=at('battle',id,v.p);
@@ -445,8 +466,11 @@ export function zoneExpectation(s,a,e){
    }
    return ()=>{
     if(pendingLeave(id,v.p,t.to))return;
-    if(shield&&logged('exLifeReplace',target.cardId)){
-     assert.ok(at('battle',id,v.p)&&!at('battle',id,v.p).exLifeShieldUid);
+    if(shields.length&&logged('exLifeReplace',target.cardId)){
+     const spent=shields.filter(uid=>!at('shields',uid,v.p));
+     assert.equal(spent.length,1);
+     const shield=spent[0];
+     assert.ok(at('battle',id,v.p)&&!e.exLifeShields(s,v.p,target).some(x=>x.uid===shield));
      assert.deepEqual(ids(at('battle',id,v.p).under||[]),before);
      moved('shields','grave',shield,v.p);
      return;
@@ -457,17 +481,19 @@ export function zoneExpectation(s,a,e){
       assert.ok(!find(at('battle',id,v.p).under,uid));
       assert.ok(at(t.to,uid,v.p),'wrong G-NEO replacement destination');
      }
-    }else moved('battle',t.to,id,v.p);
+    }else moved('battle',destination,id,v.p);
    };
   }
   if(transfers.has(op)){
    const [from,to,opponent]=transfers.get(op),who=opponent?1-p:p;
    if(at(from,id,who))return ()=>{
-    if(op==='discard'&&next()?.op==='discardChosen'&&at('hand',id,who)){
+    if(op==='g28_PizzaPick'&&next()?.op==='g28_Deploy')return assert.ok(next().uid===id&&next().origin===from&&at(from,id,who));
+    if(op==='g28_ManaDeploy'&&at('hand',id,who))return assert.ok(!at(from,id,who)&&logged('enter',a.cardId)&&logged('leave',a.cardId));
+    if((op==='discard'||op==='g49_HumptyDiscard')&&next()?.op==='discardChosen'&&at('hand',id,who)){
      assert.equal(next().uid,id);
      assert.equal(next().source,t.source);
      assert.equal(next().p,who);
-     assert.equal(next().causedBy,t.causedBy);
+     assert.equal(next().causedBy,op==='g49_HumptyDiscard'?p:t.causedBy);
      return;
     }
     moved(from,to,id,who);

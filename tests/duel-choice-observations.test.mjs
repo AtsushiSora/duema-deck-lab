@@ -146,3 +146,13 @@ test('an unselected gate material of the same name cannot replace the chosen one
  own.battle=[host];own.grave=[grave[1]];own.hand=[];
  assert.throws(verify,assert.AssertionError);
 });
+test('a pending reveal reserves two copies before the next draw',()=>{
+ const s=setup(),own=s.players[0];
+ const [one,two,draw]=give(s,0,'deck',Array(5).fill('dm01-108'));
+ own.g34Protected=[one.uid,two.uid];
+ const verify=chooseTask(s,{op:'optionalDrawOne',source:'dm26rp1-S004',p:0},true);
+ assert.equal(own.hand[0].uid,draw.uid);
+ assert.deepEqual(own.deck.slice(0,2).map(x=>x.uid),[one.uid,two.uid]);
+ [own.hand[0],own.deck[0]]=[own.deck[0],own.hand[0]];
+ assert.throws(verify,assert.AssertionError);
+});

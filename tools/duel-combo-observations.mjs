@@ -1,3 +1,4 @@
+import {departure} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const find=(xs,id)=>xs?.find(x=>x.uid===id);
@@ -40,6 +41,7 @@ export function comboExpectation(s,a,e){
   const creature=at('grave',id),before=creature.incarnation||0;
   const bounce=s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g1112UnpaidBounce);
   return ()=>{
+   if(at('mana',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===creature.cardId))return moved('grave','mana',id);
    if(next()?.op==='putCreature'&&next().uid===id){
     assert.equal(next().origin,'grave');
     assert.equal(next().p,p);
@@ -96,7 +98,9 @@ export function comboExpectation(s,a,e){
    selected.push(id);
   }
   if(!selected.length)return;
+  const locked=!discard&&s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g44Apul);
   return ()=>{
+   if(locked)return selected.forEach(uid=>assert.ok(at('mana',uid)));
    if(id&&next()?.op===op&&next().source===t.source&&next().name===t.name){
     assert.deepEqual(next().selected,selected);
     for(const uid of selected)assert.ok(at(from,uid));
@@ -205,6 +209,10 @@ export function comboExpectation(s,a,e){
   const selected=[...(t.modeSelections||[]),v];
   if(t.g1045Preselect>selected.length)return ()=>assert.deepEqual(next()?.modeSelections,selected);
   const def=t.modes[Math.min(...selected)]?.defs[0];
+  if(def?.op==='Target'&&t.modes[v]?.defs[1]?.op==='Draw'&&!s.players[q].battle.some(x=>!x.sealed&&e.card(x).type==='creature')){
+   const top=own.deck[0]?.uid;
+   if(top)return ()=>moved('deck','hand',top);
+  }
   if(def?.op==='Target'||def?.op==='Look')return ()=>{
    assert.equal(next()?.op,def.op==='Look'?'g34_LookPick':'g34_Target');
    assert.equal(next().source,t.source);
@@ -267,7 +275,10 @@ export function comboExpectation(s,a,e){
     if(s.attack)assert.equal(s.attack.attacker,id);
     return;
    }
-   moved('battle','hand',id);
+   if(e.card(t.source).g34Tasks?.some(x=>x.op==='FlyHands1698')&&at('mana',id)?.faceDown){
+    assert.ok(events().some(x=>x.type==='leave'&&x.cardId===attacker.cardId&&x.player===p));
+    moved('battle','mana',id);
+   }else moved('battle','hand',id);
    if(hatter&&at('grave',t.uid)){
     moved('hand','grave',t.uid);
     const out=events().filter(x=>x.type==='leave');
@@ -315,9 +326,10 @@ export function comboExpectation(s,a,e){
  if(op==='g50_DimensionBottom'&&id){
   const refs=[...t.refs.map(x=>x.uid),id];
   assert.ok(at(t.origin,id,q));
+  const checks=refs.map(uid=>departure(s,q,uid,'deck')||(()=>assert.ok(at('deck',uid,q),'dimension card missing from deck')));
   return ()=>{
    if(next()?.op===op)assert.deepEqual(ids(next().refs),refs);
-   else for(const uid of refs)assert.ok(at('deck',uid,q),'dimension card missing from deck');
+   else for(const check of checks)check();
   };
  }
  if(op==='g50_BolbalShields'&&id){

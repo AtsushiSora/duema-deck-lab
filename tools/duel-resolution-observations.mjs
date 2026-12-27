@@ -6,7 +6,7 @@ const groups=rows=>new Map(Object.entries(rows).flatMap(([value,ops])=>ops.split
 const zones={H:'hand',B:'battle',G:'grave',D:'deck',M:'mana',S:'shields'};
 const transfers=groups({
  HB:'g14_MMMPut deployEvolve g13_SB g15_LightEvolution g19SelectDeploy g28_Execute g33_FinalPick g50_RxEvolve urEvolve',
- BG:'allowLeave g31_Heavy g33_Destroy g38_Yabadan g3_Fight g40_BadDebt g44_SchoolOpponent g49_HumptyDestroy g50_Feather darkFight g17_Scarlet destroyCost',
+ BG:'allowLeave g31_Heavy g33_Destroy g38_Yabadan g3_Fight g40_BadDebt g44_SchoolOpponent g49_HumptyDestroy g50_Feather darkFight destroyCost',
  BH:'g3_Bounce g17_Bounce elementBounce g48_MercuryBounce g48_Bounce s6Bounce',
  GH:'g24_GraveHand g38_Sycrill g49_JaouReturn',
  HG:'g13_Murder g24_Loot g34_HandFollow584 g34_KatsuLoot321 g37Cho g37Testa g38_DoryumCost g50_GodDiscard s6Inspect',
@@ -14,7 +14,7 @@ const transfers=groups({
  SH:'g19AmeliaReturn g19Dran g26_Saint g31_Oni g34_Break497 g34_ShieldHandFollow1017 g40_Break g48_EmeralTake g49_Jaou jadowShield judgeBreak replaceEscape',
  HS:'g37ShieldHand g48_Emeral g48_Pakrio g56_Emeral',
  HM:'g47_HandMana g5HandMana',
- BM:'g16ManaTarget g1_Sky',
+ BM:'g17_Scarlet g16ManaTarget g1_Sky',
  MB:'g1_SkyDeploy g21MinoAttack',
  DH:'g14_Prison g28_TakaPick g3_Katsu g47_LookPick g82_SearchPick search',
  DB:'g8_FinalNext g12Next g17_Mekraid g18_Mekraid g19MekraidLook g27_WestUse g34_DoubleRaidUse revealEvolve',
@@ -45,11 +45,22 @@ const follow={
  g19Mekraid:'g19MekraidLook',g1_Kiinary:'g1_KiinaryBounce',g20Sharappu:'g20Shuffle',g23_Gareck:'revive',
  g27_West:'g27_WestUse',g2_FireCost:'destroyCost',g31_Metal:'g34_ExtremeMetalMana2642',
  g33_Mirror:'g33_MirrorShield',g34_Peek585:'g34_Picador2730',g37GalaxyMax:'g37ShieldHand',
- g38_Ukidu:'g38_UkiduReplace',g40_Sonkun:'g40_Break',g42_BigGuard:'g34_Put',g48_Loot:'discard',
+ g38_Ukidu:'g38_UkiduReplace',g40_Sonkun:'g40_Break',g48_Loot:'discard',
  g5Courage:'destroyPower',g8_DragonShield:'g8_DragonShieldStack',g8_Savak:'g8_SavakShield',g9FireModes:'execute',
  replaceEver:'everShields',replaceGraveBottom1202:'graveBottomStay1202',replaceMana:'leaveMana',stopJudge:'judgeBreak'
 };
 const uid=x=>x?.uid??x;
+
+// Cards set aside by a pending look/reveal are in the deck array but cannot be drawn.
+export function availableTop(player,n){
+ const held=new Set(Object.entries(player).filter(([key,list])=>/^g[0-9]+(Protected|Reveals)$/.test(key)&&Array.isArray(list)).flatMap(([,list])=>list));
+ const ids=[];
+ for(const card of player.deck){
+  if(ids.length>=n)break;
+  if(!held.has(card.uid))ids.push(card.uid);
+ }
+ return ids;
+}
 // A move may still be awaiting the replacement decision. Otherwise
 // account for the same incarnation and every card actually spent to stay.
 export function departure(s,who,id,to){
@@ -88,9 +99,17 @@ export function resolutionExpectation(s,a,e){
    assert.ok(at(to,x,who),op+' expected '+x+' in '+to);
   }};
  };
- const top=(to,n=1,who=p)=>moved('deck',to,s.players[who].deck.slice(0,n).map(uid),who);
+ const top=(to,n=1,who=p)=>moved('deck',to,availableTop(s.players[who],n),who);
  const selected=Array.isArray(t.selected)?t.selected:[],picks=selected.map(uid);
- if(op==='breakShields'&&a.shields?.length)return moved('shields','hand',a.shields,q);
+ if(op==='breakShields'&&a.shields?.length){
+  const broken=moved('shields','hand',a.shields,q);
+  if(broken)return ()=>{
+   const pending=s.extTasks?.find(x=>x.op==='g19BeforeCommit');
+   if(!pending)return broken();
+   assert.equal(pending.defender,q);assert.deepEqual(pending.uids,a.shields);
+   assert.ok(a.shields.every(x=>at('shields',x,q))&&next().op==='g19Shield');
+  };
+ }
  if(multi.has(op)&&Array.isArray(t.selected)&&v!=null){
   const expected=structuredClone([...selected,v]),ids=expected.map(uid);
   const plan={
@@ -130,6 +149,7 @@ export function resolutionExpectation(s,a,e){
     assert.equal(next().op,op==='g12Select'?'g12Next':'g34_DoubleRaidUse');
     assert.deepEqual(next().remaining,expected);
    }else if(op==='g7Select'){
+    if(expected.length===1&&at('battle',id))return assert.ok(!at('deck',id));
     assert.equal(next().op,'g7Next');assert.deepEqual(s.decision.choices.map(c=>c.value),expected);
    }else if(op==='g24_UraReplace'){
     for(const x of ids)assert.ok(at('deck',x));assert.ok(events('uraReplace').length);
@@ -164,6 +184,34 @@ export function resolutionExpectation(s,a,e){
   };
  }
  if(op==='g17_TermDraw'&&v===true)return top('hand',s.players[p].hand.length);
+ if(op==='g10_Draws'&&Number.isInteger(t.n)&&t.n>0){
+  const remaining=t.n-1,source=t.source;
+  const snapshot=()=>['hand','grave','battle'].map(z=>s.players[p][z].map(uid));
+  const skipped=v==null?snapshot():null,draws=s.players[p].drawsThisTurn;
+  assert.equal(s.players[p].deck.length,0);
+  if(v!=null)assert.ok(at('grave',id));
+  return ()=>{
+   if(v!=null&&next().op==='putCreature'&&next().uid===id){
+    assert.ok(at('grave',id)&&next().origin==='grave'&&next().source===source);
+    const queued=s.extTasks[0];
+    assert.ok(queued.op===op&&queued.p===p&&queued.source===source&&queued.n===remaining);
+    return;
+   }
+   if(v!=null){
+    assert.ok(!at('grave',id)&&at('battle',id));
+   }else{
+    assert.deepEqual(snapshot(),skipped);
+    assert.equal(s.players[p].drawsThisTurn,draws);
+    assert.equal(s.players[p].deck.length,0);
+   }
+   if(remaining>0){
+    assert.equal(next().op,op);
+    assert.equal(next().p,p);
+    assert.equal(next().source,source);
+    assert.equal(next().n,remaining);
+   }else if(v==null)assert.notEqual(next().op,op);
+  };
+ }
  if(op==='g14_MomoShield'&&id)return moved('shields','hand',[id]);
  if((op==='g14_MomoShield'||op==='g7Terminal')&&v===null){
   const shields=s.players[p].shields.map(uid);
@@ -181,6 +229,10 @@ export function resolutionExpectation(s,a,e){
   if(mode===undefined||mode===v){
    const move=op==='g15_Rune'?top('grave',3):op==='g48_Loot'?top('hand'):undefined;
    if(op==='g34_Peek585'&&!t.g2730Picador)return;
+   if(op==='g5Courage'&&!s.players[q].battle.some(x=>!x.sealed&&!e.card(x).untargetable&&e.power(x,false,s)<=2000)){
+    const field=s.players[q].battle.map(uid);
+    return ()=>{assert.notEqual(next().op,'destroyPower');assert.deepEqual(s.players[q].battle.map(uid),field);};
+   }
    return ()=>{
     expectNext(follow[op])();
     move?.();
@@ -207,10 +259,15 @@ export function resolutionExpectation(s,a,e){
    if(id)assert.ok(creature.under?.some(c=>c.uid===id)&&!still());
   };
  }
- if(op==='replaceEscape'&&a.shield)return ()=>{
+ if(op==='replaceEscape'&&a.shield&&at('shields',a.shield))return ()=>{
   const row=s.leaving?.rows.find(r=>r.uid===t.uid);
-  if(row)assert.deepEqual(row.plan,{kind:'escape',shield:a.shield});
-  else assert.ok(at('battle',t.uid)&&at('hand',a.shield));
+  if(row?.plan?.kind==='escape')return assert.equal(row.plan.shield,a.shield);
+  assert.ok(events('escape').some(x=>x.player===p)&&!at('shields',a.shield));
+  if(!at('hand',a.shield))assert.ok(at('grave',a.shield)&&events('discard').length);
+  if(!at('battle',t.uid)){
+   const grave=at('grave',t.uid);
+   assert.ok(grave&&events('leave').some(x=>x.cardId===grave.cardId&&x.index>events('escape')[0].index));
+  }
  };
  if(op==='replaceSavak')return ()=>assert.ok(at('battle',t.uid)&&at('grave',a.shieldCard,a.owner));
  if(op==='replaceGneo'){
@@ -220,7 +277,7 @@ export function resolutionExpectation(s,a,e){
  }
  if(target&&['g1_Orugate','g3_Bounce','g17_Bounce','g48_MercuryBounce','g48_Bounce','s6Bounce','elementBounce','destroyCost'].includes(op))
   return departure(s,field,id,op==='destroyCost'?'grave':'hand');
- if(op==='g7Next'&&id)return ()=>assert.ok(at('battle',id));
+ if(op==='g7Next'&&id)return ()=>assert.ok(at('battle',id)||next().op==='g7Held'&&next().uid===id&&at('g7Holding',id));
  if(op==='g23_Unseal'&&id)return ()=>assert.ok(at('grave',id));
  if(op==='g15_Keep'&&target)return ()=>assert.ok(still()&&t.kept.every(x=>at('battle',uid(x),owner('battle',uid(x)))));
  if(op==='g19VenerakLeave'&&target)return ()=>assert.ok(still()?.skipUntap);
@@ -267,6 +324,7 @@ export function resolutionExpectation(s,a,e){
    assert.ok(!at(origin,id));
    if(['g28_Execute','g33_FinalPick'].includes(op)&&at('battle',id))return;
    const spell=s.extSpells?.find(x=>x.inst.uid===id);
+   if(op==='g159S_ElbolomEnd'&&!spell&&at('grave',id))return assert.ok(events('gaiaSummon').some(x=>x.cardId===at('grave',id).cardId));
    if(op==='g2_Zard'&&!spell)return assert.ok(at('deck',id));
    assert.equal(spell?.caster,p);
    if(op==='g2_Zard')assert.equal(spell.to,'deck');
@@ -321,10 +379,19 @@ export function resolutionExpectation(s,a,e){
  }
  if(op==='g34_Offer'&&v===true){
   const def=t.defs?.[0];
-  if(def?.op==='Look')return expectNext('g34_LookPick');
+  if(def?.op==='Look'){
+   const seen=s.players[p].deck.slice(0,def.n).map(uid);
+   return ()=>{
+    if(next().op==='g34_Order'&&def.stages?.[0]?.n==='all'){
+     assert.ok(events('reveal').length);assert.deepEqual(next().ids,seen);return;
+    }
+    expectNext('g34_LookPick')();
+   };
+  }
   if(def?.op==='Raid767')return expectNext('g34_RaidPick');
   if(['ExactMove','Target'].includes(def?.op)&&def.to==='hand'){
-   const ids=s.players[q].battle.map(uid);return ()=>assert.ok(ids.some(x=>at('hand',x,q)));
+   const ids=def.g403Refs?.map(uid)??s.players[q].battle.map(uid);
+   return ()=>assert.ok(ids.some(x=>at('hand',x,q)||s.leaving?.rows.some(r=>r.player===q&&r.uid===x&&r.to==='hand')));
   }
   if(def?.op==='GroupUntap'){
    const ids=s.players[p].battle.filter(x=>e.card(x).race?.includes(def.filter.race)).map(uid);
@@ -383,7 +450,29 @@ export function resolutionExpectation(s,a,e){
  if(op==='g16NachtReturn'&&v)return moved('mana','hand',[t.uid]);
  if(op==='g17_TermMana'&&v)return top('mana');
  if(op==='g38_YabadanMill'||op==='s6MaryEntry')return top('grave');
- if(op==='g42_MinoAttack')return top('mana');
+ if(op==='g42_MinoAttack'&&v?.uid){
+  const face=at('battle',v.uid);
+  assert.equal(face.cardId,v.source);
+  return ()=>{
+   assert.ok(events('play').some(x=>x.cardId===v.source&&x.player===p));
+   if(!e.card(face).g42QX)return;
+   const top=s.players[p].deck[0];
+   assert.ok(events('reveal').some(x=>x.cardId===top.cardId&&x.player===p));
+   if(next().op==='g42_BigGuard'){
+    assert.equal(next().target,top.uid);
+    assert.ok(s.players[p].g34Protected?.includes(top.uid));
+   }
+  };
+ }
+ if(op==='g42_BigGuard'&&v===true){
+  const x=t.target;
+  assert.equal(s.players[p].deck[0].uid,x);
+  return ()=>{
+   if(next().op==='g34_Put')return assert.equal(next().target,x);
+   assert.ok(at('battle',x)?.tapped&&!at('deck',x));
+   assert.ok(s.g42Lures?.some(r=>r.p===p&&r.uid===x&&r.incarnation===t.targetIncarnation&&r.source===t.source));
+  };
+ }
  if(op==='g8_DragonShield'&&v==='new')return top('shields');
  if(op==='g38_UkiduReplace'&&v){
   const shield=s.players[t.target.p].deck[0]?.uid;
@@ -410,6 +499,11 @@ export function resolutionExpectation(s,a,e){
   const who=owner('shields',id);
   const add=op==='g8_SavakShield'?t.target:op==='g34_JudgeAssign2265'?picks[0]:
    ['g1027CrestShield','g34_DiamondStack2639'].includes(op)?t.uid:s.players[p].deck[0]?.uid;
+  const host=at('battle',add,who);
+  if(host&&/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(host).text)&&e.power(host,false,s)>0){
+   const incarnation=host.incarnation;
+   return ()=>assert.ok(at('battle',add,who)&&at('battle',add,who).incarnation===incarnation&&!at('shields',id,who)?.shieldStack?.some(x=>x.uid===add));
+  }
   return ()=>assert.ok(at('shields',id,who)?.shieldStack?.some(x=>x.uid===add));
  }
  const event=(type,source)=>()=>assert.ok(events(type).some(x=>!source||x.cardId===source),op+' missing '+type);
@@ -506,6 +600,7 @@ export function resolutionExpectation(s,a,e){
  if(op==='g35_Custom'){
   if(t.name==='alternative'&&v==='cancel')return ()=>assert.ok(at('hand',t.uid)&&!at('battle',t.uid));
   if(t.name==='copyEntry'&&v===0)return ()=>{
+   if(next().name==='brandDiscard')return assert.ok(next().source?.startsWith('ability-copy:')&&next().uid===t.uid);
    if(next().op==='g34_LookPick')event('reveal')();
    else {event('draw')();expectNext('discard')();}
   };
@@ -568,6 +663,47 @@ export function resolutionExpectation(s,a,e){
  if(path&&typeof id==='string'){
   const from=zones[path[0]],to=zones[path[1]],who=owner(from,id);
   if(who===undefined)return;
+  if(op==='allowLeave'){
+   const row=s.leaving?.rows.find(x=>x.uid===id&&x.player===who);
+   if(row?.to)return departure(s,who,id,row.to);
+  }
+  if(op==='g34_DoubleRaidUse')return ()=>{
+   if(next().op==='g34_Put')return assert.ok(next().target===id&&next().origin==='deck'&&at('deck',id));
+   assert.ok(!at('deck',id)&&at('battle',id));
+  };
+  if(op==='deployEvolve'){
+   const cardId=at(from,id,who).cardId;
+   return ()=>{
+    assert.ok(!at(from,id,who));
+    if(at('mana',id,who))assert.ok(events('entryReplace').some(x=>x.cardId===cardId));
+    else assert.ok(at(to,id,who));
+   };
+  }
+  if(op==='g17_Mekraid'&&to==='battle'){
+   const cardId=at(from,id,who).cardId;
+   return ()=>{
+    const replaced=events('entryReplace').some(x=>x.cardId===cardId);
+    assert.ok(!at(from,id,who)&&at(replaced?'mana':'battle',id,who));
+   };
+  }
+  if(op==='g33_Destroy'||op==='g49_HumptyDestroy')return departure(s,who,id,'grave');
+  if(op==='g45_SagaPick'&&e.card(at(from,id,who)).g45MDeck)return ()=>{
+   assert.equal(next().op,'g45_MDeck');assert.equal(next().uid,id);
+   assert.ok(!at(from,id,who)&&s.players[who].g31Holding.some(x=>x.uid===id));
+  };
+  if(op==='g13_SB'&&e.card(at(from,id,who)).type==='spell'){
+   const cardId=at(from,id,who).cardId;
+   return ()=>{
+    if(t.window&&s.triggers?.sbDeclared?.includes(id)&&s.triggers.declared.includes(id)){
+     assert.ok(at(from,id,who)&&at('grave',v.cost,who));
+     assert.equal(s.triggers.player,who);
+     assert.equal(s.triggers.sbSerials[id],at(from,id,who).zoneSerial||0);
+     return;
+    }
+    if(next().op==='gsDeclare'&&next().sbPayment)return assert.ok(at(from,id,who)&&s.extTasks.some(x=>x.op===op&&x.afterGS?.uid===id&&x.afterGS.cost===next().uid));
+    assert.ok(!at(from,id,who)&&events('gaiaSummon').some(x=>x.cardId===cardId));
+   };
+  }
   return moved(from,to,[id],who);
  }
 }

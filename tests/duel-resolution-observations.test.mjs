@@ -134,3 +134,19 @@ test('Dark King Zero pays three plus three before milling four and choosing a re
  s.players[0].grave.pop();
  assert.throws(check,assert.AssertionError);
 });
+for(const p of [0,1])test('Big Bang spends one draw per choice and never revives a skipped card / seat '+p,()=>{
+ const s=begin(p),source='dmrp20-s10';
+ give(s,p,'battle',[source]);give(s,p,'deck',[]);
+ const [revive,skip]=give(s,p,'grave',['dm01-108','dm01-108']);
+ s.extTasks=[{op:'g10_Draws',p,source,n:2}];
+ e.step(s,e.getLegalActions(s).find(a=>a.kind==='toAttack'));
+ const first=step(s,revive.uid);
+ s.decision.task.n=2;
+ assert.throws(first,assert.AssertionError);
+ s.decision.task.n=1;
+ const last=step(s,null);
+ const own=s.players[p];
+ assert.ok(own.grave.some(x=>x.uid===skip.uid));
+ own.battle.push(own.grave.pop());
+ assert.throws(last,assert.AssertionError);
+});

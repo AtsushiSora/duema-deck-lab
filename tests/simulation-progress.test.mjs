@@ -62,8 +62,8 @@ test('out-of-order checkpoints retain the real slot, while duplicate and impossi
  }
 });
 
-for(const ai of ['2.3.452','2.3.453','2.3.454','2.3.455','2.3.456','2.3.457'])test('previous AI checkpoint stays intact until the user restarts the identical schedule '+ai,()=>{
- const storage=memory(),old={...versions,ai},current={...versions,ai:'2.3.458'};
+for(const ai of ['2.3.452','2.3.453','2.3.454','2.3.455','2.3.456','2.3.457','2.3.458'])test('previous AI checkpoint stays intact until the user restarts the identical schedule '+ai,()=>{
+ const storage=memory(),old={...versions,ai},current={...versions,ai:'2.3.459'};
  const prior=fixture();prior.baseline='previous';
  for(const game of prior.games)game.aiVersion=old.ai;
  createSimulationStore(storage,old).save(prior);

@@ -127,7 +127,7 @@ function onlineManaPaymentHTML(payment,actions,revision,disabled,context,art,vis
 
 export function onlineChoiceNeedsReview(room,a){
  const g=room?.game,progress=g?.selectionProgress;
- return targetChoiceNeedsReview(a,progress,{decision:!!g?.waitingForChoice&&!g.manaPayment,target:!!(a?.targetUids?.length||a?.uid),removing:!!progress?.selected?.some(x=>x.removeAction===a.id),quiet:a?.id===progress?.finishAction?.id||/選ばない|使わない|キャンセル|やめる|ここまで|確定|解除/.test(a?.label||'')});
+ return targetChoiceNeedsReview(a,progress,{onlyAction:g?.actions?.length===1&&g.actions[0].id===a?.id,decision:!!g?.waitingForChoice&&!g.manaPayment,target:!!(a?.targetUids?.length||a?.uid),removing:!!progress?.selected?.some(x=>x.removeAction===a.id),quiet:a?.id===progress?.finishAction?.id||/選ばない|使わない|キャンセル|やめる|ここまで|確定|解除/.test(a?.label||'')});
 }
 export function onlinePrimaryAction(room,selected=null,pending=null){
  const g=room?.game;if(!g)return {label:'対戦結果',command:'result',disabled:true};

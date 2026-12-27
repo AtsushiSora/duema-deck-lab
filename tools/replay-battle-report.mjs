@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {isDeepStrictEqual} from 'node:util';
 import {decodeBattleData,encodeBattleData,recordBattleAction} from '../dist/battle-insights.js';
+import {diagnoseDuel,diagnosticText} from '../dist/duel-diagnostic.js';
 import {gameOutcome} from '../dist/game-outcome.js';
 import {expectation} from './duel-observations.mjs';
 import * as engine from '../dist/engine.js';
@@ -28,6 +29,11 @@ export function replayLastAction(report){
  const outcome=gameOutcome(state);
  if(['win','draw','mutual-loss'].includes(outcome)&&
     (state.decision||engine.getLegalActions(state).length||engine.chooseAI(state)!==null))return {status:'terminal-mismatch'};
+ const diagnostic=diagnoseDuel(state);
+ if(diagnostic)return {status:'reproduced-anomaly',diagnostic};
+ // A repeated cycle or worker failure cannot be proven by one move.
+ if(Object.hasOwn(diagnosticText,report.diagnostic)&&typeof report.diagnostic==='string')
+  return {status:'matched',checked:!!check,outcome,reported:report.diagnostic};
  return {status:'matched',checked:!!check,outcome};
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

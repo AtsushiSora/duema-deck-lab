@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,give,cast,e} from './target-fixture.mjs';
+import {manualChoiceNeedsReview,manualScreenHTML,newManualUI} from '../dist/manual-ui.js';
+import {onlineChoiceNeedsReview} from '../dist/online-ui.js';
+import {createAIPlayback} from '../dist/ai-playback.js';
+import {diagnoseDuel,reportDiagnostic} from '../dist/duel-diagnostic.js';
+import {replayLastAction} from '../tools/replay-battle-report.mjs';
+import {recordBattleAction,createBattleReport} from '../dist/battle-insights.js';
+
+function choice(n){
+ const s=setup();
+ give(s,1,'battle',Array(n).fill('dm01-097'));
+ cast(s,'dm01-027');
+ return s;
+}
+for(const n of [1,2,8])test('only a sole legal effect target omits the review '+n,()=>{
+ const s=choice(n),moves=e.getLegalActions(s),a=moves[0];
+ assert.equal(moves.length,n);
+ assert.equal(a.kind,'effect');
+ assert.equal(manualChoiceNeedsReview(s,a),n>1);
+ const actions=moves.map(({id,kind,targets})=>({id,kind,targetUids:targets.map(x=>x.uid)}));
+ assert.equal(onlineChoiceNeedsReview({game:{actions,waitingForChoice:true}},actions[0]),n>1);
+ if(n===8){
+  const html=manualScreenHTML(s,{...newManualUI(),mobile:true,mobilePanel:'actions',choicePage:1},{art:()=>'',icon:()=>''});
+  assert.match(html,/候補 5〜8 \/ 8件/);
+ }
+ assert.equal(s.players[1].battle.length,n);
+});
+test('replay distinguishes a user-reported cycle from a verified error',()=>{
+ const battle={state:choice(1)},a=e.getLegalActions(battle.state)[0];
+ recordBattleAction(battle,a,{},e.step);
+ const r=createBattleReport(battle,{engineVersion:e.ENGINE_VERSION});
+ assert.equal(diagnoseDuel(r.state),null);
+ r.diagnostic='repeated-choice';
+ assert.equal(replayLastAction(r).reported,'repeated-choice');
+ r.diagnostic='private';
+ assert.equal(replayLastAction(r).reported,undefined);
+});
+test('report flags duplicated cards, processing limit and a stalled choice without altering the board',()=>{
+ const s=setup();
+ s.players[0].hand.push(s.players[0].deck[0]);
+ const copy=structuredClone(s);
+ assert.equal(diagnoseDuel(s),'duplicate-card');
+ assert.deepEqual(s,copy);
+ s.players[0].hand=[];
+ s.decision={type:'extended',choices:[],player:0,task:{op:'test'}};
+ assert.equal(diagnoseDuel(s),'no-actions');
+ s.outcome={kind:'unresolved',cause:'processing-limit'};
+ assert.equal(diagnoseDuel(s),'processing-limit');
+ s.outcome={kind:'draw'};
+ assert.equal(diagnoseDuel(s),null);
+});
+test('a failed action restores the whole board without sharing the replay snapshot',()=>{
+ const battle={state:choice(1)},before=structuredClone(battle.state);
+ const action=e.getLegalActions(battle.state)[0];
+ assert.throws(()=>recordBattleAction(battle,action,{},state=>{
+  state.players[1].battle.pop();state.actions++;state.decision=null;
+  throw Error('test failure');
+ }),/test failure/);
+ assert.deepEqual(battle.state,before);
+ assert.equal(reportDiagnostic(battle),'action-error');
+ e.step(battle.state,action);
+ assert.deepEqual(battle.beforeLastAction,before);
+ assert.equal(battle.state.players[1].battle.length,0);
+});
+test('CPU execution failure pauses without disclosing an exception in the cue',()=>{
+ const s=setup();s.active=1;s.phase='attack';
+ const play=createAIPlayback({getState:()=>s,choose:x=>e.getLegalActions(x)[0],execute:()=>{throw Error('secret identity');}});
+ play.next();play.next();
+ const snapshot=play.snapshot();
+ assert.equal(snapshot.paused,true);
+ assert.equal(reportDiagnostic({state:s},snapshot),'action-error');
+ assert.ok(!JSON.stringify(snapshot).includes('secret identity'));
+ play.dispose();
+});
+for(const p of [0,1]){
+ test('keep the other creature against persistent minus infinity '+p,()=>{
+  const s=setup();s.active=p;s.turn=6;
+  const [x]=give(s,p,'battle',['dm23rp3-S03','dmr09-021']);
+  x.powerModifiers=[{amount:'-infinity',expires:'end',who:p}];
+  e.step(s,e.getLegalActions(s).find(a=>a.kind==='toAttack'));
+  assert.ok(e.getLegalActions(s).some(a=>a.kind==='replaceAter'));
+  assert.equal(e.chooseAI(s).kind,'allowLeave');
+ });
+ test('do not choose an empty tap effect against Just Diver '+p,()=>{
+  const s=setup();s.active=p;
+  const [x]=give(s,p,'battle',['dm24rp3-S02']);
+  give(s,1-p,'battle',['dm26rp3-S003'])[0].justDiverActive=true;
+  s.extTasks=[{op:'g26_Zaze',source:x.cardId,p,uid:x.uid,incarnation:0}];
+  e.step(s,e.getLegalActions(s).find(a=>a.kind==='toAttack'));
+  assert.equal(s.decision.task.op,'g26_Zaze');
+  assert.equal(s.decision.choices[e.chooseAI(s).choice].value,'draw');
+ });
+}

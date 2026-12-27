@@ -64,16 +64,22 @@ assert.ok(Number.isInteger(shard)&&Number.isInteger(shards)&&shard>=0&&shard<sha
 // Paired mode only changes the shuffle. Other modes also rotate opponents.
 const round=Number(process.env.DUEL_ROUND??0);
 assert.ok(Number.isInteger(round)&&round>=0&&round<decks.length-1);
+// Multiplication by a coprime stride permutes the complete pool before
+// pairing adjacent entries. Leave historical seed schedules untouched.
+const stride=Number(process.env.DUEL_STRIDE??0);
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+assert.ok(stride===0||(paired&&Number.isSafeInteger(stride)&&stride>0&&stride<decks.length&&gcd(stride,decks.length)===1));
+const schedule=stride?decks.map((_,i)=>decks[(2*i*stride)%decks.length]):decks;
 const plays={};
 let resumes=0;
 let count=0,failed=0,moves=0,firstWins=0;
 const ids=new Set(process.argv.slice(4));
 for(const id of ids)assert.ok(decks.some(d=>d.id===id),'Unknown deck '+id);
 // For an odd pool the first deck appears twice so the last has an opponent.
-for(const [i,d] of decks.entries()){
+for(const [i,d] of schedule.entries()){
  if(paired&&i>=pairs)break;
  const pool=round?decks:environment;
- const rival=paired?decks[(i+pairs)%decks.length]:pool[(i+1+(Math.floor(environment.length/3)+round*7)%(pool.length-1))%pool.length];
+ const rival=stride?decks[((2*i+1)*stride)%decks.length]:paired?decks[(i+pairs)%decks.length]:pool[(i+1+(Math.floor(environment.length/3)+round*7)%(pool.length-1))%pool.length];
  if(ids.size&&!ids.has(d.id)&&!(paired&&ids.has(rival.id)))continue;
  assert.deepEqual(e.validateDeck(d),[],d.name);
  assert.equal(registry.coverage(d).unsupported,0,d.name);
@@ -86,6 +92,7 @@ for(const [i,d] of decks.entries()){
   assert.equal(initial.length,80);assert.equal(new Set(initial).size,80);
   let n=0,assemblies=0,resumed=false;
   const trail=[];
+  let covered=0,missing=0;
   try{
    while(!e.gameFinished(s)&&n<2500&&s.turn<160){
     const legal=e.getLegalActions(s);
@@ -103,8 +110,9 @@ for(const [i,d] of decks.entries()){
     const before=checkResume?encodeBattleData(s):null;
     e.step(s,a);n++;moves++;
     try{
-     if(verify&&verify()!==false)checks[a.kind]=(checks[a.kind]||0)+1;
+     if(verify&&verify()!==false){checks[a.kind]=(checks[a.kind]||0)+1;covered++;}
      else{
+      missing++;
       unverified[op]=(unverified[op]||0)+1;
       if(checkResume)replayUnverified(before,a,s);
      }
@@ -116,14 +124,14 @@ for(const [i,d] of decks.entries()){
    assert.deepEqual(e.getLegalActions(s),[]);
    assert.equal(e.chooseAI(s),null);
    count++;firstWins+=Number(s.winner===first);
-   console.log(JSON.stringify({deck:d.id,rival:rival.id,first,seed,resumed,winner:s.winner,turn:s.turn,moves:n,assemblies,outcome:gameOutcome(s)}));
+   console.log(JSON.stringify({deck:d.id,rival:rival.id,first,seed,resumed,winner:s.winner,turn:s.turn,moves:n,covered,missing,assemblies,outcome:gameOutcome(s)}));
   }catch(error){
    failed++;
    console.error(JSON.stringify({deck:d.id,rival:rival.id,first,seed,trail,turn:s.turn,moves:n,phase:s.phase,decision:s.decision?.type,op:s.decision?.task?.op,error:error.message.slice(0,210)}));
   }
  }
 }
-if(errors.length){console.error(JSON.stringify(errors.slice(0,4)));process.exitCode=1;}
+if(errors.length){console.error(JSON.stringify(errors));process.exitCode=1;}
 console.log(JSON.stringify({checks,unverified,...(checkResume?{replayedUnverified}:{}),errors:errors.length,decks:decks.length}));
-console.log(JSON.stringify({ai:e.AI_VERSION,round,resumes,shard,shards,environment:environment.length,new:recent.length,assembly:assembly.length,count,failed,moves,firstWins,kinds:Object.keys(plays).length}));
+console.log(JSON.stringify({ai:e.AI_VERSION,round,stride,resumes,shard,shards,environment:environment.length,new:recent.length,assembly:assembly.length,count,failed,moves,firstWins,kinds:Object.keys(plays).length}));
 if(failed)process.exitCode=1;

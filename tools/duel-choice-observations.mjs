@@ -1,4 +1,4 @@
-import {departure} from './duel-resolution-observations.mjs';
+import {availableTop,departure} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const ids=rows=>rows.map(x=>x.uid);
@@ -17,7 +17,7 @@ export function choiceExpectation(s,a,e){
  };
  const top=n=>ids(s.players[p].deck.slice(0,n));
  const draw=n=>{
-  const chosen=top(n);
+  const chosen=availableTop(s.players[p],n);
   if(n<=0||!Number.isInteger(n)||chosen.length<n)return;
   return ()=>{
    if(s.decision?.type==='drawReplacement')return false;
@@ -54,11 +54,11 @@ function directAction({s,a,e,d,p,q,events,at,logged,moved,top,draw}){
  }
  if(a.kind==='effect'&&a.targets?.length===1){
   const {player,uid}=a.targets[0],target=at('battle',uid,player);
-  const stays=target&&/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0;
+  const stays=target?.g19Protected||target&&/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0;
   const serial=target?.incarnation||0;
   const to={destroyWeakerLimitNextTurn:'grave',destroy:'grave',bounce:'hand',bounceOptional:'hand'}[d.effect];
   if(!to||!target)return;
-  const checkDeparture=departure(s,player,uid,to);
+  const checkDeparture=departure(s,player,uid,to==='grave'&&e.card(target).caddy?'mana':to);
   return ()=>{
    if(s.decision?.type==='leaveReplace'&&s.decision.uid===uid){
     assert.ok(s.leaving.rows.some(x=>x.uid===uid&&x.to===to));
@@ -134,11 +134,13 @@ function directAction({s,a,e,d,p,q,events,at,logged,moved,top,draw}){
  }
  if(a.kind==='summonGaia'&&at(a.origin,a.uid))return ()=>{
   assert.ok(logged('gaiaSummon',a.cardId));
+  if(s.decision?.task?.op==='g22Replace'&&s.decision.task.entryUid===a.uid)
+   return assert.ok(!at(a.origin,a.uid)&&s.g22Entries.some(x=>x.inst.uid===a.uid));
   moved(a.origin,'battle',a.uid);
  };
 }
 
-function replacement({s,a,d,p,at,logged,moved}){
+function replacement({s,a,d,p,e,at,logged,moved}){
  if(a.kind==='replaceKappa1603'){
   return ()=>{
    assert.equal(s.decision?.type,'kappaMana1603');
@@ -186,6 +188,7 @@ function replacement({s,a,d,p,at,logged,moved}){
   return ()=>{
    if(s.leaving?.rows.some(x=>x.uid===d.uid&&x.plan?.to===a.choice.to))return;
    assert.ok(logged('g47Replace'));
+   if(a.choice.to==='hand'&&logged('discard',a.choice.cardId||at('grave',d.uid,owner)?.cardId)&&at('grave',d.uid,owner))return assert.ok(!at('battle',d.uid,owner));
    moved('battle',a.choice.to,d.uid,owner);
   };
  }
@@ -198,9 +201,13 @@ function replacement({s,a,d,p,at,logged,moved}){
   };
  }
  if(a.kind==='replaceAter'&&at('battle',a.uid)){
+  const exchange=s.leaving?.rows.some(x=>x.uid===d.uid&&x.exchange);
+  const zero=at('battle',d.uid)&&e.power(at('battle',d.uid),false,s)<=0;
   return ()=>{
-   assert.ok(at('battle',d.uid));
-   if(s.leaving?.rows.some(row=>row.uid===d.uid&&row.plan?.uid===a.uid))return;
+   if(exchange)return assert.ok(at('battle',a.uid)&&at('battle',d.uid)&&!logged('aterGuard'));
+   if(s.leaving?.rows.some(row=>row.uid===d.uid&&row.plan?.uid===a.uid))return assert.ok(at('battle',d.uid));
+   if(zero&&at('grave',d.uid))assert.ok(logged('leave',at('grave',d.uid).cardId));
+   else assert.ok(at('battle',d.uid));
    assert.ok(logged('aterGuard'));
    moved('battle','grave',a.uid);
   };
@@ -241,7 +248,7 @@ function declaration({s,e,t,op,p,q,v,id,events,next,at,logged,moved}){
     assert.deepEqual(next().remaining,remaining);
     assert.deepEqual(next().declared,declared);
    }else{
-    const pending=[...(s.pendingEffects??[]),...(s.endStep?.deferred??[])];
+    const pending=[...(s.pendingEffects??[]),...(s.endStep?.deferred??[]),...(s.triggers?.entries??[])];
     const queued=[next(),...pending.map(x=>x.task)].some(x=>
      x?.uid===row.uid&&x.op===(op==='g4_Declare'?'g4_Gate':'g3_AttackSpell'));
     if(op==='g4_Declare'||!v)assert.equal(queued,!!v);
@@ -272,6 +279,11 @@ function declaration({s,e,t,op,p,q,v,id,events,next,at,logged,moved}){
     assert.deepEqual(next().selected,selected);
     for(const row of selected)assert.ok(at(row.origin,row.uid));
    }else{
+    if(logged('entryReplace',t.source)&&at('mana',t.uid)){
+     moved(t.origin,'mana',t.uid);
+     for(const row of selected)moved(row.origin,'mana',row.uid);
+     return;
+    }
     moved(t.origin,'battle',t.uid);
     const under=at('battle',t.uid).under;
     for(const row of selected)assert.ok(!at(row.origin,row.uid)&&find(under,row.uid));
@@ -296,6 +308,8 @@ function declaration({s,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  if(op==='g9Number'&&t.g45Mode==='Number')return ()=>assert.ok(s.extLimits.some(x=>x.g45Lucky&&x.kind==='numberCast'&&x.player===q&&x.cost===v&&x.source===t.source));
  if(op==='g9Number'&&!t.g45Mode&&(!t.family||['lock','shuffle','ignore'].includes(t.family)))return ()=>assert.ok(events().some(x=>x.type==='declare'&&x.text.startsWith(String(v)+'を')));
  if(op==='ninjaResolve'&&id&&at('battle',id)&&at('hand',t.uid))return ()=>{
+  if(s.leaving?.rows.some(x=>x.uid===id&&x.exchange&&x.to==='hand'))
+   return assert.ok(at('battle',id)&&at('hand',t.uid)&&s.extTasks.some(x=>x.op==='swapFinish'&&x.old===id));
   moved('battle','hand',id);
   moved('hand','battle',t.uid);
  };
@@ -523,7 +537,7 @@ function zoneSelection({s,e,t,op,p,q,v,id,next,at,logged,moved}){
  if(op==='g22UntapMana'&&(id||t.selected.length)){
   const selected=[...t.selected,...id?[id]:[]];
   return ()=>{
-   if(id&&next()?.op===op)assert.deepEqual(next().selected,selected);
+   if(id&&next()?.op===op&&next().selected.length)assert.deepEqual(next().selected,selected);
    else for(const uid of selected)assert.equal(at('mana',uid)?.tapped,false);
   };
  }
@@ -591,8 +605,18 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
    if(t.g190Freeze)return ()=>{
     for(const kind of ['attack','block'])assert.ok(s.extLimits.some(x=>x.g190Freeze&&x.kind===kind&&x.player===who&&(x.ref||x).uid===id));
    };
-   if(t.to==='shields'||t.to==='abyss')return ()=>moved('battle',t.to,id,who);
+   if(t.to==='shields'||t.to==='abyss'){
+    if(e.card(target).g32Complex&&(target.under?.length||0)<8){
+     const serial=target.incarnation;
+     return ()=>assert.ok(at('battle',id,who)&&at('battle',id,who).incarnation===serial);
+    }
+    return departure(s,who,id,t.to);
+   }
    return;
+  }
+  if(/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0){
+   const serial=target.incarnation;
+   return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);
   }
   const to=op==='s6Bounce'?'hand':'grave';
   return ()=>{
@@ -612,9 +636,13 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
   const card=at('hand',id)?.cardId;
   if(card)return ()=>assert.ok(logged('reveal')&&at('hand',id));
  }
- if(op==='g26_Zaze'&&v==='tap')return ()=>assert.equal(next()?.op,'g26_Tap');
+ if(op==='g26_Zaze'&&v==='tap'){
+  const noTargets=s.players[q].battle.every(x=>x.sealed||x.justDiverActive||e.card(x).untargetable);
+  if(noTargets)return ()=>assert.notEqual(next()?.op,'g26_Tap');
+  return ()=>assert.equal(next()?.op,'g26_Tap');
+ }
  if(op==='g26_Tap'&&at('battle',id,q))return ()=>assert.ok(at('battle',id,q)?.tapped);
- if(op==='g5DestroyElement'&&v?.zone==='battle')return ()=>moved('battle','grave',id,q);
+ if(op==='g5DestroyElement'&&v?.zone==='battle')return departure(s,q,id,'grave');
  if(op==='g24_EnemySacrifice'&&id)return departure(s,a.player,id,'grave');
  if(op==='g35_Fight'&&id&&at('battle',id,q)){
   const name=e.card(at('battle',id,q)).name;
@@ -664,19 +692,20 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
   if(!id)return;
   const owner=s.players.findIndex(x=>find(x.battle,id));
   if(owner===-1)return;
+  if(op==='shieldCreature')return departure(s,owner,id,'shields');
+  if(owner!==p&&s.g26Extreme?.[owner]){
+   const serial=at('battle',id,owner).incarnation;
+   return ()=>assert.equal(at('battle',id,owner)?.incarnation,serial);
+  }
+  const untap=s.g1160FirstMultiManaTurn?.[owner]!==s.turn&&e.manaCivilizations(e.card(at('battle',id,owner))).length>1&&
+   s.players[owner].battle.some(x=>x.uid!==id&&!x.sealed&&!x.faceDown&&e.card(x).g1182FirstMultiManaUntap);
   return ()=>{
-   moved('battle',op==='shieldCreature'?'shields':'mana',id,owner);
-   if(op==='g20Takeback')assert.ok(at('mana',id,owner).tapped);
+   moved('battle','mana',id,owner);
+   assert.equal(!!at('mana',id,owner).tapped,!untap);
   };
  }
  if(op==='s6OniBounce'&&v===true&&at('battle',t.uid,t.owner)?.incarnation===t.incarnation){
-  const target=at('battle',t.uid,t.owner),shield=target.exLifeShieldUid;
-  return ()=>{
-   if(shield&&at('battle',t.uid,t.owner)){
-    assert.ok(logged('exLifeReplace',target.cardId));
-    moved('shields','grave',shield,t.owner);
-   }else moved('battle','hand',t.uid,t.owner);
-  };
+  return departure(s,t.owner,t.uid,'hand');
  }
  if(op==='g24_Timp'&&v===true&&at('battle',t.uid,t.creatureOrigin??p)){
   return ()=>moved('battle','grave',t.uid,t.creatureOrigin??p);
@@ -690,6 +719,7 @@ function summon({s,a,e,t,op,p,v,id,next,at,logged,moved,top}){
   const card=at(origin,uid)?.cardId;
   if(!card)return;
   return ()=>{
+   if(op==='g13_MekPick'&&next()?.op==='g13_Use')return assert.ok(next().uid===uid&&logged('mekraidReveal'));
    if(op==='g13_MekPick'&&next()?.op===op&&next().selected?.length){
     assert.deepEqual(next().selected,[...t.selected,v]);
     assert.ok(at('deck',uid));
@@ -711,10 +741,13 @@ function summon({s,a,e,t,op,p,v,id,next,at,logged,moved,top}){
    if(!raid&&origin!=='grave')assert.ok(!at(origin,uid));
   };
  }
- if(op==='g26_End'&&v===true)return ()=>{
-  assert.equal(next()?.op,'g26_Select');
-  assert.equal(next().source,t.source);
- };
+ if(op==='g26_End'&&v===true){
+  const ramp=s.players[p].deck.slice(0,2).map(x=>x.uid),turn=s.turn;
+  return ()=>{
+   if(next()?.op==='g26_Select')return assert.equal(next().source,t.source);
+   assert.ok(s.turn>turn&&ramp.length===2&&ramp.every(uid=>at('mana',uid)));
+  };
+ }
  if(op==='g26_Select'&&id){
   const chosen=[...t.selected,{...v}];
   assert.ok(at(v.origin,id));
@@ -884,13 +917,18 @@ function lossAndMaterials({s,a,t,op,p,q,v,id,next,at,logged,moved}){
 
 function customEffect({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved,top}){
  if(op==='g35_Custom'&&id){
-  if(t.name==='untapOther')return ()=>assert.equal(at('battle',id)?.tapped,false);
+  if(t.name==='untapOther'&&at('battle',id)){
+   const locked=!!(at('battle',id).tapped&&!e.canUntap(at('battle',id)));
+   return ()=>assert.equal(at('battle',id)?.tapped,locked);
+  }
   if(t.name==='chooseShield'&&t.to==='grave')return ()=>moved('shields','grave',id,t.owner??p);
   if(t.name==='slotPick'&&at('deck',id))return ()=>moved('deck','battle',id);
  }
- if(op==='g34_Custom'&&t.name==='opponentExtreme'&&at('battle',id,a.player))return ()=>moved('battle',t.to,id,a.player);
+ if(op==='g34_Custom'&&t.name==='opponentExtreme'&&at('battle',id,a.player))return departure(s,a.player,id,t.to);
  if(op==='g34_Select'&&v?.uid&&v.origin){
   const rows=[...t.rows,v];
+  const manaMoves=new Map(rows.filter(r=>r.origin==='battle'&&t.to==='mana'&&!t.deploy)
+   .map(r=>[r.uid,departure(s,r.p,r.uid,'mana')]));
   const toHand=rows.filter(r=>{
    const target=r.origin==='battle'&&at('battle',r.uid,r.p);
    return target&&e.card(target).death==='hand';
@@ -912,6 +950,7 @@ function customEffect({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved,top}){
       assert.ok(at(row.origin,row.uid,row.p));
       continue;
      }
+     if(manaMoves.has(row.uid)){manaMoves.get(row.uid)();continue;}
      const to=t.to==='grave'&&toHand.includes(row)?'hand':t.to;
      moved(row.origin,t.deploy?'battle':to,row.uid,row.p);
     }
@@ -1036,6 +1075,21 @@ function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved}){
   if(!origin)return;
   const original=at(origin,id,who);
   if(!original)return;
+  if(op==='g13_ManaHand'&&!e.canMoveZone(s,who,'mana')){
+   const serial=original.zoneSerial||0;
+   return ()=>assert.ok(at('mana',id,who)&&(at('mana',id,who).zoneSerial||0)===serial&&!at('hand',id,who));
+  }
+  if(op==='g49_Deploy'&&origin==='grave'){
+   const incarnation=original.incarnation||0;
+   return ()=>{
+    if(at('grave',id,who)&&logged('leave',original.cardId)){
+     assert.ok(!at('battle',id,who));
+     assert.ok(at('grave',id,who).incarnation>incarnation);
+     return;
+    }
+    moved(origin,to,id,who);
+   };
+  }
   if(origin==='battle'&&original.g26Stay!==undefined){
    const serial=original.incarnation;
    return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);

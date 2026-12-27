@@ -10,7 +10,7 @@ const {imports}=JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/
 const workers=['worker.js','tournament-worker.js','ai-decision-worker.js','strongest-cpu-worker.js'];
 const changed=new Set([
   'app.js','app-updates.js','release-notes.js','ai-playback.js','ai-decision.js','beginner-cpu.js',
-  'hand-ui.js','selection-progress.js','battle-interaction-ui.js','battle-next-action.js','manual-ui.js','online-ui.js','online.js','friend-catalogue.js',
+  'duel-diagnostic.js','battle-insights.js','simulation-progress.js','hand-ui.js','selection-progress.js','battle-interaction-ui.js','battle-next-action.js','manual-ui.js','online-ui.js','online.js','friend-catalogue.js',
   'deck-copy.js','deck-review.js','deck-qr.js','vendor/qrcode-2.0.4.js','guide-lab.js','guide-link.js',
   'engine.js','strategic-ai.js','extended-rules.js','champion-original-rules.js','six-photo-rules.js',
   'strongest-cpu.js','strongest-card-roles.js','tournament-simulation.js','online-compatibility.js'

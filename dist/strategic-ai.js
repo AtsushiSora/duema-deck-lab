@@ -2,7 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.133';
+import {heroCardRole} from './hero-draw.js?v=0.722.134';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.132';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
@@ -259,7 +259,16 @@ export function createStrategicAI(api){
   return rows.map(r=>{
    if(r.value<=-1000||r.value>=1000)return r;
    const v=compiled?d.choices[r.a.choice]?.value:null,targets=ordinary?r.a.targets||[]:v&&typeof v==='object'?[{player:v.p,uid:v.uid}]:[];
-   const bonus=targets.reduce((n,v)=>{const x=v.player===1-p&&s.players[1-p].battle.find(x=>x.uid===v.uid);return n+(x&&api.canRemove(s,1-p,x,to)?engineThreat(s,1-p,x)*urgency:0);},0);
+   const bonus=targets.reduce((n,v)=>{
+    const x=v.player===1-p&&s.players[1-p].battle.find(x=>x.uid===v.uid);
+    if(!x)return n;
+    if(!api.canRemove(s,1-p,x,to))return n-30;
+    const c=effective(x,s);
+    // Remove a visible lock before trying to deploy from the grave or mana.
+    const lock=c.g44Apul&&s.players[p].grave.some(y=>card(y).abyssLordGrave||card(y).invasion?.origins?.includes('grave'))||
+     c.caddy&&s.players[p].hand.some(y=>body(card(y))&&cap(card(y).cost)>s.players[p].mana.length);
+    return n+(engineThreat(s,1-p,x)+(lock?24:0))*urgency;
+   },0);
    return {...r,value:r.value+bonus};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0]?.a;
  }
@@ -354,6 +363,20 @@ export function createStrategicAI(api){
   if(s.decision?.type==='leaveReplace'&&s.players[p]){
    const own=s.players[p],uid=s.decision.uid;
    const dying=own.battle.find(x=>x.uid===uid);
+   // A persistent zero-power condition immediately checks again. Paying
+   // a body or shield cannot rescue this creature by itself.
+   if(dying?.powerModifiers?.some(m=>m.amount==='-infinity')&&power(dying,false,s)<=0&&
+      rows.every(r=>['allowLeave','replaceAter','replaceEscape'].includes(r.a.kind))){
+    const accept=rows.find(r=>r.a.kind==='allowLeave');
+    if(accept)return accept.a;
+   }
+   if(rows[0]?.a.kind==='replaceEscape'){
+    // Preserve live EX Life links. Only the association, not the shield
+    // face or a future draw, may influence this tie-break.
+    const linked=new Set(own.battle.flatMap(x=>[x.exLifeShieldUid,...(x.exLifeShieldUids||[])].filter(Boolean)));
+    const plain=rows.find(r=>r.a.kind==='replaceEscape'&&!linked.has(r.a.shield));
+    if(plain&&plain.value===rows[0].value)return plain.a;
+   }
    const replaceToMana=rows.find(({a})=>a.kind==='g47Replace'&&
     a.choice.replacement==='dokkoi'&&a.choice.to==='mana');
    // Returning a zero-cost, zero-power body to hand can repeat the exact
@@ -369,6 +392,17 @@ export function createStrategicAI(api){
      if(event.player===p&&event.type==='g47Replace'&&event.cardId===dying.cardId)returns++;
     }
     if(returns>=(own.drawsThisTurn||0)+2)return replaceToMana.a;
+   }
+  }
+  if(task?.op==='g26_Zaze'||task?.op==='g5Courage'){
+   const tap=task.op==='g26_Zaze',value=r=>s.decision.choices[r.a.choice]?.value;
+   const field=s.players[1-p].battle;
+   const available=field.some(x=>!x.sealed&&!x.faceDown&&!x.justDiverActive&&isCreature(s,x)&&
+    !effective(x,s).untargetable&&(tap||power(x,false,s)<=2000&&api.canRemove(s,1-p,x,'grave')));
+   if(!available){
+    const own=s.players[p],safe=own.deck.length>(tap?1:2);
+    const fallback=rows.find(r=>value(r)===(tap?(safe?'draw':'stay'):0));
+    if(fallback&&(tap||safe&&own.hand.length))return fallback.a;
    }
   }
   const defense=defenseChoice(s,rows,p);if(defense)return defense;
@@ -461,7 +495,14 @@ export function createStrategicAI(api){
     return {row:r,loses:!block&&!own.shields.length&&!protectedPlayer?true:visibleThreat(after,1-p,remaining,guards.filter(uid=>!block||uid!==r.a.uid))};
    });
    const safe=choices.filter(x=>x.loses===false);
-   if(safe.length&&choices.some(x=>x.loses===true)&&choices.every(x=>x.loses!==null))return safe.sort((a,b)=>b.row.value-a.row.value||a.row.a.id-b.row.a.id)[0].row.a;
+   if(safe.length&&choices.some(x=>x.loses===true)&&choices.every(x=>x.loses!==null)){
+    // On equal safe blocks, keep the more valuable engine for the next turn.
+    const spent=row=>{
+     const x=own.battle.find(y=>y.uid===row.a.uid);
+     return row.a.kind==='block'&&x?engineThreat(view,p,x):0;
+    };
+    return safe.sort((a,b)=>b.row.value-a.row.value||spent(a.row)-spent(b.row)||a.row.a.id-b.row.a.id)[0].row.a;
+   }
   }
   if(!attacker||!blocks.length||!own.shields.length||effective(attacker,s).noShieldBreak||damage(effective(attacker,s))<own.shields.length)return null;
   const next=enemy.battle.filter(x=>canHit(s,1-p,x)),blockable=next.filter(x=>!effective(x,s).unblockable&&!x.unblocked).length;
@@ -626,6 +667,8 @@ export function createStrategicAI(api){
     if(expertSeat(s)===p&&unique.length>1&&c.effect==='kenjiCrymax'&&them.hand.length&&them.shields.length&&
        [...them.mana,...them.grave,...them.battle].some(y=>!y.faceDown&&!y.sealed&&card(y).discardDeploy)&&!lethal)score-=14;
     if(!lethal&&them.shields.length){
+     // A ready trigger lock can protect the following, larger break.
+     if(unique.length>1&&c.g597TriggerLock?.tapped&&!blockers.length)score+=15;
      if(posture==='rush'&&damage(c)>0)score+=9;
      if(posture==='guard'&&c.blocker&&them.battle.length&&!c.samuraiEndUntap&&!c.flare)score-=48;
     }
@@ -845,20 +888,22 @@ export function createStrategicAI(api){
   const colors=new Set(own.mana.flatMap(x=>api.colors(card(x))));
   const hand=own.hand.map(x=>({uid:x.uid,id:x.cardId,c:card(x)}));
   const tactic=own.tactic;
+  const gateBlocked=root.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,root).caddy);
   const lines=[];
   for(const {uid,c} of hand)for(const f of faces(c)){
    const gate=f.effect==='heavensGate',sign=f.effect==='dragonSign';
    if(!gate&&!sign)continue;
    const targets=hand.filter(y=>y.uid!==uid&&body(y.c)&&!y.c.evolution&&api.colors(y.c).includes('光')&&
     (gate?y.c.blocker:cap(y.c.cost)<=7&&/ドラゴン/.test(y.c.race)));
-   if(targets.length&&n<f.cost)lines.push({uid,targets});
+   if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=n+1),cost:f.cost});
   }
   const starters=tactic?hand.filter(x=>x.id===tactic.setup).flatMap(x=>faces(x.c).filter(f=>f.cost>=n+1&&f.cost<=n+2)
     .map(f=>({uid:x.uid,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
   return a=>{
    if(a.kind!=='charge')return 0;
    const supply=api.colors(card(a.cardId));
-   const funds=lines.some(line=>a.uid!==line.uid&&line.targets.some(x=>x.uid!==a.uid)&&(colors.has('光')||supply.includes('光')));
+   const funds=lines.some(line=>a.uid!==line.uid&&line.targets.some(x=>x.uid!==a.uid)&&
+    (colors.has('光')||supply.includes('光'))&&(line.cost>n+1||supply.length===1));
    const starts=starters.some(x=>x.uid!==a.uid&&x.needs.length&&x.needs.every(k=>supply.includes(k)));
    return (funds?10:0)+(starts?8:0);
   };

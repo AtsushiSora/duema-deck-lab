@@ -17,8 +17,8 @@ import {challengeKind} from './character-roster.js?v=0.722.132';
 import {paymentReviewHTML,paymentReviewModel} from './battle-insights.js?v=0.722.42';
 import {sourceCardBadge,sourceCardLabel} from './card-info.js?v=0.722.3';
 import {shieldCards} from './shield-state.js';
-import {aiPlaybackHTML,aiPlaybackControlsHTML,aiSpeedLabel,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.133';
-import {handCardModel,mugenUseLabel,preferredHandFace,handShelfHTML,handInspectorHTML,handEvolutionButtonHTML} from './hand-ui.js?v=0.722.133';
+import {aiPlaybackHTML,aiPlaybackControlsHTML,aiSpeedLabel,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.134';
+import {handCardModel,mugenUseLabel,preferredHandFace,handShelfHTML,handInspectorHTML,handEvolutionButtonHTML} from './hand-ui.js?v=0.722.134';
 import {gameFinished,getLegalActions,mugenTapCount,visibleOpponentHand,graveSummonSources,manaSelectionStatus,manaColors,card,power,effectiveCard,isEvolution,canUntap,abilitiesIgnored,genmuActive,momoActive,selfTriggersStopped,manaValue,manaValueAt,exLifeShieldInfo,exLifeShields,shieldGuardSources,shieldSaverSources,playFaces,attackLocked,evolutionBases,canCastSpell,canEnterCreature,summonCost,paymentPool,manaPayment,isCreature} from './engine.js';
 import {attackRoute,previewAttackAction} from './battle-visuals.js?v=0.722.42';
 import {pageWindow} from './board-fit.js';
@@ -204,7 +204,7 @@ function boardChoiceModel(s,ui,player,zone,uid,m){
  if(zone==='shields'&&player===1)matches=m.actions.filter(a=>(m.attacker&&a.kind==='attack'&&a.uid===m.attacker&&a.shield===uid)||(['judgeBreak','infinityShield'].includes(a.kind)&&a.shield===uid)||(a.kind==='breakShields'&&a.shields.length===1&&a.shields[0]===uid));
  return matches.length===1?matches[0]:null;
 }
-export function confirmEndTurn(s,a){return a?.kind==='endTurn'&&getLegalActions(s).some(x=>x.kind==='attack'&&x.player===a.player);}
+export function confirmEndTurn(s,a,actions){return a?.kind==='endTurn'&&(actions||getLegalActions(s)).some(x=>x.kind==='attack'&&x.player===a.player);}
 const hasOwnCreatures=s=>s.players[0].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x));
 export function manualPrimaryAction(s,ui,m=manualModel(s,ui)){
  if(manualChoiceReviewAction(s,ui,m.actions))return {label:'選択内容を確認',command:'choices',move:null,disabled:false};
@@ -246,11 +246,18 @@ export function choiceOrigin(s,a){
 const sourceZone=(s,a)=>originLabels[choiceOrigin(s,a)]||null;
 export function choiceSelectionModel(s,ui={},actions=getLegalActions(s)){
  const quiet=a=>quietKinds.has(a.kind)||a.kind==='draw'&&a.n===0||a.kind==='extended'&&s.decision?.choices?.[a.choice]?.value===null&&/確定|選ばない|使わない/.test(a.label);
- const positive=actions.filter(a=>!quiet(a)&&!(a.kind==='extended'&&s.decision?.choices?.[a.choice]?.value?.removeUid)),secondary=actions.filter(quiet),origins=[...new Set(positive.map(a=>choiceOrigin(s,a)).filter(Boolean))];
- if(s.decision?.task?.op==='g5Dolsuzaku')for(const z of ['hand','grave'])if(!origins.includes(z))origins.push(z);
- const multiple=origins.length>1,origin=multiple&&origins.includes(ui.choiceOrigin)?ui.choiceOrigin:'all',query=(ui.filter||'').normalize('NFKC').toLowerCase();
- const filtered=positive.filter(a=>(origin==='all'||choiceOrigin(s,a)===origin)&&a.label.normalize('NFKC').toLowerCase().includes(query));
- return {positive,quiet:secondary,origins:origins.map(id=>({id,label:originLabels[id],count:positive.filter(a=>choiceOrigin(s,a)===id).length})),multiple,origin,query,filtered};
+ const positive=[],secondary=[],counts=new Map(),source=new Map();
+ for(const a of actions){
+  if(quiet(a)){secondary.push(a);continue;}
+  if(a.kind==='extended'&&s.decision?.choices?.[a.choice]?.value?.removeUid)continue;
+  positive.push(a);
+  const zone=choiceOrigin(s,a);source.set(a,zone);
+  if(zone)counts.set(zone,(counts.get(zone)||0)+1);
+ }
+ if(s.decision?.task?.op==='g5Dolsuzaku')for(const z of ['hand','grave'])if(!counts.has(z))counts.set(z,0);
+ const multiple=counts.size>1,origin=multiple&&counts.has(ui.choiceOrigin)?ui.choiceOrigin:'all',query=(ui.filter||'').normalize('NFKC').toLowerCase();
+ const filtered=positive.filter(a=>(origin==='all'||source.get(a)===origin)&&(!query||a.label.normalize('NFKC').toLowerCase().includes(query)));
+ return {positive,quiet:secondary,origins:Array.from(counts,([id,count])=>({id,label:originLabels[id],count})),multiple,origin,query,filtered};
 }
 const feedbackItems=ui=>ui.feedback?.items||[];
 const feedbackStyle=ui=>`style="--change-delay:-${Math.min(3000,Math.max(0,Number(ui.feedbackAge)||0))}ms"`;
@@ -372,9 +379,10 @@ export function prepareManualChoiceReview(s,a){return {action:structuredClone(a)
 export function manualChoiceReviewAction(s,ui,actions=getLegalActions(s)){const r=ui.choiceReview;if(!r)return null;return r.stamp===choiceStamp(s)?actions.find(a=>JSON.stringify(a)===JSON.stringify(r.action))||null:null;}
 export function manualSelectionScope(s){return selectionProgressScope(selectionProgressModel(s,0));}
 export function manualChoiceNeedsReview(s,a,actions=getLegalActions(s)){
+ if(!s.decision||s.decision.player!==0||s.decision.type==='manaPayment')return false;
  const d=s.decision,progress=selectionProgressModel(s,0,actions),value=d?.choices?.[a.choice]?.value,positive=choiceSelectionModel(s,{},actions).positive.some(x=>x.id===a.id);
  const target=!!(choiceOrigin(s,a)||a.targets?.length||a.target||a.shield||a.shields?.length||a.cardId);
- return targetChoiceNeedsReview(a,progress,{decision:!!d&&d.player===0&&d.type!=='manaPayment',target,removing:!!value?.removeUid,quiet:!positive});
+ return targetChoiceNeedsReview(a,progress,{decision:true,onlyAction:actions.length===1&&actions[0].id===a.id,target,removing:!!value?.removeUid,quiet:!positive});
 }
 function choiceReviewHTML(s,ui,m){
  const a=manualChoiceReviewAction(s,ui,m.actions);if(!a)return '';
@@ -386,12 +394,12 @@ function choicesHTML(s,ui,m,h){
  if(manualChoiceReviewAction(s,ui,m.actions))return choiceReviewHTML(s,ui,m);
  const progress=selectionProgressModel(s,0,m.actions);
  const numeric=s.decision?.task?.op==='g34_NoelSubscribers2749';
- const {positive,quiet,origins,multiple,origin,query,filtered}=numeric?{positive:m.actions,quiet:[],origins:[],multiple:false,origin:'all',query:'',filtered:m.actions}:choiceSelectionModel(s,ui,m.actions),pane=pageWindow(filtered,ui.choicePage,ui.choicePageSize||4),shown=ui.mobile&&!numeric?pane.items:filtered;
+ const {positive,quiet,origins,multiple,origin,query,filtered}=numeric?{positive:m.actions,quiet:[],origins:[],multiple:false,origin:'all',query:'',filtered:m.actions}:choiceSelectionModel(s,ui,m.actions),size=Number.isSafeInteger(ui.choicePageSize)?Math.max(1,Math.min(20,ui.choicePageSize)):4,pane=pageWindow(filtered,ui.choicePage,size),shown=ui.mobile&&!numeric?pane.items:filtered;
  const task=s.decision?.task,peek=task?.g1660PublicPeek||task?.g585Peek;
  const rows=peek||(task?.g223Inspect?(task.seen||[]).map((id,i)=>({id,label:task.discard?(task.discardSeen[i]?(task.chooseOne?'選択可能':'捨てさせるカード'):(task.chooseOne?'選択不可':'手札に残るカード')):null})):[]);
  const inspection=(task?.g1660PublicPeek||s.decision?.player===0&&(peek||task?.g223Inspect))?`<div class="stack hand-inspection" aria-label="${peek?'確認したカード':'確認した相手の手札'}">${rows.map(({id,label,artId})=>`<div class="deck-detail-row">${h.art(id,{artId})}<div class="grow"><strong>${esc(card(id).name)}</strong>${label?`<div class="small">${esc(label)}</div>`:''}</div><button class="btn sm" data-action="card-detail" data-id="${esc(id)}" ${artId?`data-art-id="${esc(artId)}"`: ''} aria-label="${esc(card(id).name)}の詳細を見る">詳細</button></div>`).join('')}</div>`:'';
  const originTabs=multiple?`<div class="choice-origin-tabs" role="group" aria-label="出す場所・選ぶ場所"><button class="btn" data-action="manual-choice-origin" data-origin="all" aria-pressed="${origin==='all'}">すべて ${positive.length}</button>${origins.map(z=>`<button class="btn" data-action="manual-choice-origin" data-origin="${z.id}" aria-pressed="${origin===z.id}">${z.label} ${z.count}</button>`).join('')}</div>`:'';
- return `<section class="battle-flow"><div class="battle-flow-scroll">${s.decision?.task?.op==='g9Number'?`<label class="choice-search">宣言する数字<input id="manual-number" class="field" inputmode="numeric" placeholder="${task.minNumber??0}以上の整数、または∞" aria-label="宣言する数字"></label><button class="btn primary" data-action="manual-number-submit" data-index="${m.actions[0].id}">入力した数字を宣言</button>`:''}${m.source?`<div class="resolving-card"><span class="choice-source-art">${h.art(card(m.source).referenceId||m.source)}</span><div><small>解決中のカード</small><strong>${esc(card(m.source).name)}${card(m.source).copyOf?` / ${esc(card(card(m.source).copyOf).name)}の能力`: ''}</strong></div><button class="icon-btn" data-action="card-detail" data-id="${esc(card(m.source).copyOf||m.source)}" aria-label="解決中の能力を見る">${h.icon('info',18)}</button></div>`:''}${selectionProgressHTML(progress,{context:m.context})}${inspection}${originTabs}${!numeric&&positive.length>8?`<label class="choice-search">${h.icon('search',16)}<input id="manual-choice-search" type="search" value="${esc(ui.filter||'')}" placeholder="選択肢をカード名で絞り込む" aria-label="選択肢を絞り込む"></label>`:''}<div class="manual-choices${numeric?' external-number-choices':''}">${shown.map(a=>{const c=actionCard(s,a),detail=choiceDetailCard(s,a),zone=sourceZone(s,a),summary=choiceEffectSummary(s,a);return `<div class="choice-row"><button class="choice-card" data-action="battle-step" data-index="${a.id}" data-focus-key="action-${a.kind}-${a.id}">${c?`<span class="choice-thumb">${h.art(c.id,{artId:c.artId})}</span>`:`<span class="choice-symbol">${h.icon(['judgeAgain','useRamp','useTrigger','declareDDD'].includes(a.kind)?'bolt':'check',19)}</span>`}<span class="choice-copy">${zone?`<small>${zone}${a.cost!=null?' · '+a.cost+'マナ':''}</small>`:''}<strong>${esc(a.label)}</strong>${summary?`<span class="choice-effect-summary">${esc(summary)}</span>`:''}</span>${h.icon('chevron',14)}</button>${detail?`<button type="button" class="btn choice-detail" data-action="manual-choice-detail" data-index="${a.id}" data-context="${esc(m.context)}" data-focus-key="choice-detail-${a.kind}-${a.id}" aria-label="${esc(a.label)}の詳細を見る">詳細</button>`:''}</div>`;}).join('')||(!query?(origin==='all'?'':`<p class="small">${originLabels[origin]}から選べる候補はありません。</p>`):`<p class="small">一致する選択肢がありません。<button class="details-link" data-action="manual-clear-filter">絞り込みを解除</button></p>`)}</div>${ui.mobile&&!numeric?pagingHTML(pane,'manual-choice-page'):''}</div>${selectionFinishHTML(progress,{context:m.context})}${quiet.some(a=>a.id!==progress?.finishAction?.id)?`<div class="manual-secondary battle-action-bar">${quiet.filter(a=>a.id!==progress?.finishAction?.id).map(a=>button(a,{quiet:true})).join('')}</div>`:''}</section>`;
+ return `<section class="battle-flow"><div class="battle-flow-scroll">${s.decision?.task?.op==='g9Number'?`<label class="choice-search">宣言する数字<input id="manual-number" class="field" inputmode="numeric" placeholder="${task.minNumber??0}以上の整数、または∞" aria-label="宣言する数字"></label><button class="btn primary" data-action="manual-number-submit" data-index="${m.actions[0].id}">入力した数字を宣言</button>`:''}${m.source?`<div class="resolving-card"><span class="choice-source-art">${h.art(card(m.source).referenceId||m.source)}</span><div><small>解決中のカード</small><strong>${esc(card(m.source).name)}${card(m.source).copyOf?` / ${esc(card(card(m.source).copyOf).name)}の能力`: ''}</strong></div><button class="icon-btn" data-action="card-detail" data-id="${esc(card(m.source).copyOf||m.source)}" aria-label="解決中の能力を見る">${h.icon('info',18)}</button></div>`:''}${selectionProgressHTML(progress,{context:m.context})}${inspection}${originTabs}${!numeric&&ui.mobile&&pane.pages>1?`<p class="battle-choice-range" role="status">候補 ${pane.index*size+1}〜${pane.index*size+shown.length} / ${filtered.length}件</p>`:''}${!numeric&&positive.length>8?`<label class="choice-search">${h.icon('search',16)}<input id="manual-choice-search" type="search" value="${esc(ui.filter||'')}" placeholder="選択肢をカード名で絞り込む" aria-label="選択肢を絞り込む"></label>`:''}<div class="manual-choices${numeric?' external-number-choices':''}">${shown.map(a=>{const c=actionCard(s,a),detail=choiceDetailCard(s,a),zone=sourceZone(s,a),summary=choiceEffectSummary(s,a);return `<div class="choice-row"><button class="choice-card" data-action="battle-step" data-index="${a.id}" data-focus-key="action-${a.kind}-${a.id}">${c?`<span class="choice-thumb">${h.art(c.id,{artId:c.artId})}</span>`:`<span class="choice-symbol">${h.icon(['judgeAgain','useRamp','useTrigger','declareDDD'].includes(a.kind)?'bolt':'check',19)}</span>`}<span class="choice-copy">${zone?`<small>${zone}${a.cost!=null?' · '+a.cost+'マナ':''}</small>`:''}<strong>${esc(a.label)}</strong>${summary?`<span class="choice-effect-summary">${esc(summary)}</span>`:''}</span>${h.icon('chevron',14)}</button>${detail?`<button type="button" class="btn choice-detail" data-action="manual-choice-detail" data-index="${a.id}" data-context="${esc(m.context)}" data-focus-key="choice-detail-${a.kind}-${a.id}" aria-label="${esc(a.label)}の詳細を見る">詳細</button>`:''}</div>`;}).join('')||(!query?(origin==='all'?'':`<p class="small">${originLabels[origin]}から選べる候補はありません。</p>`):`<p class="small">一致する選択肢がありません。<button class="details-link" data-action="manual-clear-filter">絞り込みを解除</button></p>`)}</div>${ui.mobile&&!numeric?pagingHTML(pane,'manual-choice-page'):''}</div>${selectionFinishHTML(progress,{context:m.context})}${quiet.some(a=>a.id!==progress?.finishAction?.id)?`<div class="manual-secondary battle-action-bar">${quiet.filter(a=>a.id!==progress?.finishAction?.id).map(a=>button(a,{quiet:true})).join('')}</div>`:''}</section>`;
 }
 function resultStatsHTML(r){
  if(!r)return '';

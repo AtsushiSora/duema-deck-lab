@@ -22,8 +22,11 @@ export function manaConfirmationLabel(type,kind){
  return type==='creature'?'このマナで召喚する':type==='spell'?'このマナで唱える':type==='gear'?'このマナでジェネレートする':battleActionLabels.pay;
 }
 
-export function targetChoiceNeedsReview(action,progress,{decision=false,target=false,removing=false,quiet=false}={}){
+export function targetChoiceNeedsReview(action,progress,{decision=false,target=false,removing=false,quiet=false,onlyAction=false}={}){
  if(!decision||!target||removing||quiet||['selectMana','confirmMana','cancelMana'].includes(action?.kind))return false;
+ // The player still taps the legal target. Only omit a redundant review
+ // for a mandatory, single-target effect with no selectable alternatives.
+ if(onlyAction&&!progress&&action?.kind==='effect'&&(action.targets??action.targetUids)?.length===1)return false;
  if(progress?.optional)return false;
  if(progress?.autoCommit&&Number.isFinite(progress.max))return progress.remaining===1;
  return true;
