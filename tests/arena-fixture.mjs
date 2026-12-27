@@ -40,7 +40,8 @@ export function setup(){
    queue=f.catch(()=>{});return f;
   }
  };
- const arena=createArena({transaction:arenaStore(database),key:randomBytes(32).toString('base64'),now:()=>now});
+ const key=randomBytes(32).toString('base64');
+ const arena=createArena({transaction:arenaStore(database),key,now:()=>now});
  const call=(n,task='status',args={})=>arena({task,...args},player(n));
  const lobby=async(n,tab)=> (await call(n,'status',{tab})).lobby;
  const game=async(n,code,op='get',args={})=>(await call(n,'game',{command:{code,op,requestId:randomUUID(),...args}})).room;
@@ -48,5 +49,5 @@ export function setup(){
   await call(1,mode,{style:'any',deck});
   return (await call(2,mode,{style:'any',deck:PRESETS[1]})).lobby.current;
  };
- return {usage,arena,call,lobby,game,match,docs,advance:ms=>now+=ms};
+ return {key,usage,arena,call,lobby,game,match,docs,advance:ms=>now+=ms};
 }

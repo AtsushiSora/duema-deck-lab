@@ -75,6 +75,11 @@ export function projectRoom(room,user,now=Date.now()){
  const v={schemaVersion:PROTOCOL,engineVersion:room.engineVersion,code:room.code,phase:expired?'expired':room.phase,revision:room.revision,expiresAt:room.expiresAt,updatedAt:room.updatedAt,seat,...(room.decks?.[0]?.format==='advance'?{format:'advance'}:{}),players:room.profiles.map(p=>p?{name:p.name,...(seat>=0&&room.game?honorField(p.honorId):{})}:null),canJoin:seat<0&&room.phase==='waiting'&&!expired,events:room.events.slice(-40),...(room.phase==='playing'&&room.drawOffer?{drawOffer:{seat:room.drawOffer.seat,id:room.drawOffer.id}}:{})};
  if(seat<0||!room.game)return v;
  const s=room.game,actions=getLegalActions(s),actor=actions[0]?.player??null;
+ if(v.phase==='finished'&&room.decks?.[seat]?.name){
+  const {name,format,cards,extraCards,grCards,startCards}=room.decks[seat];
+  v.ownDeckName=name;v.ownBuild={format,cards,extraCards,grCards,startCards};
+ }
+ if(v.phase==='playing'&&actor===1-seat)v.canEndIdle=now-(room.progressAt??room.updatedAt)>=180000;
  const canAct=actor===seat&&!expired&&room.phase==='playing';
  const inspection=s.decision?.task?.g1660PublicPeek||(canAct?s.decision?.task?.g585Peek:null);
  const payment=canAct&&s.decision?.type==='manaPayment'?manaPaymentView(s.decision):null;
@@ -104,7 +109,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
  async function create(b,user,token){requestId(b);const {row:existing,sessionVersion}=await active(user,token,true);if(existing){if(existing.state.requests.some(x=>x.uid===user.uid&&x.id===b.requestId))return projectRoom(existing.state,user,now());fail('room/active','進行中のルームがあります。「対戦を再開」から戻ってください。',409);}const deck=deckInput(b.deck),time=now(),s={schemaVersion:PROTOCOL,engineVersion:ENGINE_VERSION,code:roomCode(code()),hostUid:user.uid,guestUid:'',phase:'waiting',revision:0,expiresAt:time+ROOM_LIFETIME,updatedAt:time,profiles:[profile(user,b.honorId),null],decks:[deck,null],game:null,requests:[{uid:user.uid,id:b.requestId}],events:[]};return save(s,null,user,token,{previous:sessionVersion});}
  async function join(b,user,token){const row=await load(b.code,user,token),s=row.state;if(indexOf(s,user)>=0){if(s.hostUid===user.uid)fail('room/self','同じアカウント同士では対戦できません。友達にコードを共有してください。',409);return projectRoom(s,user,now());}writable(s);if(s.phase!=='waiting'||s.guestUid)fail('room/full','このルームは既に対戦を開始しています。',409);const {row:existing,sessionVersion}=await active(user,token,true);if(existing)fail('room/active','進行中のルームを終了してから参加してください。',409);requestId(b);const deck=deckInput(b.deck);
  if(!sameDeckFormat(s.decks[0],deck))fail('deck/format','ルームと同じフォーマットのデッキを選んでください。',409);
- s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user,b.honorId);s.phase='playing';s.game=createGame(s.decks,{seed:seed(),first:seed()%2,externalFactActors2742:[0,1]});
+ s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user,b.honorId);s.phase='playing';s.progressAt=now();s.game=createGame(s.decks,{seed:seed(),first:seed()%2,externalFactActors2742:[0,1]});
  const openingUids=new Map();
  for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals',...(s.game.g2765Opening?['g34Holding']:[])])for(const x of p[zone]||[]){const prior=x.uid;x.uid=uid();openingUids.set(prior,x.uid);}
  // Opening hand abilities are queued before private instance IDs are randomized.
@@ -115,7 +120,13 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
  async function mutate(b,user,token,kind){const row=await load(b.code,user,token),s=row.state,seat=indexOf(s,user);if(seat<0)fail('room/forbidden','参加者だけが操作できます。',403);if(already(s,b,user))return projectRoom(s,user,now());writable(s);if(!Number.isSafeInteger(b.revision)||b.revision!==s.revision)fail('room/conflict','盤面が更新されました。最新の状態を確認してください。',409);
   if(kind==='cancel'){if(s.phase!=='waiting'||seat!==0)fail('room/phase','待機中の自分のルームだけを閉じられます。',409);s.phase='cancelled';}
   else{if(s.phase!=='playing')fail('room/phase','この対戦は終了しています。',409);
-   if(['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(kind)){
+   if(kind==='endIdle'){
+    if(gameFinished(s.game)||getLegalActions(s.game)[0]?.player!==1-seat||now()-(s.progressAt??s.updatedAt)<180000)
+     fail('room/active','盤面が変わったか、まだ中断できません。',409);
+    endWithoutWinner(s.game,'unresolved','3分以上操作がなかったため中断・未決着','idle');
+    s.phase='finished';
+    s.events.push({player:seat,turn:s.game.turn,round:displayTurn(s.game),text:'対戦を未決着で中断しました。'});
+   }else if(['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(kind)){
     if(gameFinished(s.game))fail('room/phase','この対戦は終了しています。',409);
     if(kind==='offerDraw'){
      if(s.drawOffer)fail('draw/pending','引き分けの提案は既に届いています。',409);
@@ -166,7 +177,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
     if(gameFinished(s.game))s.phase='finished';
     else if(s.game.actions>=2500||s.game.turn>=160){s.phase='finished';endWithoutWinner(s.game,'unresolved','処理上限のため中断・未決着','processing-limit');}
    }
-  }if(s.phase==='finished')delete s.drawOffer;remember(s,b,user);return save(s,row.version,user,token);
+  }if(kind==='move'||kind==='externalCondition2750')s.progressAt=now();if(s.phase==='finished')delete s.drawOffer;remember(s,b,user);return save(s,row.version,user,token);
  }
- return {externalCondition2750:(b,u,t)=>mutate(b,u,t,'externalCondition2750'),offerDraw:(b,u,t)=>mutate(b,u,t,'offerDraw'),acceptDraw:(b,u,t)=>mutate(b,u,t,'acceptDraw'),declineDraw:(b,u,t)=>mutate(b,u,t,'declineDraw'),withdrawDraw:(b,u,t)=>mutate(b,u,t,'withdrawDraw'),resume,create,join,get:async(c,u,t)=>projectRoom((await load(c,u,t)).state,u,now()),move:(b,u,t)=>mutate(b,u,t,'move'),resign:(b,u,t)=>mutate(b,u,t,'resign'),cancel:(b,u,t)=>mutate(b,u,t,'cancel')};
+ return {endIdle:(b,u,t)=>mutate(b,u,t,'endIdle'),externalCondition2750:(b,u,t)=>mutate(b,u,t,'externalCondition2750'),offerDraw:(b,u,t)=>mutate(b,u,t,'offerDraw'),acceptDraw:(b,u,t)=>mutate(b,u,t,'acceptDraw'),declineDraw:(b,u,t)=>mutate(b,u,t,'declineDraw'),withdrawDraw:(b,u,t)=>mutate(b,u,t,'withdrawDraw'),resume,create,join,get:async(c,u,t)=>projectRoom((await load(c,u,t)).state,u,now()),move:(b,u,t)=>mutate(b,u,t,'move'),resign:(b,u,t)=>mutate(b,u,t,'resign'),cancel:(b,u,t)=>mutate(b,u,t,'cancel')};
 }

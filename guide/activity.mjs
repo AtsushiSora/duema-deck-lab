@@ -25,6 +25,25 @@ export function withActivity(site){
    }
    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,n)));
   }catch{return reply(400)}
+  if(data?.sample!==undefined){
+   const {browser,sample,kind,stage,seconds,rematch}=data;
+   const stages=kind==='queue'?['start','paired','cancel']:kind==='match'?['start','disconnect','finish','abort']:[];
+   if(Object.keys(data).length!==6||typeof browser!=='string'||!uuid.test(browser)||typeof sample!=='string'||!uuid.test(sample)||
+      !stages.includes(stage)||!Number.isInteger(seconds)||seconds<0||seconds>86400||typeof rematch!=='boolean'||
+      (kind==='queue'?rematch:seconds!==0))return reply(400);
+   try{
+    await env.ACTIVITY.batch([
+     env.ACTIVITY.prepare("DELETE FROM online_activity WHERE day<date('now','+9 hours','-59 days')"),
+     env.ACTIVITY.prepare(`INSERT INTO online_activity VALUES(?,?,?,date('now','+9 hours'),CAST(strftime('%H','now','+9 hours') AS INTEGER),?,?,?,?)
+      ON CONFLICT(browser,sample) DO UPDATE SET
+       disconnected=max(disconnected,excluded.disconnected),
+       stage=CASE WHEN stage IN ('start','disconnect') AND excluded.stage!='start' THEN excluded.stage ELSE stage END,
+       seconds=CASE WHEN stage='start' THEN excluded.seconds ELSE seconds END
+      WHERE kind=excluded.kind`).bind(browser,sample,kind,stage,seconds,Number(stage==='disconnect'),Number(rematch))
+    ]);
+    return reply(204);
+   }catch{return reply(503)}
+  }
   if(!data||Object.keys(data).length!==4||!Object.values(data).every(v=>typeof v==='string'))return reply(400);
   const {browser,audience,game,mode}=data;
   const last=game==='last'&&mode.startsWith('last-')&&screens.includes(mode.slice(5));

@@ -32,7 +32,13 @@ export async function decodeDeck(hash){
  return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes(payload)));
 }
 export async function deckQR(url){
- const link=await compactLink(url);
+ return renderQR(await compactLink(url),'デッキを読み込むQRコード');
+}
+export async function roomQR(url){
+ if(!/^[A-F0-9]{16}$/.test(new URL(url).searchParams.get('room')||''))throw Error('invalid room');
+ return renderQR(url,'対戦ルームに参加するQRコード');
+}
+async function renderQR(link,alt){
  if(link.length>2300)throw Error('QR too large');
  const {default:qrcode}=await import('./vendor/qrcode-2.0.4.js');
  const code=qrcode(0,'M');
@@ -40,6 +46,6 @@ export async function deckQR(url){
  code.make();
  // One step adds one physical pixel per module, including the quiet zone.
  const step=(code.getModuleCount()+8)/(globalThis.devicePixelRatio||1);
- const svg=code.createSvgTag({cellSize:4,margin:16,scalable:true,alt:'デッキを読み込むQRコード'});
+ const svg=code.createSvgTag({cellSize:4,margin:16,scalable:true,alt});
  return svg.replace('<svg ',`<svg style="--qr-step:${step}px" `);
 }

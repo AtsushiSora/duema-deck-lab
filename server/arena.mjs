@@ -53,7 +53,8 @@ async function active(tx,id,now){
  return statusFor(doc,now)&&[doc.hostUid,doc.guestUid].includes(id)?session.code:null;
 }
 function clearEntry(player){delete player.deck;delete player.honorId;}
-async function pair(tx,engine,first,second,mode,now){
+async function pair(tx,engine,first,second,offer,now){
+ const {mode}=offer;
  ensure(first.id!==second.id&&!blocked(first,second),'対戦相手を確認してください。');
  for(const p of [first,second]){
   ensure(!await active(tx,p.id,now),'進行中の対戦があります。');
@@ -62,7 +63,7 @@ async function pair(tx,engine,first,second,mode,now){
  const who=p=>({uid:p.id,name:p.name});
  const host=await engine.create({deck:first.deck,honorId:first.honorId,requestId:randomUUID()},who(first));
  const joined=await engine.join({code:host.code,deck:second.deck,honorId:second.honorId,requestId:randomUUID()},who(second));
- tx.write('arenaMatches/'+host.code,{mode,progressAt:now,revision:joined.revision,seen:[now,now],month:season(now),ids:[first.id,second.id],stamps:[null,null],
+ tx.write('arenaMatches/'+host.code,{mode,friendMatch:mode==='invite'||!!offer.friendMatch,progressAt:now,revision:joined.revision,seen:[now,now],month:season(now),ids:[first.id,second.id],stamps:[null,null],
   expiresAt:now+ROOM_LIFETIME,settled:false});
  for(const p of [first,second]){
   clearEntry(p);
@@ -146,9 +147,10 @@ async function game(tx,engine,who,b,now,key){
  // Compare the stamp too, so its expiry erases it on the client.
  meta.seen??=[0,0];
  const heartbeat=now-meta.seen[seat]>=60000;
+ const peerQuiet=now-meta.seen[1-seat]>=90000;
  const latest=meta.stamps[1-seat];
  const stampTime=latest&&latest.at+12000>now?latest.at:0;
- if(b.op==='get'&&!heartbeat&&meta.expiresAt>now&&!meta.settled&&
+ if(b.op==='get'&&peerQuiet===!!b.peerQuiet&&!heartbeat&&meta.expiresAt>now&&!meta.settled&&
     Number.isSafeInteger(b.known)&&b.known===meta.revision&&b.stampTime===stampTime&&
     (now-(meta.progressAt??0)<idleTime||b.idleChecked===true))return {unchanged:true};
  const me=await tx.read(playerPath(who.uid));
@@ -166,7 +168,7 @@ async function game(tx,engine,who,b,now,key){
  ensure(b.op==='get'||b.op==='endIdle'||b.op==='stamp'||actions.has(b.op),'操作を確認してください。',400);
  let room=actions.has(b.op)?await engine[b.op](b,who):await engine.get(code,who);
  if(b.op==='endIdle')room=await endIdle(tx,room,meta,who,b,now,key);
- if(room.revision!==meta.revision&&['move','externalCondition2750'].includes(b.op))meta.progressAt=now;
+ if(room.revision!==meta.revision&&['move','externalCondition2750'].includes(b.op)){meta.progressAt=now;meta.seen[seat]=now;}
  if(heartbeat||meta.revision!==room.revision||room.phase==='finished'&&!meta.settled){
   meta.revision=room.revision;
   if(room.phase==='finished')await recordScore(tx,meta,room,now);
@@ -174,6 +176,7 @@ async function game(tx,engine,who,b,now,key){
  }
  const stamp=me.blocked.includes(other)?null:meta.stamps[1-seat];
  return {room:{...room,arena:{mode:meta.mode,month:meta.month,peer:other,
+  friendMatch:!!meta.friendMatch,peerQuiet:room.phase==='playing'&&peerQuiet,stampCount:stamps.length,
   idleChecked:now-(meta.progressAt??room.updatedAt)>=idleTime,
   canEndIdle:room.phase==='playing'&&room.game.actor===1-seat&&now-(meta.progressAt??room.updatedAt)>=idleTime,
   excluded:meta.excluded||null,stamp:stamp&&stamp.at+12000>now?stamp:null,change:meta.changes?.[seat]||null}}};
@@ -245,7 +248,7 @@ export function createArena({transaction,key,now=Date.now}){
     const peer=await readPeer(found.id);
     ensure(!blocked(me,peer),timedOut);
     ensure(found.format===me.deck.format,'同じフォーマットのデッキを選んでください。');
-    current=await pair(tx,engine,peer,me,found.mode,time);
+    current=await pair(tx,engine,peer,me,found,time);
     forget(found.id);
    };
    if(['host','join','random','ranked','invite','rematch'].includes(b.task)){
@@ -257,6 +260,11 @@ export function createArena({transaction,key,now=Date.now}){
    let recipe=null;
    switch(b.task){
     case 'status':break;
+    case 'presence':{
+     ensure(typeof b.visible==='boolean','公開設定を確認してください。',400);
+     me.hidePresence=!b.visible;
+     break;
+    }
     case 'rename':{
      const name=typeof b.name==='string'?b.name.trim().normalize('NFKC'):'';
      ensure(/^[\p{L}\p{N}ー・_]{2,12}$/u.test(name),'名前は文字・数字・「ー・_」で2〜12文字にしてください。',400);
@@ -266,8 +274,17 @@ export function createArena({transaction,key,now=Date.now}){
     }
     case 'host':saveDeck();addTicket('host');break;
     case 'join':{
-     saveDeck();
-     await enter(entries.find(x=>x.key===b.ticket&&['host','invite','rematch'].includes(x.mode)));
+     const target=entries.find(x=>x.key===b.ticket&&['host','invite','rematch'].includes(x.mode));
+     if(target?.rematchCode){
+      ensure(target.target===id&&target.mode==='rematch',timedOut);
+      const doc=target.privateRoom?await tx.finishedPrivate(target.rematchCode,user.uid):await tx.read(roomPath(target.rematchCode));
+      const seatId=target.privateRoom?user.uid:id;
+      ensure(doc?.phase==='finished'&&doc.expiresAt>time&&[doc.hostUid,doc.guestUid].includes(seatId),timedOut);
+      const old=openRoom(doc,key);
+      me.deck=cleanDeck(old.decks[old.hostUid===seatId?0:1]);
+      me.rules=ONLINE_COMPATIBILITY.rulesHash;
+     }else saveDeck();
+     await enter(target);
      break;
     }
     case 'cancel':
@@ -286,10 +303,24 @@ export function createArena({transaction,key,now=Date.now}){
      break;
     }
     case 'rematch':case 'invite':{
-     let peer;
-     if(b.task==='rematch'){
-      peer=await lastOpponent(b.code);
-      const doc=await tx.read(roomPath(b.code));
+     let peer,rematchCode,friendMatch=false;
+     if(b.task==='rematch'&&b.privateRoom===true){
+      rematchCode=roomCode(b.code);friendMatch=true;
+      const doc=await tx.finishedPrivate(rematchCode,user.uid);
+      ensure(doc?.code===rematchCode&&doc.expiresAt>time,'この対戦では再戦できません。',403);
+      // Trust only the authenticated room, never a player/deck in the request.
+      const prior=openRoom(doc,key),seat=prior.hostUid===user.uid?0:1;
+      const other=seat===0?prior.guestUid:prior.hostUid;
+      ensure(other&&other!==user.uid&&prior.game&&prior.phase==='finished','対戦相手を確認してください。');
+      const tag=identify(other);
+      peer=await tx.read(playerPath(tag))||{id:tag,blocked:[]};
+      me.deck=cleanDeck(prior.decks[seat]);me.rules=ONLINE_COMPATIBILITY.rulesHash;
+     }else if(b.task==='rematch'){
+      rematchCode=roomCode(b.code);
+      peer=await lastOpponent(rematchCode);
+      const meta=await tx.read('arenaMatches/'+rematchCode);
+      friendMatch=meta.mode==='invite'||!!meta.friendMatch;
+      const doc=await tx.read(roomPath(rematchCode));
       ensure(doc?.phase==='finished'&&doc.expiresAt>time,'対戦終了後に再戦を申し込めます。');
       me.deck=openRoom(doc,key).decks[doc.hostUid===id?0:1];me.rules=ONLINE_COMPATIBILITY.rulesHash;
      }else{
@@ -299,13 +330,17 @@ export function createArena({transaction,key,now=Date.now}){
      }
      ensure(!blocked(me,peer)&&!await active(tx,peer.id,time),'現在招待できません。');
      const reciprocal=entries.find(x=>x.id===peer.id&&x.target===id);
-     if(reciprocal)await enter(reciprocal);
+     if(reciprocal){
+      ensure(rematchCode===reciprocal.rematchCode&&!!reciprocal.privateRoom===(b.privateRoom===true),'別の招待が届いています。フレンド画面で確認してください。');
+      await enter(reciprocal);
+     }
      else{
       const recent=(me.invites||[]).filter(x=>time-x.at<60000);
       ensure(recent.length<5&&!recent.some(x=>x.peer===peer.id&&time-x.at<30000),
        '同じ相手への招待は30秒に1回、合計で1分に5回までです。');
       me.invites=[...recent,{peer:peer.id,at:time}];
-      addTicket(b.task,peer.id);
+      const offer=addTicket(b.task,peer.id);
+      if(rematchCode)Object.assign(offer,{rematchCode,privateRoom:b.privateRoom===true,friendMatch});
      }
      break;
     }
@@ -411,11 +446,11 @@ export function createArena({transaction,key,now=Date.now}){
    }
    const own=entries.find(x=>x.id===id);
    const others=entries.filter(visible);
-   const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format});
-   const lobby={me:ref(me),month,current,
+   const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format,...(x.rematchCode?{reuseDeck:true}:{})});
+   const lobby={me:{...ref(me),presence:!me.hidePresence},month,current,
     online:Math.min(500,Object.keys(seen).length),
     publicWaiting:others.filter(x=>!x.target).length,
-    waiting:own?summary(own):null,
+    waiting:own?{...summary(own),elapsed:Math.max(0,time-own.created)}:null,
     rooms:others.filter(x=>x.mode==='host').map(summary),
     invitations:others.filter(x=>x.target===id).map(summary),
     counts:others.filter(x=>x.mode==='random'||x.mode==='ranked').map(({format,mode,style})=>({format,mode,style})),
@@ -427,7 +462,7 @@ export function createArena({transaction,key,now=Date.now}){
    if(b.tab==='friends'){
     const people=async ids=>Promise.all(ids.map(async id=>{
      const p=await readPeer(id);
-     return {...ref(p),online:me.friends.includes(id)&&time-p.seen<90000};
+     return {...ref(p),online:me.friends.includes(id)&&p.hidePresence?null:me.friends.includes(id)&&time-p.seen<90000};
     }));
     lobby.history=(me.history||[]).filter(x=>x.expiresAt>time&&!me.blocked.includes(x.peer))
      .map(x=>({...x,friend:me.friends.includes(x.peer)}));

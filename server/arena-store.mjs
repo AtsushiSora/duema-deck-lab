@@ -19,6 +19,12 @@ export function arenaStore(db){
     const snap=await transaction.get(q);
     return snap.docs.map(row=>JSON.parse(row.get('payload')));
    },
+   async finishedPrivate(code,uid){
+    if(!/^[0-9A-F]{16}$/.test(code))return null;
+    const r=(await transaction.get(db.doc('duelRooms/'+code))).data();
+    if(r?.phase!=='finished'||![r.hostUid,r.guestUid].includes(uid))return null;
+    return {...r,expiresAt:r.expiresAt.toMillis()};
+   },
    async privateMatch(uid){
     const session=await transaction.get(db.doc('duelSessions/'+uid));
     const code=session.get('code');

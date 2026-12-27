@@ -1,9 +1,21 @@
 import {styles,stamps,reportTypes} from './arena-options.js';
 import {formatLabel} from './deck-format.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const modes={host:'公開ルーム',random:'ランダム',ranked:'ランク戦',invite:'招待',rematch:'再戦'};
-const ranks=['挑戦者','ブロンズ','シルバー','ゴールド','マスター'];
-const badge=title=>'<span class="ar-medal ar-tier-'+Math.max(0,ranks.indexOf(title))+'"><span aria-hidden="true">◆</span> '+esc(title)+'</span>';
+const modes={host:'公開ルーム',random:'ランダム',ranked:'対戦',invite:'招待',rematch:'再戦'};
+export function clockLabel(since,now=Date.now()){
+ const t=Math.max(0,Math.floor((now-since)/1000));
+ return Math.floor(t/60)+'分'+String(t%60).padStart(2,'0')+'秒';
+}
+export function bindOnlineClocks(root){
+ const clocks=Array.from(root.querySelectorAll?.('[data-wait-since]')||[]);
+ if(!clocks.length)return ()=>{};
+ function tick(){
+  for(const node of clocks)node.textContent=clockLabel(Number(node.dataset.waitSince));
+ }
+ tick();
+ const id=setInterval(tick,1000);
+ return ()=>clearInterval(id);
+}
 const tabs={friends:'フレンド',cpu:'デッキの公開設定'};
 const button=(op,label,{arg='',tone='',disabled=false,pressed}={})=>
  '<button type="button" class="ar-btn '+tone+'" data-action="arena-'+op+'" data-arg="'+esc(arg)+'"'+
@@ -23,13 +35,13 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
  const wait=d.waiting,occupied=!!(wait||d.current);
  const choose=(op,label,opts={})=>btn(op,label,{tone:'ar-main',...opts,disabled:!hasDeck||occupied||opts.disabled});
  const join=x=>row(x.name,(x.mode==='host'?styles[x.style]:modes[x.mode])+' ・ '+formatLabel(x.format),
-  choose('join',x.format===format?'参加する':'形式違い',{arg:x.key,disabled:x.format!==format})+
+  x.reuseDeck?btn('join','同じデッキで再戦',{tone:'ar-main',arg:x.key,disabled:occupied}):choose('join',x.format===format?'参加する':'形式違い',{arg:x.key,disabled:x.format!==format})+
   (x.mode!=='host'?btn('decline','辞退',{arg:x.key}):'')+btn('person','…',{arg:x.id}));
  const profile='<div class="ar-id"><span>公開名　<b>'+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
  const active=d.current?'<div class="ar-wait ar-ready" role="alert"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
   wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'マッチング中')+'</small><strong><i></i>'+
    (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':wait.mode==='random'?'対戦相手を探しています':modes[wait.mode]+'で待機中')+'</strong>'+
-   text(formatLabel(wait.format)+' ・ 選択したデッキで対戦します。')+
+   (Number.isFinite(state.waitSince)?'<div class="ar-note">'+formatLabel(wait.format)+' · 待ち時間 <time aria-live="off" data-wait-since="'+state.waitSince+'">'+clockLabel(state.waitSince)+'</time></div>':text(formatLabel(wait.format)))+
    (!error&&wait.mode==='random'&&Array.isArray(d.counts)&&state.checkedAt?
     text('同じ形式で待っている他の人 '+d.counts.filter(x=>x.mode==='random'&&x.format===wait.format).length+'人（'+new Date(state.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 時点）'):'')+
    '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦相手が決まるとCPU戦中もお知らせします。「対戦へ」でCPU戦を中断できます。通信が約90秒途切れると待機が解除されます。')+'</div>':'';
@@ -45,16 +57,18 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
     (d.shared?btn('unpublish','公開を取り消す'):btn('publish','選択中のデッキを公開',{disabled:!hasDeck}));
    break;
   case 'friends':
-   body='<h3>フレンド申請</h3>'+list(d.incoming,x=>row(x.name,'申請が届きました',btn('accept','承認',{arg:x.id,tone:'ar-main'})+btn('reject','辞退',{arg:x.id})+btn('person','…',{arg:x.id})),'新しい申請はありません。')+
-    '<h3>フレンド</h3>'+list(d.friends,x=>row(x.name,x.online?'● オンライン':'オフライン',choose('invite','招待',{arg:x.id})+btn('person','…',{arg:x.id})),'対戦が終わったら、相手にフレンド申請できます。')+
-    '<h3>最近の対戦</h3>'+text('対戦開始から6時間以内の直近10戦から申請できます。')+
+   body=(d.incoming?.length?'<h3>フレンド申請</h3>'+list(d.incoming,x=>row(x.name,'申請が届きました',btn('accept','承認',{arg:x.id,tone:'ar-main'})+btn('reject','辞退',{arg:x.id})+btn('person','…',{arg:x.id})),'新しい申請はありません。'):'')+
+    '<h3>フレンド</h3>'+list(d.friends?.slice().sort((a,b)=>Number(!!b.online)-Number(!!a.online)),x=>row(x.name,x.online===null?'接続状況は非公開':x.online?'● オンライン':'オフライン',choose('invite','招待',{arg:x.id})+btn('person','…',{arg:x.id})),'対戦が終わったら、相手にフレンド申請できます。')+
+    '<details><summary>最近の対戦相手にフレンド申請</summary>'+text('対戦開始から6時間以内の直近10戦から申請できます。')+
     list(d.history,x=>row(x.name,x.result+' ・ '+new Date(x.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),
-      x.friend?'フレンド':btn('history-request','フレンド申請',{arg:x.code})),'申請できる対戦履歴はありません。')+
+      x.friend?'フレンド':btn('history-request','フレンド申請',{arg:x.code})),'申請できる対戦履歴はありません。')+'</details>'+
     (d.blocked?.length?'<details><summary>ブロック中</summary>'+d.blocked.map(x=>row(x.name,'',btn('unblock','解除',{arg:x.id}))).join('')+'</details>':'');
    break;
  }
  return render(profile+invitations+nav+body+last+
-  text('フレンドには接続状況が表示されます。')+
+  (typeof d.me.presence==='boolean'?'<details><summary>接続状況の公開設定</summary>'+
+   text('直近90秒以内の接続をフレンドに表示します。非公開にしても招待は届きます。')+
+   btn('presence',d.me.presence?'公開中 · 非公開にする':'非公開 · フレンドに公開する',{arg:d.me.presence?'off':'on',pressed:d.me.presence})+'</details>':text('フレンドには接続状況が表示されます。'))+
   (link('/terms/')?'<div class="ar-policy"><a href="'+esc(link('/terms/'))+'" target="_blank" rel="noopener">利用規約</a><a href="'+esc(link('/privacy/'))+'" target="_blank" rel="noopener">プライバシー</a></div>':''));
 }
 export function arenaBanner(d,failed){
@@ -64,8 +78,8 @@ export function arenaBanner(d,failed){
  return '<div class="ar-banner'+(ready?' ar-ready':'')+'" role="status" aria-atomic="true" aria-live="'+(ready?'assertive':'polite')+'">'+button(ready?'enter':'open',ready?'対戦相手が決まりました　対戦へ ›':failed?'通信を再確認中　対戦へ ›':invites?'対戦の招待が届きました ›':'● 対戦待ち　対戦へ ›',{tone:ready?'ar-main':''})+'</div>';
 }
 export function arenaResult(room){
- const delta=room.arena?.change;
- return '<div class="ar-finish">'+(room.arena?.excluded?text(room.arena.excluded):'')+(delta?'<strong>レート '+delta.rating+'（'+(delta.diff>0?'+':'')+delta.diff+'） '+badge(delta.title)+'</strong>':'')+
+ return '<div class="ar-finish">'+
+  (room.arena?.mode==='random'?button('next','次の相手を探す',{tone:'ar-main',arg:room.code}):'')+
   text('同じデッキで再戦します。相手の承諾後に開始します。')+
   button('rematch','再戦を申し込む',{tone:'ar-main',arg:room.code})+button('request','フレンド申請',{arg:room.code})+
   button('person','ブロック・通報',{arg:room.code})+'</div>';
@@ -73,13 +87,14 @@ export function arenaResult(room){
 export function arenaTools(room){
  return '<div class="arena"><h3>'+modes[room.arena.mode]+'</h3>'+
   '<div class="journey-profile"><small>対戦相手</small><strong>'+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+'</div>'+
-  (room.arena.canEndIdle?text('放置による中断は未決着になり、勝率やレートには影響しません。'):'')+'<div class="ar-actions">'+
-  (room.arena.canEndIdle?button('idle','相手の長時間放置で中断する'):'')+
-  (room.phase==='playing'?stamps.map((label,i)=>button('stamp',label,{arg:i})).join(''):'')+button('person','ブロック・通報',{arg:room.code})+'</div></div>';
+  (room.arena.canEndIdle?text('相手の操作が3分間ありません。中断しても勝敗はつきません。'):'')+'<div class="ar-actions">'+
+  (room.arena.canEndIdle?button('idle','未決着で中断する'):'')+
+  (room.phase==='playing'?stamps.slice(0,room.arena.stampCount??5).map((label,i)=>button('stamp',label,{arg:i})).join(''):'')+button('person','ブロック・通報',{arg:room.code})+'</div></div>';
 }
 export function arenaStamp(room){
  const stamp=room.arena?.stamp;
- if(room.arena?.canEndIdle)return '<span class="ar-stamp" role="status">メニューから未決着で中断できます</span>';
+ if(room.arena?.canEndIdle??room.canEndIdle)return '<span class="ar-stamp" role="status">メニューから未決着で中断できます</span>';
+ if(!stamp&&room.arena?.peerQuiet&&room.game.actor!==room.seat)return '<span class="ar-stamp">相手の通信を確認中 · 3分間操作がないと中断できます</span>';
  return stamp?'<span class="ar-stamp" role="status">'+esc(stamps[stamp.index])+'</span>':'';
 }
 export function arenaPerson(arg,isFriend){

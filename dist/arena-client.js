@@ -50,6 +50,11 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    state.checkedAt=now();nextFull=now()+30000;
    const old=state.data;
    state.data=response.lobby;
+   if(state.data.waiting){
+    const {key,elapsed}=state.data.waiting;
+    state.waitSince=Number.isFinite(elapsed)?state.checkedAt-elapsed:
+     (old?.waiting?.key===key?state.waitSince:state.checkedAt);
+   }else state.waitSince=null;
    if(retain&&old.month===state.data.month&&old.me?.id===state.data.me?.id){
     const keys={rank:['top','score'],friends:['friends','incoming','blocked','history'],cpu:['decks','shared']}[tab];
     for(const key of keys)state.data[key]=old[key];

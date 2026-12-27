@@ -17,7 +17,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     const result=await send({browser:entry.browser,audience,mode,game:mode==='visit'?audience:game||uuid()});
     const current=read();
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
-     const fresh={browser:entry.browser,screens:current.screens===true,[unique]:true};
+     const fresh={browser:entry.browser,screens:current.screens===true,online:current.online===true,[unique]:true};
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
      save(fresh);
     }
@@ -32,8 +32,14 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   hidden=true;
   return mark(member,'last-'+screen,'last');
  }
- return {mark,visibility,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
-  set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true}:null)}};
+ async function online(sample,kind,stage,seconds=0,rematch=false){
+  try{
+   const entry=read();
+   if(entry?.browser&&entry.online===true)await send({browser:entry.browser,sample,kind,stage,seconds,rematch});
+  }catch{/* Optional, no automatic retries. */}
+ }
+ return {mark,visibility,online,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+  set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true,online:true}:null)}};
 
 }
 export function siteActivity(){

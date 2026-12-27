@@ -912,3 +912,30 @@ test('quick130 online defense pass verifies the revision and acts once',async()=
   await h.dispatch('online-next-pass',attrs);assert.equal(h.game().actions,before+1);
  }finally{h.read('onlineClient.dispose()');}
 });
+
+test('friend visibility, online records and next opponent are reachable without a third lobby mode',async()=>{
+ const {arena,call,game}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
+ await h.login();
+ await h.click('arena-open');
+ assert.match(h.root.innerHTML,/接続状況の公開設定/);
+ await h.click('arena-presence',{arg:'off'});
+ assert.equal(h.read('arena.state.data.me.presence'),false);
+ await h.click('arena-close');
+ await call(2,'random',{style:'any',deck:arenaDeck});
+ await h.click('online-random');
+ const code=h.read('onlineState.room.code');
+ const first=await game(2,code);
+ await game(2,code,'resign',{revision:first.revision});
+ await h.read('onlineClient.refresh()');
+ assert.match(h.root.innerHTML,/次の相手を探す/);
+ assert.equal(h.read('saved.onlineHistory[0].mode'),'random');
+ assert.equal(h.read('typeof saved.onlineHistory[0].first'),'boolean');
+ await h.click('arena-next',{arg:code});
+ assert.match(h.root.innerHTML,/待ち時間/);
+ await h.click('arena-cancel',{arg:h.read('arena.state.data.waiting.key')});
+ assert.doesNotMatch(h.root.innerHTML,/最高連勝|ランク戦|オンライン戦績/);
+ await h.click('nav',{view:'records'});
+ assert.match(h.root.innerHTML,/オンライン戦績/);
+ assert.match(h.root.innerHTML,/最高 1連勝/);
+ h.read('onlineClient.dispose()');
+});

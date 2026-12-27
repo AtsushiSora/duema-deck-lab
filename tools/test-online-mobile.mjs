@@ -3,7 +3,6 @@
 import assert from 'node:assert/strict';
 import {resolve,sep} from 'node:path';
 import {withBattleApi} from '../guide/battle-api.mjs';
-import {randomBytes} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {pathToFileURL} from 'node:url';
@@ -32,8 +31,9 @@ const rooms=new Map(),sessions=new Map(),clients=[],errors=[],ops=[];
 let version=0;
 // In this test process only, fix the opening hand for a first-turn summon.
 setRandomSource(null);
+const arenaFixture=(await import('../tests/arena-fixture.mjs')).setup();
 const service=createDuelService({
-  key:randomBytes(32).toString('base64'),seed:()=>10,code:()=>'1122334455667788',
+  key:arenaFixture.key,seed:()=>10,code:()=>'1122334455667788',
   store:{
     getRoom:async code=>structuredClone(rooms.get(code)||null),
     getSession:async uid=>structuredClone(sessions.get(uid)||null),
@@ -70,7 +70,7 @@ try{
   const local=line.toString().trim().split(' ').at(-1);
   const origin=domainPublic?'https://duema-deck-lab.com':local;
   assert.match(local,/^http:\/\/127\.0\.0\.1:\d+$/);
-  const {arena}=(await import('../tests/arena-fixture.mjs')).setup();
+  const {arena}=arenaFixture;
   const handler=createDuelHandler({service,arena,origin:domainPublic?undefined:origin,verifyToken:async uid=>{
     assert(['host','guest'].includes(uid));
     return {uid,name:uid,firebase:{sign_in_provider:'google.com'}};
@@ -180,6 +180,12 @@ try{
   await button(host,'create').tap();
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);
+  if(!edition){
+    await button(host,'qr').tap();
+    const qr=host.page.locator('[data-room-qr] svg');
+    await qr.waitFor();
+    assert(await qr.evaluate(el=>el.getBoundingClientRect().width>100&&el.getBoundingClientRect().right<=innerWidth));
+  }
   if(domainPublic){
     await guest.page.goto(origin+'/?view=online&room='+host.room.code);
     await guest.page.locator('#online-code').waitFor();
@@ -187,6 +193,7 @@ try{
   }else {await guest.page.locator('#online-friend summary').click();await guest.page.locator('#online-code').fill(code);}
   const guestAction=async locator=>recovery?locator.click():locator.tap();
   await guestAction(button(guest,'join'));
+  await host.page.locator('[data-room-qr]').waitFor({state:'detached'});
   for(const c of clients)await c.page.locator('.online-match').waitFor();
   const mana=(c,player)=>c.page.locator('[data-action="online-zone"][data-zone="mana"][data-player="'+player+'"]:visible').first();
   const checkViews=async()=>{
@@ -287,6 +294,21 @@ try{
     assert.equal(new URL(c.page.url()).origin,origin);
     assert.equal(c.room.phase,'finished');
     assert.equal(c.room.game.draw,true);
+  }
+  if(!serviceRoot&&!edition){
+    const doc=rooms.get(host.room.code).doc;
+    arenaFixture.docs.set('duelRooms/'+doc.code,{...doc,expiresAt:{toMillis:()=>doc.expiresAt}});
+    await button(host,'rematch').tap();
+    await host.page.locator('.ar-search').waitFor();
+    await guestAction(button(guest,'rematch'));
+    await host.page.locator('[data-action="arena-enter"]').tap();
+    for(const c of clients){
+      await c.page.locator('.online-match').waitFor();
+      assert.equal(c.room.arena.mode,'rematch');
+      assert.notEqual(c.room.code,doc.code);
+    }
+    assert.equal(host.room.code,guest.room.code);
+    console.log('PASS private rematch in a fresh room with no second link');
   }
   assert.deepEqual(errors,[]);
   console.log(recovery?'Passed 375×667 and 1280×800 including lost response and missed changes.':'Passed 375×667 and 390×844.','Join, hidden zones, charge, inspect, reload, payment, summon, draw. Writes:',version);
