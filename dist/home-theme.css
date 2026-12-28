@@ -70,6 +70,13 @@ body.home-screen{background:#000;color:#f8efcf;color-scheme:dark}
  .home-screen .home-card-copy small{font-size:clamp(9px,.95vw,13px)}
  .home-screen .home-card-icon svg{width:clamp(19px,2vw,25px);height:clamp(19px,2vw,25px)}
 }
+/* Let each row grow with enlarged labels while keeping the two covers aligned. */
+@media(max-width:480px){
+ html:is([data-text-size="large"],[data-text-size="largest"]) .home-card{aspect-ratio:auto}
+ html:is([data-text-size="large"],[data-text-size="largest"]) .home-card-art{height:auto;aspect-ratio:1/1}
+ html:is([data-text-size="large"],[data-text-size="largest"]) .home-card-copy{padding:7% 4% 8%;justify-content:flex-start}
+ html:is([data-text-size="large"],[data-text-size="largest"]) .home-card-copy :is(strong,small){white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+}
 @media(prefers-reduced-motion:reduce){.home-card{transition:none}.home-card:hover,.home-card:focus-visible{transform:none}}
 @media(forced-colors:active){.home-card{border:3px solid ButtonText;clip-path:none}.home-card-copy strong{color:ButtonText;background:none;filter:none}.home-card:focus-visible{outline:3px solid Highlight;outline-offset:3px}}
 
@@ -133,10 +140,10 @@ body.home-screen{background:#000;color:#f8efcf;color-scheme:dark}
 .quick-duel{display:flex;align-items:center;gap:4px;border:1px solid #907949;border-radius:15px;background:linear-gradient(115deg,#153d3c,#112032);margin:0 auto 14px;color:#ffe2a3;max-width:52rem}
 .quick-duel button{display:flex;align-items:center;gap:10px;color:inherit;border:0;background:none;text-align:left;min-height:48px;padding:12px;font:inherit;cursor:pointer}
 .quick-duel button:first-child{flex:1;min-width:0}
-.quick-duel button:last-child{border-left:1px solid #f1d19045;font-size:.82rem;padding:8px 12px;white-space:nowrap}
+.quick-duel button+button{border-left:1px solid #f1d19045;font-size:.82rem;padding:8px 12px;white-space:nowrap}
 .quick-duel button:hover{background:#ffffff0d}
 .quick-duel span:first-child{display:grid;place-items:center;color:#8de8bf}
-.quick-duel span+span{flex:1}
+.quick-duel span+span{flex:1;min-width:0;white-space:normal}
 .quick-duel strong,.quick-duel small{display:block;line-height:1.5}
 .quick-duel small{color:#c4d7df;font-size:clamp(11px,2.85vw,13px)}
 @media(max-width:400px){.quick-duel button:first-child{gap:6px;padding:10px 7px}.quick-duel button:first-child>svg{display:none}}

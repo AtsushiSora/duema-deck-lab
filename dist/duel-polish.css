@@ -202,3 +202,26 @@ body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls):h
 @media(min-width:1000px),(min-width:480px) and (orientation:landscape) and (max-height:600px){
  body.manual-playing:not(.tabletop-playing):has(.manual-action-body .charge-flow .battle-flow-footer [data-action=battle-step]:not(:disabled)) .battle-next-action[data-next-state=full]:not([data-effect-choice]){display:none}
 }
+
+/* On narrow screens the sort field and the two display choices each need a full row. */
+@media(max-width:420px){
+ .deck-content-options{display:grid;grid-template-columns:minmax(0,1fr)}
+ .deck-content-options>select.field{min-width:0;width:100%}
+ .deck-content-options>.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lab-screen .home-deck-utilities{margin-right:0}
+ .lab-screen .home-deck-actions .btn{padding-inline:3px;gap:3px}
+ .lab-screen .account-error{flex-direction:column;align-items:stretch}
+ .match-prep .match-deck-info>.mini-deck{width:98px;min-width:98px}
+ .editor-layout .editor-summary .summary-count-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .editor-layout .summary-count-row [data-action="lab-run"]{grid-column:1/-1;grid-row:2;margin:0}
+ .editor-layout .summary-count-row .summary-save{margin:0;max-width:100%}
+ .editor-layout .deck-edit-heading{flex-direction:column;gap:8px}
+ .editor-layout .deck-edit-heading .btn{width:100%}
+ .editor-layout .editor-method-tabs button{overflow-wrap:anywhere;text-wrap:balance}
+}
+@media(max-width:370px){
+ .lab-screen .editor-layout>section.panel{padding-inline:8px}
+ .editor-layout .deck-content-cards.is-grid{gap:6px}
+ .editor-layout .is-grid .deck-content-card{padding-inline:4px}
+ .editor-layout :is(.is-grid .deck-content-edit,.catalog-card) .stepper{gap:1px;padding-inline:1px}
+}
