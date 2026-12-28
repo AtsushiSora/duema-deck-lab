@@ -54,3 +54,18 @@ html[data-playmat]:not([data-playmat="standard"]) .own-field,html[data-opponent-
 .duel-muted .creature-current-power::after{content:' 無効';font-size:10px;color:#ffe395}
 .duel-muted .creature-current-power{background:#331c17!important;color:white!important}
 .duel-choice,[data-duel-order]{position:relative}
+
+/* Spectator cues fit inside existing controls and do not resize the hand. */
+.spectator-hands .watch-hand-pick,.spectator-hands .watch-hand-turn{outline:3px solid #ffce58!important;outline-offset:-3px;box-shadow:0 0 0 1px #533700}
+.spectator-hands .watch-hand-pick{position:relative}
+.spectator-hands .watch-hand-pick::after{content:'選択';position:absolute;inset:auto 0 0;background:#ffdb76;color:#362300;font:bold 10px/1.45 system-ui;text-align:center}
+.manual-stage .watch-from.ai-highlight{outline:2px dashed #5ab1ff!important;outline-offset:-2px}
+.manual-stage .watch-to.ai-highlight{outline:3px solid #2ee9ba!important;outline-offset:-3px}
+.manual-stage[data-watch-moment] .ai-cue,.manual-stage[data-watch-moment] .battle-commentary,body.manual-spectating .tabletop-status:has(~ .manual-layout [data-watch-moment]) .tabletop-status-copy{box-shadow:inset 4px 0 #ffc956;background:#302615!important;color:#fff5d3!important}
+.manual-stage[data-watch-moment] .ai-cue>small{color:#ffe09a!important}
+.manual-spectating .ai-cue>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ai-speed-options.watch-speeds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.watch-steps{max-height:38vh;overflow:auto;padding:0 0 0 2em}
+.watch-steps li{padding:6px;overflow-wrap:anywhere}
+.watch-steps b{display:block;font-size:12px}
+.watch-steps [aria-current]{background:#113c36;color:white;border-left:3px solid #34e5bf}

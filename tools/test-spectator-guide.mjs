@@ -1,0 +1,87 @@
+// Run against a loopback server only. Inject deterministic board states in this test tab.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const browser=await (process.argv.includes('--webkit')?webkit.launch():chromium.launch({channel:'chrome'}));
+const site=spawn(process.execPath,['tools/server.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
+try{
+ const [line]=await once(site.stdout,'data'),origin=line.toString().trim().split(' ').at(-1);
+ assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+ const errors=[];
+ for(const [width,height] of [[375,667],[1280,800]]){
+  const page=await browser.newPage({viewport:{width,height},hasTouch:true});
+  page.on('pageerror',e=>{console.error(e.message);errors.push(e.message);});
+  page.setDefaultTimeout(9000);
+  await page.route('**/*',async route=>{
+   const url=new URL(route.request().url());if(url.origin!==origin)return route.abort();
+   if(url.pathname!=='/app.js')return route.continue();
+   const response=await route.fetch();
+   await route.fulfill({response,body:await response.text()+`
+    window.observeTest=mode=>{
+     if(mode==='start'){
+      saved.playbackSpeed='slow';
+      beginManualBattle(clone(BEGINNER_DECKS[0]),clone(BEGINNER_DECKS[1]),{firstPlayer:0,spectator:true});
+      aiPlayback?.dispose();
+      aiPlaybackBattle=battle;
+      const s=battle.state;
+      aiPlayback=createAIPlayback({getState:()=>s,spectator:true,speed:'slow',
+       choose:state=>getLegalActions(state).find(x=>x.kind===(state.phase==='charge'?'charge':'attack')),
+       timer:()=>1,cancelTimer:()=>{},onChange:()=>render()});
+      aiPlayback.start();
+     }
+     if(mode==='next')aiPlayback.next();
+     if(mode==='other'){
+      aiPlayback.reset();
+      const s=battle.state;s.active=1;s.phase='charge';s.actions++;
+      aiPlayback.next();
+     }
+     if(mode==='attack'){
+      aiPlayback.reset();
+      const s=battle.state;
+      s.phase='attack';s.active=0;s.turn=5;s.round=3;s.actions+=5;
+      s.players[1].shields=s.players[1].shields.slice(0,1);
+      const x=s.players[0].hand.pop();
+      Object.assign(x,{cardId:'dm01-108',entered:1,tapped:false});
+      s.players[0].battle=[x];aiPlayback.next();
+     }
+     return aiPlayback.snapshot();
+    };
+   `});
+  });
+  await page.goto(origin);
+  await page.waitForFunction(()=>window.observeTest&&document.querySelector('[data-action="quick-play"]'));
+  const run=mode=>page.evaluate(m=>window.observeTest(m),mode);
+  const start=await run('start');
+  assert.equal(start.speed,'normal');
+  assert.equal(start.cue.stage,'before');
+  const cards=page.locator('.spectator-hands:visible .hand-shelf-card');
+  const pick=page.locator('.watch-hand-pick:visible');
+  await pick.first().waitFor();
+  assert.equal(await pick.count(),1);
+  assert.equal((await pick.boundingBox()).width,(await cards.first().boundingBox()).width);
+  const res=await run('next');
+  assert.match(res.cue.route,/手札→マナ/);
+  await page.locator('.watch-to.ai-highlight:visible').first().waitFor();
+  assert.ok(await page.locator('.watch-from.ai-highlight:visible').count(),'visible source zone');
+  const dim=await cards.first().boundingBox();
+  assert.ok(dim.width>0&&dim.height>0);
+  await run('other');
+  assert.equal(await page.locator('.spectator-hands:visible').first().getAttribute('aria-label'),'CPU 2の手札');
+  await page.locator('[data-action="spectator-hand"][data-player="0"]:visible').first().click();
+  assert.equal(await page.locator('.spectator-hands:visible').first().getAttribute('aria-label'),'CPU 1の手札');
+  const attack=await run('attack');
+  assert.equal(attack.cue.moment,'最後の盾');
+  await page.locator('.attack-overlay.is-preview:visible .attack-arrow-line').first().waitFor();
+  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await page.locator('[data-action="manual-options"]:visible').first().click();
+  const dialog=page.locator('#dialog');
+  assert.doesNotMatch(await dialog.innerText(),/ゆっくり/);
+  assert.equal(await dialog.locator('[data-duel-pref="think"] option[value="slow"]').count(),0);
+  await dialog.locator('[data-action="manual-ai-detail"]').click();
+  assert.match(await dialog.innerText(),/残り1つ/);
+  console.log('spectator',width,height,'OK');
+  await page.close();
+ }
+ assert.deepEqual(errors,[]);
+}finally{site.kill();await browser.close();}

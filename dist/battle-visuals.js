@@ -21,8 +21,12 @@ export function previewAttackAction(s,ui){
  return getLegalActions(s).find(x=>x.player===0&&x.kind==='attack'&&x.id===a.id&&x.uid===a.uid&&x.target===a.target&&x.shield===a.shield)||null;
 }
 export function attackRoute(s,ui={}){
- const preview=previewAttackAction(s,ui),a=preview||s.attack;if(!a||!!gameOutcome(s))return null;
- const player=preview?0:s.active,opponent=1-player,attacker=s.players[player].battle.find(x=>x.uid===(a.uid||a.attacker));if(!attacker)return null;
+ // Start the spectator arrow during the existing announcement, before step().
+ const proposed=ui.spectator&&ui.aiPlayback?.cue?.stage==='before'?ui.aiPlayback.cue.watchAttack:null;
+ const watching=proposed&&proposed.actions===s.actions&&proposed.player===s.active&&!s.attack&&s.phase==='attack'&&
+  getLegalActions(s).some(x=>x.kind==='attack'&&x.player===proposed.player&&x.uid===proposed.uid&&x.target===proposed.target&&x.shield===proposed.shield);
+ const preview=watching?proposed:previewAttackAction(s,ui),a=preview||s.attack;if(!a||!!gameOutcome(s))return null;
+ const player=preview&&!watching?0:s.active,opponent=1-player,attacker=s.players[player].battle.find(x=>x.uid===(a.uid||a.attacker));if(!attacker)return null;
  const cue=ui.aiPlayback?.cue,defense=cue?.attackDefense;
  const pendingDefense=!preview&&cue?.stage==='before'&&cue.turn===s.turn&&defense?.actions===s.actions&&defense.player===opponent&&defense.attacker===attacker.uid&&['block','guardman'].includes(defense.kind)&&getLegalActions(s).some(x=>x.kind===defense.kind&&x.player===opponent&&x.uid===defense.uid);
  const targetUid=pendingDefense?defense.uid:a.target;
