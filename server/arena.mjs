@@ -190,6 +190,23 @@ export function createArena({transaction,key,now=Date.now}){
   const id=identify(user.uid),time=now(),month=season(time);
   return transaction(async tx=>{
    const engine=createDuelService({store:roomStore(tx),key,now:()=>time});
+   if(b.task==='thanks'){
+    // One fixed message per seat. No text, account id or deck data in the receipt.
+    const code=roomCode(b.code),privateRoom=b.privateRoom===true;
+    const doc=privateRoom?await tx.finishedPrivate(code,user.uid):await tx.read(roomPath(code));
+    ensure(doc?.phase==='finished'&&doc.code===code&&doc.expiresAt>time,'終了した対戦を確認してください。',403);
+    const ids=[doc.hostUid,doc.guestUid].map(uid=>privateRoom?identify(uid):uid);
+    const seat=ids.indexOf(id);
+    ensure(seat>=0&&ids[1-seat]&&ids[1-seat]!==id,'対戦の参加者だけが利用できます。',403);
+    const path='arenaMatches/thanks-'+(privateRoom?'p':'a')+code;
+    const record=await tx.read(path)||{sent:[false,false],expiresAt:doc.expiresAt};
+    if(b.send===true||record.sent[1-seat]){
+     const me=await tx.read(playerPath(id)),peer=await tx.read(playerPath(ids[1-seat]));
+     ensure(!blocked(me||{id,blocked:[]},peer||{id:ids[1-seat],blocked:[]}),'挨拶を利用できません。');
+    }
+    if(b.send===true&&!record.sent[seat]){record.sent[seat]=true;tx.write(path,record);}
+    return {sent:record.sent[seat],received:record.sent[1-seat]};
+   }
    if(b.task==='game')return game(tx,engine,{uid:id},b.command||{},time,key);
    const path='arenaLists/queue';
    const directory=await tx.read(path);

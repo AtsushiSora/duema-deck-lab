@@ -28,6 +28,8 @@ export function aiActionCue(s,a,{spectator=false}={}){
  else if(a.kind==='endTurn')text=subject+'がターンを終えます';
  else if(a.kind==='skipDDDSummon')text=subject+'はD・D・Dで召喚せずに進みます';
  else if(a.kind==='noBlock')text=subject+'はブロックせずに攻撃を受けます';
+ const why=a.kind==='attack'?(a.target==='player'?s.players[other].shields.length?'シールドを減らします':'ダイレクトアタックを狙います':'場の相手を減らす狙いです'):a.kind==='charge'?'使えるマナを増やす準備です':a.kind==='block'?'攻撃先を変更して守ります':a.kind==='play'&&source&&a.playType==='creature'?'場に戦力を増やします':'';
+ if(why)text+='。'+why;
  const defense=['block','guardman'].includes(a.kind)&&s.attack&&actor===1-s.active&&s.players[actor].battle.some(x=>x.uid===a.uid&&visible(x))?{kind:a.kind,player:actor,uid:a.uid,attacker:s.attack.attacker,actions:s.actions}:null;
  return {label:subject+'の行動',text,cardId,keys,zones,turn:s.turn,round:displayTurn(s),stage:'before',...(defense?{attackDefense:defense}:{})};
 }
@@ -43,6 +45,13 @@ export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
   if(previous?.type==='entryReplace'&&previous.turn===e.turn&&previous.player===e.player&&previous.cardId===e.cardId)
    text='置換効果により、侵略するカードは重なりませんでした。';
   if(privateEvent){if(e.type==='draw'){const n=String(e.text).match(/(\d+)枚/);text=n?`カードを${n[1]}枚引いた`:'カードを引きました';}else if(e.type==='search')text='山札からカードを探して手札に加えました';else text='非公開のカードを確認しました';}
+  if((spectator||e.player===1)&&cardId&&['play','grSummon','trigger','gaiaSummon'].includes(e.type)){
+   const unit=s.players[e.player]?.battle.find(x=>visible(x)&&!x.sealed&&x.cardId===cardId&&!before.players[e.player].cards.some(c=>c.zone==='battle'&&c.uid===x.uid));
+   if(unit){
+    const data=card(cardId);
+    if(data.type==='creature')text+=data.blocker?'。ブロッカーを持ちます':data.speedAttacker?'。出たターンから攻撃できる能力を持ちます':'';
+   }
+  }
   for(const name of privateNames)text=text.split(name).join('非公開のカード');
   // Never attach a private card thumbnail, even if a log contains its internal ID.
   const zoneMap={draw:['deck','hand'],charge:['mana'],ramp:['mana'],break:['shields'],shieldAdd:['shields'],exLifeAdd:['shields'],leave:['battle','grave'],play:['battle'],search:['hand']};
@@ -53,7 +62,7 @@ export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
 
 // This clock advances the existing engine only at a validated AI action boundary.
 // Reading cues, changing speed, pausing and opening a dialog never execute a move.
-export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false,onChange=()=>{},timer=setTimeout,cancelTimer=clearTimeout,legal=getLegalActions,choose=null,cancelChoose=()=>{},disposeChoose=()=>{},cards=null,execute=step,speed='normal',spectator=false}={}){
+export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false,onChange=()=>{},timer=setTimeout,cancelTimer=clearTimeout,legal=getLegalActions,choose=null,cancelChoose=()=>{},disposeChoose=()=>{},cards=null,execute=step,speed='normal',thinkSpeed=()=>null,spectator=false}={}){
  const chooser=!choose&&cards&&typeof Worker!=='undefined'?createAIDecision({cards}):null,pick=choose||(chooser?s=>chooser.choose(s):chooseAI);
  let currentSpeed=AI_SPEEDS[speed]?speed:'normal',paused=false,cue=null,queue=[],plan=null,handle=null,generation=0,disposed=false,position=0,total=0,thinking=false,thinkingGeneration=0;
  // Stop at an action boundary on repeated choices. A legal but long
@@ -98,7 +107,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  const snapshot=()=>({spectator,speed:currentSpeed,paused,cue,position,total,thinking,hasNext:thinking||!!plan||queue.length>0||!!aiTurn(),pending:queue.length+(plan?1:0)});
  const notify=()=>onChange(snapshot());
  const cancelThinking=()=>{thinkingGeneration++;if(!thinking)return;thinking=false;cue=null;chooser?.cancel();cancelChoose();};
- const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},AI_SPEEDS[currentSpeed].delay);};
+ const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},(!plan&&!queue.length&&aiTurn()?AI_SPEEDS[thinkSpeed()]?.delay:null)??AI_SPEEDS[currentSpeed].delay);};
  const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
  function advance(){
   clear();if(!active()||isBlocked()||thinking)return false;
@@ -158,10 +167,10 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  }
  return {
   snapshot,capture:()=>aiPublicSnapshot(getState()),
-  start(){if(!active()||isBlocked()||thinking)return;if(!cue&&!plan&&!queue.length&&aiTurn()&&!paused)advance();else schedule();},
+  start(){if(!active()||isBlocked()||thinking)return;if(!cue&&!plan&&!queue.length&&aiTurn()&&!paused&&!AI_SPEEDS[thinkSpeed()])advance();else schedule();},
   suspend(){clear();cancelThinking();},
   setSpeed(value){if(!AI_SPEEDS[value])return;currentSpeed=value;notify();schedule();},
-  togglePause(){paused=!paused;if(paused)cancelThinking();notify();if(!paused&&!cue&&aiTurn())advance();else schedule();},
+  togglePause(){paused=!paused;if(paused)cancelThinking();notify();if(!paused&&!cue&&aiTurn()&&!AI_SPEEDS[thinkSpeed()])advance();else schedule();},
   next(){if(!active()||isBlocked())return;paused=true;if(!advance())notify();},
   reset(){clear();cancelThinking();recent.length=0;queue=[];plan=null;cue=null;position=0;total=0;},
   recordHuman(before){clear();cancelThinking();recent.length=0;plan=null;queue=aiResultCues(before,getState(),{opponentOnly:true});total=queue.length;position=total?1:0;cue=queue.shift()||null;},

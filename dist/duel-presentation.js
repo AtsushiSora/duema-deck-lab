@@ -13,11 +13,25 @@ export function winningCard(game,online=false){
  if(end?.type!=='finish'||end.player!==game.winner||!end.cardId)return null;
  return {id:end.cardId,artId:creature?.cardId===end.cardId?creature.artId:undefined};
 }
-export function finishHTML(game,{art,lookup,online=false,seat=0,spectator=false}={}){
+export function recapHTML(review,art,lookup){
+ const {stats,swing,star}=review||{};
+ if(!stats)return '';
+ const note=swing?`${swing.round}ターン目　${swing.own?'自分':'相手'}のシールド ${swing.before} → ${swing.after}`:'';
+ const tip=!stats.summons?'序盤に使える軽いクリーチャーや手札補充の枚数を確認しましょう。':
+  !stats.attacks?'攻撃前に止められた場面を確認し、出たターンに攻撃できるカードも検討しましょう。':
+  swing?.own?'このターンの前に使えるブロッカーやS・トリガーを見直しましょう。':
+  '攻撃を続けられるよう、手札補充と切り札のバランスを確認しましょう。';
+ return `<section class="duel-recap" aria-label="自分の対戦記録">
+ ${star&&art?`<div class="duel-star">${art(star.id)}<span>活躍したカード　${esc(star.count)}回行動<strong>${esc(lookup?.(star.id)?.name||'')}</strong></span></div>`:''}
+ <dl>${[['攻撃',stats.attacks],['召喚',stats.summons],['被破壊',stats.destroyed],['最大パワー',stats.peak||'―']].map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+ ${note?`<p><b>転機</b>　${esc(note)}</p>`:''}
+ <details><summary>デッキ調整のヒント</summary><p>${tip}</p><small>対戦ログで確認できた回数と、操作後の盤面の最大値です。転機はシールドの減少が最大だった場面です。</small></details></section>`;
+}
+export function finishHTML(game,{art,lookup,online=false,seat=0,spectator=false,review,headline}={}){
  const winner=winningCard(game,online),name=winner?.name||(!online&&winner&&lookup?.(winner.id)?.name);
  const verdict=![0,1].includes(game.winner)||spectator?'neutral':game.winner===seat?'win':'loss';
  const label=verdict==='win'?'VICTORY':verdict==='loss'?'DEFEAT':'RESULT';
- return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div><b>${label}</b><small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p></div></section>`;
+ return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div><b>${label}</b><small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
 }
 
 // One observer per screen, not part of the saved match. Repaints, history

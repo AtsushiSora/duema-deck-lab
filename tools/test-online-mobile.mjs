@@ -41,6 +41,7 @@ const service=createDuelService({
       if((rooms.get(doc.code)?.version??null)!==previous||
         (session&&(sessions.get(session.uid)?.version??null)!==session.previous))throw new DuelError('room/conflict','競合',409);
       rooms.set(doc.code,{doc:structuredClone(doc),version:String(++version)});
+      if(doc.phase==='finished')arenaFixture.docs.set('duelRooms/'+doc.code,{...doc,expiresAt:{toMillis:()=>doc.expiresAt}});
       if(session)sessions.set(session.uid,{code:session.code,version:String(version)});
       for(const {page,offline} of clients){
         if(offline)continue;
@@ -99,8 +100,10 @@ try{
         assert(file.startsWith(resolve(domainPublic)+sep));
         return route.fulfill({path:file}).catch(()=>route.abort());
       }
+      const greeting=request.method()==='POST'&&request.postDataJSON().task==='thanks';
       const statusRead=request.method()==='POST'&&request.postDataJSON().op==='arena'&&request.postDataJSON().task==='status';
       if(statusRead)client.statusReads=(client.statusReads||0)+1;
+      else if(greeting)client.greetings=(client.greetings||0)+1;
       else if(request.method()==='POST')client.writes.push(request.postDataJSON().op);
       else client.reads++;
       if(client.offline){
@@ -112,7 +115,7 @@ try{
       const body=await response.text();
       if(!response.ok)errors.push(uid+' '+response.status+' '+JSON.parse(body).error);
       else{
-        if(request.method()==='POST'&&!statusRead){
+        if(request.method()==='POST'&&!statusRead&&!greeting){
           ops.push(request.postDataJSON().op);
           if(client.dropReply){
             client.dropReply=false;
@@ -221,6 +224,11 @@ try{
   await guestAction(button(guest,'join'));
   await host.page.locator('[data-room-qr]').waitFor({state:'detached'});
   for(const c of clients)await c.page.locator('.online-match').waitFor();
+  for(const c of clients){
+    const size=await c.page.locator('.hand-shelf-card').first().evaluate(el=>[innerWidth,el.offsetWidth,el.offsetHeight]);
+    console.log('hand-size',size);
+    if(recovery)assert(size[1]>=59&&size[2]>=82,'hand must retain the pre-gesture dimensions');
+  }
   const mana=(c,player)=>c.page.locator('[data-action="online-zone"][data-zone="mana"][data-player="'+player+'"]:visible').first();
   const checkViews=async()=>{
     assert.equal(host.room.revision,guest.room.revision);
@@ -253,9 +261,19 @@ try{
     }),'reconnect is on screen and unobstructed');
   };
   const connectionBack=c=>c.page.evaluate(()=>window.dispatchEvent(new Event('online')));
-  await button(host,'card').tap();
-  host.dropReply=recovery;
-  await button(host,'move').tap();
+  if(process.argv.includes('--gestures')){
+    const tile=host.page.locator('.duel-swipe').first(),box=await tile.boundingBox();
+    const mouse=host.page.mouse,press=async()=>{await mouse.move(box.x+20,box.y+20);await mouse.down();};
+    await press();await host.page.locator('dialog[open]').waitFor({timeout:4500});await mouse.up();
+    assert.equal(host.room.revision,before);
+    await host.page.locator('dialog[open] [data-action="close-dialog"]').first().click();
+    await press();await mouse.move(box.x+21,box.y-48,{steps:6});await mouse.up();
+    await host.page.waitForTimeout(180);assert.equal(host.room.revision,before+1);
+  }else{
+    await button(host,'card').tap();
+    host.dropReply=recovery;
+    await button(host,'move').tap();
+  }
   if(recovery){
     await checkNotice(host,/操作の反映.*再送せず/);
     assert.deepEqual(host.missed,['reply']);
@@ -324,6 +342,10 @@ try{
   if(!serviceRoot&&!edition){
     const doc=rooms.get(host.room.code).doc;
     arenaFixture.docs.set('duelRooms/'+doc.code,{...doc,expiresAt:{toMillis:()=>doc.expiresAt}});
+    if(process.argv.includes('--gestures')){
+      for(const c of clients)await c.page.locator('[data-thank]').click();
+      for(const c of clients)await c.page.getByText('相手から「対戦ありがとう！」').waitFor({timeout:12000});
+    }
     if(process.argv.includes('--change-deck')){
       await host.page.locator('[data-action="arena-change"]').tap();
       await host.page.locator('#rematch-deck').waitFor();

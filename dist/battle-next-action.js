@@ -100,7 +100,7 @@ export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled
  const primary=`${prefix}-next-${prompt.model.passIndex!=null?'pass':prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
  const index=direct?` data-index="${moveIndex}"`:'';
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button>${overviewControl&&prompt.model.skipIndex!=null?`<button class="btn" data-action="${prefix}-next-phase" data-index="${prompt.model.skipIndex}" ${attrs}${disabled?' disabled':''}>置かずに進む</button>`:`<button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button>`}</div></section>`;
+ return `<section class="battle-next-action" data-next-state="full" data-placement="edge"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button>${overviewControl&&prompt.model.skipIndex!=null?`<button class="btn" data-action="${prefix}-next-phase" data-index="${prompt.model.skipIndex}" ${attrs}${disabled?' disabled':''}>置かずに進む</button>`:`<button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button>`}</div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
@@ -134,7 +134,7 @@ export function createNextActionDrag(root,view=globalThis,{storage}={}){
   const g=geometry();if(!g)return;
   const rail=panel.parentElement?.querySelector?.('.guide-board .guide-side')?.getBoundingClientRect?.();
   const edge=rail&&rail.left-g.left>=g.r.width?Math.min(g.area.right,rail.left):g.area.right;
-  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+edge-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:(g.area.top+g.area.bottom-g.r.height)/2,g);
+  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+edge-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:panel.dataset.placement==='edge'?(panel.parentElement.querySelector?.('.can-drag-attack')?g.area.top+8:g.area.bottom-g.r.height-8):(g.area.top+g.area.bottom-g.r.height)/2,g);
  }
  function stop(cancel=false){
   if(!drag)return;const old=drag;drag=null;

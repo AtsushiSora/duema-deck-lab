@@ -67,3 +67,7 @@ export * from '../dist/growth.js';
 export * from '../dist/result-share.js';
 
 export * from '../dist/online-insights.js';
+export * from '../dist/battle-enhancements.js';
+export {attackOverlayHTML} from '../dist/manual-ui.js';
+export {selectionProgressModel} from '../dist/selection-progress.js';
+export * from '../dist/duel-review.js';
