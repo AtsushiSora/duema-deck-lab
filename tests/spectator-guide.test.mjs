@@ -36,7 +36,7 @@ for(const player of [0,1]){
   const s=setup();s.phase='attack';s.active=player;
   const [unit]=give(s,player,'battle',['dm01-108','dm01-108']);
   s.players[1-player].shields.length=1;
-  const {p,delays}=observe(s,{speed:'fastest',thinkSpeed:()=>'slow'});
+  const {p,delays}=observe(s,{speed:'fastest'});
   const ui={spectator:true,aiPlayback:p.snapshot()},cue=ui.aiPlayback.cue;
   assert.equal(cue.moment,'最後の盾');
   assert.match(cue.reason,/残り1つ/);
@@ -75,13 +75,18 @@ test('a single action unfolds in log order without executing twice or exposing a
  assert.equal(p.snapshot().cue.cardId,null);
  p.dispose();
 });
-test('legacy slow preference cannot slow a spectator game, manual settings remain',()=>{
+test('spectator restores the three-second speed and can switch back without executing a move',()=>{
  const s=setup();s.active=0;
- const {p}=observe(s,{speed:'slow'});
- assert.equal(p.snapshot().speed,'normal');
- p.setSpeed('fast');p.setSpeed('slow');
- assert.equal(p.snapshot().speed,'fast');
- assert.doesNotMatch(duelSettings(null,{spectator:true}),/value="slow"/);
+ const {p,delays}=observe(s,{speed:'slow'});
+ const actions=s.actions;
+ assert.equal(p.snapshot().speed,'slow');
+ assert.equal(delays.at(-1),3000);
+ p.setSpeed('fast');
+ assert.equal(delays.at(-1),700);
+ p.setSpeed('slow');
+ assert.equal(delays.at(-1),3000);
+ assert.equal(s.actions,actions);
+ assert.match(duelSettings(null,{spectator:true}),/value="slow"/);
  assert.match(duelSettings(null,{spectator:false}),/value="slow"/);
  p.dispose();
 });

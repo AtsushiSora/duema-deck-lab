@@ -301,7 +301,7 @@ export function storeDuelPref(storage,key,value){
 }
 export function duelSettings(storage,battle){
  const p=duelPrefs(storage);
- const speed=battle?`<label>CPUの思考待ち<select class="field" data-duel-pref="think">${Object.entries({sync:'演出速度に合わせる',slow:'3秒',normal:'2秒',fast:'0.7秒',fastest:'0.2秒'}).filter(([k])=>!battle.spectator||k!=='slow').map(([k,v])=>`<option value="${k}" ${k===(battle.spectator&&p.think==='slow'?'sync':p.think)?'selected':''}>${v}</option>`).join('')}</select></label>`:'';
+ const speed=battle?`<label>CPUの思考待ち<select class="field" data-duel-pref="think">${Object.entries({sync:'演出速度に合わせる',slow:'3秒',normal:'2秒',fast:'0.7秒',fastest:'0.2秒'}).map(([k,v])=>`<option value="${k}" ${k===p.think?'selected':''}>${v}</option>`).join('')}</select></label>`:'';
  return `<details class="duel-prefs"><summary>操作・再生設定</summary><small>${battle?.spectator?'金色は使用予定、青は移動元、緑は移動先。速度は重要場面でも変わりません。':'手札を長押しで詳細、上にスワイプで使用。攻撃できるクリーチャーを相手にドラッグして攻撃先を確認できます。'}</small>${speed}<label><input type="checkbox" data-duel-pref="sound" ${p.sound?'checked':''}>効果音</label><label><input type="checkbox" data-duel-pref="haptic" ${p.haptic?'checked':''} ${typeof globalThis.navigator?.vibrate==='function'?'':'disabled'}>振動${typeof globalThis.navigator?.vibrate==='function'?'':'（この端末は非対応）'}</label></details>`;
 }
 

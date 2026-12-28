@@ -64,7 +64,8 @@ html[data-playmat]:not([data-playmat="standard"]) .own-field,html[data-opponent-
 .manual-stage[data-watch-moment] .ai-cue,.manual-stage[data-watch-moment] .battle-commentary,body.manual-spectating .tabletop-status:has(~ .manual-layout [data-watch-moment]) .tabletop-status-copy{box-shadow:inset 4px 0 #ffc956;background:#302615!important;color:#fff5d3!important}
 .manual-stage[data-watch-moment] .ai-cue>small{color:#ffe09a!important}
 .manual-spectating .ai-cue>small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ai-speed-options.watch-speeds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ai-speed-options.watch-speeds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:480px){.ai-speed-options.watch-speeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .watch-steps{max-height:38vh;overflow:auto;padding:0 0 0 2em}
 .watch-steps li{padding:6px;overflow-wrap:anywhere}
 .watch-steps b{display:block;font-size:12px}

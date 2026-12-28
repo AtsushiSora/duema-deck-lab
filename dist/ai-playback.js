@@ -66,9 +66,7 @@ export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
 // Reading cues, changing speed, pausing and opening a dialog never execute a move.
 export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false,onChange=()=>{},timer=setTimeout,cancelTimer=clearTimeout,legal=getLegalActions,choose=null,cancelChoose=()=>{},disposeChoose=()=>{},cards=null,execute=step,speed='normal',thinkSpeed=()=>null,spectator=false}={}){
  const chooser=!choose&&cards&&typeof Worker!=='undefined'?createAIDecision({cards}):null,pick=choose||(chooser?s=>chooser.choose(s):chooseAI);
- const validSpeed=value=>AI_SPEEDS[value]&&(!spectator||value!=='slow');
- const thinkingSpeed=()=>{const value=thinkSpeed();return validSpeed(value)?value:null;};
- let currentSpeed=validSpeed(speed)?speed:'normal',paused=false,cue=null,queue=[],plan=null,handle=null,generation=0,disposed=false,position=0,total=0,thinking=false,thinkingGeneration=0;
+ let currentSpeed=AI_SPEEDS[speed]?speed:'normal',paused=false,cue=null,queue=[],plan=null,handle=null,generation=0,disposed=false,position=0,total=0,thinking=false,thinkingGeneration=0;
  // Stop at an action boundary on repeated choices. A legal but long
  // sequence can be continued manually. Never award a win or skip an effect.
  const recent=[],maxPeriod=16;
@@ -111,7 +109,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  const snapshot=()=>({spectator,speed:currentSpeed,paused,cue,position,total,thinking,hasNext:thinking||!!plan||queue.length>0||!!aiTurn(),pending:queue.length+(plan?1:0)});
  const notify=()=>onChange(snapshot());
  const cancelThinking=()=>{thinkingGeneration++;if(!thinking)return;thinking=false;cue=null;chooser?.cancel();cancelChoose();};
- const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},(!plan&&!queue.length&&aiTurn()?AI_SPEEDS[thinkingSpeed()]?.delay:null)??AI_SPEEDS[currentSpeed].delay);};
+ const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},(!plan&&!queue.length&&aiTurn()?AI_SPEEDS[thinkSpeed()]?.delay:null)??AI_SPEEDS[currentSpeed].delay);};
  const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
  function advance(){
   clear();if(!active()||isBlocked()||thinking)return false;
@@ -181,10 +179,10 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  }
  return {
   snapshot,capture:()=>aiPublicSnapshot(getState()),
-  start(){if(!active()||isBlocked()||thinking)return;if(!cue&&!plan&&!queue.length&&aiTurn()&&!paused&&!AI_SPEEDS[thinkingSpeed()])advance();else schedule();},
+  start(){if(!active()||isBlocked()||thinking)return;if(!cue&&!plan&&!queue.length&&aiTurn()&&!paused&&!AI_SPEEDS[thinkSpeed()])advance();else schedule();},
   suspend(){clear();cancelThinking();},
-  setSpeed(value){if(!validSpeed(value))return;currentSpeed=value;notify();schedule();},
-  togglePause(){paused=!paused;if(paused)cancelThinking();notify();if(!paused&&!cue&&aiTurn()&&!AI_SPEEDS[thinkingSpeed()])advance();else schedule();},
+  setSpeed(value){if(!AI_SPEEDS[value])return;currentSpeed=value;notify();schedule();},
+  togglePause(){paused=!paused;if(paused)cancelThinking();notify();if(!paused&&!cue&&aiTurn()&&!AI_SPEEDS[thinkSpeed()])advance();else schedule();},
   next(){if(!active()||isBlocked())return;paused=true;if(!advance())notify();},
   reset(){clear();cancelThinking();recent.length=0;queue=[];plan=null;cue=null;position=0;total=0;},
   recordHuman(before){clear();cancelThinking();recent.length=0;plan=null;queue=aiResultCues(before,getState(),{opponentOnly:true});total=queue.length;position=total?1:0;cue=queue.shift()||null;},
