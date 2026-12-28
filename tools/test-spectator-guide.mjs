@@ -19,6 +19,14 @@ try{
    const response=await route.fetch();
    await route.fulfill({response,body:await response.text()+`
     window.observeTest=mode=>{
+     if(mode==='cpu'||mode==='rival'){
+      closeDialog();
+      displayPreferences.textSize='largest';
+      centralCommentary=true;
+      beginManualBattle(clone(BEGINNER_DECKS[0]),clone(BEGINNER_DECKS[1]),{firstPlayer:mode==='cpu'?0:1});
+      aiPlayback?.dispose();
+      return;
+     }
      if(mode==='start'){
       saved.playbackSpeed='slow';
       beginManualBattle(clone(BEGINNER_DECKS[0]),clone(BEGINNER_DECKS[1]),{firstPlayer:0,spectator:true});
@@ -56,29 +64,27 @@ try{
   const start=await run('start');
   assert.equal(start.speed,'slow');
   assert.equal(start.cue.stage,'before');
-  if(width<=620){
-   const header=page.locator('.tabletop-status.is-unified:visible');
-   const commentary=header.locator('[data-action="battle-commentary-toggle"]');
-   const checkRow=async()=>{
-    const buttons=await header.locator('button:visible').evaluateAll(nodes=>nodes.map(b=>{
-     const r=b.getBoundingClientRect();
-     return {action:b.dataset.action,left:r.left,right:r.right,center:r.y+r.height/2,overflow:b.scrollWidth-b.clientWidth};
-    }));
-    assert.equal(buttons.length,7);
-    for(const [i,b] of buttons.entries()){
-     assert.ok(Math.abs(b.center-buttons[0].center)<2,`${width}px: ${b.action} on another row`);
-     assert.ok(b.left>=(buttons[i-1]?.right??0)&&b.right<=width,`${width}px: ${b.action} out of bounds`);
-     assert.ok(b.overflow<=1,`${width}px: ${b.action} clipped`);
-    }
-   };
-   for(let i=0;i<3;i++){
-    await checkRow();
-    await commentary.click();
-    await header.locator('.is-commentary-collapse').waitFor();
-    await checkRow();
-    await commentary.click();
-    await header.locator('[data-action="battle-view-toggle"]').click();
+  const header=page.locator('.tabletop-status.is-unified:visible');
+  const commentary=header.locator('[data-action="battle-commentary-toggle"]');
+  const checkRow=async count=>{
+   const buttons=await header.locator('button:visible').evaluateAll(nodes=>nodes.map(b=>{
+    const r=b.getBoundingClientRect();
+    return {action:b.dataset.action,left:r.left,right:r.right,center:r.y+r.height/2,overflow:b.scrollWidth-b.clientWidth};
+   }));
+   assert.equal(buttons.length,count);
+   for(const [i,b] of buttons.entries()){
+    assert.ok(Math.abs(b.center-buttons[0].center)<2,`${width}px: ${b.action} on another row`);
+    assert.ok(b.left>=(buttons[i-1]?.right??0)&&b.right<=width,`${width}px: ${b.action} out of bounds`);
+    assert.ok(b.overflow<=1,`${width}px: ${b.action} clipped`);
    }
+  };
+  for(let i=0;i<3;i++){
+   await checkRow(7);
+   await commentary.click();
+   await header.locator('.is-commentary-collapse').waitFor();
+   await checkRow(7);
+   await commentary.click();
+   await header.locator('[data-action="battle-view-toggle"]').click();
   }
   const cards=page.locator('.spectator-hands:visible .hand-shelf-card');
   const pick=page.locator('.watch-hand-pick:visible');
@@ -115,6 +121,18 @@ try{
   await page.locator('[data-action="manual-options"]:visible').first().click();
   await dialog.locator('[data-action="manual-ai-detail"]').click();
   assert.match(await dialog.innerText(),/残り1つ/);
+  for(const mode of ['cpu','rival']){
+   await run(mode);
+   if(width<=390){
+    const hand=page.locator('.hand-shelf-card:visible').first();
+    const [w,h]=await hand.evaluate(el=>[el.offsetWidth,el.offsetHeight]);
+    assert.ok(w>=70&&h>=98,'mobile hand size in 拡大');
+   }
+   for(let i=0;i<3;i++){
+    await checkRow(mode==='cpu'?6:8);
+    await header.locator('[data-action="battle-view-toggle"]').click();
+   }
+  }
   console.log('spectator',width,height,'OK');
   await page.close();
  }

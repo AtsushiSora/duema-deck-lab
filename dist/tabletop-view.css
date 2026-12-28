@@ -237,33 +237,8 @@ body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,
 body.tabletop-playing .tabletop-utility :is(.tabletop-card-back,.tabletop-grave-card)>span:not(.art-card){font-size:8px;line-height:9px;text-align:center;white-space:normal}
 @media(max-height:500px) and (orientation:landscape){body.tabletop-playing .tabletop-utility .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){height:10px;min-height:10px;line-height:8px}}
 
-/* Portrait 全部 view. Keep the turn and commentary above a full-width toolbar. */
+/* Portrait 全部 view: space the shields across the board. */
 @media (max-width:620px) and (orientation:portrait){
- body.tabletop-playing:not(.guide-playing) .tabletop-status.is-unified{
-  height:auto;max-height:none;min-height:0;flex-direction:column;align-items:stretch;
-  gap:4px;padding:4px 6px 5px;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy:not(.is-commentary-collapse){
-  display:flex;flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-height:23px;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy strong{
-  flex:none;max-width:48%;white-space:normal;line-height:14px;font-size:11px;color:#a4f2dc;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-status-copy>span[role="status"]{
-  min-width:0;flex:1;text-align:right;font-size:11px;line-height:14px;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools{gap:4px}
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools>button,
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools .manual-mobile-dock{
-  flex:1 1 auto;max-width:none;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools .ai-playback-buttons{flex:2 1 auto;gap:4px}
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools :is(.ai-playback-buttons,.manual-mobile-dock) button{
-  flex:1 1 auto;max-width:none;width:auto;
- }
- body.tabletop-playing:not(.guide-playing) .is-unified .tabletop-tools button:not([data-action="manual-ai-pause"]){
-  font-size:clamp(10px,2.95vw,12px);padding-inline:3px;
- }
  body.tabletop-playing:not(.guide-playing) .tabletop-board .shield-tiles{justify-content:space-evenly}
  body.tabletop-playing.manual-playing:not(.guide-playing) .tabletop-board .play-shields:not(:has(.shield-faceup-button)){
   grid-template-columns:auto minmax(0,1fr);grid-template-rows:minmax(0,1fr);grid-auto-flow:column;

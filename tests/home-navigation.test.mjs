@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile,access} from 'node:fs/promises';
-import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
+import {e,PRESETS,data,details,snapshot} from './strongest-cpu-fixture.mjs';
 import * as progress from '../dist/opponent-progress.js';
 import * as tournament from '../dist/local-tournament.js';
 import * as info from '../dist/card-info.js';
@@ -26,12 +26,14 @@ import * as accountUI from '../dist/account-ui.js';
 import {createCatalogue} from '../dist/catalogue.js';
 import {createCardArt} from '../dist/card-art.js';
 import {prepareDeckCopy} from '../dist/deck-copy.js';
-// Node treats the CPU builder's versioned engine as a separate module from target-fixture's engine.
 const appHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
 const intro=appHTML.match(/<section class="home-intro"[^>]*>.*?<\/section>/s)?.[0];
-const engineURL=JSON.parse(appHTML.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports['./engine.js'];
-const cpuEngine=await import(new URL(engineURL,new URL('../dist/',import.meta.url)));
-if(cpuEngine!==e)cpuEngine.setCards(data.cards);
+test('the CPU builder uses the initialized battle engine when entering a match',async()=>{
+ const imports=JSON.parse(appHTML.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;
+ const source=await readFile(new URL('../dist/strongest-cpu.js',import.meta.url),'utf8');
+ const specifier=source.match(/from ['"](\.\/engine\.js(?:\?v=[\d.]+)?)['"]/)[1];
+ assert.equal(imports[specifier]||specifier,imports['./engine.js']);
+});
 const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url),'utf8'));
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false,navigate=false}={}){

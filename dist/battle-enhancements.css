@@ -71,33 +71,82 @@ html[data-playmat]:not([data-playmat="standard"]) .own-field,html[data-opponent-
 .watch-steps b{display:block;font-size:12px}
 .watch-steps [aria-current]{background:#113c36;color:white;border-left:3px solid #34e5bf}
 
-/* CPU観戦では縦画面でも実況と再生操作を同じ行に置く。 */
-@media(max-width:620px) and (orientation:portrait){
- body.manual-playing.manual-spectating:is(.expanded-playing,.tabletop-playing) .tabletop-status.is-unified:has(>.board-back){
-  display:flex;flex-flow:row nowrap;align-items:center;gap:3px;padding:3px 4px 4px;
-  box-sizing:border-box;flex:0 0 46px;height:46px;min-height:46px;max-height:46px;
+/* 手動・観戦・オンライン共通。操作は内容に合わせ、残りを実況に割り当てる。 */
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified{
+ --rail-gap:clamp(2px,.8vw,6px);
+ --rail-pad:clamp(2px,calc(3vw - 10px),10px);
+ --rail-target:clamp(30px,9vw,44px);
+ --rail-size:clamp(11px,3vw,13px);
+ display:flex;flex-flow:row nowrap;align-items:center;gap:var(--rail-gap);
+ padding:0 4px;box-sizing:border-box;flex:0 0 auto;height:44px;min-height:44px;max-height:44px;
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified>.board-back{
+ margin:0;height:40px;min-height:40px;flex:0 0 var(--rail-target);min-width:0;width:var(--rail-target);
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-status-copy{
+ min-width:0;height:38px;padding-inline:1px;overflow:hidden;flex:1 1 0;
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-status-copy:not(.is-commentary-collapse){
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:0;flex:1 1 0;
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-status-copy :is(strong,span[role="status"]){
+ display:block;min-width:0;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25;
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-tools{
+ display:flex;flex:0 0 auto;max-width:none;flex-wrap:nowrap;gap:var(--rail-gap);
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-tools :is(.manual-mobile-dock,.ai-playback-buttons){
+ flex:none;width:auto;gap:var(--rail-gap);
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified .tabletop-tools button{
+ flex:none;min-width:var(--rail-target);max-width:none;width:auto;white-space:nowrap;
+ height:38px;min-height:38px;padding-inline:var(--rail-pad);line-height:1.2;
+}
+body:is(.manual-playing,.online-playing) .tabletop-status.is-unified :is(.tabletop-tools button:not([data-action="manual-ai-pause"]),.commentary-collapse-label){
+ font-size:var(--rail-size)!important;
+}
+
+/* 文字拡大時も操作の数に合わせて、端末幅に収まる範囲で大きくする。 */
+html[data-text-size="large"] body .tabletop-status.is-unified{--rail-size:clamp(11.5px,3.4vw,15px)}
+html[data-text-size="largest"] body .tabletop-status.is-unified{--rail-size:clamp(12px,3.5vw,17px)}
+@media(max-width:370px){
+ body:is(.manual-playing,.online-playing) .tabletop-status.is-unified{
+  --rail-gap:2px;--rail-pad:1px;--rail-target:30px;padding-inline:2px;
  }
- body.manual-playing.manual-spectating:is(.expanded-playing,.tabletop-playing) .tabletop-status.is-unified>.board-back{
-  position:static;transform:none;margin:0;flex:0 0 34px;min-width:34px;width:34px;
+}
+@media(min-width:621px) and (min-height:681px){
+ body:is(.manual-playing,.online-playing) .tabletop-status.is-unified{height:50px;max-height:50px}
+}
+
+/* CPUの操作中は速度と一時停止に加えて操作パネルのボタンもある。 */
+@media(max-width:620px){
+ body.manual-playing .tabletop-status.is-unified:has(.ai-playback-buttons):has(.manual-mobile-dock){
+  --rail-gap:3px;--rail-pad:3px;
  }
- body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy{
-  flex:1 1 0;min-width:0;height:38px;padding-inline:2px;overflow:hidden;
+ html:is([data-text-size="large"],[data-text-size="largest"]) body.manual-playing .tabletop-status.is-unified:has(.ai-playback-buttons):has(.manual-mobile-dock){
+  --rail-size:clamp(12px,2.8vw,16px);
  }
- body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy:not(.is-commentary-collapse){
-  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:0;flex:1 1 0;
+}
+@media(max-width:469px){
+ body.manual-playing .tabletop-status.is-unified:has(.ai-playback-buttons):has(.manual-mobile-dock){
+  --rail-gap:2px;--rail-pad:1px;
+  --rail-size:clamp(10px,3.05vw,12px);
  }
- body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy :is(strong,span[role="status"]){
-  display:block;min-width:0;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ html:is([data-text-size="large"],[data-text-size="largest"]) body.manual-playing .tabletop-status.is-unified:has(.ai-playback-buttons):has(.manual-mobile-dock){
+  --rail-size:clamp(10px,calc(4vw - 2.8px),14px);
  }
- body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-tools{
-  flex:0 0 clamp(222px,68vw,300px);display:grid;gap:3px;
-  grid-template-columns:1.1fr 1.2fr .9fr .9fr 1.25fr;
+ body.manual-playing .tabletop-status.is-unified:has(.ai-playback-buttons):has(.manual-mobile-dock) [data-action="manual-options"]{
+  font-size:0!important;
  }
- body.manual-spectating .tabletop-tools .ai-playback-buttons.is-compact{display:contents}
- body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-tools button{
-  min-width:0;max-width:none;width:100%;min-height:38px;height:38px;padding-inline:2px;white-space:nowrap;
+ body.manual-playing .tabletop-status:has(.ai-playback-buttons):has(.manual-mobile-dock) [data-action="manual-options"]::before{
+  content:"";width:16px;height:2px;background:currentColor;box-shadow:0 5px,0 -5px;border-radius:2px;
  }
- body.manual-playing.manual-spectating .tabletop-status.is-unified :is(.tabletop-tools button:not([data-action="manual-ai-pause"]),.commentary-collapse-label){
-  font-size:clamp(10px,3vw,12px);
- }
+}
+
+.site-header-inner>.site-back{margin-left:0}
+@media(max-width:370px){
+ .lab-app:not(.home-screen) .site-header{padding-inline:5px}
+ .lab-app:not(.home-screen) .site-header-inner{gap:3px}
+ .lab-app:not(.home-screen) .site-title{white-space:nowrap}
+ html[data-text-size="largest"] .lab-app:not(.home-screen) .site-title{font-size:min(4.6vw,16px)!important}
 }
