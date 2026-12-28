@@ -208,3 +208,17 @@ test('both seats see grave charges on older projections without origin and keep 
   assert.match(html(null),/マナに置けるカードがありません/);
  }
 });
+
+test('online results offer home alongside the room exit only after play ends',()=>{
+ for(const seat of [0,1]){
+  const state=fixture(seat);
+  const render=()=>onlineScreenHTML(state,{user:{},actionsOpen:true});
+  assert.doesNotMatch(render(),/ホームに戻る/);
+  for(const phase of ['finished','expired']){
+   state.room.phase=phase;
+   const html=render();
+   assert.match(html,/data-action="online-back"/);
+   assert.match(html,/data-action="nav"[^>]*data-view="home">ホームに戻る<\/button>/);
+  }
+ }
+});

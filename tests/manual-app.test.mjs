@@ -923,3 +923,17 @@ test('quick130 simultaneous effects stay selectable and visible in the open pane
   assert.doesNotMatch(h.root.innerHTML,/manual-next-pass/);
  }finally{h.read('aiPlayback?.dispose()');}
 });
+
+test('home from a completed match preserves the recorded result and works for CPU spectators',async()=>{
+ for(const spectator of [true,false]){
+  const h=harness(e.createGame([PRESETS[0],target],{seed:112,first:0}),{mobile:true});
+  assert.doesNotMatch(h.root.innerHTML,/class="btn result-home"/);
+  h.read(`battle.spectator=${spectator};battle.state.winner=1;battle.state.reason='ダイレクトアタックが成立';render()`);
+  assert.match(h.root.innerHTML,/class="btn result-home" data-action="nav" data-view="home">[^]*?ホームに戻る<\/button>/);
+  assert.equal(h.root.innerHTML.match(/class="btn result-home"/g).length,1);
+  const results=h.read('JSON.stringify(saved.manualResults)');
+  await h.click('nav',{view:'home'});
+  assert.equal(h.read('view'),'home');
+  assert.equal(h.read('JSON.stringify(saved.manualResults)'),results);
+ }
+});

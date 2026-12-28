@@ -152,6 +152,12 @@ body:is(.manual-playing,.online-playing) .battle-next-action:not([data-effect-ch
 .finish-review{margin:8px 0;min-width:0}
 .finish-review>summary{padding:12px 6px;min-height:44px;cursor:pointer;font-weight:700}
 .manual-result .manual-secondary>.btn.primary{grid-column:1/-1}
+.manual-result .manual-secondary.spectator-result-actions>.btn.primary{grid-column:auto}
+.manual-result .manual-secondary>.result-home{grid-column:1/-1}
+.manual-result .manual-secondary.spectator-result-actions>.result-home,
+.manual-result .manual-secondary:has(>.btn.primary)>.result-home:nth-child(odd),
+.manual-result .manual-secondary:not(:has(>.btn.primary))>.result-home:nth-child(even){grid-column:auto}
+.manual-result .result-home svg{flex-shrink:0}
 .duel-flash{
  position:fixed;top:32%;left:50%;transform:translate(-50%,-50%);z-index:1200;
  pointer-events:none;user-select:none;text-align:center;width:min(91vw,460px);
