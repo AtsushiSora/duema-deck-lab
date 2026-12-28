@@ -1,5 +1,5 @@
 import {mediaDecks} from './media-decks.js?v=0.722.113';
-import {offlineDecks} from './offline-decks.js?v=0.722.113';
+import {offlineDecks} from './offline-decks.js?v=0.722.144';
 import {opponents,period} from './weekly-practice.js?v=0.722.104';
 import {environmentYear} from './environment.js';
 import {shortEvent} from './tournament-deck-names.js';

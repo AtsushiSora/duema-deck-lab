@@ -211,3 +211,28 @@ test('missing or unrelated room during recovery keeps the last board until the c
  await c.refresh();assert.equal(c.getState().transport.phase,'restored');assert.equal(c.getState().room.revision,8);
  c.dispose();
 });
+
+test('returning while a move is pending fetches the latest full board once without replaying it',async()=>{
+ const clock=timers(),requests=[];
+ let ack,resolveRead;
+ const n=network(),a=n.clients[0].client,b=n.clients[1].client;
+ const waiting=await a.create(PRESETS[0]);await b.join(waiting.code,PRESETS[1]);await a.refresh();
+ const board=a.getState().room;
+ a.dispose();b.dispose();
+ const room=revision=>({...board,revision});
+ const c=createOnlineClient({...clock,getToken:async()=>'test',fetcher:async(_,opts)=>{
+  requests.push(opts.method);
+  if(opts.method==='POST')return new Promise(r=>ack=r);
+  if(requests.length===1)return reply({room:room(1)});
+  return new Promise(r=>resolveRead=r);
+ }});
+ c.setIdentity('a');c.setActive(true);await tick();
+ const submitted=c.move('one');await tick();
+ c.setActive(false);c.setActive(true);
+ ack(reply({room:room(2)}));await submitted;await tick();
+ assert.equal(c.getState().connected,false);
+ assert.deepEqual(requests,['GET','POST','GET']);
+ resolveRead(reply({room:room(3)}));await tick();
+ assert.equal(c.getState().room.revision,3);assert.equal(c.getState().connected,true);
+ c.dispose();
+});

@@ -585,6 +585,17 @@ function zoneSelection({s,e,t,op,p,q,v,id,next,at,logged,moved}){
 }
 
 function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
+ if(op==='g15_PeaceElement'&&id&&s.g26Extreme?.[q]){
+  const target=at('battle',id,q);
+  if(target&&e.isCreature(s,target)){
+   const serial=target.incarnation;
+   return ()=>{
+    const current=at('battle',id,q);
+    assert.ok(current&&current.incarnation===serial);
+    assert.ok(!at('shields',id,q));
+   };
+  }
+ }
  if(op==='attackBlock'&&at('battle',id,q)){
   const serial=at('battle',id,q).incarnation||0,turn=s.turn;
   return ()=>{
@@ -624,6 +635,10 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
    return;
   }
   if(/パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(target).text)&&e.power(target,false,s)>0){
+   const serial=target.incarnation;
+   return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);
+  }
+  if(op==='s6Bounce'&&s.g26Extreme?.[who]&&p!==who&&e.isCreature(s,target)){
    const serial=target.incarnation;
    return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);
   }
@@ -775,6 +790,15 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
   return ()=>{
    if(next()?.op===op&&next().selected?.length)assert.deepEqual(next().selected,chosen);
    else if(next()?.op==='g26_Order')assert.deepEqual(next().selected,chosen);
+   else if(chosen.length===1&&next()?.op==='putCreature'){
+    const job=next();
+    assert.equal(job.uid,id);assert.equal(job.origin,v.origin);assert.equal(job.p,p);
+    assert.equal(job.cardId,v.cardId);assert.equal(job.source,t.source);
+    assert.equal(at(v.origin,id)?.cardId,v.cardId);
+   }
+   else if(chosen.length===1&&v.origin==='mana'&&events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===v.cardId)){
+    assert.equal(at('mana',id)?.cardId,v.cardId);assert.ok(!at('battle',id));
+   }
    else for(const row of chosen)moved(row.origin,'battle',row.uid);
   };
  }

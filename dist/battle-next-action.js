@@ -13,6 +13,12 @@ export function optionalChargePass(phase,actions){
  const passes=actions.filter(a=>a.kind==='skipCharge');
  return solePhaseMove(phase,passes);
 }
+// Explicit secondary shortcut. Never skip an effect, alternate phase, or tutorial.
+export function mainPass(phase,actions){
+ if(phase!=='main'||!actions?.some(a=>a.kind==='play')||!actions.every(a=>['play','toAttack'].includes(a.kind)))return null;
+ const move=solePhaseMove(phase,actions.filter(a=>a.kind==='toAttack'));
+ return move&&actions.every(a=>a.player===move.player)?move:null;
+}
 export function singleAttack(actions,uid){
  const moves=actions.filter(a=>a.kind==='attack'&&a.uid===uid);
  return moves.length===1?moves[0]:null;
@@ -65,7 +71,10 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
   const pass=!tutorial&&optionalChargePass(phase,actions);
   return {phase,required:false,...(pass?{skipIndex:pass.id}:{}),label:charge&&!charge.hand&&!charge.buried?'マナを置かずに進む':'マナに置くカード',description:charge?.help||'マナに置くカードを選ぶか、置かずに進めます。'};
  }
- if(phase==='main')return {phase,required:false,freePlay:!tutorial&&!!actions?.some(a=>a.kind==='play'),label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
+ if(phase==='main'){
+  const pass=!tutorial&&mainPass(phase,actions);
+  return {phase,required:false,...(pass?{skipIndex:pass.id}:{}),freePlay:!tutorial&&!!actions?.some(a=>a.kind==='play'),label:'次の行動を選ぶ',description:'召喚・呪文を使うか、次のステップへ進むかを選べます。'};
+ }
  if(phase==='attack'&&!attacks){
   const endIndex=soleTurnEnd(actions);
   if(endIndex!==null)return {phase,required:false,endIndex,label:'ターンを終了する',description:'今は攻撃できません。ターン終了時の効果があれば処理します。'};
@@ -100,7 +109,7 @@ export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled
  const primary=`${prefix}-next-${prompt.model.passIndex!=null?'pass':prompt.model.endIndex!=null?'end':direct?'phase':'open'}`;
  const index=direct?` data-index="${moveIndex}"`:'';
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full" data-placement="edge"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button>${overviewControl&&prompt.model.skipIndex!=null?`<button class="btn" data-action="${prefix}-next-phase" data-index="${prompt.model.skipIndex}" ${attrs}${disabled?' disabled':''}>置かずに進む</button>`:`<button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button>`}</div></section>`;
+ return `<section class="battle-next-action" data-next-state="full" data-placement="edge"${prompt.model.effect?' data-effect-choice="true"':''} tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML(prompt.model.effect?'effect':'waiting')}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${primary}"${index} ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)}${direct?'':' ›'}</button>${overviewControl&&prompt.model.skipIndex!=null?`<button class="btn" data-action="${prefix}-next-phase" data-index="${prompt.model.skipIndex}" ${attrs}${disabled?' disabled':''}>${prompt.model.phase==='main'?'攻撃ステップへ':'置かずに進む'}</button>`:`<button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required&&prompt.model.passIndex==null?'選択を保って盤面を見る':'盤面に戻る'}</button>`}</div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
@@ -134,7 +143,14 @@ export function createNextActionDrag(root,view=globalThis,{storage}={}){
   const g=geometry();if(!g)return;
   const rail=panel.parentElement?.querySelector?.('.guide-board .guide-side')?.getBoundingClientRect?.();
   const edge=rail&&rail.left-g.left>=g.r.width?Math.min(g.area.right,rail.left):g.area.right;
-  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+edge-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:panel.dataset.placement==='edge'?(panel.parentElement.querySelector?.('.can-drag-attack')?g.area.top+8:g.area.bottom-g.r.height-8):(g.area.top+g.area.bottom-g.r.height)/2,g);
+  const commentary=panel.parentElement?.querySelector?.('.battle-commentary')?.getBoundingClientRect?.();
+  const top=g.top+2,bottom=g.bottom-g.r.height-2;
+  let autoY=panel.dataset.placement==='edge'?(panel.parentElement.querySelector?.('.can-drag-attack')?top:bottom):(g.area.top+g.area.bottom-g.r.height)/2;
+  if(!position&&commentary?.height&&autoY<commentary.bottom+6&&autoY+g.r.height>commentary.top-6){
+   if(bottom>=commentary.bottom+6)autoY=bottom;
+   else if(top+g.r.height<=commentary.top-6)autoY=top;
+  }
+  place(position?g.area.left+position.x*g.area.width-g.r.width/2:(g.area.left+edge-g.r.width)/2,position?g.area.top+position.y*g.area.height-g.r.height/2:autoY,g);
  }
  function stop(cancel=false){
   if(!drag)return;const old=drag;drag=null;

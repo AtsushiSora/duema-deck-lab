@@ -100,3 +100,18 @@ test('resuming completed or almost completed batches avoids unnecessary workers'
  last.workers[0].finish();
  assert.deepEqual(last.messages.at(-1),complete.messages.at(-1));
 });
+
+test('workers terminate at completion without a listener requesting cleanup',()=>{
+ for(const failAt of [-1,1]){
+  const {workers,instance}=pool([],failAt),events=[];
+  instance.onmessage=({data})=>events.push(data.type);
+  if(failAt<0){
+   for(let i=0;i<6;i++)workers[i%2].finish();
+  }else{
+   workers.at(-1).onmessage({data:{type:'done'}});
+   workers.at(-1).onmessage({data:{type:'progress'}});
+  }
+  assert.ok(workers.every(w=>w.stopped));
+  assert.equal(events.at(-1),'done');
+ }
+});

@@ -122,3 +122,20 @@ test('daily and weekly first-seen windows and last screen do not inflate match, 
  assert.ok(rows(0).every(r=>r[4]===0));
  db.close();
 });
+
+test('first-day completion by screen uses mature cohorts and ignores hidden-only returns',()=>{
+ const db=new DatabaseSync(':memory:');
+ db.exec(read('activity-schema.sql'));
+ const add=db.prepare("INSERT INTO activity VALUES(date('now','+9 hours',?),?,'guest',?,?)");
+ for(const id of ['one','two','three'])add.run('-8 days',id,'visit','guest');
+ add.run('-7 days','early','visit','guest');
+ add.run('-8 days','one','last-home','last');
+ add.run('-8 days','two','last-home','last');
+ add.run('-7 days','one','last-online','last');
+ add.run('-1 day','two','visit','guest');
+ add.run('-8 days','three','cpu','match');
+ add.run('-7 days','three','visit','guest');
+ const rows=db.prepare(read('activity-report.sql').split(';').at(-2)).all();
+ assert.deepEqual(rows.map(r=>Object.values(r)),[[0,'home',2,0,50],[1,'unknown',1,100,0]]);
+ db.close();
+});

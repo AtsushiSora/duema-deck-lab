@@ -79,6 +79,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
    if(body?.meter&&data.usage&&account===identity){try{onUsage?.(data.usage);}catch{}}
    if(cached&&data.unchanged===true)return cached;
+   if(!lobby&&!Object.hasOwn(data,'room'))throw Object.assign(Error('盤面を再取得しています。'),{missingReply:true});
    return lobby?data:data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
  }
@@ -112,6 +113,14 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    }
    const repaired=same&&previous.revision===room.revision&&JSON.stringify(previous.game)!==JSON.stringify(room.game);
    needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
+   // A reply to a pre-suspension move can be older than the opponent's
+   // next move. Use it as an acknowledgement, then reconcile by read only.
+   if(body&&needsResume&&room?.phase==='playing'){
+    state.feedback=updateOnlineFeedback(previous,room,state.feedback);state.room=room;
+    needsFull=true;verifiedRules=false;state.connected=false;state.retry=null;
+    state.transport={phase:active?'connecting':'paused'};
+    return room;
+   }
    const restored=(!!state.retry||needsResume)&&!body&&!!room;needsResume=false;
    if(body||changed||notified){state.transport={phase:repaired?'repaired':body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
    state.feedback=updateOnlineFeedback(state.room,room,state.feedback);state.room=room;state.connected=true;state.loaded=true;state.error=null;state.retry=null;return room;
@@ -129,7 +138,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
     state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
    }
    return null;
-  }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();
+  }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();
+   if(body&&needsResume&&active&&!state.retry){void refresh({automatic:true});}
+   else{syncWatch();later();flushLive();}
    // Share the private-room check's timer. Manual refreshes cannot multiply polls.
    if(onLobby&&active&&state.connected&&!state.room&&(now()>=nextLobby||body?.op==='cancel')){
     nextLobby=now()+60000;onLobby();

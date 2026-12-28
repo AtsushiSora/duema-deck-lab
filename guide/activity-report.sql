@@ -63,3 +63,23 @@ WITH hides AS (
 SELECT screen,count(*) AS browser_days,count(DISTINCT browser) AS browsers,
  round(100.0*count(*)/(SELECT count(*) FROM hides),1) AS share_pct
  FROM hides GROUP BY screen ORDER BY browser_days DESC,screen;
+
+-- Last seven first-seen dates with a full day 7. Group by first-day
+-- completion and last hidden screen (an observation, not proof of exit).
+WITH limits AS (SELECT date('now','+9 hours') AS today),
+first_seen AS (
+ SELECT browser,min(day) AS start FROM activity,limits
+ WHERE game!='last' GROUP BY browser
+ HAVING min(day) BETWEEN date(today,'-14 days') AND date(today,'-8 days')
+), devices AS (
+ SELECT f.browser,
+  max(a.day=f.start AND a.mode!='visit' AND a.game!='last') AS finished,
+  coalesce(max(CASE WHEN a.day=f.start AND a.game='last' THEN substr(a.mode,6) END),'unknown') AS screen,
+  max(a.day=date(f.start,'+1 day') AND a.game!='last') AS d1,
+  max(a.day=date(f.start,'+7 days') AND a.game!='last') AS d7
+ FROM first_seen f JOIN activity a ON a.browser=f.browser
+ WHERE a.day BETWEEN f.start AND date(f.start,'+7 days') GROUP BY f.browser
+)
+SELECT finished AS first_day_finish, screen AS last_hidden_screen, count(*) AS browsers,
+ round(100.0*avg(d1),1) AS day1_pct,round(100.0*avg(d7),1) AS day7_pct
+ FROM devices GROUP BY finished,screen ORDER BY finished,browsers DESC,screen;

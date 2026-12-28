@@ -85,3 +85,14 @@ test('DDD and trigger prompts only bypass a single target-free forced pass',()=>
   assert.match(html([{kind:'useTrigger'},{kind:'skipTrigger'}]),/S・トリガーを選ぶ/);
  }
 });
+
+test('main phase shortcut only advances on an explicit, unique pass alongside ordinary plays',()=>{
+ const actions=[{kind:'play',player:0,id:3},{kind:'toAttack',player:0,id:0}];
+ for(const prefix of ['manual','online']){
+  const html=nextActionPromptHTML(observe(null,{model:model('main',{actions})}),{prefix,overviewControl:'view'});
+  assert.ok(html.includes(prefix+'-next-phase" data-index="0"'));
+  assert.match(html,/次の行動を選ぶ.*攻撃ステップへ/);
+ }
+ for(const extra of [{tutorial:true},{decision:true},{actions:[...actions,actions[1]]},{actions:[...actions,{kind:'effect'}]},{actions:[actions[0],{...actions[1],player:1}]}])
+  assert.equal(model('main',{actions,...extra}).skipIndex,undefined);
+});

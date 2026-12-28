@@ -15,3 +15,19 @@ test('official plus-sign print identifiers keep the verified image and matching 
 test('reviewed publisher and locally captured official video card images render; nearby unpinned paths fail closed',()=>{const art=createCardArt();for(const [id,image]of Object.entries(REVIEWED_PREVIEW_IMAGES)){assert.equal(art.sources({id})[0],image,id);assert.ok(art.html({id}).includes('src=\"'+image+'\"'));}for(const image of['assets/card-previews/unreviewed.jpg','assets/card-previews/../secret.jpg','https://corocoro-news.jp/wp-content/uploads/2026/12/unreviewed.png'])assert.ok(!createCardArt({images:{[card.id]:image}}).sources(card).includes(image));});
 
 test('verified dollar-sign physical print keeps its image and hidden card protections',()=>{const id='dmrp07-s06$',art=createCardArt();assert.equal(art.sources({id})[0],CARD_IMAGES[id]);assert.deepEqual(art.sources({id,faceDown:true}),[]);});
+
+test('failed art is retried after two minutes and the failure cache is bounded',t=>{
+ t.mock.timers.enable({apis:['Date'],now:1000});
+ const art=createCardArt(),listeners={},target={addEventListener:(k,v)=>listeners[k]=v};
+ art.bind(target);
+ const fail=src=>listeners.error({target:{matches:()=>true,src,dataset:{},closest:()=>null}});
+ const url=art.sources(card)[0];
+ assert.ok(url);
+ fail(url);
+ assert.ok(!art.sources(card).includes(url));
+ t.mock.timers.tick(120001);
+ assert.ok(art.sources(card).includes(url));
+ fail(url);
+ for(let i=0;i<512;i++)fail(base+'cardimage/'+i+'.jpg');
+ assert.ok(art.sources(card).includes(url));
+});

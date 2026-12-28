@@ -44,6 +44,9 @@ export function updateRun(book,battle,outcome,encode,random=Math.random){
  if(run.game&&run.game!==battle.manualGame)return book;
  const result=outcome==='draw'?'引き分け':battle.state.winner===0?'勝利':'敗北';
  const entry={opponent:nextOpponent(run).name,name:run.deck.name,attempt:run.attempt,result};
+ if(Number.isSafeInteger(battle.state.turn)&&battle.state.turn>0)entry.turn=battle.state.turn;
+ if([0,1].includes(battle.state.first))entry.first=battle.state.first;
+ entry.personalBest=result==='勝利'&&run.wins+1>(book.best?.wins||0);
  const history=Array.isArray(book.history)?book.history:[];
  book={...book,history:[entry,...history].slice(0,30)};
  if(battle.state.winner===1||outcome==='mutual-loss')return finishRun(book,false,battle.state.reason||(outcome==='mutual-loss'?'両者敗北':'相手の勝利'));

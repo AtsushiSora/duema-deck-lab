@@ -39,6 +39,70 @@ export function sequenceExpectation(s,a,e){
   return ()=>checks.forEach(check=>check());
  };
 
+ if(op==='g29_Danger'&&id&&id!==t.uid&&[p,q].some(i=>at('battle',id,i)))
+  return ()=>follow('g29_DangerMode',{target:id,source:t.source});
+ if(op==='g29_DangerMode'&&typeof v==='boolean'){
+  const who=[p,q].find(i=>at('battle',t.target,i));
+  if(who!==undefined)return ()=>assert.equal(at('battle',t.target,who)?.tapped,v);
+ }
+ if(op==='g32_LockMana'&&at('mana',id,q)){
+  const afterTurns=own.turns;
+  return ()=>{const x=at('mana',id,q);assert.ok(x?.tapped&&x.tapLocks?.some(l=>l.who===p&&l.afterTurns===afterTurns));};
+ }
+ if(op==='g32_DrawChoice'&&v===true)return topTo(1,'hand');
+ if(op==='g28_GyaiRecover'&&v===null){
+  const mana=unchanged(own,'mana'),hand=unchanged(own,'hand');
+  return ()=>{mana();hand();};
+ }
+ if(op==='g159C_JBig'&&t.entries[v]?.borrowedFrom==='dmex12-s03'){
+  const draw=topTo(1,'hand'),source=t.entries[v].source;
+  if(draw)return ()=>{draw();follow('discard',{p,source,n:1});};
+ }
+ if(op==='g34_Target'&&t.g455ExtraBreak&&at('battle',id)){
+  const initial=e.power(at('battle',id),false,s);
+  return ()=>{
+   assert.equal(e.power(at('battle',id),false,s),initial+t.power);
+   assert.ok(s.extLimits.some(x=>x.kind==='g412ExtraBreak'&&x.ref.uid===id&&x.amount===t.g455ExtraBreak));
+  };
+ }
+ if(op==='g34_Target'&&t.g472OwnerDestination&&v?.uid){
+  const incarnation=at('battle',v.uid,v.p).incarnation||0;
+  return ()=>follow('g34_TargetDestination467',{p:v.p,target:{...v,incarnation},g472EffectPlayer:p});
+ }
+ if(op==='g34_TargetDestination467'&&v==='deckTop'&&at('battle',t.target.uid)){
+  const key=t.target.uid;
+  return ()=>assert.ok(!at('battle',key)&&s.players[p].deck[0]?.uid===key);
+ }
+ if(op==='g34_Choose'&&v===0&&t.source==='dm26rp1-007'&&!t.modes[0].defs.length){
+  const deck=unchanged(own,'deck');
+  return ()=>{deck();follow('g34_Execute',{origin:'grave',max:4});};
+ }
+ if(op==='g34_BlindDiscard773'&&Number.isInteger(v)&&!t.n){
+  const key=t.slots?.[v]??opp.hand[v]?.uid;
+  if(key)return move('hand','grave',key,q);
+ }
+ if(op==='g34_FortunePick1694'&&id&&t.ids.includes(id)&&!t.used.includes(v.type)){
+  const selected=[...t.selected,id],used=[...t.used,v.type];
+  return ()=>{
+   const task=next();
+   assert.ok([op,'g34_Order'].includes(task.op));
+   assert.deepEqual(task.selected,selected);assert.deepEqual(task.used,used);
+   if(task.op==='g34_Order')assert.deepEqual(task.ids,t.ids.filter(key=>!selected.includes(key)));
+  };
+ }
+ if(op==='g34_Put'&&t.deploy&&t.origin==='grave'&&at('grave',t.target)&&v===null)
+  return move('grave','battle',t.target);
+ if(op==='g41_Water'&&at('battle',id,q))return departure(s,q,id,'hand');
+ if(op==='g41_Charge'&&Array.isArray(v)&&v.length&&v.every(c=>t.colors.includes(c))){
+  const shield=v.includes('光')&&topTo(1,'shields');
+  if(v.includes('水')&&opp.battle.some(x=>!x.sealed&&e.isCreature(s,x)))
+   return ()=>{if(shield)shield();follow('g41_Water',{source:t.source});};
+  if(v.length===1&&v[0]==='闇'&&opp.hand.length)return ()=>follow('discard',{p:q,n:1,causedBy:p});
+ }
+ if(op==='g35_Custom'&&t.name==='deadBottom'&&id&&at(t.origin,id)){
+  const transfer=move(t.origin,'deck',id);
+  return ()=>{transfer();assert.equal(s.players[p].deck.at(-1).uid,id);};
+ }
  if(op==='g35_Custom'&&t.name==='tapLock'&&id){
   const target=at('battle',id,q),locks=structuredClone(target.tapLocks??[]);
   const afterTurns=opp.turns+1,selected=unique([...(t.selected??[]),id]);
@@ -278,6 +342,11 @@ export function sequenceExpectation(s,a,e){
    assert.ok(!at('battle',t.rowUid,q)&&selected.every(x=>at('mana',x,q)));
   };
  }
+ if(op==='g47_Manhattan'&&id&&at('battle',id)&&!opp.battle.some(x=>!x.sealed&&e.isCreature(s,x)&&!x.justDiverActive)){
+  // Just Diver prevents choosing a survivor, not a group move.
+  const checks=s.players.flatMap((player,i)=>player.battle.filter(x=>x.uid!==id&&!x.sealed&&e.isCreature(s,x)).map(x=>departure(s,i,x.uid,'mana')));
+  return ()=>{assert.ok(at('battle',id));checks.forEach(check=>check());};
+ }
  if(op==='g47_Manhattan'&&id&&at('battle',id))return ()=>{
   follow('g47_ManhattanEnemy',{self:id});
   assert.ok(at('battle',id));
@@ -331,6 +400,11 @@ export function sequenceExpectation(s,a,e){
  if(op==='g29_Bird'&&v===null&&t.ids.length===1){
   const [key]=t.ids;
   return ()=>assert.ok(at('deck',key)&&!own.g29Protected?.includes(key));
+ }
+ if(op==='g34_Fight240'&&t.optional&&v===null&&t.spell){
+  // The source is the spell in flight, not either of the prospective fighters.
+  const fields=[own,opp].map(player=>unchanged(player,'battle'));
+  return ()=>{assert.equal(events('battle').length,0);fields.forEach(check=>check());};
  }
  if(op==='g34_Fight240'&&t.optional&&v===null)return ()=>{
   assert.equal(events('battle').length,0);

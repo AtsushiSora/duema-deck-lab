@@ -246,3 +246,17 @@ test('Galaxy exchange verifies the chosen shield orientation',()=>{
  target.faceUp=false;check();
  target.faceUp=true;assert.throws(check,assert.AssertionError);
 });
+
+test('Judgement waits for the last assignment and accounts for both the linked shield and actual pile',()=>{
+ const s=begin(0),[x,y]=give(s,1,'battle',['dmrp17-s07','dm01-100']);
+ const [a,b,linked]=s.players[1].shields;
+ x.exLifeShieldUid=linked.uid;
+ const refs=[x,y].map(z=>({uid:z.uid,p:1,incarnation:z.incarnation||0}));
+ offer(s,'g34_JudgeAssign2265','dmrp04s-002',a.uid,{refs,assigned:[],selected:[x.uid,y.uid]});
+ step(s,a.uid);
+ const check=step(s,b.uid);
+ assert.ok(s.players[1].grave.some(z=>z.uid===linked.uid));
+ assert.ok(b.shieldStack.some(z=>z.uid===y.uid&&z.faceUp));
+ b.shieldStack[0].faceUp=false;
+ assert.throws(check,assert.AssertionError);
+});

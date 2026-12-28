@@ -54,3 +54,11 @@ test('finish plan agrees with exhaustive play including optional blockers and ze
   for(let n=0;n<6;n++)assert.deepEqual([...visibleFinishRoutes(a,b,n).winning],wins(a,b,n));
  }
 });
+
+test('crowded defenses allow only a verified unblocked direct finish outside the search budget',()=>{
+ const many=['a','b','c','d','e','f'];
+ const attacks=[{uid:'free',damage:1,blockers:[]},{uid:'blocked',damage:3,blockers:['f']}];
+ assert.deepEqual([...visibleFinishRoutes(attacks,many,0).winning],['free']);
+ assert.equal(visibleFinishRoutes(attacks,many,1).winning.size,0);
+ assert.equal(visibleFinishRoutes(attacks,many,0,{protectedPlayer:true}).winning.size,0);
+});

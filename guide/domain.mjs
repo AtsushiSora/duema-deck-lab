@@ -46,7 +46,7 @@ for(const file of files){
     const html=text(src).replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
-      .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a>');
+      .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a><a href="/#quick-cpu">すぐにCPU対戦（火のデッキ）</a>');
     assert(html.includes('class="brand" href="/guide/"')&&html.includes('href="/">対戦アプリを開く'),file);
     assert(html.includes('rel="canonical" href="'+(file==='index.html'?home:origin+pagePath.get(file))+'"'),file);
     writeFileSync(dest,friendVersion&&file==='updates/index.html'?html.replace(expectedBulletin,()=>bulletin(updates,paths[21],version,friendVersion)):html);

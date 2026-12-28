@@ -59,7 +59,8 @@ export function zoneExpectation(s,a,e){
      }
      const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
      const alternative=a.alternative==='sixPhoto'&&task?.op==='g34_Custom'&&task.name==='alternative'&&task.uid===uid&&task.role===a.role;
-     if(champion||alternative||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+     const redtron=a.alternative==='redtron'&&task?.op==='g11_Discard'&&task.uid===uid&&task.origin===origin&&task.p===p;
+     if(champion||alternative||redtron||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
       assert.equal(task.source,cardId);
       assert.ok(at(origin,uid));
       assert.equal(count(),before);
@@ -456,6 +457,7 @@ export function zoneExpectation(s,a,e){
    if(!at(from,id)||from===to)return;
    const picked=[...t.selected,id];
    const wasTapped=at(from,id).tapped;
+   const life=at(from,id).incarnation||0,serial=at(from,id).zoneSerial||0;
    return ()=>{
     const pending=next();
     if(pending?.op===op&&pending.source===t.source&&at(from,id)){
@@ -476,6 +478,11 @@ export function zoneExpectation(s,a,e){
       assert.deepEqual(pending.selected,picked);
       assert.ok(picked.includes(pending.target)&&at(from,id));
      }else assert.equal(pending.uid??pending.target,id);
+    }else if(from==='grave'&&to==='battle'&&at('grave',id)?.incarnation===life+1){
+     // A revived creature can be destroyed immediately by a continuous power reduction.
+     const returned=at('grave',id);
+     assert.ok(!at('battle',id)&&returned.zoneSerial>serial);
+     assert.ok(events().some(x=>x.type==='leave'&&x.destroyed&&x.player===p&&x.cardId===returned.cardId));
     }else if(to==='battle'&&at('grave',id)&&events().some(x=>x.type==='entryReplace'&&x.cardId===at('grave',id).cardId&&x.text.includes('墓地へ'))){
      assert.ok(!at('battle',id));
      if(from!=='grave')moved(from,'grave',id);

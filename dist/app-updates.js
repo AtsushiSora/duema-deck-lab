@@ -1,6 +1,6 @@
 import {encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.46';
 import {gameOutcome} from './game-outcome.js';
-export const APP_VERSION='0.722.143';
+export const APP_VERSION='0.722.144';
 export const UPDATE_RESUME_KEY='duema-update-resume-v1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const versionParts=v=>/^\d+\.\d+\.\d+$/.test(v||'')?v.split('.').map(Number):null;

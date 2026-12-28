@@ -150,3 +150,14 @@ html[data-text-size="largest"] body .tabletop-status.is-unified{--rail-size:clam
  .lab-app:not(.home-screen) .site-title{white-space:nowrap}
  html[data-text-size="largest"] .lab-app:not(.home-screen) .site-title{font-size:min(4.6vw,16px)!important}
 }
+
+/* Inset cues leave the hand's hit area and the board geometry intact. */
+:is(.manual-playing,.online-playing) .hand-shelf-card.can-use:not(.is-selected,.duel-lift):not(:disabled){
+ outline:2px solid #29edbc;outline-offset:-3px
+}
+:is(.manual-playing,.online-playing) .creature-tap.can-drag-attack:not(.duel-lift,.duel-drop){
+ outline:2px dashed #ffdb77;outline-offset:-3px
+}
+:is(.manual-playing,.online-playing) :is(.duel-choice,.duel-drop):not(.duel-over){
+ box-shadow:0 0 0 2px #332304,0 0 10px #ffd15d9c
+}

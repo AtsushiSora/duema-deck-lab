@@ -139,7 +139,7 @@ export function onlineRecordsHTML(history,uid,usage){
  const meter=usage?.reads?`<details class="simple-fold"><summary>今日の通信量の目安</summary><p class="small">このブラウザの対戦広場　読み取り ${esc(usage.reads)}件 · 書き込み ${esc(usage.writes)}件 · 削除 ${esc(usage.deletes)}件</p><p class="small">端末の日付で集計。成功した広場の処理のみ。コード対戦、再試行、期限整理などは含みません。プロジェクト全体の使用量は管理画面で確認してください。</p></details>`:'';
  const rows=(history||[]).filter(h=>h.uid===uid).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,100);
  if(!rows.length)return '<section class="panel"><h2>オンライン戦績</h2><p class="small">対戦が終わると、ここに結果が残ります。</p>'+meter+'</section>';
- const s=onlineTotals(rows);
+ const s=onlineTotals(rows),recent=onlineTotals(rows.slice(0,10));
  const friends=splitStats(rows.filter(r=>r.friendMatch||['invite','private'].includes(r.mode)),r=>r.opponent,true);
  const decks=splitStats(rows,r=>r.deckName);
  return `<section class="panel ol-records"><h2>オンライン戦績</h2>
@@ -152,6 +152,7 @@ export function onlineRecordsHTML(history,uid,usage){
  ${friends?'<h3>友達との対戦（表示名別）</h3>'+friends:''}
  <p class="small">この端末に残る直近${rows.length}戦。勝率は勝敗がついた試合で計算します。記録のない項目は集計から除き、同名の相手やデッキはまとめています。</p></details>
  <details class="simple-fold" data-fold="online-recent"><summary>最近のオンライン対戦</summary>
+ ${rows.length>10?`<p class="small">直近10戦　${recent.wins}勝 ${recent.losses}敗 ・ 引き分け ${recent.draws}戦 ・ 未決着など ${recent.other}戦 ・ 勝率 ${recent.rate}</p>`:''}
  ${rows.slice(0,10).map(r=>`<details><summary>${esc(r.result)}　${esc(r.opponent)} · ${esc(r.round??r.turn)}ターン</summary>
  <p class="small">${[new Date(r.date).toLocaleDateString('ja-JP'),r.deckName,r.first===true?'先攻':r.first===false?'後攻':'',r.reason].filter(Boolean).map(esc).join(' · ')}</p>
  ${Array.isArray(r.review)?r.review.slice(0,4).map(x=>'<p class="small">'+esc(x)+'</p>').join(''):''}

@@ -15,8 +15,8 @@ const record=(book,b)=>updateRun(book,b,gameOutcome(b.state),encodeBattleData);
 
 test('event and lab decks have legal, supported lists and identifiable sources',()=>{
  const registry=createCatalogue(snapshot,data.cards,details);
- assert.equal(new Set(offlineDecks.map(d=>d.id)).size,33);
- assert.equal(offlineDecks.filter(d=>d.source).length,24);
+ assert.equal(new Set(offlineDecks.map(d=>d.id)).size,40);
+ assert.equal(offlineDecks.filter(d=>d.source).length,31);
  assert.equal(offlineDecks.filter(d=>!d.source).length,9);
  for(const d of offlineDecks){
   assert.equal(d.cards.reduce((n,c)=>n+c.count,0),40,d.name);
@@ -106,9 +106,12 @@ test('history keeps the original rival through draws, repeats, reloads and the f
  let book=start();
  for(let i=0;i<32;i++){
   const b=match(book),opponent=nextOpponent(book.run).name;
-  b.state.winner=i===31?1:i?0:null;
+  b.state.winner=i===31?1:i?0:null; b.state.turn=7; b.state.first=i%2;
   book=updateRun(book,b,i?'win':'draw',encodeBattleData,()=>0);
   assert.equal(book.history[0].opponent,opponent);
+  assert.equal(book.history[0].personalBest,i>0&&i<31);
+  assert.equal(book.history[0].turn,7);
+  assert.equal(book.history[0].first,i%2);
   assert.equal(updateRun(book,b,'win',encodeBattleData),book);
   book=readBook({getItem:()=>JSON.stringify(book)});
   if(!i)assert.equal(book.history[0].result,'引き分け');

@@ -49,7 +49,13 @@ export function comboExpectation(s,a,e){
     assert.ok(at('grave',id));
     return;
    }
-   if(next()?.op==='g22Replace'&&next().entryUid===id)return false;
+   if(next()?.op==='g22Replace'&&next().entryUid===id){
+    const pending=s.g22Entries?.find(x=>x.inst.uid===id);
+    assert.equal(pending?.p,p);
+    assert.equal(pending.inst.cardId,creature.cardId);
+    assert.ok(pending.choices.length&&!at('grave',id)&&!at('battle',id));
+    return;
+   }
    if(bounce&&events().some(x=>x.type==='leave'&&x.cardId===creature.cardId&&x.text.includes('手札へ'))){
     moved('grave','hand',id);
     assert.ok(at('hand',id).incarnation>before);
@@ -237,12 +243,21 @@ export function comboExpectation(s,a,e){
   const uid=t.remaining[0],declared=[...t.declared,uid];
   if(!at('hand',uid))return;
   const resolve=op==='ninjaDeclare'?'ninjaResolve':'revResolve';
+  // Declaration is allowed even when a restriction prevents entering later.
+  const blocked=op==='revDeclare'&&declared.length===1&&t.remaining.length===1&&
+   !e.canEnterCreature(s,p,e.card(at('hand',uid)),{origin:'hand',execution:false});
+  const serial=s.effectSerial;
   return ()=>{
    if(next()?.op===op){
     assert.deepEqual(next().declared,declared);
     assert.deepEqual(next().remaining,t.remaining.slice(1));
    }else if(next()?.op===resolve)assert.ok(declared.includes(next().uid));
    else if(s.decision?.type==='effectOrder'||next()?.op?.endsWith('Declare')){
+    if(blocked&&next()?.op==='ninjaDeclare'&&!s.pendingEffects.some(x=>x.task?.op===resolve&&x.task.uid===uid)){
+     assert.ok(s.effectSerial>serial&&at('hand',uid)&&!at('battle',uid));
+     assert.equal(s.attack.attacker,t.attacker);assert.equal(next().p,q);
+     return;
+    }
     for(const picked of declared)assert.ok(s.pendingEffects.some(x=>x.task?.op===resolve&&x.task.uid===picked));
    }else return false;
   };
@@ -312,7 +327,23 @@ export function comboExpectation(s,a,e){
  if(op==='g2_Invade'&&v===true){
   const base=s.attack.attacker;
   assert.ok(at(t.origin,t.uid));
-  return ()=>stacked(t.uid,base);
+  const castle=t.origin!=='battle'&&s.players[q].shields.some(x=>[x,...(x.shieldStack||[])].some(y=>y.faceUp&&e.card(y).g26Hustle));
+  return ()=>{
+   if(next()?.op==='g22Replace'){
+    const pending=s.g22Entries.find(x=>x.inst.uid===t.uid);
+    assert.equal(next().entryUid,t.uid);assert.equal(pending.p,p);
+    assert.equal(pending.baseUid,base);assert.equal(pending.inst.cardId,t.cardId);
+    assert.ok(pending.choices.length&&at('battle',base)&&!at('battle',t.uid)&&!at(t.origin,t.uid));
+    assert.ok(!events().some(x=>x.type==='invasion'&&x.cardId===t.cardId));
+    return;
+   }
+   if(castle&&events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===t.cardId)){
+    assert.ok(at('mana',t.uid)&&!at('battle',t.uid)&&at('battle',base));
+    assert.ok(!events().some(x=>x.type==='invasion'&&x.cardId===t.cardId));
+    return;
+   }
+   stacked(t.uid,base);
+  };
  }
  if(op==='g34_Fight240'&&id){
   assert.ok(at('battle',id));

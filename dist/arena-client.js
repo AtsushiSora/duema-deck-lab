@@ -35,7 +35,11 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
   clear();
   const version=epoch,n=++request;
   polling=silent?n:0;
-  const before=silent?JSON.stringify([state.data,state.error]):null;
+  // Refresh the displayed minute on a full count response even if the
+  // count is unchanged. Ticket-only checks do not refresh the timestamp.
+  const countMinute=()=>Array.isArray(state.data?.counts)?Math.floor(state.checkedAt/60000):null;
+  const snapshot=()=>JSON.stringify([state.data,state.error,countMinute()]);
+  const before=silent?snapshot():null;
   if(!silent){state.busy=true;state.error='';emit();}
   try{
    const tab=state.tab;
@@ -79,7 +83,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
    if(epoch===version&&request===n){
     transient=!e.status||e.status===502||e.status===504;
     failures=Math.min(failures+1,4);
-    if(task!=='status'&&(!e.status||e.status>=500))uncertain=true;
+    if(task!=='status'&&(e.missingReply||!e.status||e.status>=500))uncertain=true;
     state.error=uncertain?'操作の反映を確認中です。通信が戻ると自動で確認します。':e.code==='request/schema'?'ランダム対戦はサーバー更新後に使えます。友達と対戦は利用できます。':e.message||'通信を確認してください。';
     if(!silent)notify(state.error);
    }
@@ -87,7 +91,7 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
   }finally{
    if(epoch===version&&request===n){
     polling=0;state.busy=false;
-    if(!silent||before!==JSON.stringify([state.data,state.error]))emit();
+    if(!silent||before!==snapshot())emit();
     schedule();
    }
   }

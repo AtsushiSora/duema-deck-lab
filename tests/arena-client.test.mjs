@@ -112,3 +112,13 @@ test('a sparse inbox check shows one off-lobby banner, clearing it on expiry or 
  assert.equal(c.hub.state.invited,false);
  assert.equal(c.notifications.length,1);
 });
+
+test('an unreadable rematch response requires a status check before another invitation',async()=>{
+ const c=client();
+ const op=c.hub.update('rematch',{code:'ABCD001122334455'});
+ c.requests.shift().reject(Object.assign(Error('lost'),{status:200,missingReply:true}));await op;
+ const retry=c.hub.update('rematch',{code:'ABCD001122334455'});
+ assert.deepEqual(c.requests.map(x=>x.task),['status']);
+ await c.reply({waiting:{mode:'rematch',key:'pending'}});await retry;
+ assert.equal(c.hub.state.data.waiting.key,'pending');
+});

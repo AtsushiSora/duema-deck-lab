@@ -51,6 +51,11 @@ try{
    });
    assert.deepEqual(picture,[1200,630]);
    await click(quick);await battle();
+   await p.goto(origin+'/guide/');
+   const fast=p.locator('a[href="/#quick-cpu"]').first();
+   assert.equal(await fast.count(),1);
+   await p.goto(new URL(await fast.getAttribute('href'),origin).href);await battle();
+   assert.equal(new URL(p.url()).hash,'');
    for(const path of ['/cards/dm26rp4/','/decks/meta/jokers/','/decks/beginner/','/decks/budget/']){
     await p.goto(origin+path);await fits();
     const launch=p.locator('a[href*="#play="]').first();

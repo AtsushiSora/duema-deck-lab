@@ -57,6 +57,7 @@ export function simulationPool(makeWorker,lanes,aggregate,hidden=()=>globalThis.
    const played=[...data.played];
    const batch=simulationBatch(data,aggregate,message=>{
     if(message.type==='progress')played.push(message.game);
+    if(message.type==='done'){played.length=0;clear();}
     pool.onmessage({data:message});
    });
    // A browser can reject an extra worker under memory pressure. Preserve all
@@ -67,7 +68,11 @@ export function simulationPool(makeWorker,lanes,aggregate,hidden=()=>globalThis.
     try{
      const single=makeWorker();
      workers.add(single);
-     single.onmessage=event=>{if(!stopped)pool.onmessage(event);};
+     single.onmessage=event=>{
+      if(stopped||!workers.has(single))return;
+      if(event.data?.type==='done'||event.data?.type==='error')clear();
+      pool.onmessage(event);
+     };
      single.onerror=event=>{if(!stopped)pool.onerror(event);};
      single.postMessage({...data,played});
     }catch(e){pool.onerror(e);}

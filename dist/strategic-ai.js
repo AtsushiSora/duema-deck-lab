@@ -3,7 +3,7 @@ import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.j
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
 import {heroCardRole} from './hero-draw.js?v=0.722.138';
-import {visibleFinishRoutes} from './attack-plan.js?v=0.722.132';
+import {visibleFinishRoutes} from './attack-plan.js?v=0.722.144';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.
@@ -98,6 +98,9 @@ const recipes=[
  ['grave','dm26rp4-032','dm25rp1-S10','dm22rp1-017','dm25rp4-OR1'],
  ['tempo','dmex18-029','dm22rp1-7A','dm22ex1-037','dmbd10-010'],
  ['grave','dmex10-012','dm23ex1-004','dm23rp2-005','dm26rp4-024'],
+ ['combo','dmsd01-011','dm26rp3-013','dmex12-s03','dm26rp3-S003'],
+ ['guard','dm26rp1-047','dm26rp2-010','dm26rp4-003','dm26rp4-S011'],
+ ['combo','dm26ex1-N025','dm23ex2-009','dmex12-s16','dm26rp4-S011'],
 ];
 const strategies=new WeakMap();
 export function deckTactic(known){
@@ -936,13 +939,13 @@ export function createStrategicAI(api){
    if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=n+1),cost:f.cost});
   }
   const starters=tactic?hand.filter(x=>x.id===tactic.setup).flatMap(x=>faces(x.c).filter(f=>f.cost>=n+1&&f.cost<=n+2)
-    .map(f=>({uid:x.uid,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
+    .map(f=>({uid:x.uid,cost:f.cost,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
   return a=>{
    if(a.kind!=='charge')return 0;
    const supply=api.colors(card(a.cardId));
    const funds=lines.some(line=>a.uid!==line.uid&&line.targets.some(x=>x.uid!==a.uid)&&
     (colors.has('光')||supply.includes('光'))&&(line.cost>n+1||supply.length===1));
-   const starts=starters.some(x=>x.uid!==a.uid&&x.needs.length&&x.needs.every(k=>supply.includes(k)));
+   const starts=starters.some(x=>x.uid!==a.uid&&(x.cost>n+1||supply.length===1)&&x.needs.length&&x.needs.every(k=>supply.includes(k)));
    // If charging the only partner breaks a funded pair, prefer an
    // interchangeable source of the same color. Never lock out the last color.
    const pairs=lines.filter(line=>line.targets.length);

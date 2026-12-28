@@ -38,3 +38,17 @@ test('production worker completes300 No02 games against ready lists without unre
 test('Zard end optional choice skips both operations or requires the draw with destruction under2022 ruling',()=>{const s=setup();give(s,0,'battle',[Z]);give(s,1,'battle',[W]);s.g2Spells=[s.turn,null];const n=s.players[0].hand.length;end(s);assert.equal(s.decision.task.op,'g2_End');pick(s,null);assert.equal(s.players[1].battle.length,1);assert.equal(s.players[0].hand.length,n);const t=setup();give(t,0,'battle',[Z]);give(t,1,'battle',[W]);t.g2Spells=[t.turn,null];end(t);pick(t,true);pick(t,t.players[1].battle[0].uid);assert.equal(t.players[1].battle.length,0);assert.equal(t.players[0].hand.length,1);assert.notEqual(t.decision?.type,'draw');});
 test('a low-cost Charger ignored by Genmu has no competing mana replacement when cast with Zard',()=>{const s=setup(),id='dm22ex1-030';give(s,0,'hand',[id]);const uid=s.players[0].hand[0].uid;give(s,1,'battle',[GEN]);cast(s,Z);pick(s,v=>v?.face===1);assert.ok(s.players[0].deck.some(x=>x.uid===uid));assert.equal(s.players[0].deck.at(-1).uid,uid);assert.equal(s.resolvingSpell??null,null);assert.notEqual(s.decision?.task?.op,'g2_Finish');});
 test('Charger self-movement takes priority over Zard for normal and Gachinko spells without a destination choice',()=>{for(const id of['dm23rp2-045','dm22ex1-030']){const s=setup();give(s,0,'hand',[id]);const uid=s.players[0].hand[0].uid;cast(s,Z);pick(s,v=>v?.face===1);drain(s);assert.ok(s.players[0].mana.some(x=>x.uid===uid));assert.equal(s.resolvingSpell??null,null);assert.equal(e.physicalCards(s).filter(x=>x.uid===uid).length,1);}});
+
+test('Hustle Castle redirects SSS invasion to mana without a false stacking announcement',()=>{
+ for(const origin of ['hand','mana']){
+  const s=setup(),[base]=give(s,0,'battle',[C]),[invader]=give(s,0,origin,[I]);
+  const [castle]=give(s,1,'shields',['dm26rp1-047']);castle.faceUp=true;
+  attack(s);pick(s,true);
+  assert.equal(s.decision.task.op,'g2_Invade');
+  pick(s,true);
+  assert.ok(s.players[0].battle.some(x=>x.uid===base.uid));
+  assert.ok(s.players[0].mana.some(x=>x.uid===invader.uid));
+  assert.ok(s.log.some(x=>x.type==='entryReplace'&&x.cardId===I));
+  assert.ok(!s.log.some(x=>x.type==='invasion'&&x.cardId===I));
+ }
+});
