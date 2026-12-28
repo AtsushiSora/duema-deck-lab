@@ -64,9 +64,20 @@ export function comboExpectation(s,a,e){
  }
  if(op==='elementBounce'&&id&&at('battle',id,q)){
   const original=at('battle',id,q),target=original.cardId;
+  const layers=(original.under??[]).map(x=>({uid:x.uid,cardId:x.cardId}));
   const base=e.card(original).starEvolution&&original.under?.[0]?.uid,shield=original.exLifeShieldUid;
   return ()=>{
    const log=events(),leave=log.findIndex(x=>x.type===(base?'reconstruct':'leave')&&x.cardId===target&&x.text.includes('手札へ'));
+   const neo=log.findIndex(x=>x.type==='gNeoReplace'&&x.cardId===target);
+   if(neo>=0&&layers.length){
+    const remaining=at('battle',id,q);
+    assert.ok(remaining&&!remaining.under?.length);
+    for(const layer of layers){
+     if(at('hand',layer.uid,q))continue;
+     assert.ok(at('grave',layer.uid,q)&&log.slice(neo+1).some(x=>x.type==='discard'&&x.cardId===layer.cardId));
+    }
+    return;
+   }
    if(shield&&log.some(x=>x.type==='exLifeReplace'&&x.cardId===target)){
     moved('shields','grave',shield,q);
     assert.ok(at('battle',id,q)&&!at('battle',id,q).exLifeShieldUid);
@@ -107,7 +118,7 @@ export function comboExpectation(s,a,e){
   const locked=!discard&&s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g44Apul);
   return ()=>{
    if(locked)return selected.forEach(uid=>assert.ok(at('mana',uid)));
-   if(id&&next()?.op===op&&next().source===t.source&&next().name===t.name){
+   if(id&&next()?.op===op&&next().source===t.source&&next().name===t.name&&(discard||selected.length<t.max)){
     assert.deepEqual(next().selected,selected);
     for(const uid of selected)assert.ok(at(from,uid));
    }else if(discard&&selected.some(uid=>at('hand',uid))){

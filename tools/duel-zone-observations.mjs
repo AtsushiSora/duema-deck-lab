@@ -471,7 +471,10 @@ export function zoneExpectation(s,a,e){
      assert.equal(pending.entryUid,id);
     }else if(to==='battle'&&!at(from,id)&&!at(to,id)&&
       s.extTasks?.some(r=>r.op==='g20Deploy'&&r.p===p&&r.source===t.source&&r.uid===id)){
-     assert.ok(picked.slice(0,-1).some(uid=>at('battle',uid)),'first deployment still missing');
+     if(pending?.op==='g20Deploy'&&pending.uid===picked[0]){
+      assert.deepEqual(picked.filter(x=>at('g20Holding',x)),picked);
+      for(const x of picked)assert.ok(!at(from,x)&&!at('battle',x));
+     }else assert.ok(picked.slice(0,-1).some(uid=>at('battle',uid)),'first deployment still missing');
      assert.equal(e.physicalCards(s).filter(x=>x.uid===id).length,1);
     }else if(['g20Deploy','g34_Put'].includes(pending?.op)&&!at(to,id)){
      if(pending.op==='g34_Put'&&pending.selected?.length){

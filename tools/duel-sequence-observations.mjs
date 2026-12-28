@@ -211,7 +211,7 @@ export function sequenceExpectation(s,a,e){
   const pool=layers(meteor?at('battle',uid).under:own.battle),shields=ids(opp.shields);
   if(!selected.every(x=>pool.includes(x)))return;
   return ()=>{
-   assert.ok(at('battle',uid));
+   if(meteor||!selected.includes(uid)||selected.length<3)assert.ok(at('battle',uid));
    if(selected.length<3){
     follow(op,{uid,selected});
     assert.ok(selected.every(x=>layers(own.battle).includes(x)));

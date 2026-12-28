@@ -1,3 +1,4 @@
+import {chainExpectation} from './duel-chain-observations.mjs';
 import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
 import {batchExpectation} from './duel-batch-observations.mjs';
@@ -91,6 +92,8 @@ export function expectation(s,a,e){
   assert.equal(choice?.type,'dddSummon');
   return ()=>assert.notEqual(s.decision,choice,'DDD choice did not resolve');
  }
+ const chain=chainExpectation(s,a,e);
+ if(chain)return chain;
  const prior=zoneExpectation(s,a,e)??choiceExpectation(s,a,e);
  if(!prior)return resolutionExpectation(s,a,e)??sequenceExpectation(s,a,e)??batchExpectation(s,a,e);
  // Only use a second contract when the primary explicitly defers. An

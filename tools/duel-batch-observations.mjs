@@ -75,7 +75,7 @@ export function batchExpectation(s,a,e){
  if(op==='g34_EachPlayer459'&&t.origin==='battle'&&t.to==='grave'&&id&&!t.g1519EachN){
   const rows=[...t.selected,v];
   assert.equal(v.p,t.order[t.index]);
-  if(t.index+1<t.order.length)return ()=>{
+  if(t.index+1<t.order.length&&s.players[t.order[t.index+1]].battle.length)return ()=>{
    follow(op,{index:t.index+1,selected:rows});
    for(const row of rows)assert.equal(at('battle',row.uid,row.p)?.incarnation,row.incarnation);
   };
@@ -145,6 +145,11 @@ export function batchExpectation(s,a,e){
   const rest=ids(own.g21Holding).filter(x=>x!==id);
   return ()=>{
    enter();log('gaiaSummon',card);
+   if(rest.length&&events('kiyonagaMana').length){
+    assert.equal(own.g21Holding.length,0);
+    for(const x of [...rest,...t.rest])assert.ok(at('mana',x));
+    return;
+   }
    assert.deepEqual(ids(own.g21Holding),rest);
    if(rest.length)follow(op,{p});
   };
@@ -266,7 +271,14 @@ export function batchExpectation(s,a,e){
   const card=at('deck',id).cardId,replace=move('deck','grave',id);
   return ()=>{replace();log('entryReplace',card);assert.ok(!at('battle',id))};
  }
- if(op==='g16NaturalGo'&&v===null)return top(2);
+ if(op==='g16NaturalGo'&&v===null){
+  const field=ids(own.battle),hand=ids(own.hand);
+  return ()=>{
+   assert.notEqual(s.decision,d);
+   assert.deepEqual(ids(own.battle),field);
+   assert.deepEqual(ids(own.hand),hand);
+  };
+ }
  if(op==='g50_SacrificeDraw'&&id){
   const die=departure(s,p,id,'grave'),draw=top(2);
   if(die&&draw)return ()=>{die();draw()};
@@ -319,7 +331,11 @@ export function batchExpectation(s,a,e){
  }
  if((op==='g31_Meteor'||op==='g45_Meteor')&&id&&layers(at('battle',t.uid)?.under).includes(id))return ()=>{
   assert.ok(at('grave',id)&&!layers(at('battle',t.uid).under).includes(id));
-  follow(op==='g31_Meteor'?'g34_Execute':'g45_ManaSpell');
+  if(op==='g45_Meteor'&&next().op!=='g45_ManaSpell'){
+   const eligible=own.mana.some(x=>e.playFaces(e.card(x)).some(c=>c.type==='spell'&&c.cost<=6&&
+    (c.civilizations??[c.civ]).some(color=>['火','闇'].includes(color))));
+   assert.ok(!eligible,'eligible mana spell was skipped');
+  }else follow(op==='g31_Meteor'?'g34_Execute':'g45_ManaSpell');
  };
  if(op==='g45_ManaSpell'&&id){
   const card=at('mana',id).cardId;
@@ -456,8 +472,14 @@ export function batchExpectation(s,a,e){
  // Babylonia asks for the draw replacement before committing the original
  // hand-to-deck choice. Check the preview, then both players at commit.
  if(op==='g45_Babylonia'&&id&&at('hand',id,q)){
-  const hand=unchanged('hand',q);
+  const hand=unchanged('hand',q),[first]=availableTop(opp,1),remaining=ids(opp.hand).filter(x=>x!==id);
   return ()=>{
+   if(next().type!=='drawReplacement'&&first){
+    assert.deepEqual(ids(opp.hand),[...remaining,first]);
+    assert.equal(opp.deck.at(-1).uid,id);
+    assert.ok(events('draw').some(x=>x.player===q));
+    return;
+   }
    hand();follow('drawReplacement',{stage:'replace',player:p});
    assert.equal(next().baseDecision.choices[next().action.choice].value,id);
    assert.ok(next().replacementSources.some(x=>x.uid===t.uid));

@@ -175,9 +175,14 @@ function replacement({s,a,d,p,e,at,logged,moved}){
   };
  }
  if(a.kind==='replaceUltra'&&d.type==='leaveReplace'){
-  const exchange=s.leaving.rows.find(r=>r.uid===d.uid)?.exchange;
+  const exchange=s.leaving.rows.find(r=>r.uid===d.uid)?.exchange,start=s.log.length;
   return ()=>{
-   if(a.uid!==d.uid)assert.ok(at('battle',d.uid));
+   if(a.uid!==d.uid&&!at('battle',d.uid)){
+    const log=s.log.slice(start),saved=log.findIndex(x=>x.type==='ultraSaver'&&x.cardId===a.cardId);
+    const later=log.findIndex(x=>x.type==='afterBattle');
+    const card=at('grave',d.uid);
+    assert.ok(saved>=0&&later>saved&&card&&log.slice(later+1).some(x=>x.type==='leave'&&x.cardId===card.cardId));
+   }
    if(exchange)assert.ok(at('battle',a.uid));
    else if(s.leaving?.rows.some(r=>r.uid===d.uid&&r.plan?.uid===a.uid))assert.ok(at('battle',a.uid));
    else moved('battle',a.to||'grave',a.uid);
@@ -711,7 +716,7 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  if(op==='g38_PartySend'&&id){
   const to=['shields','mana','hand'][t.stage];
   assert.ok(find(t.selected,id)&&!t.used.includes(id));
-  return ()=>moved('battle',to,id,t.owner);
+  return departure(s,t.owner,id,to);
  }
  if(op==='g20Takeback'||op==='shieldCreature'){
   if(!id)return;
@@ -731,6 +736,10 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  }
  if(op==='s6OniBounce'&&v===true&&at('battle',t.uid,t.owner)?.incarnation===t.incarnation){
   const target=at('battle',t.uid,t.owner);
+  if(s.g26Extreme?.[t.owner]&&t.owner!==p&&e.isCreature(s,target))return ()=>{
+   assert.equal(at('battle',t.uid,t.owner)?.incarnation,t.incarnation);
+   assert.ok(!events().some(x=>x.type==='leave'&&x.cardId===target.cardId));
+  };
   const protectedByJista=s.players[t.owner].battle.some(x=>e.card(x).g42Jista&&e.isCreature(s,x)&&!e.abilitiesIgnored(s,x));
   if(protectedByJista&&e.isCreature(s,target)&&e.power(target,target.uid===s.attack?.attacker,s)>=12000){
    const under=ids(target.under??[]);
