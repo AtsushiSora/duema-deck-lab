@@ -496,7 +496,7 @@ function shell(html){
  if(folds.length)for(const x of root.querySelectorAll('details[data-fold]'))if(folds.includes(x.dataset.fold))x.open=true;
  if(routeHistory&&!restoringPage)capturePage();
 }
-function routeCard({title,note,iconName='decks',action='nav',target='',primary=false,creature=''}){return `<button class="route-card ${primary?'route-primary':''} ${creature?'has-creature art-'+PAGE_CREATURES[creature].side:''}" data-action="${action}" ${target?`data-${action==='prepare-match'?'mode':'view'}="${esc(target)}"`:''}>${creature?pageCreatureArt(creature,'route-creature-art'):''}<span class="route-icon">${icon(iconName,25)}</span><span class="route-copy"><strong>${title==='自動シミュレーション'?'自動<span class="route-nowrap">シミュレーション</span>':esc(title)}</strong><small>${esc(note)}</small></span><span class="route-arrow" aria-hidden="true">${icon('chevron',17)}</span></button>`;}
+function routeCard({title,note,iconName='decks',menu=false,action='nav',target='',primary=false,creature=''}){return `<button class="route-card ${primary?'route-primary':''} ${creature?'has-creature art-'+PAGE_CREATURES[creature].side:''}" data-action="${action}" ${target?`data-${action==='prepare-match'?'mode':'view'}="${esc(target)}"`:''}>${creature?pageCreatureArt(creature,'route-creature-art'):''}<span class="route-icon">${menu?menuEmblem(target):icon(iconName,25)}</span><span class="route-copy"><strong>${title==='自動シミュレーション'?'自動<span class="route-nowrap">シミュレーション</span>':esc(title)}</strong><small>${esc(note)}</small></span><span class="route-arrow" aria-hidden="true">${icon('chevron',17)}</span></button>`;}
 // Crop the approved art sprite in SVG; labels remain real text for zoom and accessibility.
 function homeCard({title,note,iconName,target,art,window}){return `<button class="home-card home-card--${art}" data-action="nav" data-view="${target}"><svg class="home-card-art" viewBox="${window}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="assets/home-creatures.webp" width="941" height="1672"/></svg><span class="home-card-copy"><span class="home-card-icon" aria-hidden="true">${icon(iconName,25)}</span><strong>${esc(title)}</strong><small>${esc(note)}</small></span></button>`;}
 // Keep the server-rendered introduction when the home screen replaces the splash.
@@ -595,7 +595,41 @@ function homeGuideLink(){
    <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg>
  </a>`;
 }
-function showAppMenu(){showDialog('メニュー',`<nav class="app-menu-list" aria-label="主要ページ">${[['home','home','ホーム','最初の画面へ'],['duel','battle','対戦する','対戦方法を選ぶ'],['decks','decks','デッキ管理','作成・編集・カード一覧'],['records','analysis','戦績・分析','手動対戦の戦績と自動対戦の記録'],['account','account','アカウント',accountState.user?.name||'ログイン・デッキ保存・プレイ時間']].map(([v,i,title,note])=>routeCard({title,note,iconName:i,target:v})).join('')}</nav><div class="app-menu-tools">${location.origin==='https://duema-deck-lab.com'?'<a class="details-link" href="/guide/"'+guideTarget()+'>カード・デッキ・サプライを探す →</a>':''}<button class="details-link" data-action="install-help">ホーム画面に追加</button><button class="details-link" data-action="release-notes">今回の更新内容</button><button class="details-link" data-action="display-settings">表示設定</button><button class="details-link" data-action="about">対応カード・ルールについて</button><button class="details-link" data-action="check-update">更新を確認</button><small>v${APP_VERSION} · この端末に保存</small></div>`);}
+// The main menu has one badge per destination. Keep the shared line icons for compact controls.
+const menuEmblems={
+ home:`<path d="M7 15 18 6l11 9v14l-2 2H9l-2-2Z"/>
+  <path fill="#095346" d="M18 9 7 18v2L18 11l11 9v-2ZM14 31V21l4-2 4 2v10Z"/>
+  <path fill="#fff4cf" d="M2 15 18 2l16 13-2.5 3L18 7 4.5 18Z"/>
+  <path fill="#ffe096" d="m18 11 3 3-3 3-3-3Z"/>`,
+ duel:`<g stroke="#461d24" stroke-width="1.15" stroke-linejoin="round">
+  <path d="m5 4 6 1 16 18-4 4L5 10Z"/><path d="m31 4-6 1L9 23l4 4 18-17Z"/>
+  </g><path fill="#fff4e3" d="M5 4 6 10l10 10 2-2Zm26 0-6 2L10 23l2 2Z"/>
+  <path stroke="#fda77c" stroke-width="3.6" stroke-linecap="round" d="m5 31 7-7m12 0 7 7"/>
+  <path fill="#ffe0a0" d="m5 21 2-3 11 11-3 2ZM18 29l11-11 2 3-10 10Z"/>
+  <path fill="#fff3cc" d="m4 29 3 3-3 2-2-2Zm28 0-3 3 3 2 2-2Z"/>`,
+ decks:`<g stroke="#092844" stroke-width="1.6">
+  <rect x="4" y="6" width="16" height="24" rx="2.5" transform="rotate(-16 12 18)" fill="#5ab9ff"/>
+  <rect x="10" y="4" width="16" height="24" rx="2.5" fill="#d5f6ff"/>
+  <g transform="rotate(13 24 20)"><rect x="16" y="8" width="16" height="24" rx="2.5"/>
+  <rect x="18.5" y="10.5" width="11" height="19" rx="1" fill="#154990" stroke="none"/>
+  <path fill="#ffe9ab" stroke="none" d="m24 13 1.6 5 3.4 2-3.4 1.8L24 27l-1.7-5.2L19 20l3.3-2Z"/></g></g>`,
+ records:`<rect x="4" y="21" width="6.5" height="10" rx="1.3"/>
+  <rect x="14.75" y="16" width="6.5" height="15" rx="1.3"/>
+  <rect x="25.5" y="12" width="6.5" height="19" rx="1.3"/>
+  <path d="m4 16 9-8 6 3 10-7" fill="none" stroke="#ffe9ac" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path fill="#ffe9ac" d="M24 2h8l-2 8Z"/>`,
+ account:`<circle cx="16" cy="11.5" r="7.5"/>
+  <path d="M3 29q1-9 9-9h8q8 0 9 9l-2 2H5Z"/>
+  <path fill="#795321" d="M11 20h10l-5 7Z"/>
+  <path fill="#fff7d0" stroke="#654417" stroke-width="1" d="m29 2 1.7 4.7L35 9l-4.3 1.7L29 16l-2-5.3L23 9l4-2.3Z"/>`
+};
+function menuEmblem(view){
+ const paint='menu-metal-'+view;
+ return `<svg class="menu-emblem" width="32" height="32" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+  <defs><linearGradient id="${paint}" x2="0" y2="1"><stop stop-color="var(--shine)"/><stop offset="1" stop-color="var(--enamel)"/></linearGradient></defs>
+  <g fill="url(#${paint})">${menuEmblems[view]}</g></svg>`;
+}
+function showAppMenu(){showDialog('メニュー',`<nav class="app-menu-list" aria-label="主要ページ">${[['home','ホーム','最初の画面へ'],['duel','対戦する','対戦方法を選ぶ'],['decks','デッキ管理','作成・編集・カード一覧'],['records','戦績・分析','手動対戦の戦績と自動対戦の記録'],['account','アカウント',accountState.user?.name||'ログイン・デッキ保存・プレイ時間']].map(([v,title,note])=>routeCard({title,note,menu:true,target:v})).join('')}</nav><div class="app-menu-tools">${location.origin==='https://duema-deck-lab.com'?'<a class="details-link" href="/guide/"'+guideTarget()+'>カード・デッキ・サプライを探す →</a>':''}<button class="details-link" data-action="install-help">ホーム画面に追加</button><button class="details-link" data-action="release-notes">今回の更新内容</button><button class="details-link" data-action="display-settings">表示設定</button><button class="details-link" data-action="about">対応カード・ルールについて</button><button class="details-link" data-action="check-update">更新を確認</button><small>v${APP_VERSION} · この端末に保存</small></div>`);}
 function manualRecordTotals(){
  const rows={...saved.manualResults};
  for(const [id,value] of Object.entries(saved.heroProgress||{})){
