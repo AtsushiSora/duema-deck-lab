@@ -70,3 +70,34 @@ html[data-playmat]:not([data-playmat="standard"]) .own-field,html[data-opponent-
 .watch-steps li{padding:6px;overflow-wrap:anywhere}
 .watch-steps b{display:block;font-size:12px}
 .watch-steps [aria-current]{background:#113c36;color:white;border-left:3px solid #34e5bf}
+
+/* CPU観戦では縦画面でも実況と再生操作を同じ行に置く。 */
+@media(max-width:620px) and (orientation:portrait){
+ body.manual-playing.manual-spectating:is(.expanded-playing,.tabletop-playing) .tabletop-status.is-unified:has(>.board-back){
+  display:flex;flex-flow:row nowrap;align-items:center;gap:3px;padding:3px 4px 4px;
+  box-sizing:border-box;flex:0 0 46px;height:46px;min-height:46px;max-height:46px;
+ }
+ body.manual-playing.manual-spectating:is(.expanded-playing,.tabletop-playing) .tabletop-status.is-unified>.board-back{
+  position:static;transform:none;margin:0;flex:0 0 34px;min-width:34px;width:34px;
+ }
+ body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy{
+  flex:1 1 0;min-width:0;height:38px;padding-inline:2px;overflow:hidden;
+ }
+ body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy:not(.is-commentary-collapse){
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:0;flex:1 1 0;
+ }
+ body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-status-copy :is(strong,span[role="status"]){
+  display:block;min-width:0;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ }
+ body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-tools{
+  flex:0 0 clamp(222px,68vw,300px);display:grid;gap:3px;
+  grid-template-columns:1.1fr 1.2fr .9fr .9fr 1.25fr;
+ }
+ body.manual-spectating .tabletop-tools .ai-playback-buttons.is-compact{display:contents}
+ body.manual-playing.manual-spectating .tabletop-status.is-unified .tabletop-tools button{
+  min-width:0;max-width:none;width:100%;min-height:38px;height:38px;padding-inline:2px;white-space:nowrap;
+ }
+ body.manual-playing.manual-spectating .tabletop-status.is-unified :is(.tabletop-tools button:not([data-action="manual-ai-pause"]),.commentary-collapse-label){
+  font-size:clamp(10px,3vw,12px);
+ }
+}

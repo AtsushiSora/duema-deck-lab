@@ -9,7 +9,7 @@ try{
  const [line]=await once(site.stdout,'data'),origin=line.toString().trim().split(' ').at(-1);
  assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
  const errors=[];
- for(const [width,height] of [[375,667],[1280,800]]){
+ for(const [width,height] of [[320,568],[375,667],[390,844],[1280,800]]){
   const page=await browser.newPage({viewport:{width,height},hasTouch:true});
   page.on('pageerror',e=>{console.error(e.message);errors.push(e.message);});
   page.setDefaultTimeout(9000);
@@ -49,12 +49,37 @@ try{
     };
    `});
   });
+  await page.addInitScript(()=>localStorage.setItem('duema-battle-guide-intro-v1','dismissed'));
   await page.goto(origin);
   await page.waitForFunction(()=>window.observeTest&&document.querySelector('[data-action="quick-play"]'));
   const run=mode=>page.evaluate(m=>window.observeTest(m),mode);
   const start=await run('start');
   assert.equal(start.speed,'slow');
   assert.equal(start.cue.stage,'before');
+  if(width<=620){
+   const header=page.locator('.tabletop-status.is-unified:visible');
+   const commentary=header.locator('[data-action="battle-commentary-toggle"]');
+   const checkRow=async()=>{
+    const buttons=await header.locator('button:visible').evaluateAll(nodes=>nodes.map(b=>{
+     const r=b.getBoundingClientRect();
+     return {action:b.dataset.action,left:r.left,right:r.right,center:r.y+r.height/2,overflow:b.scrollWidth-b.clientWidth};
+    }));
+    assert.equal(buttons.length,7);
+    for(const [i,b] of buttons.entries()){
+     assert.ok(Math.abs(b.center-buttons[0].center)<2,`${width}px: ${b.action} on another row`);
+     assert.ok(b.left>=(buttons[i-1]?.right??0)&&b.right<=width,`${width}px: ${b.action} out of bounds`);
+     assert.ok(b.overflow<=1,`${width}px: ${b.action} clipped`);
+    }
+   };
+   for(let i=0;i<3;i++){
+    await checkRow();
+    await commentary.click();
+    await header.locator('.is-commentary-collapse').waitFor();
+    await checkRow();
+    await commentary.click();
+    await header.locator('[data-action="battle-view-toggle"]').click();
+   }
+  }
   const cards=page.locator('.spectator-hands:visible .hand-shelf-card');
   const pick=page.locator('.watch-hand-pick:visible');
   await pick.first().waitFor();
