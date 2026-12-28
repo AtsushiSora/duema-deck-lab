@@ -88,3 +88,27 @@ test('a stale heartbeat cannot poll a replacement queue and transient failures r
  }
  c.hub.entered();
 });
+
+test('a sparse inbox check shows one off-lobby banner, clearing it on expiry or logout',async()=>{
+ const c=client();
+ await c.hub.inbox();
+ assert.equal(c.requests.length,0);
+ const pending=c.hub.open();
+ await c.reply({me:{checkInbox:true}});
+ await pending;
+ for(const invited of [true,true,false]){
+  const promise=c.hub.inbox();
+  assert.equal(c.requests[0].task,'inbox');
+  c.requests.shift().resolve({invited});
+  await promise;
+  const {data,error,invited:received}=c.hub.state;
+  assert.equal(!!arenaBanner(data,error,received),invited);
+ }
+ assert.equal(c.notifications.length,1);
+ const beforeLogout=c.hub.inbox();
+ c.hub.reset(null);
+ c.requests.shift().resolve({invited:true});
+ await beforeLogout;
+ assert.equal(c.hub.state.invited,false);
+ assert.equal(c.notifications.length,1);
+});

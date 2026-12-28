@@ -20,7 +20,7 @@ export function arenaMaintenance(db,{now=Date.now,onError=()=>console.warn('Aren
     // Query inside the transaction so renewed sessions cannot be removed
     // based on an earlier snapshot. Project only the indexed timestamp.
     for(const path of paths){
-     const q=db.collection(path).where('expiresAt','<=',new Date(time)).limit(limit).select('expiresAt');
+     const q=db.collection(path).where('expiresAt','>',new Date(0)).where('expiresAt','<=',new Date(time)).limit(limit).select('expiresAt');
      const snap=await tx.get(q);
      for(const doc of snap.docs){
       const expiry=doc.get('expiresAt')?.toMillis?.();

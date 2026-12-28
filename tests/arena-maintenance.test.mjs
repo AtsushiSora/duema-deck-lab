@@ -29,3 +29,31 @@ test('failed maintenance is nonfatal, rate limited and reports no private detail
  assert.equal(await clean(),0);
  assert.equal(attempts,2);
 });
+
+test('bounded cleanup skips invalid dates, refreshed documents and all permanent collections',async()=>{
+ let now=10000,nextAt=0;
+ const deleted=[],queries=[];
+ const db={
+  doc:path=>path,
+  collection:path=>({
+   path,conditions:[],where(...arg){this.conditions.push(arg);return this;},
+   limit(n){this.count=n;return this;},select(field){assert.equal(field,'expiresAt');return this;}
+  }),
+  runTransaction:fn=>fn({
+   async get(q){
+    if(typeof q==='string')return {exists:!!nextAt,get:()=>({toMillis:()=>nextAt})};
+    queries.push(q.path);
+    assert.deepEqual(q.conditions,[['expiresAt','>',new Date(0)],['expiresAt','<=',new Date(now)]]);
+    assert.equal(q.count,8);
+    return {docs:[0,now-1,now,now+1,NaN].map((at,i)=>({ref:q.path+'/'+i,updateTime:i,get:()=>({toMillis:()=>at})}))};
+   },
+   delete(ref,condition){assert.equal(condition.lastUpdateTime,Number(ref.split('/')[1]));deleted.push(ref);},
+   set(_,row){nextAt=row.nextAt.getTime();}
+  })
+ };
+ const sweep=()=>arenaMaintenance(db,{now:()=>now,onError:()=>assert.fail('cleanup failed')})();
+ assert.equal(await sweep(),8);
+ assert.equal(await sweep(),0);
+ assert.deepEqual(queries,['arenaRooms','arenaMatches','arenaSessions','arenaReports']);
+ assert.deepEqual(deleted,queries.flatMap(x=>[x+'/1',x+'/2']));
+});

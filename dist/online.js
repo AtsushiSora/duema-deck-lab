@@ -5,7 +5,7 @@ import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.138';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,onUsage=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -16,12 +16,12 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    return verified.rules;
   })().catch(()=>{throw Object.assign(Error('友達対戦のカード情報を確認できません。ページを再読み込みしてください。'),{code:'room/version'});});
  }
- let nextLobby=0,identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
+ let needsResume=false,suspended=false,needsFull=false,nextLobby=0,identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
  const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
  const later=()=>{
   cancel(handle);handle=null;
-  if(!active||!identity||state.retry?.automatic===false||arenaCode&&state.room?.phase==='finished')return;
+  if(!active||!identity||state.retry?.automatic===false||['finished','cancelled','expired'].includes(state.room?.phase)&&!state.retry)return;
   const room=state.room;
   const delay=onLobby&&!room&&!arenaCode?60000:arenaCode?(room?.game?.actor===room?.seat?12000:5000):live?.ready?Math.max(interval,liveInterval):interval;
   handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??delay);
@@ -57,7 +57,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
  }
  async function request(body,code,lobby=false){
   // Keep lobby heartbeats independent of the board's cancellation scope.
-  const cached=arenaCode&&!lobby&&!body&&state.connected&&state.room?.code===arenaCode&&state.room.phase==='playing'?state.room:null;
+  const cached=!needsFull&&arenaCode&&!lobby&&!body&&state.connected&&state.room?.code===arenaCode&&state.room.phase==='playing'?state.room:null;
   if(arenaCode&&!lobby)body={op:'arena',task:'game',command:body||{op:'get',code:arenaCode,
     ...(cached?{known:cached.revision,...(cached.arena?.peerQuiet?{peerQuiet:true}:{}),idleChecked:!!cached.arena?.idleChecked,stampTime:cached.arena?.stamp?.at||0}:{})}};
   const generation=epoch,account=identity;
@@ -70,12 +70,14 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
    const honor=entering&&findHonor(getHonor());
    if(honor)body={...body,honorId:honor.id};
+   if(onUsage&&body?.op==='arena')body={...body,meter:true};
    const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
    let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status,missingReply:r.ok});}
    if(!r.ok)throw Object.assign(Error(data?.message||'対戦サーバーに接続できません。'),{code:data?.error,status:r.status});
    if(r.headers.get('x-duema-rules')!==rules.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
+   if(body?.meter&&data.usage&&account===identity){try{onUsage?.(data.usage);}catch{}}
    if(cached&&data.unchanged===true)return cached;
    return lobby?data:data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
@@ -89,7 +91,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
    // A lost or cross-room reply is not confirmation that the game ended.
-   if(!body&&code&&(!room||room.code!==code))
+   if(!body&&(code||arenaCode)&&(!room||room.code!==(code||arenaCode)))
     throw Object.assign(Error('対戦ルームを再確認しています。'),{missingReply:true});
    // A delayed read must not roll back the board or re-enable obsolete moves.
    if(room&&room.code===state.room?.code&&Number.isSafeInteger(state.room.revision)&&
@@ -98,22 +100,31 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    }
    // A successful move must acknowledge this room and advance its revision.
    // Treat ambiguous replies like a lost response; never retry the mutation.
-   if(body?.op==='move'&&(!room||room.code!==body.code||!Number.isSafeInteger(room.revision)||room.revision<=body.revision))
+   if(body&&Number.isSafeInteger(body.revision)&&(!room||room.code!==body.code||!Number.isSafeInteger(room.revision)||room.revision<=body.revision))
     throw Object.assign(Error('操作後の盤面を確認できません。'),{missingReply:true});
-   verifiedRules=true;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
-   const restored=!!state.retry&&!body&&!!room;
-   if(body||changed||notified){state.transport={phase:body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
+   const previous=state.room,same=!!room&&previous?.code===room.code;
+   if(same&&[0,1].includes(previous.seat)&&room.seat!==previous.seat)
+    throw Object.assign(Error('対戦席を再確認しています。'),{missingReply:true});
+   if(!body&&room&&live?.code===room.code&&live.revision>room.revision){
+    // Consume one queued notification immediately. Back off on repeated stale reads.
+    if(live.pending){needsFull=true;state.connected=false;changed=true;return null;}
+    throw Object.assign(Error('更新された盤面を再取得しています。'),{missingReply:true});
+   }
+   const repaired=same&&previous.revision===room.revision&&JSON.stringify(previous.game)!==JSON.stringify(room.game);
+   needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
+   const restored=(!!state.retry||needsResume)&&!body&&!!room;needsResume=false;
+   if(body||changed||notified){state.transport={phase:repaired?'repaired':body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
    state.feedback=updateOnlineFeedback(state.room,room,state.feedback);state.room=room;state.connected=true;state.loaded=true;state.error=null;state.retry=null;return room;
   }catch(e){
    if(generation===epoch){
-    failures=Math.min(failures+1,10);
+    needsFull=true;failures=Math.min(failures+1,10);
     const interrupted=e.missingReply||e.name==='AbortError'||e.code==='auth/network-request-failed'||(e.name==='TypeError'&&!e.status&&!e.code);
     if(body&&(interrupted||e.status>=500))unconfirmedOp=body.op;
     const error=interrupted
      ?unconfirmedOp?'操作の反映を確認できません。再送せず、接続の復旧をお待ちください。'
       :state.room?.game?'最新の盤面を取得できません。最後に受信した盤面を表示しています。':'ルーム情報を取得できません。通信環境をご確認ください。'
      :e.message||'通信が切れました。再接続してください。';
-    const retry={automatic:!needsUserAction(e),delay:Math.min(interval*2**failures,Math.max(interval,60000))};
+    const retry={automatic:!needsUserAction(e),delay:e.status===409&&body?.revision!=null?500:Math.min(interval*2**failures,Math.max(interval,60000))};
     changed=state.connected||state.error!==error||JSON.stringify(state.retry)!==JSON.stringify(retry);
     state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
    }
@@ -132,9 +143,14 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
  }
- function reset(){nextLobby=0;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ function reset(){needsFull=needsResume=false;nextLobby=0;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
+  suspended=!value;
+  if(!active&&state.room?.phase==='playing'){
+   needsFull=needsResume=true;verifiedRules=false;
+   state.connected=false;state.transport={phase:'paused'};
+  }
   if(active)nextLobby=0;
   // Invalidate the old background read before reconnecting. Mutations
   // are kept alive and reconciled by revision, never replayed.
@@ -142,11 +158,11 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    epoch++;controller?.abort();reading=false;verifiedRules=false;state.connected=false;
    if(state.transport?.phase==='receiving')state.transport=null;
   }
-  if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
+  if(!active)stopWatching();else{syncWatch();if(needsResume&&!state.busy){state.transport={phase:'connecting'};emit();}}cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  let submitting=null;
  const mutation=async(op,body={})=>{
   const generation=epoch,who=identity;
-  if(!who||state.busy||submitting?.epoch===generation)return null;
+  if(!who||suspended&&state.room?.phase==='playing'||state.busy||submitting?.epoch===generation)return null;
   const ticket={epoch:generation};
   submitting=ticket;
   try{
@@ -154,7 +170,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
     await refresh();
     if(generation!==epoch||who!==identity||!state.connected||!verifiedRules)return null;
    }
-   if('revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
+   if(suspended&&state.room?.phase==='playing'||'revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
    return await run({op,requestId:crypto.randomUUID(),...body});
   }finally{if(submitting===ticket)submitting=null;}
  };
@@ -168,7 +184,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
  function openArena(code){
   if(!identity||state.busy||!/^([0-9A-F]{16})$/.test(code))return null;
   epoch++;controller?.abort();cancel(handle);stopWatching();reading=false;reset();
-  verifiedRules=false;arenaCode=code;active=true;
+  verifiedRules=false;arenaCode=code;active=true;suspended=false;
   return refresh();
  }
  return{arena,openArena,endIdle:()=>(arenaCode?state.room?.arena?.canEndIdle:state.room?.canEndIdle)?mutation('endIdle',{code:state.room.code,revision:state.room.revision}):null,stamp:index=>arenaCode?mutation('stamp',{code:arenaCode,index}):null,setIdentity,setActive,refresh,externalCondition2750:(owner,condition)=>mutation('externalCondition2750',{code:state.room?.code,revision:state.room?.revision,owner,condition}),draw:op=>{if(!['offerDraw','acceptDraw','declineDraw','withdrawDraw'].includes(op))return null;return mutation(op,{code:state.room?.code,revision:state.room?.revision,offerId:state.room?.drawOffer?.id});},reviewFeedback(delta){const f=state.feedback;if(!f||![-1,1].includes(delta))return;const next=Math.max(0,Math.min(f.items.length-1,f.index+delta));if(next!==f.index){f.index=next;emit();}},getState:()=>structuredClone(state),create:deck=>mutation('create',{deck}),join:(code,deck)=>mutation('join',{code,deck}),move:(actionId,number,expected=state.room)=>mutation('move',{code:expected?.code,revision:expected?.revision,actionId,...(number!==undefined?{number}:{})}),resign:()=>mutation('resign',{code:state.room?.code,revision:state.room?.revision}),cancel:()=>mutation('cancel',{code:state.room?.code,revision:state.room?.revision}),clear(){stopWatching();epoch++;controller?.abort();cancel(handle);reading=false;verifiedRules=false;reset();emit();},dispose(){stopWatching();epoch++;identity=null;active=false;controller?.abort();cancel(handle);}};

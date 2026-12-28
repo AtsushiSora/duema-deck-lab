@@ -50,7 +50,7 @@ function receiveDraft(key){
     }
     if(!data||names.some(name=>typeof data[name]!=='string')||
        ['card','number','problem'].some(name=>data[name].length>field(name).maxLength)||
-       !['CPU対戦','大会・自動対戦'].includes(data.scene)||
+       !['CPU対戦','大会・自動対戦','友達対戦'].includes(data.scene)||
        typeof data.context!=='string'||data.context.length>100||/[\r\n]/.test(data.context)){
       status.textContent=expired;
       return;

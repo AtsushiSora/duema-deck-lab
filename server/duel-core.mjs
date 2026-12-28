@@ -69,12 +69,61 @@ function actionCardRefs(a,decision,visible){
  const refs=[a.uid,a.target,...(a.targets||[]).map(x=>x.uid),typeof choice==='string'?choice:choice?.uid];
  return [...new Set(refs.filter(uid=>typeof uid==='string'&&visible.has(uid)))];
 }
+// Capture only facts visible to both seats. Never serialize an action, a choice,
+// a hand, a UID or the engine log into a report or a review.
+function publicSource(game,seat,uid,zones){
+ if(!uid)return;
+ const p=game.players[seat];
+ for(const zone of zones){
+  const x=p[zone].find(x=>x.uid===uid);
+  if(x&&!x.faceDown&&!x.sealOf&&!x.sealed){
+   const visible=publicCard(game,x,seat,1-seat,[]);
+   if(!visible.hidden&&visible.id===x.cardId)return visible.id;
+  }
+ }
+}
+function observeMove(room,seat,a,legal){
+ const g=room.game,p=g.players[seat],round=displayTurn(g);
+ const review=(room.review??=[{},{}])[seat];
+ if(round<=4&&g.active===seat&&!g.decision&&g.phase==='main'&&review.last!==g.turn){
+  review.last=g.turn;review.samples=(review.samples||0)+1;
+  if(!legal.some(x=>x.kind==='play')){
+   const high=p.hand.length&&p.hand.every(x=>playFaces(card(x.cardId)).every(f=>Number(f.cost)>p.mana.length));
+   const key=!p.hand.length?'empty':high?'expensive':'other';
+   review[key]=(review[key]||0)+1;
+  }
+ }
+ const act=a.kind==='confirmMana'?g.decision?.action:a;
+ const action=['charge','play','confirmMana','attack','block','endTurn','skipCharge','toAttack'].includes(a.kind)?a.kind:'effect';
+ const attacking=['attack','block'].includes(action);
+ const source=attacking?publicSource(g,seat,a.uid,['battle']):undefined;
+ const shields=g.players.map(p=>p.shields.length);
+ return ()=>{
+  const cardId=source||(['charge','play'].includes(act?.kind)?publicSource(g,seat,act.uid,['battle','mana','grave']):undefined);
+  if(cardId&&action!=='charge'){
+   const counts=review.uses??={};
+   counts[cardId]=(counts[cardId]||0)+1;
+  }
+  for(const [side,before] of shields.entries()){
+   const after=g.players[side].shields.length;
+   if(before>after)for(const [i,r] of room.review.entries()){
+    if(!r.swing||before-after>r.swing.before-r.swing.after)r.swing={round,own:i===side,before,after};
+   }
+  }
+  return {action,...(cardId?{cardId}:{}),shields:g.players.map(p=>p.shields.length)};
+ };
+}
 export function projectRoom(room,user,now=Date.now()){
  const seat=indexOf(room,user),expired=now>=room.expiresAt&&['waiting','playing'].includes(room.phase);
  if(seat<0&&room.phase!=='waiting')fail('room/forbidden','このルームには参加できません。',403);
  const v={schemaVersion:PROTOCOL,engineVersion:room.engineVersion,code:room.code,phase:expired?'expired':room.phase,revision:room.revision,expiresAt:room.expiresAt,updatedAt:room.updatedAt,seat,...(room.decks?.[0]?.format==='advance'?{format:'advance'}:{}),players:room.profiles.map(p=>p?{name:p.name,...(seat>=0&&room.game?honorField(p.honorId):{})}:null),canJoin:seat<0&&room.phase==='waiting'&&!expired,events:room.events.slice(-40),...(room.phase==='playing'&&room.drawOffer?{drawOffer:{seat:room.drawOffer.seat,id:room.drawOffer.id}}:{})};
  if(seat<0||!room.game)return v;
  const s=room.game,actions=getLegalActions(s),actor=actions[0]?.player??null;
+ if(v.phase==='finished'&&room.review?.[seat]){
+  const {uses,last,...summary}=room.review[seat];
+  const star=Object.entries(uses||{}).sort((a,b)=>b[1]-a[1])[0];
+  v.review={...summary,...(star?{star:{id:star[0],count:star[1]}}:{})};
+ }
  if(v.phase==='finished'&&room.decks?.[seat]?.name){
   const {name,format,cards,extraCards,grCards,startCards}=room.decks[seat];
   v.ownDeckName=name;v.ownBuild={format,cards,extraCards,grCards,startCards};
@@ -147,7 +196,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
    }
    else if(kind==='resign'){s.game.winner=1-seat;s.game.reason=s.profiles[seat].name+'が投了しました';s.game.decision=null;s.phase='finished';s.events.push({player:seat,turn:s.game.turn,round:displayTurn(s.game),text:'投了しました。'});}
    else{
-    const a=getLegalActions(s.game)[b.actionId];
+    const legal=getLegalActions(s.game),a=legal[b.actionId];
     if(!Number.isSafeInteger(b.actionId)||!a||a.player!==seat)fail('move/illegal','今はこの操作を選べません。',409);
     let chosen=a;
     if(b.number!==undefined){
@@ -155,6 +204,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
       fail('move/number','宣言する数字を確認してください。');
      chosen={...a,number:b.number};
     }
+    const finishReview=observeMove(s,seat,a,legal);
     const explanationBefore=captureActionExplanation(s.game,a),actionTurn=s.game.turn,actionRound=displayTurn(s.game),logStart=s.game.log.length,actionsBefore=s.game.actions;
     let officialQrReading=null;
     if(a.kind==='readQr2713')try{officialQrReading=await readQrAbility();}catch{fail('qr/unavailable','公式の能力を読み取れませんでした。もう一度試すか、読み取らずに召喚してください。',503);}
@@ -171,7 +221,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
       charge:'カードをマナに置きました。',play:'カードを使いました。',confirmMana:'マナを支払いました。',
       attack:'攻撃しました。',block:'ブロックしました。',endTurn:'ターンを終了しました。',skipCharge:'マナに置かずに進みました。'
      }[a.kind]||'効果の選択を進めました。';
-     const explanation=finishActionExplanation(explanationBefore,s.game,a);s.events.push({player:seat,turn:actionTurn,round:actionRound,text:explanation?text+' '+actionExplanationText(explanation):text,...(explanation?{explanation}:{})});
+     const explanation=finishActionExplanation(explanationBefore,s.game,a);s.events.push({player:seat,turn:actionTurn,round:actionRound,...finishReview(),text:explanation?text+' '+actionExplanationText(explanation):text,...(explanation?{explanation}:{})});
     }
     s.events=s.events.slice(-80);
     if(gameFinished(s.game))s.phase='finished';

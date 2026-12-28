@@ -5,7 +5,7 @@ const {usage,call,advance,game}=setup();
 const ticket=(await call(1,'host',{deck})).lobby.waiting;
 for(let tick=1;tick<=60;tick++){
  advance(5000);
- await call(1,'status',tick%6?{waitKey:ticket.key}:{});
+ await call(1,'status',tick%9?{waitKey:ticket.key}:{});
 }
 const queue={...usage};
 const code=(await call(2,'join',{deck,ticket:ticket.key})).lobby.current;

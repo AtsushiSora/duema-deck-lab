@@ -122,3 +122,22 @@ test('a delayed background read cannot block reconnection or replace the resumed
  release();await tick();assert.equal(h.client.getState().room.revision,3);
  assert.equal(h.posts,0);assert.equal(h.reads,3);h.client.dispose();
 });
+
+test('unlock forces a fresh projection, repairs a same-revision mismatch and rejects a seat change',async()=>{
+ const h=harness();
+ h.room={...h.room,game:{turn:1}};
+ await h.start();
+ h.client.setActive(false);
+ await h.client.move(0);
+ assert.equal(h.posts,0);
+ h.room={...h.room,game:{turn:2}};
+ h.client.setActive(true);await tick();
+ assert.equal(h.client.getState().transport.phase,'repaired');
+ assert.equal(h.client.getState().room.game.turn,2);
+ h.room={...h.room,seat:1,revision:2};
+ await h.client.refresh();
+ assert.equal(h.client.getState().connected,false);
+ assert.equal(h.client.getState().room.seat,0);
+ assert.equal(h.posts,0);
+ h.client.dispose();
+});

@@ -134,7 +134,27 @@ try{
     await notice.waitFor();
     assert.match(await notice.locator('..').innerText(),/ナイトラッシュ.*ジャデンカ/);
   }
-  if(useArena){
+  if(process.argv.includes('--friend-code')){
+    const pick=(c,action)=>c.page.locator('[data-action="arena-'+action+'"]:visible').first();
+    await host.page.locator('#online-friend summary').tap();
+    await pick(host,'open').tap();
+    await pick(host,'friend-show').tap();
+    await host.page.locator('#friend-qr svg').waitFor();
+    const code=(await host.page.locator('#dialog .online-room-code').innerText()).replaceAll('-','');
+    assert.match(code,/^[0-9A-F]{12}$/);
+    await guest.page.goto(origin+'/?view=online#friend='+code);
+    await guest.page.locator('#friend-code').waitFor();
+    assert.equal(await guest.page.locator('#friend-code').inputValue(),code);
+    await pick(guest,'send-code').tap();
+    await guest.page.locator('#friend-code').waitFor({state:'hidden'});
+    await host.page.locator('#dialog [data-action="close-dialog"]').first().tap();
+    await pick(host,'status').tap();
+    await pick(host,'accept').tap();
+    await pick(host,'favorite').tap();
+    await host.page.locator('[data-action="arena-favorite"][aria-pressed="true"]').waitFor();
+    assert.deepEqual(errors,[]);
+    console.log('PASS QR, request, approval and favorite');
+  }else if(useArena){
     const count=(c,n)=>button(c,'random').getByText('待ち '+n+'人',{exact:true}).waitFor();
     for(const c of clients){
       await count(c,0);
@@ -145,7 +165,13 @@ try{
     await button(guest,'random').tap();
     await guest.page.locator('.ar-search').waitFor();
     const cpu=process.argv.includes('--cpu-wait');
-    if(cpu){
+    const multitask=process.argv.includes('--wait-records');
+    if(multitask){
+      await guest.page.locator('[data-action="arena-sound"]').tap();
+      await guest.page.getByText('成立音 オン',{exact:true}).waitFor();
+      await guest.page.locator('[data-action="arena-wait-records"]').tap();
+      await guest.page.locator('.panel h2').filter({hasText:'オンライン戦績'}).waitFor();
+    }else if(cpu){
       await guest.page.locator('[data-action="arena-cpu"]').tap();
       await guest.page.locator('#arena-banner [data-action="arena-open"]').waitFor();
     }
@@ -163,7 +189,7 @@ try{
     assert.equal(host.statusReads,2);
     await host.page.setViewportSize({width:375,height:667});
     await button(host,'random').tap();
-    if(cpu){
+    if(cpu||multitask){
       await guest.page.locator('#arena-banner [data-action="arena-enter"]').waitFor();
       assert.match(await guest.page.title(),/【対戦成立】/);
       assert.equal(await guest.page.locator('.online-match').count(),0);
@@ -298,7 +324,11 @@ try{
   if(!serviceRoot&&!edition){
     const doc=rooms.get(host.room.code).doc;
     arenaFixture.docs.set('duelRooms/'+doc.code,{...doc,expiresAt:{toMillis:()=>doc.expiresAt}});
-    await button(host,'rematch').tap();
+    if(process.argv.includes('--change-deck')){
+      await host.page.locator('[data-action="arena-change"]').tap();
+      await host.page.locator('#rematch-deck').waitFor();
+      await host.page.locator('[data-action="arena-changed"]').tap();
+    }else await button(host,'rematch').tap();
     await host.page.locator('.ar-search').waitFor();
     await guestAction(button(guest,'rematch'));
     await host.page.locator('[data-action="arena-enter"]').tap();

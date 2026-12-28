@@ -140,3 +140,119 @@ test('online telemetry needs fresh consent, separates retries, never includes ac
  assert.equal(db.prepare('SELECT count(*) n FROM activity').get().n,0);
  db.close();
 });
+
+import {publicReportDraft,arenaUsage} from '../dist/online-insights.js';
+import {card} from '../dist/engine.js';
+import {friendQR} from '../dist/deck-qr.js';
+
+test('friend links require approval, do not expose private IDs, support favorites, rotation and hidden presence',async()=>{
+ const {call,lobby,advance,game}=setup();
+ const {friendCode}= (await call(1,'friend-code')).lobby.me;
+ assert.match(friendCode,/^[A-F0-9]{12}$/);
+ const qr=await friendQR('https://duema-deck-lab.com/?view=online#friend='+friendCode);
+ assert.match(qr,/<svg/);
+ await assert.rejects(friendQR('https://duema-deck-lab.com/?view=online#friend=bad'));
+ await assert.rejects(call(1,'request',{friendCode}));
+ await call(2,'request',{friendCode:friendCode.toLowerCase()});
+ const sender=(await lobby(1,'friends')).incoming[0];
+ assert.equal((await lobby(2,'friends')).friends.length,0);
+ await assert.rejects(call(1,'favorite',{peer:sender.id,on:true}));
+ await call(1,'accept',{peer:sender.id});
+ await call(1,'favorite',{peer:sender.id,on:true});
+ assert.equal((await lobby(1,'friends')).friends[0].favorite,true);
+ const friend=(await lobby(2,'friends')).friends[0];
+ assert.equal(friend.favorite,false);
+ assert.equal(friend.friendCode,undefined);
+ await assert.rejects(call(1,'friend-code',{rotate:true}));
+ advance(60001);
+ assert.notEqual((await call(1,'friend-code',{rotate:true})).lobby.me.friendCode,friendCode);
+ await assert.rejects(call(3,'request',{friendCode}));
+ const wait=(await call(1,'invite',{deck,peer:sender.id})).lobby.waiting;
+ assert.equal((await lobby(2,'friends')).friends[0].status,'waiting');
+ assert.deepEqual(await call(2,'inbox'),{invited:true});
+ assert.deepEqual(await call(3,'inbox'),{invited:false});
+ const code=(await call(2,'join',{ticket:wait.key,deck})).lobby.current;
+ assert.equal((await lobby(2,'friends')).friends[0].status,'playing');
+ assert.deepEqual(await call(2,'inbox'),{invited:false});
+ await call(1,'presence',{visible:false});
+ assert.equal((await lobby(2,'friends')).friends[0].status,'hidden');
+ const playing=await game(1,code);await game(1,code,'resign',{revision:playing.revision});
+ await call(1,'block',{peer:sender.id});
+ assert.equal((await lobby(1,'friends')).friends.length,0);
+ assert.equal((await lobby(2,'friends')).friends.length,0);
+});
+
+test('a changed rematch uses validated builds for both seats, frozen at invitation time',async()=>{
+ const {code,service,joined,call,game}=await privateMatch();
+ await service.resign({code,revision:joined.revision,requestId:randomUUID()},player(1));
+ const options={code,privateRoom:true,changeDeck:true};
+ await assert.rejects(call(1,'rematch',{...options,deck:{cards:[]}}));
+ const edited=structuredClone(PRESETS[1]);
+ const waiting=(await call(1,'rematch',{...options,deck:edited})).lobby.waiting;
+ edited.cards=[];
+ assert.equal(waiting.changed,true);
+ const ticket=waiting.key;
+ await assert.rejects(call(2,'join',{ticket,changeDeck:true,deck:{cards:[]}}));
+ const current=(await call(2,'join',{ticket,changeDeck:true,deck})).lobby.current;
+ const playing=await game(2,current);
+ await game(2,current,'resign',{revision:playing.revision});
+ for(const n of [1,2]){
+  const end=await game(n,current);
+  assert.deepEqual(end.ownBuild.cards,(n===1?PRESETS[1]:deck).cards.map(({id,count})=>({id,count})));
+ }
+});
+
+test('public move report and own-only review survive a real charge, main phase and resignation',async()=>{
+ const {game,match}=setup(),code=await match();
+ const actor=(await game(1,code)).game.actor+1;
+ const play=async kind=>{
+  const r=await game(actor,code);
+  const action=r.game.actions.find(x=>x.kind===kind);
+  assert.ok(action,kind);
+  return game(actor,code,'move',{revision:r.revision,actionId:action.id});
+ };
+ const charged=await play('charge');
+ const event=charged.events.at(-1);
+ assert.equal(event.cardId,charged.game.players[actor-1].mana[0].id);
+ assert.equal(event.action,'charge');
+ const other=await game(3-actor,code);
+ assert.deepEqual(other.events.at(-1),event);
+ const draft=publicReportDraft(other,other.events.length-1,card);
+ assert.match(draft.context,/ターン 1 · 相手 · マナチャージ/);
+ assert.equal(draft.card,card(event.cardId).name);
+ assert.doesNotMatch(JSON.stringify(draft),/secret-|uid|actionId|player/);
+ const main=await play('toAttack');
+ assert.equal(main.review,undefined);
+ const finish=await game(actor,code,'resign',{revision:main.revision});
+ assert.equal(finish.review.samples,1);
+ assert.equal((await game(3-actor,code)).review.samples,undefined);
+ const receipt=onlineReceipt(finish,[],null,card);
+ assert.match(receipt.review.join(''),/序盤.*調整案/);
+});
+test('report ignores a hidden choice and arbitrary client fields, statistics escape all fields',()=>{
+ const room={seat:0,events:[{action:'effect',text:'secret-text',cardId:'secret-id',hand:['secret-card'],uid:'secret-uid',turn:5,player:1,shields:[5,3]}]};
+ const draft=publicReportDraft(room,0,()=>{throw Error('private lookup');});
+ assert.doesNotMatch(JSON.stringify(draft),/secret-/);
+ assert.match(draft.problem,/ターン 3.*\n処理後のシールド/);
+ assert.equal(publicReportDraft(room,42),null);
+ const receipt=onlineReceipt({...room,game:{},review:{samples:2,expensive:1,empty:1,swing:{round:3,own:true,before:5,after:2},star:{id:'x',count:3}}},[],null,id=>({id,name:'<bad>'}));
+ const html=onlineRecordsHTML([{uid:'me',date:new Date().toISOString(),opponent:'<peer>',result:'負け',...receipt}],'me');
+ assert.match(html,/転機の候補.*5枚から2枚/);
+ assert.match(html,/活躍したカード.*&lt;bad&gt;/);
+ assert.doesNotMatch(html,/<bad>|<peer>/);
+});
+test('optional transaction meter counts actual operations without another lookup and clears at day rollover',async()=>{
+ const {call,usage}=setup();
+ const r=await call(1,'random',{deck,style:'any',meter:true});
+ const {requests,...counts}=usage;
+ assert.equal(requests,1);
+ assert.deepEqual(r.usage,counts);
+ const check=await call(1,'status',{waitKey:r.lobby.waiting.key,meter:true});
+ assert.deepEqual(check,{unchanged:true,usage:{reads:1,writes:0,deletes:0}});
+ let raw=null;
+ const storage={getItem:()=>raw,setItem:(_,v)=>raw=v};
+ arenaUsage(storage,r.usage,'today');
+ assert.equal(arenaUsage(storage,check.usage,'today').reads,counts.reads+1);
+ assert.equal(arenaUsage(storage,null,'tomorrow').reads,0);
+ assert.doesNotMatch(raw,/uid|secret|deck|friend/);
+});

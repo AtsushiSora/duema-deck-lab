@@ -11,6 +11,7 @@ const idleTime=180000;
 const dayOf=t=>Math.floor((t+9*3600000)/86400000);
 const season=t=>new Date(t+9*3600000).toISOString().slice(0,7);
 const ratingPath=(month,id)=>'arenaSeasons/'+month+'/scores/'+id;
+const friendPath=code=>'arenaFriendCodes/'+code;
 const playerPath=id=>'arenaPlayers/'+id;
 const sessionPath=id=>'arenaSessions/'+id;
 const roomPath=code=>'arenaRooms/'+roomCode(code);
@@ -67,7 +68,7 @@ async function pair(tx,engine,first,second,offer,now){
   expiresAt:now+ROOM_LIFETIME,settled:false});
  for(const p of [first,second]){
   clearEntry(p);
-  p.last=host.code;
+  p.last=host.code;p.playUntil=now+ROOM_LIFETIME;
   tx.write(playerPath(p.id),p);
  }
  return host.code;
@@ -78,6 +79,7 @@ async function recordScore(tx,meta,room,now){
  const players=await Promise.all(meta.ids.map(id=>tx.read(playerPath(id))));
  for(const [seat,p] of players.entries()){
   const peer=players[1-seat];
+  if(p.last===room.code)delete p.playUntil;
   const entry={code:room.code,peer:peer.id,name:peer.name,at:now,expiresAt:meta.expiresAt,
    result:room.game.winner===seat?'勝ち':room.game.winner===1-seat?'負け':room.game.draw?'引き分け':'未決着'};
   p.history=[entry,...(p.history||[]).filter(x=>x.expiresAt>now)].slice(0,10);
@@ -154,8 +156,8 @@ async function game(tx,engine,who,b,now,key){
     Number.isSafeInteger(b.known)&&b.known===meta.revision&&b.stampTime===stampTime&&
     (now-(meta.progressAt??0)<idleTime||b.idleChecked===true))return {unchanged:true};
  const me=await tx.read(playerPath(who.uid));
- if(heartbeat){
-  meta.seen[seat]=now;
+ if(heartbeat)meta.seen[seat]=now;
+ if(!meta.settled&&now-me.seen>=60000){
   me.seen=now;tx.write(playerPath(me.id),me);
  }
  if(b.op==='stamp'){
@@ -169,14 +171,14 @@ async function game(tx,engine,who,b,now,key){
  let room=actions.has(b.op)?await engine[b.op](b,who):await engine.get(code,who);
  if(b.op==='endIdle')room=await endIdle(tx,room,meta,who,b,now,key);
  if(room.revision!==meta.revision&&['move','externalCondition2750'].includes(b.op)){meta.progressAt=now;meta.seen[seat]=now;}
- if(heartbeat||meta.revision!==room.revision||room.phase==='finished'&&!meta.settled){
+ if(heartbeat&&!meta.settled||meta.revision!==room.revision||room.phase==='finished'&&!meta.settled){
   meta.revision=room.revision;
   if(room.phase==='finished')await recordScore(tx,meta,room,now);
   tx.write(path,meta);
  }
  const stamp=me.blocked.includes(other)?null:meta.stamps[1-seat];
  return {room:{...room,arena:{mode:meta.mode,month:meta.month,peer:other,
-  friendMatch:!!meta.friendMatch,peerQuiet:room.phase==='playing'&&peerQuiet,stampCount:stamps.length,
+  canChangeDeck:true,friendMatch:!!meta.friendMatch,peerQuiet:room.phase==='playing'&&peerQuiet,stampCount:stamps.length,
   idleChecked:now-(meta.progressAt??room.updatedAt)>=idleTime,
   canEndIdle:room.phase==='playing'&&room.game.actor===1-seat&&now-(meta.progressAt??room.updatedAt)>=idleTime,
   excluded:meta.excluded||null,stamp:stamp&&stamp.at+12000>now?stamp:null,change:meta.changes?.[seat]||null}}};
@@ -191,6 +193,11 @@ export function createArena({transaction,key,now=Date.now}){
    if(b.task==='game')return game(tx,engine,{uid:id},b.command||{},time,key);
    const path='arenaLists/queue';
    const directory=await tx.read(path);
+   if(b.task==='inbox'){
+    const incoming=(directory?.entries||[]).filter(x=>x.target===id&&x.rules===ONLINE_COMPATIBILITY.rulesHash&&x.until>time&&!x.hidden.includes(id));
+    const blocked=incoming.length?(await tx.read(playerPath(id)))?.blocked||[]:[];
+    return {invited:incoming.some(x=>!blocked.includes(x.id))};
+   }
    if(b.task==='status'&&typeof b.waitKey==='string'&&directory?.entries.some(x=>
     x.id===id&&x.key===b.waitKey&&x.until>time+45000&&x.rules===ONLINE_COMPATIBILITY.rulesHash)){
     return {unchanged:true};
@@ -214,7 +221,14 @@ export function createArena({transaction,key,now=Date.now}){
    if(me.history?.some(x=>x.expiresAt<=time)){
     me.history=me.history.filter(x=>x.expiresAt>time);tx.write(playerPath(id),me);
    }
-   if(passive&&me.last&&(!last||last.expiresAt<=time)){delete me.last;tx.write(playerPath(id),me);}
+   if(passive&&me.last&&(!last||last.expiresAt<=time)){
+    delete me.last;delete me.playUntil;tx.write(playerPath(id),me);
+   }
+   if(me.invites?.some(x=>time-x.at>=60000)||me.sentTo?.some(x=>time-x.at>=60000)){
+    me.invites=(me.invites||[]).filter(x=>time-x.at<60000);
+    me.sentTo=(me.sentTo||[]).filter(x=>time-x.at<60000);
+    tx.write(playerPath(id),me);
+   }
    let current=passive?(statusFor(last,time)?me.last:null):await active(tx,id,time);
    const readPeer=async tag=>{
     ensure(validId(tag)&&tag!==id,'プレイヤーを確認してください。',400);
@@ -260,6 +274,24 @@ export function createArena({transaction,key,now=Date.now}){
    let recipe=null;
    switch(b.task){
     case 'status':break;
+    case 'friend-code':{
+     if(!me.friendCode||b.rotate===true){
+      if(me.friendCode){
+       ensure(time-(me.codeAt||0)>=60000,'再発行は1分後にできます。');
+       tx.write(friendPath(me.friendCode),null);
+      }
+      const code=randomUUID().slice(0,13).replace('-','').toUpperCase();
+      ensure(!await tx.read(friendPath(code)),'もう一度お試しください。');
+      tx.write(friendPath(code),{id});me.friendCode=code;me.codeAt=time;
+     }
+     break;
+    }
+    case 'favorite':{
+     ensure(me.friends.includes(b.peer)&&typeof b.on==='boolean','フレンドを選んでください。');
+     me.favorites=without(me.favorites||[],b.peer);
+     if(b.on)me.favorites.push(b.peer);
+     break;
+    }
     case 'presence':{
      ensure(typeof b.visible==='boolean','公開設定を確認してください。',400);
      me.hidePresence=!b.visible;
@@ -281,7 +313,7 @@ export function createArena({transaction,key,now=Date.now}){
       const seatId=target.privateRoom?user.uid:id;
       ensure(doc?.phase==='finished'&&doc.expiresAt>time&&[doc.hostUid,doc.guestUid].includes(seatId),timedOut);
       const old=openRoom(doc,key);
-      me.deck=cleanDeck(old.decks[old.hostUid===seatId?0:1]);
+      if(b.changeDeck===true)saveDeck();else me.deck=cleanDeck(old.decks[old.hostUid===seatId?0:1]);
       me.rules=ONLINE_COMPATIBILITY.rulesHash;
      }else saveDeck();
      await enter(target);
@@ -328,6 +360,7 @@ export function createArena({transaction,key,now=Date.now}){
       ensure(me.friends.includes(peer.id),'フレンドを選んでください。');
       saveDeck();
      }
+     if(b.task==='rematch'&&b.changeDeck===true)saveDeck();
      ensure(!blocked(me,peer)&&!await active(tx,peer.id,time),'現在招待できません。');
      const reciprocal=entries.find(x=>x.id===peer.id&&x.target===id);
      if(reciprocal){
@@ -340,7 +373,7 @@ export function createArena({transaction,key,now=Date.now}){
        '同じ相手への招待は30秒に1回、合計で1分に5回までです。');
       me.invites=[...recent,{peer:peer.id,at:time}];
       const offer=addTicket(b.task,peer.id);
-      if(rematchCode)Object.assign(offer,{rematchCode,privateRoom:b.privateRoom===true,friendMatch});
+      if(rematchCode)Object.assign(offer,{rematchCode,privateRoom:b.privateRoom===true,friendMatch,changed:b.changeDeck===true});
      }
      break;
     }
@@ -369,9 +402,18 @@ export function createArena({transaction,key,now=Date.now}){
      recipe.name=item.name+'の公開デッキ';break;
     }
     case 'request':case 'accept':case 'reject':case 'remove':case 'block':case 'unblock':case 'report':{
-     const peer=b.code?await lastOpponent(b.code):await readPeer(b.peer);
+     const byCode=b.task==='request'&&typeof b.friendCode==='string';
+     let peer;
+     if(byCode){
+      const code=b.friendCode.replace(/[ -]/g,'').toUpperCase();
+      ensure(!b.code&&/^[0-9A-F]{12}$/.test(code),'フレンドコードは12文字です。',400);
+      const record=await tx.read(friendPath(code));
+      ensure(record&&record.id!==id,'フレンドコードを確認してください。');
+      peer=await readPeer(record.id);
+      ensure(peer.friendCode===code,'フレンドコードを確認してください。');
+     }else peer=b.code?await lastOpponent(b.code):await readPeer(b.peer);
      const other=peer.id;
-     const known=me.friends.includes(other)||me.incoming.includes(other)||me.blocked.includes(other)||
+     const known=byCode||me.friends.includes(other)||me.incoming.includes(other)||me.blocked.includes(other)||
       entries.some(x=>x.id===other&&visible(x)&&['host','invite','rematch'].includes(x.mode))||
       (await tx.read('arenaLists/decks'))?.items.some(x=>x.id===other&&visible(x));
      ensure(b.code||known,'対戦した相手かフレンドを選んでください。',403);
@@ -386,7 +428,7 @@ export function createArena({transaction,key,now=Date.now}){
        if(!me.blocked.includes(other))me.blocked.push(other);
       }else ensure(me.friends.includes(other),'フレンドを確認してください。');
       for(const [p,q] of [[me,peer],[peer,me]]){
-       p.friends=without(p.friends,q.id);p.incoming=without(p.incoming,q.id);
+       p.favorites=without(p.favorites||[],q.id);p.friends=without(p.friends,q.id);p.incoming=without(p.incoming,q.id);
        if(entries.some(x=>x.id===p.id&&x.target===q.id)){forget(p.id);clearEntry(p);}
       }
      }else if(b.task==='unblock')me.blocked=without(me.blocked,other);
@@ -394,8 +436,9 @@ export function createArena({transaction,key,now=Date.now}){
       ensure(!blocked(me,peer),'申請を送れません。');
       if(b.task==='request'){
        ensure(!me.sentTo?.some(x=>x.id===other&&time-x.at<60000),'同じ相手への再申請は1分後にできます。');
+       ensure((me.sentTo||[]).filter(x=>time-x.at<60000).length<10,'申請は1分間に10件までです。');
        me.sentTo=[...(me.sentTo||[]).filter(x=>time-x.at<60000),{id:other,at:time}].slice(-30);
-       ensure(b.code&&(await tx.read(roomPath(b.code)))?.phase==='finished','対戦終了後に申請できます。');
+       ensure(byCode||b.code&&(await tx.read(roomPath(b.code)))?.phase==='finished','対戦終了後に申請できます。');
        ensure(!me.friends.includes(other)&&!peer.incoming.includes(id),'登録または申請済みです。');
        ensure(peer.incoming.length<30,'相手の申請がいっぱいです。');
        peer.incoming.push(id);
@@ -426,7 +469,7 @@ export function createArena({transaction,key,now=Date.now}){
      if(score)tx.write(ratingPath(month,id),{...score,name:me.name});
     }
    }
-   if(ticket&&entries.includes(ticket)&&(ticket.until-time<60000||dirty)){
+   if(ticket&&entries.includes(ticket)&&(ticket.until-time<=45000||dirty)){
     ticket.until=time+ticketTTL;ticket.hidden=me.blocked;dirty=true;
    }
    // One bounded anonymous count for the lobby. Never return presence IDs.
@@ -446,8 +489,8 @@ export function createArena({transaction,key,now=Date.now}){
    }
    const own=entries.find(x=>x.id===id);
    const others=entries.filter(visible);
-   const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format,...(x.rematchCode?{reuseDeck:true}:{})});
-   const lobby={me:{...ref(me),presence:!me.hidePresence},month,current,
+   const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format,...(x.rematchCode?{reuseDeck:true,changed:!!x.changed}:{})});
+   const lobby={me:{...ref(me),presence:!me.hidePresence,friendCode:me.friendCode||'',canChangeDeck:true,checkInbox:!!(me.friends.length||me.history?.length)},month,current,
     online:Math.min(500,Object.keys(seen).length),
     publicWaiting:others.filter(x=>!x.target).length,
     waiting:own?{...summary(own),elapsed:Math.max(0,time-own.created)}:null,
@@ -462,7 +505,11 @@ export function createArena({transaction,key,now=Date.now}){
    if(b.tab==='friends'){
     const people=async ids=>Promise.all(ids.map(async id=>{
      const p=await readPeer(id);
-     return {...ref(p),online:me.friends.includes(id)&&p.hidePresence?null:me.friends.includes(id)&&time-p.seen<90000};
+     if(!me.friends.includes(id))return {...ref(p),online:false};
+     const online=p.hidePresence?null:time-p.seen<90000;
+     const status=online===null?'hidden':!online?'offline':p.playUntil>time?'playing':
+      entries.some(x=>x.id===id)?'waiting':'online';
+     return {...ref(p),online,status,favorite:!!me.favorites?.includes(id)};
     }));
     lobby.history=(me.history||[]).filter(x=>x.expiresAt>time&&!me.blocked.includes(x.peer))
      .map(x=>({...x,friend:me.friends.includes(x.peer)}));
@@ -482,6 +529,6 @@ export function createArena({transaction,key,now=Date.now}){
      .map(({position,name,rating,games,wins})=>({position,name,rating,games,wins}));
    }
    return {lobby,recipe};
-  });
+  },b.meter===true);
  };
 }

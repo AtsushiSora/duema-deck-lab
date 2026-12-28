@@ -109,24 +109,25 @@ try{
   for(let n=0;n<10;n++)seed.set(db.doc(collection+'/past-'+n),{expiresAt:past});
   seed.set(db.doc(collection+'/future'),{expiresAt:future});
   seed.set(db.doc(collection+'/undated'),{payload:'{}'});
+  seed.set(db.doc(collection+'/invalid'),{expiresAt:new Date(0)});
  }
  for(const path of protectedDocs)seed.set(db.doc(path),{expiresAt:past});
  await seed.commit();
  const remaining=async()=>Promise.all(scopes.map(async name=>
-  (await db.collection(name).where('expiresAt','<=',new Date()).get()).size));
+  (await db.collection(name).where('expiresAt','>',new Date(0)).where('expiresAt','<=',new Date()).get()).size));
  const status=arenaHandler(key,'local-fixture',async()=>db);
  const result=await status({task:'status'},{uid:'cleanup-check'});
  assert.ok(result.lobby.me.id);
  assert.deepEqual(await remaining(),[2,2,2,2]);
  assert.equal(await arenaMaintenance(db)(),0,'a second instance honors the shared interval');
  assert.deepEqual(await remaining(),[2,2,2,2]);
- const [renew]=await db.collection('arenaSessions').where('expiresAt','<=',new Date()).limit(1).get().then(s=>s.docs);
+ const [renew]=await db.collection('arenaSessions').where('expiresAt','>',new Date(0)).where('expiresAt','<=',new Date()).limit(1).get().then(s=>s.docs);
  await renew.ref.set({expiresAt:future});
  const next=arenaMaintenance(db,{now:()=>Date.now()+11*60000});
  assert.equal(await next(),7);
  assert.ok((await renew.ref.get()).exists);
  assert.deepEqual(await remaining(),[0,0,0,0]);
- for(const path of protectedDocs.concat(scopes.flatMap(n=>[n+'/future',n+'/undated']))){
+ for(const path of protectedDocs.concat(scopes.flatMap(n=>[n+'/future',n+'/undated',n+'/invalid']))){
   assert.ok((await db.doc(path).get()).exists,path);
  }
  console.log('PASS bounded sweep, shared cooldown, session renewal and protected collections');

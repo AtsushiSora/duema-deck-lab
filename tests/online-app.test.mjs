@@ -302,6 +302,12 @@ test('online log opens with the newest event first without changing the underlyi
  const h=harness();await h.login();await h.click('online-create');await h.friend();
  h.read('onlineState.room.events=[{player:0,turn:1,text:"old-event"},{player:1,turn:2,text:"latest-event"}];const chronologicalBefore=JSON.stringify(onlineState.room.events);const savedBeforeLog=JSON.stringify(saved)');
  await h.click('online-log');assert.ok(h.dialog.innerHTML.indexOf('latest-event')<h.dialog.innerHTML.indexOf('old-event'));
+ const scope={code:h.read('onlineState.room.code'),id:'1',revision:String(h.read('onlineState.room.revision'))};
+ await h.dispatch('online-event-report',{...scope,revision:'-1'});
+ assert.match(h.dialog.innerHTML,/latest-event/);
+ await h.dispatch('online-event-report',scope);
+ assert.match(h.dialog.innerHTML,/不具合報告の確認/);
+ assert.doesNotMatch(h.dialog.innerHTML,/latest-event|old-event/);
  assert.equal(h.read('JSON.stringify(onlineState.room.events)===chronologicalBefore'),true);assert.equal(h.read('JSON.stringify(saved)===savedBeforeLog'),true);
  h.read('onlineClient.dispose()');
 });
@@ -938,4 +944,22 @@ test('friend visibility, online records and next opponent are reachable without 
  assert.match(h.root.innerHTML,/オンライン戦績/);
  assert.match(h.root.innerHTML,/最高 1連勝/);
  h.read('onlineClient.dispose()');
+});
+
+test('queue protects the submitted build and leaves an editor draft intact on arrival',async()=>{
+ const {arena,call}=arenaFixture(),h=harness({arena,origin:'https://duema-deck-lab.com'});
+ await h.login();
+ try{
+  await h.click('online-random');
+  await h.click('arena-wait-decks');
+  assert.equal(h.read('view'),'decks');
+  h.read("startEdit(saved.decks[0]);edit.name='編集中の名前'");
+  const code=(await call(2,'random',{style:'any',deck:arenaDeck})).lobby.current;
+  await h.read("arena.update('status',{},true)");
+  assert.equal(h.read('view'),'editor');
+  assert.equal(h.read('edit.name'),'編集中の名前');
+  await h.dispatch('arena-enter');
+  assert.equal(h.read('onlineState.room.code'),code);
+  assert.equal(h.writes.findLast(x=>x.key==='duema.editorDraft.v1').value.deck.name,'編集中の名前');
+ }finally{h.read('onlineClient.dispose()');}
 });

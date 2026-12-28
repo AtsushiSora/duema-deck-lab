@@ -34,6 +34,10 @@ export async function decodeDeck(hash){
 export async function deckQR(url){
  return renderQR(await compactLink(url),'デッキを読み込むQRコード');
 }
+export async function friendQR(url){
+ if(!/^#friend=[A-F0-9]{12}$/.test(new URL(url).hash))throw Error('invalid friend code');
+ return renderQR(url,'フレンド申請画面を開くQRコード');
+}
 export async function roomQR(url){
  if(!/^[A-F0-9]{16}$/.test(new URL(url).searchParams.get('room')||''))throw Error('invalid room');
  return renderQR(url,'対戦ルームに参加するQRコード');
