@@ -7,7 +7,7 @@ days(n,day) AS (
 visits AS (
  SELECT day,browser,max(mode!='visit') played,
   min(day) OVER (PARTITION BY browser) first_day
- FROM activity WHERE game!='last' AND day<date('now','+9 hours')
+ FROM activity WHERE game NOT IN ('last','guide') AND day<date('now','+9 hours')
  GROUP BY day,browser
 ),
 counts AS (

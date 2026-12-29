@@ -375,9 +375,11 @@ for(const [slug,deck] of Object.entries(metaDecks)){
   }
 }
 import {createCatalogue} from '../dist/catalogue.js';
+import {winnerPages,lessons,situation} from './search-practice.mjs';
 import {deckActions} from './transfers.mjs';
 const registry=createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]);
 const transfer=deckActions(registry,byID,byPrinting);
+winnerPages(records,byID,byPrinting,transfer,render);
 import {trialBuilder} from '../dist/card-trial.js';
 const trialFor=trialBuilder(registry);
 function trialLink(id){
@@ -487,7 +489,7 @@ function detail(c){
     partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
   const topics=['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
+    (lessons[id]?lessons[id][0]+'。'+lessons[id][1].split('。')[0]+'。':'')+name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
       <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>
@@ -507,7 +509,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${trialLink(id)}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${trialLink(id)}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${situation(id)}${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -534,7 +536,7 @@ function detail(c){
     ${substitutes.size?'<details class="box"><summary>入れ替え・比較候補を見る</summary><p>条件や効果は異なります。「使い方」で違いを確認してください。</p>'+suggestions(substitutes,'役割やコストから比べる')+'</details>':''}
     </section>
     <section id="detail-recent" hidden data-catalog="${catalogStamp}" data-summary="${e(JSON.stringify(recentSummary(c)))}"><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
-    ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
+    ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(lessons[id]||intro||strategyNotes[id]||rows||first||family||citations));
 }
 for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{

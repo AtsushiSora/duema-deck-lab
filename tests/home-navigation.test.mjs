@@ -117,7 +117,7 @@ test('battle menu combines distinct environment lists, filters by event and keep
  assert.deepEqual(ids(),expected);
  assert.equal(h.read('new Set(offlineOpponents().map(deckSignature)).size'),expected.length);
  assert.doesNotMatch(h.root.innerHTML,/data-action="offline-play"[^>]*disabled/);
- assert.match(h.root.innerHTML,/すべての大会（48件）/);
+ assert.match(h.root.innerHTML,/すべての大会（58件）/);
  await h.change('offline-event','DMGP2026-2nd');
  assert.equal(ids().length,13);
  await h.click('offline-tab',{id:'new'});
@@ -589,12 +589,12 @@ test('new sets and starters are available in random, tournament and streak pools
  const h=harness();
  h.read("starterDecks=resolveStarter25Decks(registry);const own=myDeck();saved.friends=[{...structuredClone(PRESETS[1]),name:'私用',id:'private'}];const pools=[randomOpponentCandidates().map(x=>x.deck),tournamentCandidates(),endurancePool(own)]");
  for(const pool of h.read('pools')){
-  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,9);
+  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,11);
   assert.equal(pool.filter(d=>d.product).length,25);
   assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
  }
  assert.equal(h.read('pools[2].some(d=>d.id==="private")'),false);
- assert.equal(h.read("tournamentCandidates('environment').length"),48);
+ assert.equal(h.read("tournamentCandidates('environment').length"),58);
  assert.equal(h.read("tournamentSources.some(([id])=>id==='sample')"),false);
  assert.equal(h.read("pools.flat().some(d=>d.id.startsWith('photo-october'))"),false);
 });
@@ -633,7 +633,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   h.read("battle=null;view='offline';render()");
  }
  await h.click('offline-tab',{id:'environment'});
- assert.equal(results().length,48);
+ assert.equal(results().length,58);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
 });
 
@@ -703,13 +703,13 @@ test('only account shows an earned title, time and all legend chapters are retro
  const h=harness();
  h.read("playtimeSnapshot=()=>({totalMs:100*3600000,storageOK:true});saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));view='account';render()");
  assert.match(h.root.innerHTML,/称号コレクション/);
- assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),15);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('era-')).length"),16);
  assert.ok(h.read("career.achievements.includes('heroes-100')"));
  assert.ok(h.read("career.achievements.includes('legendBosses-18')"));
  assert.ok(!h.read("career.achievements.includes('mastered-1')"));
  h.read("saved.legendMastered=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,true]));render()");
  assert.ok(h.read("career.achievements.includes('mastered-100')"));
- assert.equal(h.read("career.achievements.filter(id=>id.startsWith('mastered-')).length"),22);
+ assert.equal(h.read("career.achievements.filter(id=>id.startsWith('mastered-')).length"),23);
  h.read("saved.legendMastered={}");
  assert.ok(h.read("career.achievements.includes('heroes-46')"));
  assert.ok(h.read("career.achievements.includes('hours-100')"));
@@ -754,8 +754,8 @@ test('conquest keeps private decks out, changes pages, filters and starts a play
  await h.click('conquest-page',{id:'すべて',index:'1'});
  assert.match(h.dialog.innerHTML,/>2 \/ /);
  await h.click('conquest-page',{id:'未対戦',index:'0'});
- await h.click('conquest-play',{id:'lab-event-0'});
- assert.equal(h.read('battle.decks[1].id'),'lab-event-0');
+ await h.click('conquest-play',{id:'lab-cs1226-0-0'});
+ assert.equal(h.read('battle.decks[1].id'),'lab-cs1226-0-0');
 });
 test('expert difficulty stays enabled for the selected CPU game only',async()=>{
  const h=harness();
@@ -945,4 +945,17 @@ test('growth shows latest five, previous five and best streak without altering s
  h.read("career.games=Array.from({length:10},(_,i)=>({deck:'own',opponent:'CPU',winner:i<4?0:1}))");
  assert.match(h.read('progressPanel()'),/最高4連勝/);
  assert.match(h.read('progressPanel()'),/直近5戦で4勝（前の5戦は0勝）/);
+});
+
+test('practice suggestions require two losses using the current pair of recipes',async()=>{
+ const h=harness();
+ h.read(`view='deck';deckViewId='own';renderManual=()=>{};
+ const trainingDeck=saved.decks[0],trainingRival=offlineDecks[0];
+ const defeat={deck:trainingDeck.id,recipe:deckSignature(trainingDeck),rivalRecipe:deckSignature(trainingRival),opponent:trainingRival.name,winner:1,early:true};
+ career.games=[defeat,{...defeat,recipe:'old'},{...defeat,winner:null}];render()`);
+ assert.doesNotMatch(h.root.innerHTML,/data-action="practice-weak"/);
+ h.read('career.games.push(defeat);render()');
+ assert.match(h.root.innerHTML,/この相手と練習する/);
+ await h.click('practice-weak',{id:offlineDecks[0].id});
+ assert.equal(h.read('battle.decks[1].id'),offlineDecks[0].id);
 });

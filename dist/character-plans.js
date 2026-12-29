@@ -1,5 +1,100 @@
 // Public deck priorities for character CPU draws; no opponent hidden data.
 export const CHARACTER_PLANS=Object.freeze({
+  "lab-resonance-1": {
+    "style": "spell",
+    "setup": [
+      "dm26rp4-058",
+      "dm26rp4-033",
+      "dm26rp4-059"
+    ],
+    "bridge": [
+      "dm26rp4-032",
+      "dm26rp4-057",
+      "dm26rp4-031"
+    ],
+    "engine": [
+      "dm26rp4-S003"
+    ],
+    "races": [
+      "アズールアビス"
+    ]
+  },
+  "lab-resonance-2": {
+    "style": "tempo",
+    "setup": [
+      "dm26rp4-029",
+      "dm26rp4-056",
+      "dm01-075"
+    ],
+    "bridge": [
+      "dm26rp4-030",
+      "dm26rp4-055",
+      "dm26rp4-028"
+    ],
+    "engine": [
+      "dm26rp4-S002"
+    ],
+    "races": [
+      "ブランシュアビス"
+    ]
+  },
+  "lab-resonance-3": {
+    "style": "control",
+    "setup": [
+      "dm28-084",
+      "dmrp22-030",
+      "dmrp22-034"
+    ],
+    "bridge": [
+      "dmr07-013",
+      "dmr01-056",
+      "dmrp22-042"
+    ],
+    "engine": [
+      "dmrp22-2B"
+    ],
+    "races": [
+      "デモニオ"
+    ]
+  },
+  "lab-resonance-4": {
+    "style": "invasion",
+    "setup": [
+      "dmrp19-094",
+      "dmsd21-014",
+      "dmsd20-016"
+    ],
+    "bridge": [
+      "dm01-100",
+      "dmsd21-013",
+      "dm22-035"
+    ],
+    "engine": [
+      "dmex17-013"
+    ],
+    "races": [
+      "フェニックス"
+    ]
+  },
+  "lab-resonance-5": {
+    "style": "swarm",
+    "setup": [
+      "dm22rp2-043",
+      "dmrp07-008",
+      "dmrp01-084"
+    ],
+    "bridge": [
+      "dmex16-068",
+      "dmrp01-024",
+      "dm01-097"
+    ],
+    "engine": [
+      "dmrp18-km2"
+    ],
+    "races": [
+      "ビートジョッキー"
+    ]
+  },
   "kurojo": {
     "style": "grave",
     "setup": [

@@ -40,7 +40,7 @@ const chapterNames={
  horizon:['地平線の旅人','地平の彼方へ'],aurora:['極光の騎士','極光の守護神'],
  mirage:['夢を渡る者','幻夢の支配者'],meteor:['流星の追跡者','星を駆ける者'],
  abyssal:['深海の探究者','海底の覇王'],lunar:['月蝕の観測者','月影の統治者'],
- blaze:['炎舞の剣士','紅蓮の舞手'],zenith:['天頂の挑戦者','天空の覇者'],tideway:['潮流の航海士','七つの海の覇者']
+ blaze:['炎舞の剣士','紅蓮の舞手'],zenith:['天頂の挑戦者','天空の覇者'],resonance:['共鳴の奏者','共鳴の指揮者'],tideway:['潮流の航海士','七つの海の覇者']
 };
 for(const {id,label,normal,bosses} of CHARACTER_ERAS){
  const target=normal.length+bosses.length,[title,master]=chapterNames[id];

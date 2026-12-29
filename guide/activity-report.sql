@@ -3,7 +3,7 @@ WITH windows(n) AS (VALUES(1),(7),(30)),
 per_browser AS (
  SELECT n,browser,MAX(audience='member') AS member,COUNT(DISTINCT day) AS days,
  SUM(mode!='visit') AS matches
- FROM windows JOIN activity ON game!='last' AND day >= date('now','+9 hours','-'||(n-1)||' days')
+ FROM windows JOIN activity ON game NOT IN ('last','guide') AND day >= date('now','+9 hours','-'||(n-1)||' days')
  GROUP BY n,browser
 )
 SELECT n AS days_in_window,COUNT(*) AS browsers,SUM(1-member) AS guest_only,
@@ -11,20 +11,20 @@ SELECT n AS days_in_window,COUNT(*) AS browsers,SUM(1-member) AS guest_only,
  CASE WHEN n>1 THEN ROUND(100.0*SUM(days>=2)/COUNT(*),1) END AS repeat_pct
  FROM per_browser GROUP BY n ORDER BY n;
 SELECT mode, COUNT(*) AS matches,COUNT(DISTINCT browser) AS players
- FROM activity WHERE day>=date('now','+9 hours','-6 days') AND mode!='visit' AND game!='last'
+ FROM activity WHERE day>=date('now','+9 hours','-6 days') AND mode!='visit' AND game NOT IN ('last','guide')
  GROUP BY mode ORDER BY matches DESC;
 
 -- First observed visit, excluding incomplete JST days. No ID in output.
 WITH cohort AS (
  SELECT browser, min(day) AS first_day
- FROM activity WHERE game!='last' GROUP BY browser
+ FROM activity WHERE game NOT IN ('last','guide') GROUP BY browser
  HAVING min(day) BETWEEN date('now','+9 hours','-29 days') AND date('now','+9 hours','-1 day')
 ), per_device AS (
  SELECT first_day,c.browser,
  max(a.day=first_day AND a.mode!='visit') AS completed,
  max(a.day=date(first_day,'+1 day')) AS next_day,
  max(a.day=date(first_day,'+7 days')) AS seventh_day
- FROM cohort c JOIN activity a ON c.browser=a.browser AND a.game!='last' GROUP BY first_day,c.browser
+ FROM cohort c JOIN activity a ON c.browser=a.browser AND a.game NOT IN ('last','guide') GROUP BY first_day,c.browser
 )
 SELECT first_day,count(*) AS devices,sum(completed) AS first_day_players,
  sum(1-completed) AS no_recorded_finish,
@@ -40,10 +40,10 @@ WITH RECURSIVE dates(day,n) AS (
 ), windows(start,finish,period) AS (
  SELECT day,day,'day' FROM dates UNION ALL SELECT min(day),max(day),'week' FROM dates
 ), seen AS (
- SELECT browser,min(day) AS first_day FROM activity WHERE game!='last' GROUP BY browser
+ SELECT browser,min(day) AS first_day FROM activity WHERE game NOT IN ('last','guide') GROUP BY browser
 ), active AS (
  SELECT DISTINCT day,browser FROM activity
- WHERE day>=date('now','+9 hours','-7 days') AND game!='last'
+ WHERE day>=date('now','+9 hours','-7 days') AND game NOT IN ('last','guide')
 ), users AS (
  SELECT w.*,a.browser,min(first_day) AS first_day
  FROM windows w LEFT JOIN active a ON a.day BETWEEN start AND finish
@@ -69,14 +69,14 @@ SELECT screen,count(*) AS browser_days,count(DISTINCT browser) AS browsers,
 WITH limits AS (SELECT date('now','+9 hours') AS today),
 first_seen AS (
  SELECT browser,min(day) AS start FROM activity,limits
- WHERE game!='last' GROUP BY browser
+ WHERE game NOT IN ('last','guide') GROUP BY browser
  HAVING min(day) BETWEEN date(today,'-14 days') AND date(today,'-8 days')
 ), devices AS (
  SELECT f.browser,
-  max(a.day=f.start AND a.mode!='visit' AND a.game!='last') AS finished,
+  max(a.day=f.start AND a.mode!='visit' AND a.game NOT IN ('last','guide')) AS finished,
   coalesce(max(CASE WHEN a.day=f.start AND a.game='last' THEN substr(a.mode,6) END),'unknown') AS screen,
-  max(a.day=date(f.start,'+1 day') AND a.game!='last') AS d1,
-  max(a.day=date(f.start,'+7 days') AND a.game!='last') AS d7
+  max(a.day=date(f.start,'+1 day') AND a.game NOT IN ('last','guide')) AS d1,
+  max(a.day=date(f.start,'+7 days') AND a.game NOT IN ('last','guide')) AS d7
  FROM first_seen f JOIN activity a ON a.browser=f.browser
  WHERE a.day BETWEEN f.start AND date(f.start,'+7 days') GROUP BY f.browser
 )

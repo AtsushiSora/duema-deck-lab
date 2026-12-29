@@ -43,7 +43,9 @@ for(const file of files){
   const dest=target(file==='index.html'?'guide/index.html':file);
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
-    const html=text(src).replaceAll('href="/"','href="/guide/"')
+    const html=text(src)
+      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach1"></script></head>':'</head>')
+      .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
       .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a><a href="/#quick-cpu">すぐにCPU対戦（火のデッキ）</a>');
@@ -76,7 +78,8 @@ for(const file of appFiles){
 <meta property="og:image" content="${origin}/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
-    const html=app.replace('</head>',()=>tags+(activityId?'<meta name="decklab-activity" content="1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const preload=['game-cards.json','catalogue.json'].map(file=>`<link rel="preload" href="${file}?v=${version}" as="fetch" crossorigin>`).join('');
+    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);

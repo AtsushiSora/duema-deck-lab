@@ -19,6 +19,10 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
      const fresh={browser:entry.browser,screens:current.screens===true,online:current.online===true,[unique]:true};
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
+     if(current.guide===true){
+      fresh.guide=true;
+      for(const k of ['guide-open','guide-arrival'])if(current[k]===day)fresh[k]=day;
+     }
      save(fresh);
     }
    }finally{if(mode==='visit')pending.delete(unique)}
@@ -38,9 +42,36 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
    if(entry?.browser&&entry.online===true)await send({browser:entry.browser,sample,kind,stage,seconds,rematch});
   }catch{/* Optional, no automatic retries. */}
  }
- return {mark,visibility,online,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+ function setGuide(on){
+  const entry=read();
+  if(!entry?.browser)return false;
+  if(on)entry.guide=true;
+  else {delete entry.guide;delete entry['guide-open'];delete entry['guide-arrival'];}
+  return save(entry);
+ }
+ async function guide(arrival=false){
+  const entry=read();
+  if(!entry?.browser||entry.guide!==true)return;
+  const day=new Date(now()+32400000).toISOString().slice(0,10);
+  const mode=arrival?'guide-arrival':'guide-open';
+  if(entry[mode]===day||entry['guide-arrival']===day||pending.has(mode))return;
+  pending.add(mode);
+  try{
+   const result=await send({browser:entry.browser,game:'guide',audience:'guide',mode});
+   const current=read();
+   if(result.ok&&current?.guide===true&&entry.browser===current.browser)save({...current,[mode]:day});
+  }catch{/* Navigation and play do not depend on this request. */}
+  finally{pending.delete(mode)}
+ }
+ return {mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
   set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true,online:true}:null)}};
 
+}
+export function fromGuide(referrer,origin){
+ try{
+  const url=new URL(referrer);
+  return url.origin===origin&&/^\/(guide|cards|decks|guides|about|privacy|contact|terms|faq|updates)\//.test(url.pathname);
+ }catch{return false}
 }
 export function siteActivity(){
  if(!globalThis.document?.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return null;

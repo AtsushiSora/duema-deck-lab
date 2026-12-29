@@ -12,9 +12,9 @@ const fresh=()=>loadCareer(null);
 const win={winner:0,deck:'own',opponent:'test',first:0,shields:2,ownTurns:7};
 const reload=value=>loadCareer({getItem:()=>JSON.stringify(value)});
 
-test('all 142 honor thresholds, tiers and stable IDs',()=>{
- assert.equal(honorList.length,142);
- for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,142);
+test('all 144 honor thresholds, tiers and stable IDs',()=>{
+ assert.equal(honorList.length,144);
+ for(const key of ['name','id'])assert.equal(new Set(honorList.map(h=>h[key])).size,144);
  assert.deepEqual(new Set(honorList.map(h=>h.tier)),new Set(Object.keys(honorTiers)));
  for(const h of honorList){
   assert.ok(h.name&&h.rule&&h.target>0);
@@ -81,7 +81,7 @@ test('hidden descriptions stay private until earned, and a full album can be bro
  const full={...fresh(),achievements:honorList.map(h=>h.id)};
  const html=Array.from({length:Math.ceil(honorList.length/8)},(_,page)=>collectionHTML(full,{},{page})).join('');
  assert.match(html,/獲得率 100%/);
- assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,142);
+ assert.equal((html.match(/data-action="honor-equip"/g)||[]).length,144);
  assert.equal(opponentHonorHTML('<img onerror>'),'');
 });
 
@@ -177,11 +177,11 @@ test('retroactive milestones keep old rewards and separate regular and expert co
  assert.equal(full.equipped,old.equipped);
  assert.equal(full.earnedAt[old.equipped],123);
  assert.equal(full.achievements.filter(id=>id==='heroes-46').length,1);
- assert.equal(all.legendBosses,19);
- assert.equal(all.mastered,103);
+ assert.equal(all.legendBosses,20);
+ assert.equal(all.mastered,108);
  const pages=filter=>[0,1,2,3,4].map(page=>collectionHTML(full,all,{filter,page})).join('');
  assert.match(pages('legend'),/伝説の覇者/);
  assert.doesNotMatch(pages('legend'),/data-action="honor-equip" data-id="mastered-/);
- assert.match(pages('mastered'),/裏レジェンド　22 \/ 22種 獲得/);
+ assert.match(pages('mastered'),/裏レジェンド　23 \/ 23種 獲得/);
  assert.doesNotMatch(pages('mastered'),/data-action="honor-equip" data-id="era-/);
 });

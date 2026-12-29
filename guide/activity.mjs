@@ -47,12 +47,14 @@ export function withActivity(site){
   if(!data||Object.keys(data).length!==4||!Object.values(data).every(v=>typeof v==='string'))return reply(400);
   const {browser,audience,game,mode}=data;
   const last=game==='last'&&mode.startsWith('last-')&&screens.includes(mode.slice(5));
-  if(!uuid.test(browser)||!['guest','member'].includes(audience)||
-      !last&&!(mode==='visit'?game===audience:modes.includes(mode)&&uuid.test(game)))return reply(400);
+  const guide=game==='guide'&&audience==='guide'&&['guide-open','guide-arrival'].includes(mode);
+  if(!uuid.test(browser)||!guide&&(!['guest','member'].includes(audience)||
+      !last&&!(mode==='visit'?game===audience:modes.includes(mode)&&uuid.test(game))))return reply(400);
   try{
    await env.ACTIVITY.batch([
     env.ACTIVITY.prepare("DELETE FROM activity WHERE day < date('now','+9 hours','-59 days')"),
-    env.ACTIVITY.prepare(last?
+    env.ACTIVITY.prepare(guide?
+     "INSERT INTO activity VALUES(date('now','+9 hours'),?,?,?,?) ON CONFLICT(day,browser,game) DO UPDATE SET mode=excluded.mode WHERE excluded.mode='guide-arrival'":last?
      "INSERT INTO activity VALUES(date('now','+9 hours'),?,?,?,?) ON CONFLICT(day,browser,game) DO UPDATE SET mode=excluded.mode, audience=excluded.audience":
      "INSERT OR IGNORE INTO activity VALUES(date('now','+9 hours'),?,?,?,?)").bind(browser,audience,mode,game)
    ]);

@@ -40,6 +40,13 @@ try{
     await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
     await p.waitForFunction(()=>!document.querySelector('dialog[open]'));
     assert.equal(events[0].mode,'visit');
+    await click('[data-action=activity-info]');await click('[data-action=activity-guide]');
+    await p.goto(origin+'/guide/');
+    await p.waitForLoadState('load');
+    await p.locator('nav a[href="/"]').first().evaluate(a=>a.click());
+    await p.locator(quick).waitFor();
+    assert.equal(events.filter(x=>x.mode==='guide-open').length,1);
+    assert.equal(events.filter(x=>x.mode==='guide-arrival').length,1);
     await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
    }
    const picture=await p.evaluate(async()=>{
@@ -95,6 +102,21 @@ try{
    const line=p.locator('#deck-social a[href^="https://line.me"]');
    const link=new URL(await line.getAttribute('href')).searchParams.get('text').split('\n').at(-1);
    assert.ok(link.startsWith(origin+'/#deck'));await fits();
+   assert.equal(await p.locator('#deck-social img').count(),0);
+   await click('#deck-social summary');
+   await p.locator('#deck-social img').waitFor();
+   await click('#deck-qr summary');
+   await p.locator('a[download="decklab-qr.svg"]').waitFor();await fits();
+   await p.goto(origin+'/decks/');await p.goto(link);
+   await p.locator('#copy-incoming').waitFor();
+   assert.ok(await p.locator('dialog .dialog-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   await click('#copy-incoming');
+   if(width===320)await p.getByText('保管中の下書きがあります',{exact:true}).first().waitFor();
+   else await p.locator('.editor-layout').waitFor({state:'attached'});
+   await fits();
+   await p.goto(origin+'/decks/');await p.goto(link);
+   await click('#fight-incoming');await battle();
+   assert.equal((await p.evaluate(()=>fixtureDecks()))[1],'火の練習デッキ');
    await p.goto(origin+'/decks/');await p.goto(link);
    await click('#play-incoming');await battle();
    assert.equal((await p.evaluate(()=>fixtureDecks()))[0],'火の練習デッキ');

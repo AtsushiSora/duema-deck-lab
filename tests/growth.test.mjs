@@ -139,3 +139,33 @@ test('first-day completion by screen uses mature cohorts and ignores hidden-only
  assert.deepEqual(rows.map(r=>Object.values(r)),[[0,'home',2,0,50],[1,'unknown',1,100,0]]);
  db.close();
 });
+
+test('guide consent is separate, removable and limited to one source-free aggregate per day',async()=>{
+ const {fromGuide}=await import('../dist/growth.js');
+ const root='https://duema-deck-lab.com';
+ assert.ok(fromGuide(root+'/cards/dm01-001/?q=foo',root));
+ for(const url of ['',root+'/',root+'.invalid/cards/','https://example.org/guide/'])assert.ok(!fromGuide(url,root));
+ let storage;
+ const messages=[],client=activityClient({getItem:()=>storage,setItem:(_,v)=>storage=v},async data=>{messages.push(data);return {ok:true}});
+ assert.equal(client.setGuide(true),false);
+ client.set(true);await client.guide();assert.equal(messages.length,0);
+ client.setGuide(true);await Promise.all([client.guide(),client.guide()]);
+ await client.mark(false);await client.guide();await client.guide(true);await client.guide(true);
+ assert.deepEqual(messages.map(x=>x.mode),['guide-open','visit','guide-arrival']);
+ client.setGuide(false);await client.guide();assert.equal(messages.length,3);
+ client.set(false);assert.equal(client.guideEnabled(),false);
+ const db=new DatabaseSync(':memory:');db.exec(read('activity-schema.sql'));
+ const site=withActivity({}),env={ACTIVITY:{prepare:query=>({run:()=>db.prepare(query).run(),bind:(...args)=>({run:()=>db.prepare(query).run(...args)})}),batch:list=>list.map(x=>x.run())}};
+ const send=data=>site.fetch(new Request(root+'/api/activity',{method:'POST',headers:{origin:root,'content-type':'application/json'},body:JSON.stringify(data)}),env);
+ for(const msg of [...messages,messages[0],{...messages[0],browser:crypto.randomUUID()}])assert.equal((await send(msg)).status,204);
+ for(const msg of [{...messages[0],url:'private'},{...messages[0],mode:'guide-path'},{...messages[0],audience:'member'}])assert.equal((await send(msg)).status,400);
+ const reports=read('reach-report.sql').split(';').filter(s=>s.trim());
+ assert.equal(db.prepare(reports[0]).get().guide_to_app_pct,null);
+ db.exec("UPDATE activity SET day=date('now','+9 hours','-1 day')");
+ assert.deepEqual(Object.values(db.prepare(reports[0]).get()),[2,1,50]);
+ assert.deepEqual(Object.values(db.prepare(reports[1]).get()),[1,1,0,0,0,0,0]);
+ assert.equal(db.prepare(reports[2]).all().length,0);
+ assert.equal(db.prepare(read('growth-goal.sql')).get().active,1);
+ assert.equal(db.prepare(read('activity-report.sql').split(';')[0]).get().matches,0);
+ db.close();
+});

@@ -1,3 +1,4 @@
+import {winnerPath} from './search-practice.mjs';
 import data from './event-cards.json' with {type:'json'};
 import {escapeHTML as e,cardPath} from './assets/shared.js';
 import {championName} from '../dist/tournament-deck-names.js';
@@ -56,7 +57,7 @@ export function history(records,byID,byPrinting,transfer){
       return '<li><a href="'+cardPath(c.id)+'">'+e(c.name)+'</a><b>'+count+'枚</b></li>';
     }).join('');
     const title=championName(d.id)||d.name;
-    groups.get(d.year).push('<details class="archive" id="'+e(d.id)+'"><summary>'+e(title)+'　'+e(d.event)+'</summary><p>'+e(d.format)+'　メイン'+d.mainCount+'枚'+(d.extraCount?'。追加ゾーンの'+d.extraCount+'枚は公式リストで確認できます。':'')+'</p><ul class="meta-list">'+list+'</ul><a href="'+e(d.source)+'">大会当時の公式リスト ↗</a>'+transfer(title,d.cards,d.extraCount)+'</details>');
+    groups.get(d.year).push('<details class="archive" id="'+e(d.id)+'"><summary>'+e(title)+'　'+e(d.event)+'</summary><p><a href="'+winnerPath(d.id)+'">優勝デッキの詳細を見る →</a></p><p>'+e(d.format)+'　メイン'+d.mainCount+'枚'+(d.extraCount?'。追加ゾーンの'+d.extraCount+'枚は公式リストで確認できます。':'')+'</p><ul class="meta-list">'+list+'</ul><a href="'+e(d.source)+'">大会当時の公式リスト ↗</a>'+transfer(title,d.cards,d.extraCount)+'</details>');
   }
   const count=[...groups.values()].reduce((sum,items)=>sum+items.length,0);
   return '<section id="champions"><div class="hall-head"><img class="lab-dragon" src="/dragon-trophy.png" width="96" height="96" alt="" loading="lazy"><small>CHAMPIONS</small><h2>歴代大会の優勝デッキ</h2><b>'+groups.size+'年度分　／　'+count+'デッキ</b></div><p>大会当時のメインデッキです。現在の殿堂レギュレーションと異なる場合があります。</p>'+

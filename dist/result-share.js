@@ -12,18 +12,23 @@ export function resultImage(fields){
  canvas.width=1200;canvas.height=630;
  const c=canvas.getContext('2d');
  const fill=c.createLinearGradient(0,0,1200,630);
- fill.addColorStop(0,'#081424');fill.addColorStop(1,'#11403e');
+ const special=fields.score==='制覇',run=fields.label==='連勝チャレンジ';
+ fill.addColorStop(0,'#081424');fill.addColorStop(1,special?'#532054':run?'#94422a':'#11403e');
  c.fillStyle=fill;c.fillRect(0,0,1200,630);
  c.lineWidth=3;c.strokeStyle='#d7b165';c.strokeRect(28,28,1144,574);
  for(let i=0;i<3;i++){
   c.save();c.translate(820+i*85,300);c.rotate((i-1)*.19);
   c.fillStyle=['#102c36','#123e48','#185b57'][i];
   c.beginPath();c.roundRect(-103,-158,206,316,16);c.fill();c.stroke();
-  c.strokeRect(-88,-141,176,282);c.restore();
+  c.strokeRect(-88,-141,176,282);
+  c.translate(0,-5);c.rotate(Math.PI/4);
+  c.strokeStyle='#f7d992';c.strokeRect(-46,-46,92,92);
+  c.fillStyle='#f7d992';c.fillRect(-32,-32,64,64);c.restore();
  }
  function line(text,x,y,size,color,width){
   c.font='bold '+size+'px system-ui,sans-serif';c.fillStyle=color;c.fillText(text,x,y,width);
  }
+ line(special?'LEGEND':run?'WIN STREAK':'MATCH RESULT',740,105,30,'#ffdc92',365);
  line('デュエマデッキラボ',80,110,40,'#ffdc92',600);
  line(fields.label,80,222,48,'#b8e6de',590);
  line(fields.score,73,400,156,'#ffdf99',600);
@@ -62,9 +67,14 @@ export function recipeImage(name,rows){
  text('デュエマデッキラボ   /   MY DECK',64,92,32,'#9be3cc',870);
  text(name,60,165,54,'#ffdea2',1070);
  const col=1090/cols;
+ const shades={'火':'#ff9980','水':'#93d8ff','闇':'#d4b5ff','光':'#ffe395','自然':'#7bf9b6'};
+ text(rows.length+'種類',745,92,27,'#c2e8f5',159);
+ ctx.strokeStyle='#859d99';ctx.beginPath();ctx.moveTo(60,185);ctx.lineTo(1140,185);ctx.stroke();
  rows.forEach((r,i)=>{
   const x=55+Math.floor(i/lines)*col,y=200+(i%lines)*56;
   if(i%lines%2===0){ctx.fillStyle='#ffffff0e';ctx.fillRect(x,y,col-10,56);}
+  const colors=(r.civ||'').split('/');
+  colors.forEach((color,j)=>{ctx.fillStyle=shades[color]||'#9da8b7';ctx.fillRect(x+1,y+8+40*j/colors.length,6,40/colors.length);});
   text(r.count+'×',x+13,y+39,27,'#ffdea2',56);
   text(r.name,x+82,y+39,28,'#ffffff',col-108);
  });
