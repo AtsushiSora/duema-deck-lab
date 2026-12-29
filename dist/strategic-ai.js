@@ -331,7 +331,7 @@ export function createStrategicAI(api){
   }
   if(task?.op==='modes'&&task.family==='ater'){
    // Spend both reductions on two threats, or combine them on a single large one.
-   const enemies=s.players[1-p].battle.filter(x=>!x.faceDown&&!x.sealed&&isCreature(s,x)&&!effective(x,s).untargetable);
+   const enemies=modeTargets(s,p);
    const small=enemies.filter(x=>power(x,false,s)<=4000).length;
    const medium=enemies.some(x=>power(x,false,s)<=8000);
    const selected=(task.selected||[]).filter(n=>n===0).length;
@@ -359,6 +359,10 @@ export function createStrategicAI(api){
  }
  // Mode choices are made before either effect resolves. Only use public
  // field information, our own graveyard and the number of cards left.
+ function modeTargets(s,p){
+  return s.players[1-p].battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&
+   (api.canTarget?api.canTarget(s,p,x):!x.justDiverActive&&!effective(x,s).untargetable));
+ }
  function modeFallback(s,rows,p,task){
   const own=s.players[p],opp=s.players[1-p];
   const mode=n=>rows.find(r=>s.decision.choices[r.a.choice]?.value===n)?.a;
@@ -378,11 +382,35 @@ export function createStrategicAI(api){
     return mode(2);
    }
   }
-  if(task.family==='ater'&&own.entryLimitThisTurn&&(own.enteredThisTurn||0)>=1){
-   // Reviving is blocked. Reducing power also avoids milling an empty deck.
-   if(opp.battle.some(x=>isCreature(s,x)&&!x.sealed&&!x.faceDown&&!x.justDiverActive&&!effective(x,s).untargetable))return mode(0);
-   if(own.deck.length>4*(1+chosen(1))+1)return mode(1);
-   return mode(0);
+  if(task.family==='fumi'){
+   const safe=own.deck.length>1+chosen(0);
+   if(!safe&&api.drawOutcome?.(s,p)==='loss')return mode(1);
+   if(safe&&modeTargets(s,p).length<=chosen(1))return mode(0);
+  }
+  if(task.family==='icicle'){
+   // A cheap spell is not an element. Count physical cards, not faces.
+   const targets=modeTargets(s,p).length;
+   const available=own.hand.filter(x=>faces(card(x)).some(c=>c.type!=='spell'&&
+    Number(c.cost)<=2&&api.canDeploy?.(s,p,c,'hand')!==false)).length;
+   const draw=own.hand.length>chosen(1)&&own.deck.length>2*(1+chosen(1))+1;
+   if(available<=chosen(2)&&targets>chosen(0))return mode(0);
+   if(targets<=chosen(0)){
+    if(available>chosen(2))return mode(2);
+    if(draw)return mode(1);
+   }
+  }
+  if(task.family==='ater'){
+   const enemy=modeTargets(s,p).length>0;
+   const revive=own.grave.filter(x=>{
+    const c=card(x);
+    return c.type==='creature'&&Number(c.cost)<=4&&api.canDeploy?.(s,p,c,'grave')!==false;
+   }).length>chosen(2);
+   const mill=own.deck.length>4*(1+chosen(1))+1;
+   if(!revive||own.entryLimitThisTurn&&(own.enteredThisTurn||0)>=1){
+    if(enemy)return mode(0);
+    return mode(mill?1:0);
+   }
+   if(!enemy)return mode(2);
   }
   if(task.family==='mirage'&&!own.battle.length&&!opp.battle.length){
    // Don't shield a nonexistent target or count the same draw budget twice.
@@ -393,7 +421,13 @@ export function createStrategicAI(api){
  }
  function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
-  if(task?.op==='modes'){
+  if(task?.op==='g35_Custom'&&task.name==='alternative'&&task.role==='fuji'&&
+     task.p===p&&api.entryCap?.(s,p,card(task.source))){
+   // The costs have not been paid yet. Do not bounce our team into a hard cap.
+   const stop=rows.find(r=>s.decision.choices[r.a.choice]?.value==='cancel');
+   if(stop)return stop.a;
+  }
+  if(task?.op==='modes'||(task?.op==='s6Modes'&&task.family==='fumi')){
    const fallback=modeFallback(s,rows,p,task);
    if(fallback)return fallback;
   }
@@ -572,7 +606,7 @@ export function createStrategicAI(api){
  function untapGain(s,p,x){return p===s.active&&firstAttack(s,x)&&!(x.g9Untap||[]).some(g=>g.turn===s.turn)&&api.canUntap(x)&&(api.canAttack(s,p,x)||s.attack?.attacker===x.uid);}
  function fireModes(s,rows,p,t){
   const own=s.players[p],selected=t.selected||[],times=n=>selected.filter(x=>x===n).length;
-  const small=own.hand.filter(x=>card(x).type==='creature'&&Number(card(x).cost)<=3).sort((a,b)=>creatureValue(s,b)-creatureValue(s,a));
+  const small=own.hand.filter(x=>card(x).type==='creature'&&Number(card(x).cost)<=3&&api.canDeploy?.(s,p,card(x),'hand')!==false).sort((a,b)=>creatureValue(s,b)-creatureValue(s,a));
   const planned=small.slice(0,times(0)).map(x=>({...x,entered:s.turn,tapped:false}));
   const future={...s,players:s.players.map((x,i)=>i===p?{...x,battle:[...x.battle,...planned]}:x)};
   const speed=[...own.battle,...planned].filter(x=>speedGain(future,p,x,t.source));
