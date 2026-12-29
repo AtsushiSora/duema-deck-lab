@@ -6,7 +6,7 @@ WITH RECURSIVE days(day,n) AS (
  SELECT * FROM activity WHERE day<date('now','+9 hours')
 ), app AS (
  SELECT day,browser,max(mode!='visit') played,min(day) OVER(PARTITION BY browser) first_day
- FROM events WHERE game NOT IN ('last','guide') GROUP BY day,browser
+ FROM events WHERE game NOT IN ('last','guide','funnel') GROUP BY day,browser
 ), week AS (
  SELECT day,count(*) active,sum(first_day=day) fresh,sum(played) played,sum(first_day=day AND played) starts
  FROM app JOIN days USING(day) GROUP BY day
@@ -21,4 +21,4 @@ UNION ALL SELECT 'rate','guide',count(*),NULL,NULL,sum(converted) FROM guides
 UNION ALL SELECT 'rate','d1',count(*),NULL,NULL,sum(d1) FROM cohorts WHERE date(first_day,'+1 day') IN (SELECT day FROM days)
 UNION ALL SELECT 'rate','d7',count(*),NULL,NULL,sum(d7) FROM cohorts WHERE date(first_day,'+7 days') IN (SELECT day FROM days)
 UNION ALL SELECT 'mode',mode,count(distinct browser),NULL,NULL,count(*) FROM events JOIN days USING(day)
- WHERE game NOT IN ('guide','last') AND mode!='visit' GROUP BY mode;
+ WHERE game NOT IN ('guide','last','funnel') AND mode!='visit' GROUP BY mode;

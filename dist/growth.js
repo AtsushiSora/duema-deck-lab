@@ -18,6 +18,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     const current=read();
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
      const fresh={browser:entry.browser,screens:current.screens===true,online:current.online===true,[unique]:true};
+     if(current.funnel?.day===day)fresh.funnel=current.funnel;
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
      if(current.guide===true){
       fresh.guide=true;
@@ -63,7 +64,31 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   }catch{/* Navigation and play do not depend on this request. */}
   finally{pending.delete(mode)}
  }
- return {mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+ // Only new opt-ins. Scope to their first JST day. Session tokens stay local.
+ let firstOnline=null;
+ const today=()=>new Date(now()+32400000).toISOString().slice(0,10);
+ function enroll(member){
+  const entry=read();
+  if(!entry?.browser||entry.funnel)return;
+  firstOnline=null;
+  if(save({...entry,funnel:{day:today()}}))return milestone('eligible',member);
+ }
+ async function milestone(mode,member,id='',onlineMatch=false){
+  const entry=read(),f=entry?.funnel;
+  if(!entry?.browser||f?.day!==today()||!['eligible','start','finish','save'].includes(mode)||f[mode])return;
+  if(mode==='start'){
+   if(!id)return;
+   if(onlineMatch)firstOnline=id;
+   f.first=onlineMatch?'online':id;
+  }
+  if(mode==='finish'&&(!id||!f.start||(onlineMatch?f.first!=='online'||firstOnline!==id:f.first!==id)))return;
+  f[mode]=true;
+  if(!save(entry))return;
+  try{
+   await send({browser:entry.browser,audience:member?'member':'guest',mode,game:'funnel'});
+  }catch{/* This optional sample cannot block a match or a deck save. */}
+ }
+ return {enroll,milestone,mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
   set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true,online:true}:null)}};
 
 }

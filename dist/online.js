@@ -144,7 +144,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
      ?unconfirmedOp?'操作の反映を確認できません。再送せず、接続の復旧をお待ちください。'
       :state.room?.game?'最新の盤面を取得できません。最後に受信した盤面を表示しています。':'ルーム情報を取得できません。通信環境をご確認ください。'
      :e.message||'通信が切れました。再接続してください。';
-    const retry={automatic:!needsUserAction(e),delay:e.status===409&&body?.revision!=null?500:Math.min(interval*2**failures,Math.max(interval,60000))};
+    const retry={automatic:!needsUserAction(e),delay:e.status===409&&body?.revision!=null?500:
+     !body&&!e.status&&failures===1&&state.room?.phase==='playing'?Math.min(interval,2000):Math.min(interval*2**failures,Math.max(interval,60000))};
     changed=state.connected||state.error!==error||JSON.stringify(state.retry)!==JSON.stringify(retry);
     state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
    }

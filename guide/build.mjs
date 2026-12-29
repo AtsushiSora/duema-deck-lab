@@ -482,6 +482,14 @@ function detail(c){
   const stats=faces.map(f=>[f.civilizationText||civ,f.costText?'コスト'+f.costText:'',f.typeText].filter(Boolean).join('・')).join(' / ');
   const adoption=examples.length?`掲載した大会デッキ${records.length}件のうち${examples.length}件で採用。`:mention;
   const printing=prints.length?`収録番号${versions.length}種類の絵柄と購入先を確認できます。`:'収録番号は'+(c.number||id).toUpperCase()+'です。';
+  // Pick a real recipe containing both cards; never infer a deck from separate lists.
+  let pairingTip='';
+  for(const {key,n} of partnersByUse.slice(0,3)){
+    const match=recipes.find(r=>r.deck.cards[key]>0);
+    if(!match)continue;
+    pairingTip=`<aside class="box joint-recipe"><strong>この2枚を使うなら</strong><p><a href="${cardPath(key)}">${e(byID.get(key).name)}</a>と大会で同時採用 ${n} / ${examples.length}件。<br>構築例ではこのカードを${match.count}枚、相方を${match.deck.cards[key]}枚使います。</p><a href="${metaPath(match.slug)}">${e(match.deck.name)}の40枚と回し方を見る →</a></aside>`;
+    break;
+  }
   const highest=partnersByUse[0],common=highest&&[highest.key,highest.n];
   const observed=common?`<p>大会での組み合わせ　<a href="${cardPath(common[0])}">${e(byID.get(common[0]).name)}</a>と同時採用されたのは、このカードを使った${examples.length}件中${common[1]}件です。<a href="#adoptions">採用例を確認</a></p>`:'';
   const identity=[...new Set([...c.tags,...faces.flatMap(f=>(f.race||'').split('/'))].filter(Boolean))].slice(0,3);
@@ -490,9 +498,9 @@ function detail(c){
   const partner=common?.[0]||focusLinks[0]?.other||companions.keys().next().value;
   const together=highest?`《${byID.get(highest.key).name}》と大会デッキ${highest.n}件で同時採用。`:
     partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
-  const topics=['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
+  const topics=lessons[id]?.[2]?'使い方と'+lessons[id][2]:['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    (lessons[id]?lessons[id][0]+'。'+lessons[id][1].split('。')[0]+'。':'')+name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
+    (lessons[id]?lessons[id][0].replace(/([^？])$/,'$1。')+lessons[id][1].split('。')[0]+'。':'')+name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
       <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>
@@ -528,7 +536,7 @@ function detail(c){
     <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a id="compare-link" href="/cards/compare/" hidden>カード比較を見る →</a></div>
     <section id="adoptions">
     ${!first&&!rows&&!citations?'<p>収録済みの環境デッキ・大会記録に採用例はありません。</p><a href="/decks/">デッキ紹介を見る →</a>':''}
-    ${assembly}${pairings}
+    ${assembly}${pairingTip}${pairings}
     ${first?`<article><h2>このカードを使う環境デッキ</h2><ul>${recipes.map(({slug,deck,count})=>
       `<li><a href="${metaPath(slug)}">${e(deck.name)}</a>　${count}枚<small>${e(deck.style)}</small></li>`).join('')}</ul>
       <p>デッキ名を選ぶと40枚の構築例と回し方を確認できます。</p></article>`:''}

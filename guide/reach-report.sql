@@ -12,7 +12,7 @@ FROM guide_users;
 -- First seen within the retention window. Counts include neither guide-only visits nor hidden-only events.
 WITH days AS (
  SELECT day,browser,max(mode!='visit') played,min(day) OVER(PARTITION BY browser) first_day
- FROM activity WHERE game NOT IN ('guide','last') AND day<date('now','+9 hours')
+ FROM activity WHERE game NOT IN ('guide','last','funnel') AND day<date('now','+9 hours')
  GROUP BY day,browser
 ), people AS (
  SELECT browser,max(day=first_day) fresh,max(played) played,max(played AND day=first_day) first_finish,
@@ -27,4 +27,4 @@ SELECT CASE WHEN game='last' THEN 'screen' ELSE 'match' END kind,
  CASE WHEN game='last' THEN substr(mode,6) ELSE mode END label,
  count(distinct browser) browsers,count(*) observations
 FROM activity WHERE day BETWEEN date('now','+9 hours','-7 days') AND date('now','+9 hours','-1 day')
- AND game!='guide' AND mode!='visit' GROUP BY 1,2 ORDER BY kind,browsers DESC,observations DESC,label;
+ AND game NOT IN ('guide','funnel') AND mode!='visit' GROUP BY 1,2 ORDER BY kind,browsers DESC,observations DESC,label;

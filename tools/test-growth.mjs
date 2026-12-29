@@ -18,8 +18,19 @@ try{
    }
    const file=resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
    if(!file.startsWith(root+sep)||!existsSync(file))return route.fulfill({status:404,body:''});
+   // Simulate confirmed sign-out and registration without calling Firebase.
+   if(u.pathname==='/account.js'&&u.search!=='?local-original')return route.fulfill({
+    contentType:'application/javascript',body:`import {createAccountClient as realClient} from './account.js?local-original';
+     export * from './account.js?local-original';
+     export const createAccountClient=options=>realClient({...options,
+      fetchConfig:async()=>({schemaVersion:1,firebase:{projectId:'duema-example',authDomain:'duema-example.firebaseapp.com',apiKey:'AIza'+'x'.repeat(35),appId:'1:123:web:abc123'}}),
+      createAdapter:async()=>({
+       watch(cb){window.testAuth=cb;queueMicrotask(()=>cb(null));return ()=>{}},
+       read:async()=>null
+      })});`
+   });
    // The compact board hides both names. Expose just the deck labels in this isolated fixture.
-   if(u.pathname==='/app.js')return route.fulfill({contentType:'application/javascript',body:readFileSync(file,'utf8')+'\nglobalThis.fixtureDecks=()=>battle?.decks.map(d=>d.name);globalThis.fixtureCards=()=>battle?.decks[0].cards;globalThis.openShare=()=>shareDeck(BEGINNER_DECKS[0]);globalThis.finishTrial=()=>{battle.state.winner=0;render()};'});
+   if(u.pathname==='/app.js')return route.fulfill({contentType:'application/javascript',body:readFileSync(file,'utf8')+'\nglobalThis.fixtureDecks=()=>battle?.decks.map(d=>d.name);globalThis.fixtureCards=()=>battle?.decks[0].cards;globalThis.openShare=(direct=false)=>shareDeck(BEGINNER_DECKS[0],direct);globalThis.legendFixture=clear=>{view="challenge";legendStages=true;if(clear)saved.heroProgress=Object.fromEntries(CHARACTER_ERAS.flatMap(e=>[...e.normal,...e.bosses]).map(id=>[id,{wins:1}]));render()};globalThis.finishTrial=()=>{battle.state.winner=0;render()};'});
    return route.fulfill({path:file});
   });
   const p=await context.newPage();
@@ -79,6 +90,7 @@ try{
     await p.evaluate(()=>finishTrial());
     if(!await p.locator('.finish-review summary:visible').count())await p.getByText('対戦結果',{exact:true}).first().click();
     await click('.finish-review summary:visible');await click('[data-action=share-result]:visible');
+    await p.locator('#result-preview').waitFor();
     assert.equal(await p.locator('dialog .dialog-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
     const message=await p.locator('dialog a[href^="https://line.me"]').getAttribute('href');
     assert.equal(new URL(message).searchParams.get('text').split('\n').at(-1),origin+'/#quick-cpu');
@@ -98,13 +110,21 @@ try{
    }
    await p.goto(origin+'/guide/');await p.goto(origin+'/');
    await p.waitForFunction(()=>!!globalThis.openShare&&document.querySelector('.dashboard-grid'));
-   await p.evaluate(()=>openShare());
+   await p.evaluate(()=>{
+    Object.defineProperty(navigator,'canShare',{value:({files})=>files[0].type==='image/png'});
+    Object.defineProperty(navigator,'share',{value:async({files,text})=>{window.sentImage=[files[0].name,text]}});
+    openShare();
+   });
    const line=p.locator('#deck-social a[href^="https://line.me"]');
    const link=new URL(await line.getAttribute('href')).searchParams.get('text').split('\n').at(-1);
    assert.ok(link.startsWith(origin+'/#deck'));await fits();
    assert.equal(await p.locator('#deck-social img').count(),0);
    await click('#deck-social summary');
    await p.locator('#deck-social img').waitFor();
+   assert.equal(new URL(await p.locator('#deck-social a[href^="https://twitter.com"]').getAttribute('href')).searchParams.get('url'),link);
+   assert.equal(await p.locator('#deck-social a[download]').getAttribute('href'),await p.locator('#deck-social img').getAttribute('src'));
+   await click('#deck-social button');
+   assert.deepEqual(await p.evaluate(()=>[sentImage[0],sentImage[1].split('\n').at(-1)]),['decklab-deck.png',link]);
    await click('#deck-qr summary');
    await p.locator('a[download="decklab-qr.svg"]').waitFor();await fits();
    await p.goto(origin+'/decks/');await p.goto(link);
@@ -120,6 +140,32 @@ try{
    await p.goto(origin+'/decks/');await p.goto(link);
    await click('#play-incoming');await battle();
    assert.equal((await p.evaluate(()=>fixtureDecks()))[0],'火の練習デッキ');
+   await p.goto(origin+'/decks/');await p.goto(origin+'/');
+   await p.waitForFunction(()=>!!globalThis.openShare&&document.querySelector('.dashboard-grid'));
+   await p.evaluate(()=>openShare(true));
+   await p.locator('#deck-social img').waitFor();await fits();
+   await click('dialog [data-action=close-dialog]');
+   await p.evaluate(()=>legendFixture(false));
+   assert.equal(await p.locator('[data-action=share-legend]').count(),0);
+   await p.evaluate(()=>legendFixture(true));
+   await click('[data-action=share-legend]');
+   await p.locator('#result-preview').waitFor();await fits();
+   assert.match(await p.locator('#result-preview').getAttribute('alt'),/全シリーズ・全員撃破/);
+   assert.equal(new URL(await p.locator('dialog a[href^="https://line.me"]').getAttribute('href')).searchParams.get('text').split('\n').at(-1),origin+'/#start=legend');
+   // Reset only this isolated test context so a previous game cannot hide onboarding.
+   await p.goto(origin+'/decks/');
+   await p.evaluate(()=>{localStorage.clear();sessionStorage.clear()});
+   await p.goto(origin+'/');
+   await p.locator(quick).waitFor();
+   await p.evaluate(()=>testAuth({uid:'fixture',name:'テスト'}));
+   assert.equal(await p.locator('.quick-duel').count(),0);
+   await p.evaluate(()=>testAuth(null));
+   await p.reload();
+   await p.waitForFunction(()=>window.testAuth&&document.querySelector('.dashboard-grid'));
+   assert.equal(await p.locator('.quick-duel').count(),0);
+   await click('[data-view=duel]:visible');
+   assert.equal(await p.locator('.quick-duel').count(),0);
+   await p.getByText('CPUと対戦',{exact:true}).first().waitFor();
    assert.deepEqual(errors,[]);
    console.log(width+'px, quick, guide, weekly, trial, challenge, search and sharing passed');
   }catch(err){

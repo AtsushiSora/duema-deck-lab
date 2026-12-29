@@ -42,12 +42,16 @@ export async function roomQR(url){
  if(!/^[A-F0-9]{16}$/.test(new URL(url).searchParams.get('room')||''))throw Error('invalid room');
  return renderQR(url,'対戦ルームに参加するQRコード');
 }
-async function renderQR(link,alt){
+export async function qrMatrix(link){
  if(link.length>2300)throw Error('QR too large');
  const {default:qrcode}=await import('./vendor/qrcode-2.0.4.js');
  const code=qrcode(0,'M');
  code.addData(link,'Byte');
  code.make();
+ return code;
+}
+async function renderQR(link,alt){
+ const code=await qrMatrix(link);
  // One step adds one physical pixel per module, including the quiet zone.
  const step=(code.getModuleCount()+8)/(globalThis.devicePixelRatio||1);
  const svg=code.createSvgTag({cellSize:4,margin:16,scalable:true,alt});

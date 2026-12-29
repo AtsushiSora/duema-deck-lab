@@ -15,9 +15,9 @@ const record=(book,b)=>updateRun(book,b,gameOutcome(b.state),encodeBattleData);
 
 test('event and lab decks have legal, supported lists and identifiable sources',()=>{
  const registry=createCatalogue(snapshot,data.cards,details);
- assert.equal(new Set(offlineDecks.map(d=>d.id)).size,45);
- assert.equal(offlineDecks.filter(d=>d.source).length,34);
- assert.equal(offlineDecks.filter(d=>!d.source).length,11);
+ assert.equal(new Set(offlineDecks.map(d=>d.id)).size,51);
+ assert.equal(offlineDecks.filter(d=>d.source).length,38);
+ assert.equal(offlineDecks.filter(d=>!d.source).length,13);
  for(const d of offlineDecks){
   assert.equal(d.cards.reduce((n,c)=>n+c.count,0),40,d.name);
   assert.deepEqual([...registry.validate(d),...e.validateDeck(d)],[],d.name);

@@ -9,12 +9,19 @@ export function attributedSales(rows,products){
  const totals=new Map();
  let unknown=0;
  for(const row of rows){
-  if(!row||Object.keys(row).some(k=>!['measurement','productUrl','orders','yen'].includes(k))||
-     ![row.orders,row.yen].every(n=>Number.isSafeInteger(n)&&n>=0)||typeof row.productUrl!=='string')throw Error('月別の商品集計だけを指定してください');
+  if(!row||Object.keys(row).some(k=>!['measurement','productUrl','orders','yen','clicks'].includes(k))||
+     ![row.orders,row.yen,...(Object.hasOwn(row,'clicks')?[row.clicks]:[])].every(n=>Number.isSafeInteger(n)&&n>=0)||typeof row.productUrl!=='string')throw Error('月別の商品集計だけを指定してください');
   const id=byURL.get(row.productUrl);
   if(row.measurement!=='decklab'||!id||article.has(id)){unknown+=row.orders;continue;}
   const item=totals.get(id)||{id,orders:0,yen:0};
+  if(row.clicks===undefined||item.clicks===null)item.clicks=null;
+  else item.clicks=(item.clicks??0)+row.clicks;
   item.orders+=row.orders;item.yen+=row.yen;totals.set(id,item);
+ }
+ const includeClicks=rows.some(row=>Object.hasOwn(row,'clicks'));
+ for(const item of totals.values()){
+  if(!includeClicks)delete item.clicks;
+  else item.ordersPer100Clicks=item.clicks?Math.round(10000*item.orders/item.clicks)/100:null;
  }
  return {cards:[...totals.values()].sort((a,b)=>b.orders-a.orders||b.yen-a.yen),unassignedOrders:unknown};
 }

@@ -1481,3 +1481,14 @@ a.play-now+.try-deck{background:#edf4ff;color:#16488d}
 .practice-directory a:hover,.practice-directory a:focus-visible{background:var(--soft)}
 .practice-directory small{color:var(--muted);line-height:1.5}
 .trial-cta>a:not(.btn){flex-basis:100%;overflow-wrap:anywhere}
+
+.shortfall { margin-block:.75rem; text-align:left }
+.shortfall summary { padding-block:.7rem; cursor:pointer; font-weight:700 }
+.shortfall ul { padding:0; list-style:none }
+.shortfall li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.25rem .75rem; align-items:center; border-top:1px solid #dbe3ee; padding:.4rem 0 }
+.shortfall li a, .joint-recipe a { overflow-wrap:anywhere; display:inline-block; padding:.45rem 0 }
+.shortfall li small { grid-column:1/-1 }
+.shortfall button[data-need] { text-align:left; white-space:normal; overflow-wrap:anywhere; min-height:44px; padding:.6rem }
+.buy-row[tabindex] { scroll-margin-top:5rem }
+.joint-recipe { border-inline-start:4px solid #1557c5; overflow-wrap:anywhere }
+@media(max-width:360px) { .shortfall li { grid-template-columns:1fr } }

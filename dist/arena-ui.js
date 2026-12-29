@@ -54,7 +54,7 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
     text('同じ形式で待っている他の人 '+d.counts.filter(x=>x.mode==='random'&&x.format===wait.format).length+'人（'+new Date(state.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 時点）'):'')+
    (wait.mode==='random'&&!error?text('CPU戦を遊びながら待てます。相手が決まると「対戦を開く」が表示されます。'):'')+
    '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦には待機開始時のデッキを使います。通信が約90秒途切れると待機が解除されます。')+
-   '<div class="ar-actions ar-secondary">'+btn('wait-decks','デッキ編集')+btn('wait-records','戦績・分析')+btn('sound','成立音 '+(state.sound?'オン':'オフ'))+'</div></div>':'';
+   '<div class="ar-actions ar-secondary">'+(state.entryDeck?.key===wait.key&&state.entryDeck?.deck?btn('wait-list','使用デッキ',{arg:wait.key}):'')+btn('wait-decks','デッキ編集')+btn('wait-records','戦績・分析')+btn('sound','成立音 '+(state.sound?'オン':'オフ'))+'</div></div>':'';
  if(active)return render(active);
  const last=d.finished?btn('result','前回の対戦結果を見る'):'';
  if(!settings)return render(text('現在、待機中の対戦はありません。')+last);
@@ -90,9 +90,10 @@ export function arenaBanner(d,failed,invited=false){
 export function arenaResult(room){
  return '<div class="ar-finish">'+
   (room.arena?.mode==='random'?button('next','次の相手を探す',{tone:'ar-main',arg:room.code}):'')+
-  text('再戦は相手の承諾後に始まります。')+
+  text(room.arena?.friendMatch?(room.players?.[1-room.seat]?.name||'フレンド')+'さんが承諾すると再戦が始まります。':'再戦は相手の承諾後に始まります。')+
   button('rematch','同じデッキで再戦',{tone:'ar-main',arg:room.code})+
-  (room.arena?.canChangeDeck?button('change','デッキを変更して再戦',{arg:room.code}):'')+button('request','フレンド申請',{arg:room.code})+
+  (room.arena?.canChangeDeck?button('change','デッキを変更して再戦',{arg:room.code}):'')+(room.arena?.friendMatch?'':button('request','フレンド申請',{arg:room.code}))+
+  (room.phase==='finished'&&room.arena?.peer?button('peer-deck','相手の公開デッキを確認',{arg:room.code}):'')+
   button('person','ブロック・通報',{arg:room.code})+'</div>';
 }
 export function arenaTools(room){

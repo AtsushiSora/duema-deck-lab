@@ -157,7 +157,6 @@ function decisionHelp(s){
  if(d.task?.op==='g20Gio')return '他のコスト9の手札を選びます。確定して召喚する時に選んだカード名を相手に公開します。';
  if(['mugen','leaveMana','manaTop'].includes(d.type))return '必要な数をすべて選ぶと確定します。選択中のカードにはチェックが付きます。';
  if(d.type==='mirageDeclare')return '相手のターン終了時です。終了時の効果を解決する前に使用を宣言し、唱える時にクリーチャーが3体以上出たかを確認します。';
- if(d.type==='endAbilityOrder')return '宣言した能力の中から、先に解決するものを選びます。';
  if(d.type==='gaiaDeclare')return '相手がマナをタップせずにカードを使ったターンの終わりです。手札から使うカードを先に宣言します。';
  if(d.type==='gaiaSummon')return 'コストを支払わずに召喚できます。場に同名カードがあると召喚できません。';
  if(d.type==='shieldGuard'&&getLegalActions(s).some(a=>a.kind==='turnShield2653'))return '表向きのカードを含むシールドは、その表向きカードをすべて裏返してブレイクを置き換えます。同じシールドに別の置換効果を使う場合は、その方法を選べます。';
@@ -165,7 +164,11 @@ function decisionHelp(s){
  if(d.type==='shieldGuard')return shieldSaverSources(s,d.player).length?'シールド・セイバーでは選んだカードを破壊して、シールド1つを残します。'+(shieldGuardSources(s,d.player).length?'下のカードを墓地へ置く方法も選べます。':'使わずにブレイクを受けることもできます。'):'シールド1つにつき、選んだクリーチャーの下のカードすべてを墓地へ置きます。';
  if(d.type==='dddDeclare')return 'この攻撃で使うカードを先に宣言します。マナを支払うのは解決するときです。';
  if(d.type==='dddSummon'){const c=card(d.source),r=c.ddd;if(r.attackDiscount)return '光・火・自然がマナにあれば、攻撃中のコスト分だけ軽減。支払いは無色・最低1です。';if(r.fromMana)return '光・水・自然を含む5マナ。手札・マナから唱え、効果を2回か3回選べます。';const colors=r.civilizations||c.civilizations||String(c.civ).split('/');return colors.join('・')+'の文明を使い、ボタンに表示されたマナを支払います。'+(c.type==='spell'?'呪文を唱えます。':c.neoEvolution?'進化元を選ぶか、進化させずに召喚できます。':'召喚します。');}
- if(['effectOrder','entryOrder','triggerOrder'].includes(d.type))return '解決する順番を選べます。先の効果で、次の選択肢が変わることがあります。';
+ if(['effectOrder','entryOrder','triggerOrder','endAbilityOrder'].includes(d.type)){
+  const count=getLegalActions(s).length;
+  const what={effectOrder:'能力',entryOrder:'登場時の能力',triggerOrder:'シールドから宣言した効果',endAbilityOrder:'ターン終了時の能力'}[d.type];
+  return what+'のうち、先に解決するものを1つ選びます。'+(count>1?'今選べるのは'+count+'件です。先の効果で、次の選択肢が変わることがあります。':'');
+ }
  if(d.type==='leaveReplace')return '適用する保護を1つ選びます。複数体が離れる場合、選択後にまとめて移動します。';
  if(d.type==='infinityCount')return '0枚も選べます。数を決めた後、割るシールドを選びます。';
  if(d.type==='deploy')return '出せるカードだけを表示しています。手札とマナのどちらから出すかも確認できます。';
@@ -438,7 +441,8 @@ function mainActions(s,ui,m,h){
  const milestone=ui.firstVictory&&s.winner===0?'<strong class="lab-first-win">初勝利おめでとう！</strong>':'';
  const suggestion=ui.firstFinish&&ui.trial?'<p class="small">'+(s.winner===0?'次は「別の練習デッキで対戦」で、違う戦い方を試そう。':'「もう一度対戦」で、今度は序盤に使えるカードを手札に残してみよう。')+'</p>':'';
  const receipt=ui.labResult?`<div class="lab-rank-receipt">${esc(ui.labResult)}</div>`:'';
- const finish=gameFinished(s)?finishHTML(s,{nickname:ui.nickname,avatars:ui.avatars,art:h.art,lookup:card,spectator:ui.spectator,review:ui.duelReview,headline:ui.duelHeadline}):'';
+ const watchSave=ui.spectator&&!ui.tournament&&gameFinished(s)?`<details class="finish-review" data-fold="watch-decks"><summary>観戦したデッキを保存</summary>${s.players.map((player,i)=>`<button class="btn full" data-action="watch-copy" data-id="${i}">CPU ${i+1} ・ ${esc(player.name)}</button>`).join('')}</details>`:'';
+ const finish=gameFinished(s)?watchSave+finishHTML(s,{nickname:ui.nickname,avatars:ui.avatars,art:h.art,lookup:card,spectator:ui.spectator,review:ui.duelReview,headline:ui.duelHeadline}):'';
  const reviewButton=ui.reviewAvailable?'<button class="btn full" data-action="postgame-review">対戦の振り返り・改善案</button>'+(ui.shareResult?'<button class="btn sm" data-action="share-result">結果を共有</button>':''):'';
  const review=ui.resultStats||reviewButton?`<details class="finish-review" data-fold="finish-review"><summary>戦績・振り返り・改善案</summary>${resultStatsHTML(ui.resultStats)}${reviewButton}</details>`:'';
  if(gameFinished(s)&&ui.endurance){

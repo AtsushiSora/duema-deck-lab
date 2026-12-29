@@ -1,6 +1,6 @@
 // macOS browser test. Only synthetic decks and local files are used.
 import assert from 'node:assert/strict';
-import {existsSync,mkdtempSync,rmSync} from 'node:fs';
+import {writeFileSync,existsSync,mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {resolve,join,sep} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -71,6 +71,12 @@ async function verify(deck,width,scale){
   assert(Math.abs(metrics.pitch-Math.round(metrics.pitch))<0.01&&metrics.pitch>=2.99,JSON.stringify(metrics));
   const url=execFileSync('swift',['-module-cache-path',work,'tools/read-test-qr.swift',path],{encoding:'utf8',timeout:60000}).trim();
   assert(url.startsWith(app+'/#deckz='));
+  await sender.locator('#deck-social summary').click();
+  const png=await sender.locator('#deck-social img').getAttribute('src');
+  const imgPath=join(work,'deck.png');
+  writeFileSync(imgPath,Buffer.from(png.split(',')[1],'base64'));
+  const decoded=execFileSync('swift',['-module-cache-path',work,'tools/read-test-qr.swift',imgPath],{encoding:'utf8',timeout:60000}).trim();
+  assert.equal(decoded,url);
   const old=await sender.locator('#shared-link').textContent();
   const data=await decodeDeck(new URL(url).hash);
   assert.deepEqual(data,await decodeDeck(new URL(old).hash));

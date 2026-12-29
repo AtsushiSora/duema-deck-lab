@@ -1,4 +1,4 @@
-import {compareOptions,shippingPanel,shopPlan,offerPanel} from './options.js';
+import {alternativesFor,compareOptions,shippingPanel,shopPlan,offerPanel} from './options.js';
 import {inventory,allocate,storageKey} from './collection.js';
 import {readEstimate,writeEstimate,projectedCost,budgetNote,watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
 import {catalogData} from './catalog.js';
@@ -32,6 +32,11 @@ export function shortages(rows,owned){
   });
 }
 
+export function shortageItem({card,id,missing},choices,exact){
+  const best=choices.find(o=>o.saving>0);
+  const alternative=!exact&&best?'<small><a href="'+cardPath(card.id)+'?print='+encodeURIComponent(best.print)+'">'+e(numberFor(card,best.print))+'</a>なら計'+yen(best.saving)+'安い</small>':'';
+  return '<li><button type="button" class="sub" data-need="'+e(id)+'">'+e(card.name)+'（'+e(numberFor(card,id))+'）</button><b>あと'+missing+'枚</b>'+alternative+'</li>';
+}
 const personalKey='guide.purchaseList.v1';
 const ownedKey='shopping:personal';
 const totalNeeded=rows=>rows.reduce((n,row)=>n+row.need,0);
@@ -257,6 +262,8 @@ export async function startList(root){
       <button class="sub" data-import>所持一覧を反映</button><button class="sub" data-reset>入力をクリア</button></div>
       <div class="basket-tools"><label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label></div>
       <small data-stock-note></small>
+      <details class="shortfall" hidden><summary>不足分と絵柄ごとの価格を確認</summary><ul></ul>
+      <small>表示は入力単価と確認できた価格の比較です。送料別。絵柄は自動で変更されません。</small></details>
       ${sample?'<button class="sub" data-fill>変更前の40枚を手持ちに入力</button>':''}
       <div class="basket-actions"><button class="sub" data-copy>不足分をコピー</button>
       ${personal?'':'<button data-bulk>不足分を購入リストに追加</button>'}</div>
@@ -271,7 +278,7 @@ export async function startList(root){
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
     </section>`+rows.map(({card,id,need})=>{
-      return `<section class="buy-row" data-id="${e(id)}">
+      return `<section class="buy-row" tabindex="-1" data-id="${e(id)}">
       <div class="buy-card">${photoSlot(card,id)}${tile(card,id)}</div>
       ${personal?`<div class="list-edit"><span>${id===card.id?e(numberFor(card,id))+'　':''}必要枚数</span><div class="quantity">${controls(need,card.name+' '+id)}</div></div>`:
       `<small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>`}
@@ -284,6 +291,12 @@ export async function startList(root){
     </section>`}).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
+    find('.shortfall').addEventListener('click',event=>{
+      const id=event.target.closest('[data-need]')?.dataset.need;
+      if(!id)return;
+      const box=Array.from(boxes).find(row=>row.dataset.id===id);
+      if(box&&!box.hidden){box.focus({preventScroll:true});box.scrollIntoView({block:'start'});}
+    });
     showPhotos(root);
     const filter=find('.basket input'),copy=find('[data-copy]'),notice=find('[role=status]'),area=find('textarea');
     filter.checked=onlyMissing??(follow&&rows.some(r=>owned[r.id]>=r.need));
@@ -304,8 +317,9 @@ export async function startList(root){
     const arrange=shopLayout(root,boxes),previousOptions=[];
     let text='';
     const freight=shippingPanel(find('.freight'),fees);
+    let previousSummary;
     refreshPrices=()=>{
-      const needed=shortages(rows,owned);
+      const needed=shortages(rows,owned),summary=[];
       const {total,unknown,amounts}=estimate(needed,manual);
       const cost=projectedCost(total,unknown,settings.unit);
       const assumed=cost!==null&&unknown>0;
@@ -326,7 +340,9 @@ export async function startList(root){
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);
         const options=box.querySelector('.options');
-        const html=compareOptions(needed[i],manual,swaps,index);
+        const optionsForCard=alternativesFor(needed[i],manual);
+        const html=compareOptions(needed[i],manual,swaps,index,optionsForCard);
+        if(needed[i].missing)summary.push(shortageItem(needed[i],optionsForCard,settings.exact));
         if(html!==previousOptions[i]){
           previousOptions[i]=html;
           const open=options.firstElementChild?.open;
@@ -351,6 +367,9 @@ export async function startList(root){
         link.textContent=productLabel(url);
         link.setAttribute('aria-label',card.name+' '+numberFor(card,id)+' '+productLabel(url));
       });
+      const list=find('.shortfall'),items=summary.join('');
+      list.hidden=!items;
+      if(items!==previousSummary){list.querySelector('ul').innerHTML=items;previousSummary=items;}
     };
     function update(save=true){
       find('[data-stock-note]').textContent=stockError?'所持一覧を読み込めません。保存設定を確認してください。':

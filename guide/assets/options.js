@@ -14,10 +14,10 @@ export function alternativesFor({id,card,missing},manual,lookup=quoteFor){
    .map(p=>({...p,saving:selected&&!selected.out&&selected.price&&p.price?(selected.price-p.price)*missing:null}));
 }
 
-export function compareOptions(row,manual,swaps,index){
+export function compareOptions(row,manual,swaps,index,offers=alternativesFor(row,manual)){
   if(!row.missing)return '';
   const id=row.card.id;
-  const choices=alternativesFor(row,manual).slice(0,5).map(({print,price,saving,shop})=>
+  const choices=offers.slice(0,5).map(({print,price,saving,shop})=>
     `<p><a href="${cardPath(id)}?print=${encodeURIComponent(print)}">${e(print.toUpperCase())}</a>　${e(shop)}　${price?yen(price)+'/枚':'単価未確認'}${saving>0?'（'+row.missing+'枚で'+yen(saving)+'安い）':''}</p>`);
   const others=swaps.filter(([a,b])=>a===id||b===id).map(([a,b,label,why])=>{
     const other=index.get(a===id?b:a);

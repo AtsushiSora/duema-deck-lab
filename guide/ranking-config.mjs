@@ -20,7 +20,7 @@ export function stageRanking(directory,config,cards,namespace,prices){
   const catalog=rankingCatalog(cards,new Map(Object.entries(links)),products);
   if(!Object.keys(catalog).length||Object.keys(catalog).length!==Object.keys(links).length)
     throw Error('広告付きビルドの画像と商品URLを確認してください');
-  for(const file of ['sales.mjs','prices.mjs','layout.mjs','assets/shared.js','assets/market.js']){
+  for(const file of ['sales.mjs','prices.mjs','layout.mjs','page-covers.json','assets/shared.js','assets/market.js']){
     const path=join(directory,file);
     mkdirSync(dirname(path),{recursive:true});
     copyFileSync(new URL(file,import.meta.url),path);

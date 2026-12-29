@@ -81,7 +81,10 @@ export function publicReportDraft(room,index,lookup){
  const shields=Array.isArray(counts)&&counts.length===2&&counts.every(n=>n===0||positive(n))?
   '処理後のシールド　自分 '+counts[seat]+'枚 / 相手 '+counts[1-seat]+'枚':'';
  const context='オンライン対戦 · '+(round?'ターン '+round+' · ':'')+side+' · '+op;
- return {scene:'友達対戦',context,card:c?.name||'',number:c?.id||'',problem:[context,shields].filter(Boolean).join('\n')};
+ const prev=room.events[index-1]?.shields;
+ const delta=shields&&Array.isArray(prev)&&prev.length===2&&prev.every(n=>n===0||positive(n))?
+  [seat,1-seat].map(i=>counts[i]===prev[i]?'':(i===seat?'自分':'相手')+' '+prev[i]+'→'+counts[i]+'枚').filter(Boolean).join(' / '):'';
+ return {scene:'友達対戦',context,card:c?.name||'',number:c?.id||'',problem:[context,shields,delta&&'シールドの変化　'+delta].filter(Boolean).join('\n')};
 }
 function reviewLines(r,lookup){
  if(!r)return [];

@@ -109,8 +109,14 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  const snapshot=()=>({spectator,speed:currentSpeed,paused,cue,position,total,thinking,hasNext:thinking||!!plan||queue.length>0||!!aiTurn(),pending:queue.length+(plan?1:0)});
  const notify=()=>onChange(snapshot());
  const cancelThinking=()=>{thinkingGeneration++;if(!thinking)return;thinking=false;cue=null;chooser?.cancel();cancelChoose();};
- const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},(!plan&&!queue.length&&aiTurn()?AI_SPEEDS[thinkSpeed()]?.delay:null)??AI_SPEEDS[currentSpeed].delay);};
- const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
+ const pace=()=>{
+  const normal=AI_SPEEDS[currentSpeed].delay;
+  if(!plan&&!queue.length&&aiTurn())return AI_SPEEDS[thinkSpeed()]?.delay??normal;
+  // Preserve the full pause for card choices, spectators and slow playback.
+  return plan?.pass&&!spectator&&currentSpeed!=='slow'?Math.min(normal,450):normal;
+ };
+ const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},pace());};
+ const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions,pass:!s.decision&&['toAttack','skipCharge','endTurn'].includes(a.kind)};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
  function advance(){
   clear();if(!active()||isBlocked()||thinking)return false;
   const s=getState();

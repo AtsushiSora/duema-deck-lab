@@ -21,7 +21,17 @@ function drawPortrait(c,{symbol,profile,image}){
  }
  c.restore();
 }
-export function resultImage(fields,portrait=null){
+// Four clear modules on each side, drawn at integer coordinates even for dense recipes.
+function drawQR(ctx,code,x,y,size){
+ const n=code.getModuleCount(),step=Math.floor(size/(n+8));
+ const pad=Math.floor((size-step*n)/2);
+ ctx.fillStyle='#fff';ctx.fillRect(x,y,size,size);
+ ctx.fillStyle='#05141c';
+ for(let r=0;r<n;r++)for(let col=0;col<n;col++){
+  if(code.isDark(r,col))ctx.fillRect(x+pad+col*step,y+pad+r*step,step,step);
+ }
+}
+export function resultImage(fields,portrait=null,code=null){
  const canvas=document.createElement('canvas');
  canvas.width=1200;canvas.height=630;
  const c=canvas.getContext('2d');
@@ -30,7 +40,12 @@ export function resultImage(fields,portrait=null){
  fill.addColorStop(0,'#081424');fill.addColorStop(1,special?'#532054':run?'#94422a':'#11403e');
  c.fillStyle=fill;c.fillRect(0,0,1200,630);
  c.lineWidth=3;c.strokeStyle='#d7b165';c.strokeRect(28,28,1144,574);
- if(portrait)drawPortrait(c,portrait);
+ if(code){
+  if(portrait){
+   c.save();c.translate(405,35);c.scale(.55,.55);drawPortrait(c,portrait);c.restore();
+   drawQR(c,code,820,320,174);
+  }else drawQR(c,code,745,143,330);
+ }else if(portrait)drawPortrait(c,portrait);
  else for(let i=0;i<3;i++){
   c.save();c.translate(820+i*85,300);c.rotate((i-1)*.19);
   c.fillStyle=['#102c36','#123e48','#185b57'][i];
@@ -67,10 +82,16 @@ export function simulationFields({wins,losses,draws=0,unresolved=0}){
 }
 
 // Draw text locally. No third-party images or user identifiers.
-export function recipeImage(name,rows){
+export function recipeImage(name,rows,code=null,extras=[]){
+ const main=rows;
+ rows=[...main];
+ for(const group of extras){
+  rows.push({title:group.label+'　'+group.cards.reduce((n,r)=>n+r.count,0)+'枚'},...group.cards);
+ }
  const cols=rows.length>20?2:1,lines=Math.ceil(rows.length/cols);
  const canvas=document.createElement('canvas');
- canvas.width=1200;canvas.height=306+lines*56;
+ canvas.width=1200;const qrSize=code?Math.max(368,4*(code.getModuleCount()+8)):0;
+ canvas.height=306+lines*56+qrSize;
  const ctx=canvas.getContext('2d'),h=canvas.height;
  const bg=ctx.createLinearGradient(0,0,1200,h);
  bg.addColorStop(0,'#122e42');bg.addColorStop(1,'#054035');
@@ -83,17 +104,29 @@ export function recipeImage(name,rows){
  text(name,60,165,54,'#ffdea2',1070);
  const col=1090/cols;
  const shades={'火':'#ff9980','水':'#93d8ff','闇':'#d4b5ff','光':'#ffe395','自然':'#7bf9b6'};
- text(rows.length+'種類',745,92,27,'#c2e8f5',159);
+ text(main.length+'種類',745,92,27,'#c2e8f5',159);
  ctx.strokeStyle='#859d99';ctx.beginPath();ctx.moveTo(60,185);ctx.lineTo(1140,185);ctx.stroke();
  rows.forEach((r,i)=>{
   const x=55+Math.floor(i/lines)*col,y=200+(i%lines)*56;
+  if(r.title){
+   ctx.fillStyle='#173e50';ctx.fillRect(x,y,col-10,56);
+   text(r.title,x+14,y+39,28,'#9be3cc',col-40);return;
+  }
   if(i%lines%2===0){ctx.fillStyle='#ffffff0e';ctx.fillRect(x,y,col-10,56);}
   const colors=(r.civ||'').split('/');
   colors.forEach((color,j)=>{ctx.fillStyle=shades[color]||'#9da8b7';ctx.fillRect(x+1,y+8+40*j/colors.length,6,40/colors.length);});
   text(r.count+'×',x+13,y+39,27,'#ffdea2',56);
   text(r.name,x+82,y+39,28,'#ffffff',col-108);
  });
- text('メイン '+rows.reduce((sum,r)=>sum+r.count,0)+'枚',930,92,31,'#ffdea2',196);
- text('duema-deck-lab.com',61,h-48,28,'#9be3cc',600);
+ text('メイン '+main.reduce((sum,r)=>sum+r.count,0)+'枚',930,92,31,'#ffdea2',196);
+ if(code){
+  const top=h-qrSize-58,mid=top+qrSize/2,width=1010-qrSize;
+  ctx.fillStyle='#071b2a';ctx.fillRect(42,top-18,1116,qrSize+36);
+  drawQR(ctx,code,1130-qrSize,top,qrSize);
+  text('デュエマデッキラボ',80,mid-84,30,'#9be3cc',width);
+  text('このデッキを開く',78,mid,53,'#ffdea2',width);
+  text('QRコードから構成を読み込めます',80,mid+58,29,'#ffffff',width);
+  text('duema-deck-lab.com',80,mid+120,28,'#9be3cc',width);
+ }else text('duema-deck-lab.com',61,h-48,28,'#9be3cc',600);
  return canvas.toDataURL('image/png');
 }

@@ -117,7 +117,7 @@ test('battle menu combines distinct environment lists, filters by event and keep
  assert.deepEqual(ids(),expected);
  assert.equal(h.read('new Set(offlineOpponents().map(deckSignature)).size'),expected.length);
  assert.doesNotMatch(h.root.innerHTML,/data-action="offline-play"[^>]*disabled/);
- assert.match(h.root.innerHTML,/すべての大会（58件）/);
+ assert.match(h.root.innerHTML,/すべての大会（62件）/);
  await h.change('offline-event','DMGP2026-2nd');
  assert.equal(ids().length,13);
  await h.click('offline-tab',{id:'new'});
@@ -589,12 +589,12 @@ test('new sets and starters are available in random, tournament and streak pools
  const h=harness();
  h.read("starterDecks=resolveStarter25Decks(registry);const own=myDeck();saved.friends=[{...structuredClone(PRESETS[1]),name:'私用',id:'private'}];const pools=[randomOpponentCandidates().map(x=>x.deck),tournamentCandidates(),endurancePool(own)]");
  for(const pool of h.read('pools')){
-  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,11);
+  assert.equal(pool.filter(d=>offlineDecks.some(o=>!o.source&&o.id===d.id)).length,13);
   assert.equal(pool.filter(d=>d.product).length,25);
   assert.ok(!pool.some(d=>d.hero&&d.hero.locked));
  }
  assert.equal(h.read('pools[2].some(d=>d.id==="private")'),false);
- assert.equal(h.read("tournamentCandidates('environment').length"),58);
+ assert.equal(h.read("tournamentCandidates('environment').length"),62);
  assert.equal(h.read("tournamentSources.some(([id])=>id==='sample')"),false);
  assert.equal(h.read("pools.flat().some(d=>d.id.startsWith('photo-october'))"),false);
 });
@@ -633,7 +633,7 @@ test('media decks filter by provenance, open sources and start CPU games indepen
   h.read("battle=null;view='offline';render()");
  }
  await h.click('offline-tab',{id:'environment'});
- assert.equal(results().length,58);
+ assert.equal(results().length,62);
  assert.doesNotMatch(h.root.innerHTML,/id="offline-media"/);
 });
 

@@ -101,6 +101,11 @@ const recipes=[
  ['combo','dmsd01-011','dm26rp3-013','dmex12-s03','dm26rp3-S003'],
  ['guard','dm26rp1-047','dm26rp2-010','dm26rp4-003','dm26rp4-S011'],
  ['combo','dm26ex1-N025','dm23ex2-009','dmex12-s16','dm26rp4-S011'],
+ ['tempo','dm26rp4-043','dm26rp4-S006','dm26rp4-006'],
+ ['tempo','dm26rp4-058','dm26rp4-006','dm26rp4-019'],
+ ['combo','dm26rp1-S002','dm25rp4-004','dm25rp3-018'],
+ ['tempo','dm26rp4-058','dm26rp4-S003','dm26rp4-033'],
+ ['guard','dm26rp4-029','dm26rp4-S002','dm26rp4-OR1'],
 ];
 const strategies=new WeakMap();
 export function deckTactic(known){
@@ -816,6 +821,14 @@ export function createStrategicAI(api){
     if(routes.winning.size){score+=routes.winning.has(a.uid)?200:-200;}
     const legalBlockers=new Set(api.blockersFor(ctx,1-p,x));
     if(blockers.some(y=>legalBlockers.has(y.uid)&&api.matchupPower(y,x,false,ctx,true,true)>=api.matchupPower(x,y,true,ctx)))score-=35;
+    // Trading the only plain attacker for a larger legal blocker opens no lane.
+    // Keep the card for a combined attack. Never suppress a forced attack or
+    // a last chance to finish, and leave attack triggers and transformations alone.
+    if(!lethal&&unique.length===1&&them.shields.length&&me.deck.length>1&&them.deck.length>1&&
+       me.shields.length>=2&&legalBlockers.size&&rows.some(t=>t.a.kind==='endTurn')&&
+       card(x).text==='能力なし'&&!c.slayer&&!c.effect&&!x.under?.length&&
+       !me.hand.some(y=>card(y).invasion||card(y).revolutionChange||/侵略|革命チェンジ/.test(card(y).text||''))&&
+       blockers.some(y=>legalBlockers.has(y.uid)&&api.matchupPower(y,x,false,ctx,true,true)>api.matchupPower(x,y,true,ctx)))score-=45;
     if(c.blocker&&me.shields.length===0&&!lethal&&!defensiveHero)score-=35;
     if(reserve.has(a.uid))score-=90;
     if(hero(s,p)){

@@ -231,3 +231,16 @@ body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls):h
  .editor-layout .is-grid .deck-content-card{padding-inline:4px}
  .editor-layout :is(.is-grid .deck-content-edit,.catalog-card) .stepper{gap:1px;padding-inline:1px}
 }
+
+.match-deck-list { list-style:none; padding:0; margin:.5rem 0 1rem }
+.match-deck-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; align-items:center; padding:.55rem 0; border-bottom:1px solid currentColor; border-color:color-mix(in srgb,currentColor 16%,transparent) }
+.match-deck-list span, .ar-finish .ar-btn, .ar-search .ar-secondary .ar-btn, [data-fold="watch-decks"] .btn { overflow-wrap:anywhere; white-space:normal; min-width:0 }
+.ar-finish .ar-btn, .ar-search .ar-secondary .ar-btn, [data-fold="watch-decks"] .btn, [data-fold="watch-decks"] summary { min-height:44px; height:auto; line-height:1.5; padding:.65rem }
+.ar-search .ar-secondary { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:.45rem }
+[data-fold="watch-decks"] summary { cursor:pointer }
+[data-fold="watch-decks"] .btn+.btn { margin-top:.4rem }
+.finish-panel[data-legend-win] .duel-medal { color:#ffe39a; display:inline-block; text-shadow:0 1px 3px #151120 }
+@media (prefers-reduced-motion:no-preference) {
+ .finish-panel[data-legend-win] .duel-medal { animation:legend-clear .56s ease-out }
+ @keyframes legend-clear { from { transform:translateY(.4rem); opacity:.55 } 65% { text-shadow:0 0 10px #ffbf46 } }
+}
