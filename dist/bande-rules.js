@@ -11,7 +11,15 @@ export function createBandeRules(api){
  const order=(s,t,ids)=>put(s,{...t,op:'g28_Order',ids});
  const bases=(s,p,c,noEvolve=false)=>noEvolve?[null]:[...(!c.evolution||c.graveEvolution?[null]:[]),...(!c.graveEvolution&&(c.evolution||c.neoEvolution)?api.evolutionBases(s,p,c):[])];
  const deployable=(s,p,x,origin,noEvolve=false,pendingEntries=0)=>{const c=card(x);return c.type==='creature'&&(!noEvolve||!c.evolution&&!c.sMax)&&api.canEnter(s,p,c,{origin,execution:false,pendingEntries})&&bases(s,p,c,noEvolve).length>0;};
- function deploy(s,t,x,baseUid=null){if(!x||!deployable(s,t.p,x,t.origin,t.noEvolve))return;remove(s.players[t.p][t.origin],x.uid);if(t.origin==='deck')release(s,t.p,[x.uid]);clear(x,'battle');api.enter(s,t.p,x,baseUid,{origin:t.origin,execution:false});if(t.pizza){x.gospelSpeed=s.turn;(x.powerModifiers??=[]).push({amount:3000,expires:'end',who:s.active});}log(s,t.p,'enter',card(t.source).name+'で'+card(x).name+'を'+t.origin+'から出す',{cardId:x.cardId});}
+ function deploy(s,t,x,baseUid=null){
+  if(!x||!deployable(s,t.p,x,t.origin,t.noEvolve))return;
+  remove(s.players[t.p][t.origin],x.uid);
+  if(t.origin==='deck')release(s,t.p,[x.uid]);
+  clear(x,'battle');
+  // The entry may be replaced immediately or after a saved choice.
+  api.enter(s,t.p,x,baseUid,{origin:t.origin,execution:false,
+   g28Arrival:{source:t.source,pizza:!!t.pizza,uid:x.uid}});
+ }
  function executeChoices(s,t){return (t.origins||['hand']).flatMap(origin=>s.players[t.p][origin].flatMap(x=>faces(card(x)).flatMap((c,face)=>cost(c)<=t.max&&(!t.noncreature||c.type!=='creature')&&api.canCast(s,t.p,c,origin)&&(c.type==='spell'||api.canEnter(s,t.p,c,{origin,execution:true}))&&bases(s,t.p,c).length?[opt((origin==='mana'?'マナの':'手札の')+c.name,{uid:x.uid,face,origin},20+cost(c)*3,x.cardId)]:[])));}
  function run(s,t){if(!t.op.startsWith('g28_'))return false;const own=s.players[t.p];switch(t.op){
  case'g28_Radio':put(s,{...t,op:'g28_RadioPick',ids:look(s,t,5),selected:[]});break;

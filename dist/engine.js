@@ -3717,6 +3717,10 @@ function shieldTop(s,p,source,exLifeSource=null,{uid=null,faceUp=false,count=1,s
  }
  return first??null;
 }
+function turnEntryLimitReached(s,p,c,pendingEntries=0){
+ const own=s.players[p];
+ return own.entryLimitThisTurn&&(own.enteredThisTurn||0)+pendingEntries>=1&&(!c||wouldEnterCreature(s,p,c));
+}
 function creatureCapReached616(s,p,c,pendingEntries=0){
  const count=(s.players[p].enteredThisTurn||0)+pendingEntries;if(count<1)return false;
  if(c&&!wouldEnterCreature(s,p,c))return false;
@@ -3779,7 +3783,7 @@ export function canEnterCreature(s,p,c=null,{origin='hand',execution=true,commit
   (l.cost==='∞'?Infinity:l.cost)===costValue(c)&&wouldEnterCreature(s,p,c)&&
   !spellIgnored(s,{spellSource:l.spellSource,cost:l.spellCost,type:'spell'})))return false;
  if(c&&execution&&!extra.allowedCard(s,p,c))return false;
- const own=s.players[p];if(c?.g48HandEvolution&&!committed&&!extra.cyber.allowedCast(s,p,c,origin,true))return false;if((!c||wouldEnterCreature(s,p,c))&&own.entryLimitThisTurn&&(own.enteredThisTurn||0)>=1)return false;
+ const own=s.players[p];if(c?.g48HandEvolution&&!committed&&!extra.cyber.allowedCast(s,p,c,origin,true))return false;if(turnEntryLimitReached(s,p,c,pendingEntries))return false;
  if(!c)return true;if(execution&&!committed&&!extra.six.allowedCast(s,p,c))return false;if(!extra.six.allowedEntry(s,p,c,{origin,execution}))return false;
  if((s.extLimits||[]).some(l=>l.player===p&&l.active!==false&&((l.kind==='entryCost'&&c.type==='creature'&&costValue(c)<=l.max)||(l.kind==='entryPower'&&c.type==='creature'&&numeric(c.power)<=l.max)||(l.kind==='summon'&&execution&&c.type==='creature'&&costValue(c)<=l.max))))return false;
  if(c.type==='creature'&&s.players[1-p].battle.some(x=>effectiveCard(x,s).handEntryOnly)&&origin!=='hand')return false;
@@ -6925,6 +6929,16 @@ function enterCreature(s,p,inst,baseUid=null,entryOptions={}){
  const godEntryRef2288=c.g2288EntryGodSource?{uid:inst.uid,incarnation:inst.incarnation||0}:null;
  if(entryOptions.g728CrossIds?.length)extra.crossOnEntry(s,p,inst,entryOptions.g728CrossIds);extra.history.d2Entry(s,p,inst);inst=extra.phoenix.link(s,p,inst,entryOptions);inst=extra.saga.linkM(s,p,inst,entryOptions);if(c.balchuris)(s.g23BalEntered??=[null,null])[p]=s.turn;if(c.g790AttackDeclare)(s.g790CTEntered??=[null,null])[p]=s.turn;if(c.type==='creature')(s.g7Entries??=[0,0])[p]++;refreshDynamicTypes(s);if(isCreature(s,inst)&&s.metrics[p].firstCreature===null)s.metrics[p].firstCreature=s.players[p].turns;
  if(entryOptions.g1082Dragon||entryOptions.g31Partner)extra.six.kachuaDragon(s,p,inst,entryOptions);
+ // An attempted deployment grants nothing if another zone receives the card.
+ const arrival=entryOptions.g28Arrival;
+ if(arrival&&arrival.uid===inst.uid){
+  if(arrival.pizza){
+   inst.gospelSpeed=s.turn;
+   (inst.powerModifiers??=[]).push({amount:3000,expires:'end',who:s.active});
+  }
+  const zone={hand:'手札',deck:'山札',mana:'マナゾーン'}[entryOptions.origin];
+  log(s,p,'enter',card(arrival.source).name+'で'+card(inst).name+'を'+zone+'から出す',{cardId:inst.cardId});
+ }
  if(entryOptions.g791Grant&&!inst.sealed&&isCreature(s,inst))extra.six.deploymentGrant791(s,p,inst,entryOptions.g791Grant,entryOptions.g791Spell,entryOptions.g793FightOnEntry);
  if(entryOptions.g771SpeedSpell&&!inst.sealed&&isCreature(s,inst))extra.six.deploymentSpeed771(s,p,inst,entryOptions.g771SpeedSpell,entryOptions.g774Banky,entryOptions.g1317SpeedFromCreature);
  if(isCreature(s,inst)){
@@ -9033,7 +9047,7 @@ function advanceTriggers(s){if(s.lossEvent)return;
   if(t.gsDeclared?.length){const uid=t.gsDeclared.shift();extra.put(s,extra.task('gsTarget',p,declaredGStrikeSource(s,t,uid),{g545Declared:true}));continue;}
   for(const uid of t.declared){
    const c=playFaces(card(declaredTriggerCard2295(s,p,uid,t)))[t.faceByUid?.[uid]||0];
-   if(creatureCapReached616(s,p,c))log(s,p,'entryPrevented',`${c.name}は登場制限により召喚できず手札に残る`,{cardId:c.id});
+   if(turnEntryLimitReached(s,p,c)||creatureCapReached616(s,p,c))log(s,p,'entryPrevented',`${c.name}は登場制限により召喚できず手札に残る`,{cardId:c.id});
    else log(s,p,'spellPrevented',`${c.name}は実行条件を満たさないため使用できず手札に残る`,{cardId:c.id});
   }t.declared=[];
   if(t.g1366Window){finishDGWindow1366(s,t);continue;}

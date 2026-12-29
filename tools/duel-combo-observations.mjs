@@ -274,16 +274,38 @@ export function comboExpectation(s,a,e){
   };
  }
  if(op==='ninjaResolve'&&v==='strike'&&at('hand',t.uid)){
-  return ()=>moved('hand','battle',t.uid);
+  const bounce=s.players[q].battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g1112UnpaidBounce==='mandatoryEitherTurn');
+  const incoming=at('hand',t.uid),before=incoming.incarnation||0,serial=incoming.zoneSerial||0;
+  return ()=>{
+   // A mandatory bounce may already have resolved ahead of the summon's own effect.
+   if(bounce&&at('hand',t.uid)){
+    const returned=at('hand',t.uid);
+    assert.equal(returned.cardId,t.source);
+    assert.equal(returned.incarnation,before+1);
+    assert.equal(returned.zoneSerial,serial+1);
+    assert.ok(!at('battle',t.uid));
+    const history=events().filter(x=>x.cardId===t.source&&x.player===p);
+    const summon=history.findIndex(x=>x.type==='gaiaSummon');
+    assert.ok(summon>=0&&history.findIndex(x=>x.type==='leave'&&x.text.includes('手札へ'))>summon);
+    return;
+   }
+   moved('hand','battle',t.uid);
+  };
  }
  if(op==='revResolve'&&id&&at('battle',id)&&at('hand',t.uid)){
   const attacker=at('battle',id),base=ids(attacker.under||[]),shield=attacker.exLifeShieldUid;
   const hatter=hatterApplies(e.card(at('hand',t.uid)));
-  if(protectedFromLeaving(s,p,attacker,e)||(shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
+  const oldIncarnation=attacker.incarnation,oldSerial=at('hand',t.uid).zoneSerial;
+  const stays=(s.extLimits||[]).some(x=>x.kind==='g627Stay'&&!x.destroyOnly&&x.ref.uid===id&&
+   x.ref.incarnation===(attacker.incarnation||0)&&x.spellCost===undefined);
+  const engels=e.card(attacker).g34Role==='engels'&&s.g34ShieldLeftTurn!==s.turn;
+  if(stays||engels||protectedFromLeaving(s,p,attacker,e)||(shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
      /パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(attacker).text)&&e.power(attacker,true,s)>0){
    // A partial departure cannot pay for a complete swap.
    return ()=>{
     assert.ok(at('hand',t.uid));
+    assert.equal(at('hand',t.uid).zoneSerial,oldSerial);
+    assert.equal(at('battle',id).incarnation,oldIncarnation);
     assert.deepEqual(ids(at('battle',id).under||[]),base);
     if(shield)assert.ok(at('shields',shield)&&at('battle',id).exLifeShieldUid===shield);
     if(s.attack)assert.equal(s.attack.attacker,id);

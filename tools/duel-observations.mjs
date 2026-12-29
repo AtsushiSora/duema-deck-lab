@@ -1,3 +1,4 @@
+import {alternateEntry,pendingDeparture,stagedExpectation} from './duel-staged-observations.mjs';
 import {chainExpectation} from './duel-chain-observations.mjs';
 import {choiceExpectation} from './duel-choice-observations.mjs';
 import {zoneExpectation} from './duel-zone-observations.mjs';
@@ -8,6 +9,15 @@ import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
 // checked move once. An unrecognized action is never a passing observation.
 export function expectation(s,a,e){
+ const pending=pendingDeparture(s,a)??alternateEntry(s,a);
+ const verify=stagedExpectation(s,a,e)??normalExpectation(s,a,e);
+ if(!pending)return verify;
+ return ()=>{
+  if(pending()===false)return verify?verify():false;
+ };
+}
+
+function normalExpectation(s,a,e){
  const own=s.players[a.player],turn=s.turn;
  if(!s.decision&&['toAttack','skipCharge'].includes(a.kind)){
   const target=a.kind==='toAttack'?'attack':'main';

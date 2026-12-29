@@ -89,6 +89,10 @@ test('EX shield choices are public and AI choices never depend on the hidden shi
 });
 test('Rod/dragon games conserve 80 unique physical cards through EX-life replacement, limits and evolution, and reproduce seeds',()=>{
  const deck={name:'Rod foundations',format:'original',cards:[ROD,DREAM,ONI,'dmx11-012','dm23bd4-008','dm25sp2-014',TERRA,'dm01-s08','dmr22-036','dm10-068'].map(id=>({id,count:4}))};assert.deepEqual(validateDeck(deck),[]);let shields=0,replacements=0,limits=0;
- for(let seed=1;seed<=100;seed++){const s=createGame([deck,seed%2?deck:PRESETS[0]],{seed,first:seed%2});while(s.winner===null&&s.actions<2500&&s.turn<160){step(s,chooseAI(s));const all=physicalCards(s);assert.equal(all.length,80);assert.equal(new Set(all.map(x=>x.uid)).size,80);}assert.notEqual(s.winner,null);shields+=s.log.filter(x=>x.type==='exLifeAdd').length;replacements+=s.log.filter(x=>x.type==='exLifeReplace').length;limits+=s.log.filter(x=>x.type==='entryLimit').length;}
+ // Retain all 100 original fixtures. Add a control opponent that actually
+ // forces EX Life removal with current CPU play.
+ const fixtures=Array.from({length:100},(_,i)=>[i+1,(i+1)%2?deck:PRESETS[0]]);
+ fixtures.push([104,PRESETS[2]]);
+ for(const [seed,opponent] of fixtures){const s=createGame([deck,opponent],{seed,first:seed%2});while(s.winner===null&&s.actions<2500&&s.turn<160){step(s,chooseAI(s));const all=physicalCards(s);assert.equal(all.length,80);assert.equal(new Set(all.map(x=>x.uid)).size,80);}assert.notEqual(s.winner,null);shields+=s.log.filter(x=>x.type==='exLifeAdd').length;replacements+=s.log.filter(x=>x.type==='exLifeReplace').length;limits+=s.log.filter(x=>x.type==='entryLimit').length;}
  assert.ok(shields>0);assert.ok(replacements>0);assert.ok(limits>0);assert.deepEqual(runGame([deck,PRESETS[1]],{seed:1908}),runGame([deck,PRESETS[1]],{seed:1908}));
 });

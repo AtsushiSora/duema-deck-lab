@@ -1,5 +1,12 @@
 import {policyRemove,policyTake} from './champion-zone-policy.js';
 // No.22: serializable continuations and permissions for the Galaxy list.
+// A replacement's prompt and its completion log must agree.
+const entryDestination=to=>({
+ deck:'山札の下へ',deckBottom2430:'山札の下へ',deckShuffle1365:'山札に戻してシャッフル',
+ deckStay2421:'山札にとどめる',mana:'マナへ',hand:'手札へ',extra:'超次元ゾーンへ',
+ untap1619:'アンタップして出す',grave:'墓地へ'
+})[to]??'移動先を変更';
+
 export function createGalaxyRules(api){
  const {card,faces,cost,colors,effective,power,creatures,put,task,choice,opt,skip,remove,clear,move,cast,draw,log,targetOptions}=api;
  const key=x=>x.uid+'@'+(x.incarnation||0),snow=c=>String(c.race).includes('スノーフェアリー');
@@ -33,7 +40,7 @@ export function createGalaxyRules(api){
   case'g22BounceEnd':{const x=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);if(x)move(s,[{player:t.p,uid:x.uid,to:'hand'}]);break;}
   case'g22ManaSwap2603':api.beginManaExchange753(s,{...t.exchange,g2603SwapDeclined:t.g2603SwapDeclined},t.baseUid);break;
   case'g22Swap2603':choice(s,t,'入れ替えを登場の置換で失敗させる？',[...t.choices.map((x,i)=>opt(card(x.source).name+'の置換を適用する',i,15,x.source)),opt('適用しない',null,0)]);break;
-  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',[...e.choices.map((x,i)=>opt(card(x.source).name+'：'+(x.to==='deckStay2421'?'山札にとどめる':x.to==='mana'?'マナへ':x.to==='hand'?'手札へ':x.to==='extra'?'超次元へ':x.to==='untap1619'?'アンタップして出す':'墓地へ'),i,x.to==='grave'?5:10,x.source)),...(e.choices.every(x=>x.g2603Key)?[opt('適用しない',null,0)]:[])]);break;}
+  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',[...e.choices.map((x,i)=>opt(card(x.source).name+'：'+entryDestination(x.to),i,x.to==='grave'?5:10,x.source)),...(e.choices.every(x=>x.g2603Key)?[opt('適用しない',null,0)]:[])]);break;}
   default:throw Error('未実装のギャラクシー効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g22'))return false;const own=s.players[t.p];switch(t.op){
@@ -165,7 +172,7 @@ export function createGalaxyRules(api){
    for(const owner of [0,1])api.addAfterDeckReplacement1365(s,owner,'grave',...moved.filter(y=>(y.cardOwner??e.p)===owner));
   }else if(moved.length)api.addAfterDeckReplacement1365(s,e.p,r.to,...moved);
   api.fifteen.replaced(s,e,r);
-  log(s,e.p,'entryReplace',card(r.source).name+'でバトルゾーンのかわりに'+(r.to==='mana'?'マナ':r.to==='hand'?'手札':r.to==='extra'?'超次元ゾーン':r.to==='deckShuffle1365'?'山札に戻してシャッフル':r.to==='deckBottom2430'?'山札の下':'墓地')+'へ',{cardId:x.cardId});
+  log(s,e.p,'entryReplace',card(r.source).name+'でバトルゾーンのかわりに'+entryDestination(r.to),{cardId:x.cardId});
   if(e.options.g831DeckBase)api.deckCheck(s,e.p);
   if(r.segare&&s.players[1-e.p].battle.some(x=>x.uid===r.segare))move(s,[{player:1-e.p,uid:r.segare,to:'mana',by:e.options.effectController??api.effectActor(s)}]);
  }

@@ -205,13 +205,19 @@ export function chainExpectation(s,a,e){
  if(op==='judgeAgain'&&s.judge){
   const {round,wins}=s.judge,tops=s.players.map(x=>availableTop(x,1)[0]);
   return ()=>{
+   if(s.decision?.type==='judgeCost'){
+    assert.equal(s.judge.round,round+1);
+    assert.ok(logged('judgeReveal'));
+    assert.deepEqual(ids(s.judge.revealed),tops);
+    return;
+   }
    assert.ok(logged('judgeReveal')&&logged('judgeResult'));
    if(s.judge?.round===round+1){
     if(!s.judge.prohibited?.some(Boolean)){
      assert.deepEqual(ids(s.judge.revealed),tops);
      for(const [i,uid] of tops.entries())assert.equal(s.players[i].deck.at(-1)?.uid,uid);
     }
-    const costs=s.judge.costs;
+    const costs=s.judge.costs.map(x=>x==='∞'?Infinity:x==='no-card'?-Infinity:x);
     assert.equal(s.judge.wins,wins+Number(costs[p]>=costs[q]));
    }else assert.notEqual(s.decision,d);
   };
@@ -436,7 +442,7 @@ export function chainExpectation(s,a,e){
   return ()=>{sent();assert.ok(logged('gaiaSummon',a.cardId));};
  }
  if(v===null){
-  if(op==='g3_Fight'&&at('battle',t.uid)){
+  if(['g3_Fight','g11_Fight'].includes(op)&&at('battle',t.uid)){
    const serial=at('battle',t.uid).incarnation;
    return ()=>{
     assert.notEqual(s.decision,d);

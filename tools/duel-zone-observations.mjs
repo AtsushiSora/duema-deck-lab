@@ -41,6 +41,7 @@ export function zoneExpectation(s,a,e){
    const {uid,cardId,baseUid,origin='hand'}=a;
    if(!uid||!cardId||!at(origin,uid))return;
    const count=()=>s.metrics[p].played[cardId]||0,before=count();
+   const serial=at(origin,uid).zoneSerial||0;
    const parts=a.alternative==='combatKing'?a.parts:null;
    if(parts)for(const part of parts)assert.ok(at(part.origin,part.uid));
    if(baseUid&&!at('battle',baseUid))return;
@@ -58,24 +59,55 @@ export function zoneExpectation(s,a,e){
       assert.ok(!at(origin,uid)&&!at('battle',uid)&&s.leaving.rows.some(r=>r.to==='mana'));
       return;
      }
+     if(task?.op==='g33_Counter'&&task.target===uid){
+      const pending=s.g33Executions?.find(x=>x.inst.uid===uid);
+      assert.equal(pending?.p,p);
+      assert.equal(pending.inst.cardId,cardId);
+      assert.ok(!at(origin,uid));
+      assert.equal(count(),before);
+      return;
+     }
      const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
      const alternative=a.alternative==='sixPhoto'&&task?.op==='g34_Custom'&&task.name==='alternative'&&task.uid===uid&&task.role===a.role;
      const redtron=a.alternative==='redtron'&&task?.op==='g11_Discard'&&task.uid===uid&&task.origin===origin&&task.p===p;
      const fifteen=a.alternative==='fifteenPhoto'&&task?.uid===uid&&task.p===p&&(
       task.op==='g35_Custom'&&task.name==='alternative'&&task.role===a.role||
       task.op==='g34_Put'&&task.execution&&task.target===uid&&task.origin===origin);
-     if(champion||alternative||fifteen||redtron||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+     const deferred=(task?.uid===uid&&((a.alternative==='gio'&&task.op==='g20Gio')||
+      (a.alternative==='snow'&&task.op==='g5AltPay')))||
+      (a.alternative==='sasage'&&task?.op==='g34_PayOnce464'&&task.after?.target===uid)||
+      (task?.op==='g34_RevealHand2583'&&task.args?.[0]===uid);
+     if(champion||alternative||fifteen||redtron||deferred||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
       assert.equal(task.source,cardId);
       assert.ok(at(origin,uid));
       assert.equal(count(),before);
       return;
      }
-     const free=a.freeSummon||a.freeSpell||d?.playAction?.freeSummon;
+     const free=a.freeSummon||a.freeSpell||d?.playAction?.freeSummon||a.alternative==='combatZero';
      assert.ok(logged(free?'gaiaSummon':'play',cardId),'missing play event for '+cardId);
      assert.ok(count()>before,'unrecorded play');
     }
     assert.equal(e.physicalCards(s).filter(x=>x.uid===uid).length,1,'lost or duplicated played card');
     // A cast from the graveyard can return there on resolution.
+    if(origin==='mana'&&at(origin,uid)){
+     assert.equal(at(origin,uid).cardId,cardId);
+     assert.ok(events().some(x=>['entryPrevented','entryReplace'].includes(x.type)&&x.cardId===cardId&&x.text.includes('マナ')));
+     return;
+    }
+    if(a.alternative==='rinne'&&origin==='battle'){
+     assert.equal(at('battle',uid)?.cardId,cardId);
+     assert.ok(logged('play',cardId));
+     return;
+    }
+    if(origin==='hand'&&cardId==='dmex18-018'&&at(origin,uid)&&logged('look',cardId)){
+     assert.ok(at(origin,uid).zoneSerial>serial);
+     return;
+    }
+    if(origin==='hand'&&at(origin,uid)&&logged('leave',cardId)){
+     assert.equal(at(origin,uid).cardId,cardId);
+     assert.ok(events().some(x=>x.type==='leave'&&x.cardId===cardId&&x.text.includes('手札')));
+     return;
+    }
     if(origin!=='grave')assert.ok(!at(origin,uid),'played card left in '+origin);
     if(baseUid&&at('battle',uid)){
      assert.ok(under(uid,baseUid),'missing evolution base');
@@ -201,6 +233,14 @@ export function zoneExpectation(s,a,e){
      return;
     }
     const order=s.decision?.task;
+    if(order?.op==='g26_Saint'){
+     assert.equal(order.p,who);
+     assert.deepEqual(order.uids,picked);
+     assert.deepEqual(order.context.g2457PendingUids,picked);
+     for(const id of picked)assert.ok(at('shields',id,who));
+     assert.ok(!events().some(x=>x.type==='break'));
+     return;
+    }
     if(order?.op==='bottomOrder'&&logged('reverseBurn',order.source)){
      assert.equal(order.p,who);
      assert.deepEqual(order.uids,picked);
@@ -331,6 +371,11 @@ export function zoneExpectation(s,a,e){
   if(op==='g22Replace'&&Number.isInteger(v)){
    const entry=s.g22Entries?.find(x=>x.inst.uid===t.entryUid);
    const choice=entry?.choices[v];
+   if(choice?.to==='deck'&&choice.g35Role==='baby')return ()=>{
+    assert.ok(!s.g22Entries?.some(x=>x.inst.uid===t.entryUid));
+    assert.equal(s.players[entry.p].deck.at(-1)?.uid,t.entryUid);
+    assert.ok(events().some(x=>x.cardId===entry.inst.cardId&&x.type==='entryReplace'&&x.text.includes('山札の下')));
+   };
    if(!choice||!['hand','mana','grave','extra'].includes(choice.to))return;
    const who=choice.toOwnerHand||choice.toOwnerMana||choice.toOwnerGrave||choice.toOwnerExtra
     ?entry.inst.cardOwner??entry.p:entry.p;
