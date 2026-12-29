@@ -1218,7 +1218,7 @@ function payment({s,t,op,p,v,id,next,at,logged,moved,top}){
    else assert.ok(logged('look'));
   };
  }
- if(op==='g34_GammaPick2739'&&v?.group&&t.provider){
+ if(op==='g34_GammaPick2739'&&v?.group&&t.provider&&t.args){
   const target=t.args[0],selected=[...t.selected,t.provider];
   assert.ok(at('shields',v.group));
   return ()=>{

@@ -454,6 +454,19 @@ export function createStrategicAI(api){
  function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
   rows=avoidProtectedTarget(s,rows,p);
+  // Keep the recorded choice indices intact. An evolution without a base
+  // cannot enter through putCreature. NEO can still be played by itself.
+  if(task?.op==='revive'&&task.p===p&&api.evolutionBases){
+   const viable=rows.filter(({a})=>{
+    const uid=s.decision.choices[a.choice]?.value;
+    if(!uid)return true;
+    const x=s.players[p].grave.find(y=>y.uid===uid);
+    if(!x)return false;
+    const c=card(x);
+    return !c.evolution||c.neoEvolution||api.evolutionBases(s,p,c).some(y=>y.uid!==uid);
+   });
+   if(viable.length)rows=viable;
+  }
   if(task?.op==='g35_Custom'&&task.name==='alternative'&&task.role==='fuji'&&
      task.p===p&&api.entryCap?.(s,p,card(task.source))){
    // The costs have not been paid yet. Do not bounce our team into a hard cap.
@@ -1025,7 +1038,13 @@ export function createStrategicAI(api){
   };
  }
  function analyze(s){
-  const rows=rank(s,true);if(rows.length===1)return {action:rows[0].a,nodes:0,fallbacks:0};
+  let rows=rank(s,true);
+  if(!s.decision&&s.phase==='charge'&&rows.some(r=>r.a.kind==='charge'&&r.a.origin==='grave')&&
+     api.blockedGraveCharge?.(s,s.active)){
+   const viable=rows.filter(r=>r.a.kind!=='charge'||r.a.origin!=='grave');
+   if(viable.length)rows=viable;
+  }
+  if(rows.length===1)return {action:rows[0].a,nodes:0,fallbacks:0};
   if(!rows.length)return {action:null,nodes:0,fallbacks:0};
   const p=rows[0].a.player,baseline=rows[0].a;
   if(!s.decision&&s.phase==='attack')return {action:attackChoice(s,rows,p),nodes:0,fallbacks:0};
