@@ -129,7 +129,18 @@ try{
     assert.ok(w>=70&&h>=98,'mobile hand size in 拡大');
    }
    for(let i=0;i<3;i++){
-    await checkRow(mode==='cpu'?6:8);
+    const speed=header.locator('[data-action="manual-speed"]:visible');
+    assert.equal(await speed.count(),1);
+    assert.equal(await header.locator('[data-action="manual-ai-pause"]:visible').count(),mode==='cpu'?0:1);
+    await checkRow(mode==='cpu'?7:8);
+    if(mode==='cpu'){
+     for(const [key,label] of [['fast','速い'],['fastest','最速'],['normal','標準'],['slow','ゆっくり']]){
+      await speed.click();
+      assert.equal((await run('read')).speed,key);
+      assert.equal(await speed.innerText(),label);
+      await checkRow(7);
+     }
+    }
     await header.locator('[data-action="battle-view-toggle"]').click();
    }
   }
