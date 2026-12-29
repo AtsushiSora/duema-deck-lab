@@ -136,3 +136,13 @@ test('Redzone hand and zone controls expose Pandora and extra summons with seale
 
 test('Murder hand view and sealing targets are usable from the same manual board',()=>{const s=setup(),uid=inst('dm01-108');give(s,1,'hand',['dm23rp3-S05','dmex12-035']);s.players[0].battle=[uid];s.phase='attack';s.extTasks=[{op:'g13_Murder',p:0,source:'dm22rp2-S5'}];act(s,'endTurn');assert.equal(s.decision.task.op,'g13_Murder');assert.match(markup(s),/相手の手札を見る/);assert.ok(boardChoice(s,newManualUI(),1,'hand',s.players[1].hand[0].uid));assert.equal(boardChoice(s,newManualUI(),1,'hand',s.players[1].hand[1].uid),null);});
 test('board badges count nested evolution sources on both sides and refresh after source removal',()=>{const s=setup(),a=inst(DOGI),b=inst(DOGI);a.under=[inst('dm01-108')];b.under=[{...inst(DOGI),under:[inst('dm01-108'),inst('dm01-075')]}];s.players[0].battle=[a];s.players[1].battle=[b];const before=structuredClone(s);let html=manualBoardHTML(s,newManualUI(),h);assert.match(html,/aria-label="進化元 1枚"/);assert.match(html,/aria-label="進化元 3枚"/);assert.deepEqual(s,before);b.under[0].under.pop();html=manualBoardHTML(s,newManualUI(),h);assert.match(html,/aria-label="進化元 2枚"/);assert.ok(!html.includes('aria-label="進化元 3枚"'));a.sealed=true;html=manualBoardHTML(s,newManualUI(),h);assert.ok(!html.includes('aria-label="進化元 1枚"'));});
+
+test('a nickname labels both manual layouts without changing decks or CPU spectator names',()=>{
+ const game=setup(),original=game.players.map(p=>p.name);
+ for(const tabletop of [false,true]){
+  const ui={...newManualUI(),tabletop,nickname:'青い竜'};
+  assert.match(markup(game,ui),/<strong>青い竜<\/strong>/);
+  assert.doesNotMatch(markup(game,{...ui,spectator:true}),/青い竜/);
+ }
+ assert.deepEqual(game.players.map(p=>p.name),original);
+});

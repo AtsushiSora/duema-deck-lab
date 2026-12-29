@@ -28,11 +28,14 @@ export function recapHTML(review,art,lookup){
  ${note?`<p><b>転機</b>　${esc(note)}</p>`:''}
  <details><summary>デッキ調整のヒント</summary><p>${tip}</p><small>対戦ログで確認できた回数と、操作後の盤面の最大値です。転機はシールドの減少が最大だった場面です。</small></details></section>`;
 }
-export function finishHTML(game,{art,lookup,avatars,online=false,seat=0,spectator=false,review,headline}={}){
+export function finishHTML(game,{art,lookup,avatars,nickname,online=false,seat=0,spectator=false,review,headline}={}){
  const winner=winningCard(game,online),name=winner?.name||(!online&&winner&&lookup?.(winner.id)?.name);
  const verdict=![0,1].includes(game.winner)||spectator?'neutral':game.winner===seat?'win':'loss';
+ const player=online?game.players?.[seat]?.name:nickname;
+ const opponent=online?game.players?.[1-seat]?.name:'CPU';
+ const matchup=!spectator&&player&&opponent?`<small class="finish-matchup">${esc(player)} vs ${esc(opponent)}</small>`:'';
  const label=verdict==='win'?'VICTORY':verdict==='loss'?'DEFEAT':'RESULT';
- return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div>${avatars?avatarPair(...avatars,label):`<b>${label}</b>`}<small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
+ return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div>${avatars?avatarPair(...avatars,label):`<b>${label}</b>`}${matchup}<small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
 }
 
 // One observer per screen, not part of the saved match. Repaints, history

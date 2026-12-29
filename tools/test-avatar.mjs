@@ -30,6 +30,16 @@ try{
   };
   const fits=async()=>assert.deepEqual(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('#dialog, .dialog-content, .lab-style, .avatar-preview, .avatar-grid, .avatar-frames')].filter(x=>x.scrollWidth>x.clientWidth+1).map(x=>[x.className,x.clientWidth,x.scrollWidth])),[]);
   await p.goto(origin+'/');
+  await click('.home-card[data-view=account]');
+  await click('[data-action=nickname-edit]');
+  await p.fill('#nickname','<test>');
+  await click('#nickname-form button');
+  assert.ok(await p.locator('#nickname-error').textContent());
+  await p.fill('#nickname','デッキラボマスター１２３');
+  await click('#nickname-form button');
+  await p.waitForSelector('#dialog',{state:'hidden'});
+  assert.equal(await p.locator('[data-nickname]').textContent(),'デッキラボマスター123');
+  await fits();
   await open();await fits();
   assert.equal(await p.locator('.avatar-grid button').count(),12);
   await click('[data-action=profile-section][data-id=frames]');await fits();
@@ -51,6 +61,8 @@ try{
   assert.equal(await p.locator('[data-avatar-range=x]').inputValue(),'49');
   await click('[data-action=profile-reset]');await click('[data-action=profile-apply]');
   assert.equal(await p.locator('.lab-id .official-card').count(),0);
+  assert.equal(await p.locator('[data-nickname]').textContent(),'デッキラボマスター123');
+  await fits();
   assert.deepEqual(errors,[]);await ctx.close();console.log(width,'OK');
  }
 }finally{await browser.close()}

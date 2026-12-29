@@ -1,3 +1,4 @@
+import {normalizeNickname,protectRoomNames} from './nickname.js';
 import {avatarField} from './avatar.js';
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
@@ -6,7 +7,7 @@ import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.138';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,onUsage=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>null,getNickname=()=>'',onNickname=()=>{},friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,onUsage=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -69,6 +70,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
    if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
    const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
+   const nickname=normalizeNickname(getNickname());
+   if(nickname&&['create','join'].includes(body?.op))body={...body,nickname};
    const honor=entering&&findHonor(getHonor());
    if(entering||(body?.op==='arena'&&body.task==='status'&&!body.waitKey))body={...body,...avatarField(getAvatar())};
    if(honor)body={...body,honorId:honor.id};
@@ -82,6 +85,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    if(body?.meter&&data.usage&&account===identity){try{onUsage?.(data.usage);}catch{}}
    if(cached&&data.unchanged===true)return cached;
    if(!lobby&&!Object.hasOwn(data,'room'))throw Object.assign(Error('盤面を再取得しています。'),{missingReply:true});
+   protectRoomNames(data.room,nickname);
    return lobby?data:data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
  }
@@ -197,9 +201,11 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
  };
  async function arena(task,details={}){
   if(!identity)throw Error('ログインしてください。');
-  const account=identity;
+  const account=identity,previous=getNickname();
   const response=await request({...details,op:'arena',task,...(task==='status'?{}:{requestId:crypto.randomUUID()})},null,true);
   if(account!==identity)throw new DOMException('Aborted','AbortError');
+  const name=normalizeNickname(response.lobby?.me?.name);
+  if(name&&(task==='rename'||getNickname()===previous))onNickname(name,account);
   return response;
  }
  function openArena(code){

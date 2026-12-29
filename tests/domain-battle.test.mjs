@@ -93,3 +93,17 @@ test('both polling and moves redact legacy private selections before reaching th
   const empty=withBattleApi({},()=>Response.json({room:null}));
   assert.deepEqual(await (await empty.fetch(get('/api/duel'))).json(),{room:null});
 });
+
+test('legacy invitations are anonymized at the public domain, including resignation, but public aliases survive',async()=>{
+ const players=[{name:'Private Google Name'},{name:'Other Real Name'}];
+ const room={players,game:{players,reason:'Other Real Nameが投了しました'}};
+ const service=withBattleApi({},async()=>Response.json({room}));
+ const load=async()=> (await (await service.fetch(get('/api/duel',{Authorization:'Bearer demo','X-Duema-Rules':'current'}))).json()).room;
+ const cleaned=await load();
+ assert.equal(cleaned.players[0].name,'プレイヤー');
+ assert.doesNotMatch(JSON.stringify(cleaned),/Name/);
+ room.publicNames=true;
+ assert.deepEqual(await load(),room);
+ delete room.publicNames;room.arena={mode:'random'};
+ assert.deepEqual(await load(),room);
+});

@@ -170,7 +170,7 @@ export function queueStatus(queue,deck){
  const time=new Date(queue.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
  return `<strong class="online-wait-count${n?' has-players':''}">待ち ${n}人</strong><small>${formatLabel(format)} · ${time} 時点${alternate?' ／ '+formatLabel(other)+'は'+alternate+'人待ち':''}</small>`;
 }
-export function onlineScreenHTML(state,{avatar,lookupCard=null,user,friendOpen=false,queue=null,arenaHTML='',separateRules=false,actionContext='',decks=[],selectedDeckId,code='',selected=null,page=0,art,actionsOpen=false,pending=null,nextActionPrompt=null,nextPromptHidden=false,nextPromptEnabled=true,centralCommentary=false,boardOverview=null,numberValue='',handCollapsed=false,tabletop=false,guide=false,guideHelp=false,valid=()=>true,history=[],evolutionCard=c=>!!c.evolution}={}){
+export function onlineScreenHTML(state,{avatar,nickname='',lookupCard=null,user,friendOpen=false,queue=null,arenaHTML='',separateRules=false,actionContext='',decks=[],selectedDeckId,code='',selected=null,page=0,art,actionsOpen=false,pending=null,nextActionPrompt=null,nextPromptHidden=false,nextPromptEnabled=true,centralCommentary=false,boardOverview=null,numberValue='',handCollapsed=false,tabletop=false,guide=false,guideHelp=false,valid=()=>true,history=[],evolutionCard=c=>!!c.evolution}={}){
  const context=`data-context="${esc(actionContext)}"`;
  const room=state.room,game=room?.game,busy=state.busy,disabled=busy||!state.connected;
  const notice=state.error?`<div class="notice" role="alert">${esc(state.error)} ${state.retry?.automatic===false?'<small>自動再接続を停止中</small> ':state.retry?.automatic?'<small>自動再接続中 · 約'+Math.ceil(state.retry.delay/1000)+'秒間隔</small> ':''}${button('online-refresh','再接続',busy)}</div>`:'';
@@ -238,10 +238,10 @@ export function onlineScreenHTML(state,{avatar,lookupCard=null,user,friendOpen=f
 
  const choices=decks.map(d=>`<option value="${esc(d.id)}" ${d.id===selectedDeckId?'selected':''} ${!valid(d)?'disabled':''}>${esc(d.name)}${d.format===ADVANCE?' · '+formatLabel(d.format):''}${!valid(d)?'（対戦未対応）':''}</option>`).join(''),hasDeck=decks.some(valid);
  const differences=separateRules?'<p class="small mt8">オンライン対戦では《「俺」の頂 ライオネル GS》のマナ数、ナイトラッシュの支払い、《邪龍 ジャデンカ》の手札交換がCPU対戦と異なります。<a href="/updates/#issues" target="_blank" rel="noopener">違いを確認 ↗</a></p>':'';
- const head=`<div class="page-head online-lobby-head"><div class="page-title"><h1>オンライン対戦</h1></div><span class="badge green online-account">${esc(user.name||'Googleアカウント')} でログイン中</span></div>${notice}`;
+ const head=`<div class="page-head online-lobby-head"><div class="page-title"><h1>オンライン対戦</h1></div><span class="badge green online-account">Googleでログイン中</span></div>${notice}`;
  const activeDeck=decks.find(d=>d.id===selectedDeckId)||decks.find(valid);
  const deckPicker=`<section class="panel online-lobby online-deck-setup" aria-labelledby="online-deck-title"${activeDeck?` data-deck-mat-id="${esc(activeDeck.id)}"`:''}>
-  <h2 class="online-step-heading" id="online-deck-title">${smallAvatar(avatar)}<label for="online-deck">使うデッキ</label></h2>${differences}
+  <h2 class="online-step-heading" id="online-deck-title">${smallAvatar(avatar)}<label for="online-deck">使うデッキ</label><small data-online-name>${esc(nickname)}</small></h2>${differences}
   <select class="field" id="online-deck" aria-label="オンライン対戦に使うデッキ">${choices||'<option>デッキがありません</option>'}</select>
   ${!hasDeck?`<p class="online-deck-warning" role="status">40枚すべての効果に対応したデッキが必要です。</p>${button('nav','マイデッキへ',false,'data-view="decks"')}`:''}
  </section>`;

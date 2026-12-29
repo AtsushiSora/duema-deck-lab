@@ -45,7 +45,7 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
   (x.reuseDeck?btn('join','前のデッキで再戦',{tone:'ar-main',arg:x.key,disabled:occupied})+
    btn('join-change','デッキを選ぶ',{arg:x.key,disabled:occupied}):choose('join',x.format===format?'参加する':'形式違い',{arg:x.key,disabled:x.format!==format}))+
   (x.mode!=='host'?btn('decline','辞退',{arg:x.key}):'')+btn('person','…',{arg:x.id}));
- const profile='<div class="ar-id"><span>公開名　<b>'+smallAvatar(d.me.avatar)+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
+ const profile='<div class="ar-id"><span>ニックネーム　<b>'+smallAvatar(d.me.avatar)+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
  const active=d.current?'<div class="ar-wait ar-ready" role="alert"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
   wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'マッチング中')+'</small><strong><i></i>'+
    (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':wait.mode==='random'?'対戦相手を探しています':modes[wait.mode]+'で待機中')+'</strong>'+

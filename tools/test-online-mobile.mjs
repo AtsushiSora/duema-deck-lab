@@ -134,7 +134,30 @@ try{
     });
   }
   const [host,guest]=clients;
+  const nicknames=['炎のデュエリスト１２','海のデュエリスト３４'].map(s=>s.normalize('NFKC'));
+  if(process.argv.includes('--nicknames'))await Promise.all(clients.map(async({page},i)=>{
+    await page.goto(origin+'/?view=account');
+    await page.locator('[data-nickname]').filter({hasText:/プレイヤー.+/}).waitFor();
+    await page.locator('[data-action=nickname-edit]').click();
+    await page.fill('#nickname',nicknames[i]);
+    await page.locator('#nickname-form button').click();
+    await page.locator('#dialog').waitFor({state:'hidden'});
+    assert.equal(await page.locator('[data-nickname]').innerText(),nicknames[i]);
+    await page.waitForFunction(()=>!history.state?.labOverlay);
+    const client=clients[i];
+    await page.evaluate(uid=>localStorage.removeItem('duema-nickname-v1:account:'+uid),client.uid);
+    assert.deepEqual(client.writes,['arena']);
+    client.writes.length=0;client.statusReads=0;
+  }));
+  if(process.argv.includes('--nicknames')){
+    assert.deepEqual(ops,['arena','arena']);
+    ops.length=0;
+  }
   await Promise.all(clients.map(c=>c.page.goto(origin+'/?view=online')));
+  if(process.argv.includes('--nicknames'))for(const [i,c] of clients.entries()){
+    await c.page.locator('[data-online-name]').filter({hasText:nicknames[i]}).waitFor();
+    assert.ok(await c.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
   const button=(c,action)=>c.page.locator('[data-action="online-'+action+'"]:visible').first();
   if(edition)for(const {page} of clients){
     const notice=page.locator('.online-deck-setup a[href="/updates/#issues"]');
@@ -351,6 +374,10 @@ try{
     assert.equal(new URL(c.page.url()).origin,origin);
     assert.equal(c.room.phase,'finished');
     assert.equal(c.room.game.draw,true);
+    if(process.argv.includes('--nicknames')){
+      assert.deepEqual(c.room.players.map(p=>p.name),nicknames);
+      await c.page.locator('.finish-matchup').filter({hasText:nicknames[0]}).first().waitFor();
+    }
     if(process.argv.includes('--avatars')){
       assert.deepEqual(c.room.players.map(x=>x.avatar.frame),['rainbow','gold']);
       const pair=c.page.locator('.finish-panel .avatar-pair').first();

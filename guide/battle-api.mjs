@@ -9,7 +9,15 @@ const fail = (status,error,message) => Response.json({error,message},{status,hea
 // Older room servers can include a private physical card ID even when the
 // label is hidden. The browser only needs display order and the undo action.
 function publicSelection(data) {
-  const progress=data?.room?.game?.selectionProgress;
+  // Legacy private invitations returned Google display names even before joining.
+  const room=data?.room;
+  if(room&&!room.arena&&room.publicNames!==true){
+    for(const players of [room.players,room.game?.players]){
+      players?.forEach(p=>{if(p)p.name='プレイヤー';});
+    }
+    if(room.game?.reason?.endsWith('が投了しました'))room.game.reason='投了しました';
+  }
+  const progress=room?.game?.selectionProgress;
   if(progress){
     progress.selected=progress.selected.map(({label,removeAction},index)=>({
       uid:'slot-'+index, label,
