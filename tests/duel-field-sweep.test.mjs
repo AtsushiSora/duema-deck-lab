@@ -15,3 +15,15 @@ test('19 unique rivals for each of 266 validated decks, swapping first player',(
  assert.throws(()=>fieldProgress(decks,[rows[0],rows[0]]));
  assert.throws(()=>fieldProgress(decks,[{...rows[0],rival:rows[0].deck}]));
 });
+
+test('unaudited matches, unsupported steps and failed checks stay separate',()=>{
+ const decks=[{id:'left'},{id:'right'}];
+ const pair=[...fixtures(decks,1)].map(({left,right,first,round,seed})=>({deck:left.id,rival:right.id,first,round,seed,outcome:'win',winner:1,moves:4,resumed:true}));
+ const checks={covered:2,missing:{custom:1},differences:[{n:3,op:'test'}]};
+ const tally=c=>fieldProgress(decks,[pair[0],{...pair[1],checks:c}],1).summary;
+ assert.deepEqual(tally(checks).audit,{matches:1,moves:4,covered:2,missing:1,differences:1});
+ assert.equal(tally(checks).moves,8);
+ assert.throws(()=>tally({...checks,covered:3}));
+ assert.throws(()=>tally({...checks,covered:1,differences:[{n:2},{n:2}]}));
+ assert.throws(()=>tally({...checks,missing:{custom:-1}}));
+});

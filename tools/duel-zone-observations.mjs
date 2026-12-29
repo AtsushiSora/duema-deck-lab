@@ -1,6 +1,7 @@
 import {departure,oriotisBottom} from './duel-resolution-observations.mjs';
 import {comboExpectation} from './duel-combo-observations.mjs';
 import assert from 'node:assert/strict';
+import {pendingEntry} from './duel-resolution-observations.mjs';
 
 const find=(zone,id)=>zone?.find(x=>x.uid===id);
 const ids=zone=>zone.map(x=>x.uid);
@@ -60,7 +61,10 @@ export function zoneExpectation(s,a,e){
      const champion=a.alternative==='champion'&&task?.op==='g38_DoryumCost'&&task.target===uid;
      const alternative=a.alternative==='sixPhoto'&&task?.op==='g34_Custom'&&task.name==='alternative'&&task.uid===uid&&task.role===a.role;
      const redtron=a.alternative==='redtron'&&task?.op==='g11_Discard'&&task.uid===uid&&task.origin===origin&&task.p===p;
-     if(champion||alternative||redtron||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
+     const fifteen=a.alternative==='fifteenPhoto'&&task?.uid===uid&&task.p===p&&(
+      task.op==='g35_Custom'&&task.name==='alternative'&&task.role===a.role||
+      task.op==='g34_Put'&&task.execution&&task.target===uid&&task.origin===origin);
+     if(champion||alternative||fifteen||redtron||(task?.op==='g7Energy'&&task.uid===uid)||(['g34_PayOnce464','g34_PayCount499','g34_ShieldSummonCost2654','g48_HandBases','g31_Reduce'].includes(task?.op)&&task.args?.[0]===uid)){
       assert.equal(task.source,cardId);
       assert.ok(at(origin,uid));
       assert.equal(count(),before);
@@ -148,6 +152,14 @@ export function zoneExpectation(s,a,e){
     return ()=>moved('battle',to,uid,player);
    }
    if(d.effect==='shieldEntryTapLock')return ()=>assert.ok(at('battle',uid,player)?.tapped);
+  }
+  if(a.kind==='infinityCount'&&a.n===0&&d?.type==='infinityCount'){
+   const before=ids(s.players[d.defender].shields);
+   return ()=>{
+    assert.deepEqual(ids(s.players[d.defender].shields),before);
+    assert.ok(!['infinityCount','infinityShields'].includes(s.decision?.type));
+    assert.ok(!events().some(x=>x.type==='break'));
+   };
   }
   if(a.kind==='infinityCount'&&a.n>0&&d?.type==='infinityCount'){
    return ()=>{
@@ -372,6 +384,10 @@ export function zoneExpectation(s,a,e){
    const from=op==='g20Deploy'?'g20Holding':op==='g19Held'?'g19Holding':t.origin;
    const cardId=from&&at(from,top)?.cardId,base=at('battle',id).incarnation;
    return ()=>{
+    if(cardId&&pendingEntry(s,p,top,cardId,from,id)){
+     assert.equal(at('battle',id)?.incarnation,base);
+     return;
+    }
     if(cardId&&logged('entryReplace',cardId)&&at('mana',top)?.cardId===cardId){
      assert.ok(!at('battle',top)&&at('battle',id));
      assert.equal(at('battle',id).incarnation,base);

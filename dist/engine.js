@@ -5053,7 +5053,13 @@ function advanceLeaving(s){if(s.lossEvent)return;
   remove(own.hand,x.uid);clearBattleState(x,'deck');addZone(s,x.cardOwner??ref.player,'deck',x);
  }
 
+ // A stay payment takes precedence over the simultaneous destination,
+ // just as for the shield and hand payments. Keep each reserved mana card
+ // in its original zone until its replacement commits below.
+ const manaPayments=new Set(batch.rows.flatMap(r=>
+  (r.plan.mana||(r.plan.g2363ManaBottom?r.plan.cards:[])).map(uid=>r.player+':'+uid)));
  for(const ref of batch.after?.manaReturns1802||[]){
+  if(manaPayments.has(ref.player+':'+ref.uid))continue;
   const own=s.players[ref.player],x=own.mana.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
   if(!x)continue;
   remove(own.mana,x.uid);clearBattleState(x,'hand');addZone(s,ref.owner,'hand',x);
@@ -5072,10 +5078,12 @@ function advanceLeaving(s){if(s.lossEvent)return;
  }
  // Diabolos Z's battlefield and mana cards move in the same reserved batch.
  for(const ref of batch.after?.g2637BottomReceipts?[]:batch.after?.manaDeck2530||[]){
+  if(manaPayments.has(ref.player+':'+ref.uid))continue;
   const own=s.players[ref.player],x=own.mana.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
   if(x){remove(own.mana,x.uid);clearBattleState(x,'deck');addZone(s,ref.owner,'deck',x);batch.after.g2637BottomReceipts?.push(x.uid);}
  }
  for(const ref of batch.after?.manaGraves1805||[]){
+  if(manaPayments.has(ref.player+':'+ref.uid))continue;
   const own=s.players[ref.player],x=own.mana.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
   if(x){remove(own.mana,x.uid);clearBattleState(x,'grave');addZone(s,ref.owner,'grave',x);}
  }

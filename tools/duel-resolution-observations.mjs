@@ -63,6 +63,25 @@ export function availableTop(player,n){
 }
 // A move may still be awaiting the replacement decision. Otherwise
 // account for the same incarnation and every card actually spent to stay.
+// A shield-force lock and Zaze's temporary protection are not replacements.
+// A valid non-move must preserve the exact incarnation and its layers.
+export function protectedFromLeaving(s,p,x,e){
+ return x.g26Stay===p||s.players[p].battle.some(y=>y.g35ShieldForce&&!y.sealed&&!y.faceDown&&
+  e.card(y).g35Role==='galaxy'&&s.players[p].shields.some(r=>r.uid===y.g35ShieldForce||r.shieldStack?.some(z=>z.uid===y.g35ShieldForce)));
+}
+
+// A choice between replacement effects temporarily holds the incoming card
+// outside normal zones. Match both the entry and its outstanding decision.
+export function pendingEntry(s,who,id,cardId,origin,baseUid){
+ const task=s.decision?.task;
+ if(task?.op!=='g22Replace'||task.entryUid!==id)return false;
+ const entry=s.g22Entries?.find(r=>r.inst.uid===id);
+ assert.ok(entry&&entry.p===who&&entry.inst.cardId===cardId&&entry.options.origin===origin);
+ if(baseUid!==undefined)assert.equal(entry.baseUid,baseUid);
+ assert.ok(entry.choices.length&&entry.choices.some(r=>r.owner===task.p));
+ assert.ok(!s.players[who][origin].some(x=>x.uid===id)&&!s.players[who].battle.some(x=>x.uid===id));
+ return true;
+}
 export function departure(s,who,id,to){
  const get=(zone,x)=>s.players[who]?.[zone]?.find(c=>c.uid===x);
  const target=get('battle',id);
@@ -280,9 +299,13 @@ export function resolutionExpectation(s,a,e){
   const verify=plan&&moved(plan[0],plan[1],ids,plan[2]);
   const broken=op==='g34_Break497'?owner('shields',id):undefined;
   const shields=s.players[broken]?.shields.map(uid);
+  const castles=new Set(s.players[broken]?.shields.filter(x=>x.faceUp&&e.card(x).gCastle).map(uid));
   const remaining=t.ids?.filter(x=>!ids.includes(x));
+  const firstMode=op==='g28_Modes'?Math.min(...expected):undefined;
+  const drawn=firstMode===0?availableTop(s.players[p],2):[];
   return ()=>{
    if(next().op===op&&next().selected?.length===expected.length){
+    if(op==='g28_Modes')assert.equal(next().remaining,t.remaining-1);
     assert.deepEqual(next().selected,expected,op);
     return;
    }
@@ -300,10 +323,17 @@ export function resolutionExpectation(s,a,e){
    if(op==='g34_Break497'&&shields){
     for(const x of shields){
      const hit=t.keep==null?ids.includes(x):!ids.includes(x);
-     assert.ok(at(hit?'hand':'shields',x,broken));
+     assert.ok(at(hit?(castles.has(x)?'grave':'hand'):'shields',x,broken));
     }
    }else if(op==='g28_Modes'){
-    assert.equal(next().op,'g28_Execute');assert.deepEqual(next().selected,expected);
+    assert.equal(t.remaining,1);
+    assert.equal(next().op,['g28_HandDeck','g28_Execute','g28_ElementMana'][firstMode]);
+    assert.equal(next().source,t.source);
+    assert.deepEqual(next().selected,expected);
+    if(firstMode===0){
+     assert.equal(drawn.length,2);
+     for(const key of drawn)assert.ok(at('hand',key)&&!at('deck',key));
+    }
    }else if(op==='g34_DoubleRaidPick'||op==='g12Select'){
     if(op==='g34_DoubleRaidPick'&&next().op==='g34_Order'){
      // Both picks can be revealed even if neither can currently enter.
@@ -394,6 +424,18 @@ export function resolutionExpectation(s,a,e){
    g40_Sonkun:3,g5Courage:1,g8_DragonShield:'stack',g9FireModes:0}[op];
   if(mode===undefined||mode===v){
    const move=op==='g15_Rune'?top('grave',3):op==='g48_Loot'?top('hand'):undefined;
+   if(op==='g9FireModes'&&t.selected?.[0]===0&&v===0){
+    const hand=s.players[p].hand,field=s.players[p].battle.map(uid),before=hand.map(uid);
+    const possible=hand.some(x=>{
+     const c=e.card(x);
+     return c.type==='creature'&&Number(c.cost)<=3;
+    });
+    if(!possible)return ()=>{
+     assert.notEqual(next().op,'execute');
+     assert.deepEqual(s.players[p].hand.map(uid),before);
+     assert.deepEqual(s.players[p].battle.map(uid),field);
+    };
+   }
    if(op==='g34_Peek585'&&!t.g2730Picador)return;
    if(op==='g5Courage'&&!s.players[q].battle.some(x=>!x.sealed&&!e.card(x).untargetable&&e.power(x,false,s)<=2000)){
     const field=s.players[q].battle.map(uid);
@@ -500,7 +542,8 @@ export function resolutionExpectation(s,a,e){
  if(op==='g34_MarshalExchange1648'&&v===null&&picks.length)return moved('hand','shields',picks);
  if(op==='discardSelect'&&v===null&&picks.length)return moved('hand','grave',picks);
  if(op==='g35_Custom'&&t.name==='alternative'&&v===null&&picks.length)return ()=>{
-  assert.ok(at('battle',t.uid));for(const x of picks)assert.ok(at('hand',x));
+  if(!pendingEntry(s,p,t.uid,t.source,'hand'))assert.ok(at('battle',t.uid));
+  for(const x of picks)assert.ok(at('hand',x));
  };
  if(op==='g34_PayOnce464'&&v===null)return ()=>assert.ok(at('battle',t.args[0])&&events('play').some(x=>x.cardId===t.source));
  if(op==='judgeCost')return ()=>assert.equal(s.judge?.costs?.[p],a.cost);
@@ -573,8 +616,31 @@ export function resolutionExpectation(s,a,e){
    case 'HandCycle460':return moved('hand','grave',s.players[p].hand.map(uid));
   }
  }
+ if(op==='g34_GrulName2049'&&t.g2818OptionalReveal&&typeof v==='string'&&t.source==='dm26rp4-S008'){
+  const deck=availableTop(s.players[p],4);
+  return ()=>{
+   assert.ok(events('declare').some(x=>x.cardId===t.source&&x.text.endsWith(v)));
+   assert.equal(next().op,'g34_Offer');
+   const def=next().defs[0];
+   assert.equal(def.n,4);
+   assert.equal(def.stages[0].filter.g2049DeclaredName,v);
+   assert.deepEqual(availableTop(s.players[p],4),deck);
+  };
+ }
  if(op==='g34_Offer'&&v===true){
   const def=t.defs?.[0];
+  if(t.source==='dm26rp4-S008'&&def?.stages?.[0]?.filter?.g2049DeclaredName){
+   const declared=def.stages[0].filter.g2049DeclaredName;
+   const top=availableTop(s.players[p],4).map(key=>{
+    const card=e.card(at('deck',key));
+    const names=[card.name,card.spellFace?.name].filter(Boolean);
+    return [key,names.includes(declared)?'hand':'grave'];
+   });
+   return ()=>{
+    assert.ok(events('reveal').some(x=>x.cardId===t.source));
+    for(const [key,zone] of top)assert.ok(at(zone,key)&&!at('deck',key));
+   };
+  }
   if(def?.op==='Look'){
    const seen=s.players[p].deck.slice(0,def.n).map(uid);
    return ()=>{
@@ -961,6 +1027,16 @@ export function resolutionExpectation(s,a,e){
   };
   // S-back on a broken shield reserves both spells and non-spells.
   // Payment happens now. Using the declared card is a separate trigger.
+  if(op==='g13_SB'&&!t.window&&e.card(at(from,id,who)).type==='creature'&&!v.face&&
+     s.players[who].enteredThisTurn>=2&&s.players[1-who].battle.some(x=>!x.sealed&&!x.faceDown&&e.effectiveCard(x,s).g39Clinn)){
+   const original=at(from,id,who).cardId;
+   return ()=>{
+    if(next().op===op||next().op==='gsDeclare')return false;
+    assert.equal(at(from,id,who)?.cardId,original);
+    assert.ok(at('grave',v.cost,who)&&!at('hand',v.cost,who)&&!at('battle',id,who));
+    assert.ok(!events('gaiaSummon').some(x=>x.cardId===original));
+   };
+  }
   if(op==='g13_SB'&&(t.window||e.card(at(from,id,who)).type==='spell')){
    const cardId=at(from,id,who).cardId;
    return ()=>{
@@ -974,6 +1050,21 @@ export function resolutionExpectation(s,a,e){
     if(e.card(cardId).type!=='spell')return assert.ok(!at(from,id,who)&&at('battle',id,who)&&at('grave',v.cost,who));
     assert.ok(!at(from,id,who)&&events('gaiaSummon').some(x=>x.cardId===cardId));
    };
+  }
+  if(op==='g3_Fight'&&at('battle',t.uid)){
+   const fighter=at('battle',t.uid),enemy=at('battle',id,q);
+   if(enemy){
+    const names=[e.card(fighter).name,e.card(enemy).name];
+    const left=e.power(fighter,s.attack?.attacker===fighter.uid,s),right=e.power(enemy,s.attack?.attacker===enemy.uid,s);
+    const losers=[];
+    if(left<=right)losers.push(departure(s,p,fighter.uid,'grave'));
+    if(right<=left)losers.push(departure(s,q,id,'grave'));
+    return ()=>{
+     assert.ok(events('battle').some(x=>names.every(name=>x.text.includes(name))));
+     if(!losers.length)return false;
+     for(const check of losers)check();
+    };
+   }
   }
   return moved(from,to,[id],who);
  }

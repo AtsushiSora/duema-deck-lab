@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {availableTop,departure} from './duel-resolution-observations.mjs';
+import {availableTop,departure,protectedFromLeaving} from './duel-resolution-observations.mjs';
 
 const ids=cards=>(cards??[]).map(x=>x.uid);
 const layers=cards=>(cards??[]).flatMap(x=>[x.uid,...layers(x.under)]);
@@ -216,7 +216,7 @@ export function batchExpectation(s,a,e){
   if(checks.every(Boolean))return ()=>checks.forEach(check=>check());
  }
  if(op==='g7Energy'&&id)return waiting('battle');
- if(op==='g7Energy'&&v===false&&picked.length){
+ if(op==='g7Energy'&&v===false&&at(t.origin,t.uid)&&e.card(t.source).type==='creature'){
   const play=move(t.origin,'battle',t.uid);
   return ()=>{play();log('play',t.source);assert.ok(picked.every(x=>at('battle',x)?.tapped))};
  }
@@ -370,12 +370,20 @@ export function batchExpectation(s,a,e){
  };
  if(op==='g35_Custom'&&t.name==='seven'&&id&&t.ids.includes(id)){
   const cost=e.card(at('deck',id,q)).cost;
-  const match=opp.battle.filter(x=>e.isCreature(s,x)&&e.card(x).cost===cost);
+  const all=opp.battle.filter(x=>e.isCreature(s,x)&&e.card(x).cost===cost);
+  const locked=all.filter(x=>protectedFromLeaving(s,q,x,e));
+  const unchanged=locked.map(x=>[x.uid,x.incarnation,layers([x])]);
+  const match=all.filter(x=>!locked.includes(x));
   const star=x=>e.card(x).starEvolution&&x.under?.length;
   const stay=match.filter(star).flatMap(x=>layers(x.under));
   const order=[...t.ids,...match.flatMap(x=>star(x)?[x.uid]:layers([x]))];
   const checks=match.map(x=>departure(s,q,x.uid,'deck'));
   if(order.length>1)return ()=>{
+   for(const [key,incarnation,ids] of unchanged){
+    const current=at('battle',key,q);
+    assert.ok(current&&current.incarnation===incarnation);
+    assert.deepEqual(layers([current]),ids);
+   }
    checks.forEach(check=>check());
    // Star evolution moves only the top. The surviving layers may be
    // reconstructed into a creature or sent to the graveyard by state checks.
@@ -440,6 +448,15 @@ export function batchExpectation(s,a,e){
  };
  if(op==='replaceMuku'){
   const turn=s.turn;
+  const swap=s.extTasks?.find(x=>x.op==='swapFinish'&&x.old===t.uid&&x.p===p);
+  if(swap&&s.leaving?.rows.some(r=>r.uid===t.uid&&r.exchange)){
+   const previous=s.g34Muku?.[a.key],incarnation=at('battle',t.uid).incarnation;
+   return ()=>{
+    assert.equal(s.g34Muku?.[a.key],previous);
+    assert.equal(at('battle',t.uid)?.incarnation,incarnation);
+    assert.ok(at(swap.origin||'hand',swap.uid));
+   };
+  }
   return ()=>{assert.equal(s.g34Muku[a.key],turn);assert.ok(at('battle',t.uid))};
  }
  if(op==='replaceUra')return ()=>{

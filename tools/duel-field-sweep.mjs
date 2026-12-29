@@ -9,6 +9,7 @@ import {resolveStarter25Decks} from '../dist/starter25.js';
 import {resolveHeroDecks,resolveRivalDecks} from '../dist/hero-challenge.js';
 import {resolveCharacterDecks} from '../dist/character-challenge.js';
 import {readFileSync} from 'node:fs';
+import {expectation} from './duel-observations.mjs';
 import {gameOutcome} from '../dist/game-outcome.js';
 import {encodeBattleData,decodeBattleData} from '../dist/battle-insights.js';
 import assert from 'node:assert/strict';
@@ -41,7 +42,8 @@ export function* fixtures(decks,rounds=19){
  }
 }
 const ids=s=>e.physicalCards(s).map(x=>x.uid).sort();
-export function exercise({left,right,first,seed}){
+export function exercise({left,right,first,seed},{audit=false,capture}={}){
+ const checks={covered:0,missing:{},differences:[]};
  let state=e.createGame([left,right],{first,seed}),moves=0,resumed=false;
  const initial=ids(state);assert.equal(initial.length,80);assert.equal(new Set(initial).size,80);
  let random=seed;
@@ -68,13 +70,32 @@ export function exercise({left,right,first,seed}){
    const a=state.decision?choices.reduce((x,y)=>(x.score??0)>=(y.score??0)?x:y):pick(hits.length?hits:choices);
    if(pass)attempts.set(key(a),true);
    trail.push([state.turn,state.decision?.task?.op,a.kind,a.cardId]);if(trail.length>6)trail.shift();
+   const save=audit&&capture?.(state,a,moves+1);
+   let verify,op,issue;
+   if(audit){
+    op=state.decision?.task?.op||a.kind;
+    try{verify=expectation(state,a,e);}catch(error){issue=error;}
+   }
    e.step(state,a);moves++;
+   if(audit){
+    let passed=false;
+    try{
+     if(issue)throw issue;
+     if(verify&&verify()!==false){checks.covered++;passed=true;}
+     else checks.missing[op]=(checks.missing[op]||0)+1;
+    }catch(error){
+     // A failed comparison must not stop the match or count as a success.
+     const at=error.stack?.match(/duel-[a-z-]*observations\.mjs:\d+/)?.[0];
+     checks.differences.push({n:moves,op,kind:a.kind,card:a.cardId,at,error:error.message.slice(0,130)});
+    }
+    if(!passed&&save)save(state);
+   }
    if(!state.decision&&state.phase==='charge')assert.deepEqual(ids(state),initial);
   }
   assert.ok(['win','draw','mutual-loss'].includes(gameOutcome(state)),state.reason||'incomplete');
   assert.deepEqual(ids(state),initial);
   assert.deepEqual(e.getLegalActions(state),[]);
-  return {moves,resumed,turn:state.turn,outcome:gameOutcome(state),winner:state.winner};
+  return {moves,resumed,...(audit?{checks}:{}),turn:state.turn,outcome:gameOutcome(state),winner:state.winner};
  }catch(error){return {moves,resumed,trail,error:error.message.slice(0,150)};}
 }
 const matchKey=({deck,rival,seed,first})=>JSON.stringify([deck,rival,first,seed]);
@@ -84,18 +105,29 @@ export function fieldProgress(decks,records,rounds=19){
   plan.set(matchKey({deck:left.id,rival:right.id,first,seed}),round);
  }
  let moves=0,resumed=0,failed=0;
+ const audit={matches:0,moves:0,covered:0,missing:0,differences:0};
+ const count=n=>Number.isSafeInteger(n)&&n>=0;
  for(const row of records){
   const key=matchKey(row);
   assert.ok(plan.has(key)&&plan.get(key)===row.round&&!done.has(key),'Unscheduled or duplicate match '+key);
   if(row.error){failed++;continue;}
   assert.ok(['win','draw','mutual-loss'].includes(row.outcome)&&Number.isSafeInteger(row.moves)&&row.moves>0);
   if(row.outcome==='win')assert.ok([0,1].includes(row.winner));
+  if(row.checks){
+   const {covered,missing,differences}=row.checks;
+   assert.ok(count(covered)&&missing&&!Array.isArray(missing)&&typeof missing==='object'&&Object.values(missing).every(count));
+   assert.ok(Array.isArray(differences)&&differences.every(x=>count(x.n)&&x.n>=1&&x.n<=row.moves));
+   assert.equal(new Set(differences.map(x=>x.n)).size,differences.length,'duplicate difference');
+   const unchecked=Object.values(missing).reduce((total,n)=>total+n,0);
+   assert.equal(covered+unchecked+differences.length,row.moves,'incomplete observation counts');
+   audit.matches++;audit.moves+=row.moves;audit.covered+=covered;audit.missing+=unchecked;audit.differences+=differences.length;
+  }
   starts[row.first].add(row.deck);starts[1-row.first].add(row.rival);
   moves+=row.moves;if(row.resumed===true)resumed++;
   done.add(key);
  }
  const bothStarts=decks.filter(d=>starts.every(s=>s.has(d.id))).length;
- return {done,summary:{planned:plan.size,ended:done.size,remaining:plan.size-done.size,failed,bothStarts,moves,resumed}};
+ return {done,summary:{planned:plan.size,ended:done.size,remaining:plan.size-done.size,failed,bothStarts,moves,resumed,audit}};
 }
 if(resolve(process.argv[1]||'')===fileURLToPath(import.meta.url)){
  const [shard=0,shards=1,rounds=19]=process.argv.slice(2).map(Number);
@@ -113,7 +145,7 @@ if(resolve(process.argv[1]||'')===fileURLToPath(import.meta.url)){
   const {left,right,first,round,seed}=game;
   const fixture={deck:left.id,rival:right.id,first,round,seed};
   if(done.has(matchKey(fixture)))continue;
-  const record=exercise(game);
+  const record=exercise(game,{audit:process.env.DUEL_AUDIT==='1'});
   console.log(JSON.stringify({...fixture,...record}));
   if(record.error)process.exitCode=1;
  }

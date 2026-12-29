@@ -1,4 +1,4 @@
-import {departure} from './duel-resolution-observations.mjs';
+import {departure,protectedFromLeaving} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const find=(xs,id)=>xs?.find(x=>x.uid===id);
@@ -279,7 +279,7 @@ export function comboExpectation(s,a,e){
  if(op==='revResolve'&&id&&at('battle',id)&&at('hand',t.uid)){
   const attacker=at('battle',id),base=ids(attacker.under||[]),shield=attacker.exLifeShieldUid;
   const hatter=hatterApplies(e.card(at('hand',t.uid)));
-  if((shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
+  if(protectedFromLeaving(s,p,attacker,e)||(shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
      /パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(attacker).text)&&e.power(attacker,true,s)>0){
    // A partial departure cannot pay for a complete swap.
    return ()=>{
@@ -372,7 +372,13 @@ export function comboExpectation(s,a,e){
   const checks=refs.map(uid=>departure(s,q,uid,'deck')||(()=>assert.ok(at('deck',uid,q),'dimension card missing from deck')));
   return ()=>{
    if(next()?.op===op)assert.deepEqual(ids(next().refs),refs);
-   else for(const check of checks)check();
+   else if(s.decision?.type==='leaveReplace'&&s.leaving?.after?.g2593BottomOrder){
+    const order=s.leaving.after.g2593BottomOrder;
+    assert.equal(order.source,t.source);
+    assert.deepEqual(ids(order.refs),refs);
+    assert.ok(s.leaving.rows.some(r=>r.uid===s.decision.uid&&refs.includes(r.uid)));
+    for(const ref of [...t.refs,{origin:t.origin,uid:id}])assert.ok(at(ref.origin,ref.uid,q));
+   }else for(const check of checks)check();
   };
  }
  if(op==='g50_BolbalShields'&&id){

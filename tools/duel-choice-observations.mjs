@@ -1,4 +1,4 @@
-import {availableTop,departure} from './duel-resolution-observations.mjs';
+import {availableTop,departure,pendingEntry} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const ids=rows=>rows.map(x=>x.uid);
@@ -32,7 +32,29 @@ export function choiceExpectation(s,a,e){
 }
 
 function directAction({s,a,e,d,p,q,events,at,logged,moved,top,draw}){
+ if(a.kind==='pandora'&&a.cardId==='dmex18-s13'&&at(a.origin,a.uid)){
+  const drawn=draw(2);
+  if(drawn)return ()=>{
+   moved(a.origin,'extra',a.uid);
+   if(drawn()===false)return false;
+   const follow=s.decision?.task;
+   assert.equal(follow?.op,'discard');
+   assert.equal(follow.source,a.cardId);assert.equal(follow.p,p);assert.equal(follow.n,1);
+  };
+ }
  if(a.kind==='draw'&&a.n)return draw(a.n);
+ if(a.kind==='draw'&&a.n===0&&d.type==='draw')return ()=>{
+  assert.ok(events().some(x=>x.type==='skip'&&x.player===p));
+  assert.notEqual(s.decision,d);
+ };
+ if(a.kind==='search'&&a.uid===null&&d.type==='search'){
+  const deck=ids(s.players[p].deck).sort(),rng=s.rng;
+  return ()=>{
+   assert.notEqual(s.decision,d);
+   assert.deepEqual(ids(s.players[p].deck).sort(),deck);
+   if(deck.length>1)assert.notEqual(s.rng,rng);
+  };
+ }
  if(a.kind==='declareGaia'){
   const uid=d.uid;
   assert.equal(a.uid,uid);
@@ -219,6 +241,8 @@ function replacement({s,a,d,p,e,at,logged,moved}){
  }
  if(a.kind==='everShield'&&at('shields',a.shield)){
   const chosen=[...d.chosen,a.shield];
+  const exchange=s.leaving?.rows.find(r=>r.uid===d.uid&&r.player===p)?.exchange;
+  const incarnation=at('battle',d.uid)?.incarnation;
   return ()=>{
    assert.ok(at('battle',d.uid));
    if(chosen.length<2){
@@ -226,6 +250,10 @@ function replacement({s,a,d,p,e,at,logged,moved}){
     assert.deepEqual(s.decision.chosen,chosen);
    }else if(s.leaving?.rows.some(x=>x.uid===d.uid)){
     assert.deepEqual(s.leaving.rows.find(x=>x.uid===d.uid).plan,{kind:'ever',shields:chosen});
+   }else if(exchange){
+    // QA48140. A failed swap does not pay a replacement cost.
+    assert.equal(at('battle',d.uid).incarnation,incarnation);
+    for(const uid of chosen)assert.ok(at('shields',uid)&&!at('hand',uid));
    }else for(const uid of chosen)moved('shields','hand',uid);
   };
  }
@@ -627,6 +655,28 @@ function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
  if(['s6Bounce','destroyCost','destroyPower','destroyUntapped','g34_Target'].includes(op)&&id&&at('battle',id,v.p??q)){
   const who=v.p??q,target=at('battle',id,who);
   if(op==='g34_Target'){
+   if(t.g946BattleWinUntap&&t.g962EveryWin){
+    const n=s.extLimits?.length||0,turn=s.turn,serial=target.incarnation||0;
+    return ()=>assert.ok(s.extLimits?.slice(n).some(x=>x.kind==='g946BattleWinUntap'&&x.turn===turn&&
+     x.controller===p&&x.source===t.source&&x.g962EveryWin&&x.ref.uid===id&&x.ref.incarnation===serial));
+   }
+   if(t.g337PowerAttacker&&t.power){
+    const n=target.powerModifiers?.length||0,active=s.active,serial=target.incarnation;
+    return ()=>{
+     const current=at('battle',id,who);
+     assert.ok(current&&current.incarnation===serial);
+     assert.ok(current.powerModifiers?.slice(n).some(x=>x.amount===t.power&&x.who===active&&
+      x.attackOnly&&x.expires==='end'&&(!t.spell||x.spellSource===t.source)));
+    };
+   }
+   if(t.g301Grant&&t.grant?.speedAttacker){
+    const turn=s.turn,incarnation=target.incarnation,count=target.g34Grants?.length||0;
+    return ()=>{
+     const current=at('battle',id,who);
+     assert.ok(current&&current.incarnation===incarnation);
+     assert.ok(current.g34Grants?.slice(count).some(g=>g.turn===turn&&g.speedAttacker&&(!t.spell||g.spellSource===t.source)));
+    };
+   }
    if(t.g190Freeze)return ()=>{
     for(const kind of ['attack','block'])assert.ok(s.extLimits.some(x=>x.g190Freeze&&x.kind===kind&&x.player===who&&(x.ref||x).uid===id));
    };
@@ -770,6 +820,16 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
     assert.ok(at('deck',uid));
     return;
    }
+   if(events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===card)){
+    const replacement=events().find(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===card);
+    const to=/墓地へ$/.test(replacement.text)?'grave':/マナへ$/.test(replacement.text)?'mana':null;
+    if(to){
+     assert.ok(!at('battle',uid));assert.equal(at(to,uid)?.cardId,card);
+     if(to!==origin)assert.ok(!at(origin,uid));
+     return;
+    }
+   }
+   if(t.deploy&&pendingEntry(s,p,uid,card,origin))return;
    if(t.deploy&&at('battle',uid))return moved(origin,'battle',uid);
    if(next()?.uid===uid&&['putCreature','g34_Put','g22Replace'].includes(next().op))return false;
    if(op==='g48_RaidPick'&&['g48_HandBases','g34_Put'].includes(next()?.op)){
@@ -784,6 +844,28 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
    if(raid&&logged('evolve',card))return;
    assert.ok(logged('gaiaSummon',card)||logged('play',card)||logged('trigger',card),'missing execution '+card);
    if(!raid&&origin!=='grave')assert.ok(!at(origin,uid));
+  };
+ }
+ if(op==='g50_HeroPick'&&id&&t.ids.includes(id)&&at('deck',id)){
+  const chosen=[...t.selected,id];
+  return ()=>{
+   if(!['g50_HeroPick','g50_HeroNext'].includes(next()?.op))return false;
+   assert.equal(next().source,t.source);
+   assert.deepEqual(next().selected,chosen);
+   for(const x of chosen)assert.ok(at('deck',x));
+  };
+ }
+ if(op==='g50_HeroNext'&&id&&t.selected.includes(id)&&at('deck',id)){
+  const cardId=at('deck',id).cardId;
+  return ()=>{
+   if(next()?.op==='g50_Deploy'){
+    assert.equal(next().target,id);assert.equal(next().origin,'deck');
+    assert.equal(at('deck',id)?.cardId,cardId);
+   }else{
+    moved('deck','battle',id);
+    assert.equal(at('battle',id).cardId,cardId);
+    if(next()?.op===op)assert.deepEqual(next().selected,t.selected.filter(x=>x!==id));
+   }
   };
  }
  if(op==='g26_End'&&v===true){
@@ -915,10 +997,10 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
  }
 }
 
-function lossAndMaterials({s,a,t,op,p,q,v,id,next,at,logged,moved}){
+function lossAndMaterials({s,a,t,op,p,q,v,id,next,at,logged,moved,events}){
  if(op==='g12Loss'&&id){
   if(v.kind==='johnnyHand')return ()=>moved('hand','grave',id);
-  const follow={ura:'g24_UraReplace',oni:'g25_Oni',seedLoss2634:'g34_Custom',manaLoss2735:'g34_Custom',graveLoss2435:'g34_Custom'}[v.kind];
+  const follow={ura:'g24_UraReplace',oni:'g25_Oni',seedLoss2634:'g34_Custom',manaLoss2735:'g34_Custom',crystalLoss2632:'g34_Custom',graveLoss2435:'g34_Custom'}[v.kind];
   if(follow)return ()=>{
    assert.equal(next()?.op,follow);
    assert.equal(next().uid,id);
@@ -930,6 +1012,23 @@ function lossAndMaterials({s,a,t,op,p,q,v,id,next,at,logged,moved}){
   if(v.kind==='baba'||v.kind==='johnny')return ()=>{
    assert.ok(logged('lossReplace',a.cardId));
    assert.ok(at(v.kind==='baba'?'deck':'grave',id));
+  };
+ }
+ if(op==='g34_Custom'&&t.name==='crystalLoss2632'&&id){
+  const chosen=[...t.selected,id];
+  if(!chosen.every(x=>at('mana',x)?.faceDown))return;
+  const hidden=ids(s.players[p].mana.filter(x=>x.faceDown));
+  return ()=>{
+   assert.equal(new Set(chosen).size,chosen.length);
+   if(chosen.length<3){
+    assert.equal(next()?.name,t.name);
+    assert.deepEqual(next().selected,chosen);
+    assert.ok(chosen.every(x=>at('mana',x)?.faceDown));
+   }else{
+    assert.equal(chosen.length,3);
+    assert.ok(events().some(x=>x.type==='lossReplace'&&x.player===p));
+    for(const key of hidden)assert.ok(at('mana',key)&&!!at('mana',key).faceDown===!chosen.includes(key));
+   }
   };
  }
  if(op==='g34_Custom'&&t.name==='manaLoss2735'&&id){
@@ -1139,7 +1238,88 @@ function payment({s,t,op,p,v,id,next,at,logged,moved,top}){
  }
 }
 
-function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved}){
+function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved,events}){
+ if(op==='g28_ElementMana'&&id){
+  const who=[p,q].find(i=>at('battle',id,i));
+  if(who!==undefined)return departure(s,who,id,'mana');
+ }
+ if(op==='g28_HandDeck'&&at('hand',id)&&['top','bottom'].includes(v.to)){
+  const deck=ids(s.players[p].deck);
+  if(v.to==='top')deck.unshift(id);else deck.push(id);
+  return ()=>{
+   // A repeated draw mode resolves before the next choice is shown.
+   if(next()?.op===op&&next().uid===t.uid&&events().some(x=>x.type==='draw'&&x.player===p)){
+    for(const key of deck.splice(0,2))assert.ok(at('hand',key));
+   }
+   assert.deepEqual(ids(s.players[p].deck),deck);
+   if(deck.includes(id))assert.ok(!at('hand',id));
+  };
+ }
+ if(op==='g16NachtReturn'&&v==null&&at('mana',t.uid)){
+  const serial=at('mana',t.uid).zoneSerial;
+  return ()=>{
+   assert.equal(at('mana',t.uid)?.zoneSerial,serial);
+   assert.ok(!at('hand',t.uid)&&s.decision?.task!==t);
+  };
+ }
+ if(op==='g91_DiscardPick'&&id&&at('hand',id)){
+  const card=at('hand',id).cardId;
+  return ()=>{
+   if(next()?.op===op&&next().selected?.includes(id)){
+    assert.deepEqual(next().selected,[...t.selected,id]);
+    assert.ok(at('hand',id));return;
+   }
+   moved('hand','grave',id);
+   assert.ok(logged('discard',card));
+  };
+ }
+ if(op==='g5OrderBottom'&&t.uids.includes(id)&&at('deck',id)){
+  const remaining=t.uids.filter(x=>x!==id),order=ids(s.players[p].deck).filter(x=>x!==id);
+  order.push(id);
+  if(remaining.length===1)order.push(...order.splice(order.indexOf(remaining[0]),1));
+  return ()=>{
+   if(remaining.length>1){
+    assert.equal(next()?.op,op);
+    assert.deepEqual(next().uids,remaining);
+   }
+   assert.deepEqual(ids(s.players[p].deck),order);
+  };
+ }
+ if(op==='g3_Debt'&&t.source==='dm26rp4-008'&&v===true){
+  // Only score ordinary one-mana payments. Check the actual tapped
+  // copies, including distinct sources for Light and Darkness.
+  const pool=e.paymentPool(s,p).filter(x=>!x.tapped);
+  if(pool.some(x=>x.paymentBird||x.faceDown||e.manaValueAt(s,p,x)!==1))return;
+  const rows=pool.map(x=>({uid:x.uid,colors:e.manaColors(e.card(x),s,p)}));
+  const valid=xs=>xs.length>=4&&xs.some(x=>x.colors.includes('光')&&xs.some(y=>y.uid!==x.uid&&y.colors.includes('闇')));
+  return ()=>{
+   const paid=rows.filter(x=>at('mana',x.uid)?.tapped);
+   if(valid(rows)){
+    assert.ok(logged('payment',t.source));
+    assert.ok(paid.length===4&&valid(paid));
+   }else{
+    assert.equal(paid.length,0);assert.equal(s.winner,q);
+    assert.ok(events().some(x=>x.type==='finish'&&x.text.includes('逆転撃')));
+   }
+  };
+ }
+ if(op==='g160S_Lost'&&(v===0||v===1)){
+  const key=t.uid+'@'+t.incarnation,chosen=[...(s.g160SLost?.[key]||[]),v];
+  return ()=>{
+   assert.deepEqual(s.g160SLost?.[key],chosen);
+   const task=next();
+   assert.equal(task?.source,t.source);
+   if(v===0){
+    assert.equal(task.op,'g160S_LostShield');assert.equal(task.owner,q);
+    assert.equal(task.n,1);assert.equal(task.to,'grave');
+   }else{
+    assert.equal(task.op,'discardSelect');assert.equal(task.p,q);
+    assert.equal(task.n,2);assert.equal(task.causedBy,p);
+   }
+  };
+ }
+ if(op==='g160S_LostShield'&&t.n===1&&t.to==='grave'&&at('shields',id,t.owner))
+  return ()=>moved('shields','grave',id,t.owner);
  const transfer=transfers.get(op);
  if(transfer&&id){
   const [from,to,opponent]=transfer,who=opponent?q:p,origin=v?.origin||(op==='g49_Deploy'?t.origin:from);
@@ -1195,6 +1375,11 @@ function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved}){
   return ()=>{
    if(origin==='battle'&&s.decision?.type==='leaveReplace'&&s.decision.uid===id){
     assert.ok(s.leaving.rows.some(x=>x.uid===id&&x.to===to&&x.player===who));
+    return;
+   }
+   if(op==='s6DarkRevive'&&events().some(x=>x.type==='entryReplace'&&x.player===who&&x.cardId===original.cardId&&/墓地へ$/.test(x.text))){
+    assert.equal(at('grave',id,who)?.cardId,original.cardId);
+    assert.ok(!at('battle',id,who));
     return;
    }
    if(op==='g25_Milled'&&next()?.op==='g25_Put'){

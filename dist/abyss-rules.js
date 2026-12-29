@@ -76,7 +76,16 @@ export function createAbyssRules(api){
   else finishSB(s,t);
   break;
  }
- case'g13_SBCast':{const origin=t.origin||'hand',x=own[origin].find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial)),c=x&&faces(card(x))[t.face||0];if(c&&api.canCast(s,t.p,c,origin)&&(origin!=='extra'||api.extra2295.permits(s,t.p,x,c).includes(t.permit))){if(c.evolution||c.neoEvolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid,origin,permit:t.permit,face:t.face||0}));else cast(s,t.p,x.uid,true,null,t.face||0,null,origin,'S・バック',false,t.permit??null);}break;}
+ case'g13_SBCast':{
+  const origin=t.origin||'hand',x=own[origin].find(x=>x.uid===t.uid&&(t.serial===undefined||(x.zoneSerial||0)===t.serial)),c=x&&faces(card(x))[t.face||0];
+  if(!c||!api.canCast(s,t.p,c,origin)||origin==='extra'&&!api.extra2295.permits(s,t.p,x,c).includes(t.permit))break;
+  // A declaration already paid for can fail at resolution if the entry
+  // limit is still in effect. Never play the card or undo the discard.
+  if(c.type!=='spell'&&!api.canEnter(s,t.p,{...c,summonOrigin:origin,executionUid:x.uid},{origin,execution:true}))break;
+  if(c.evolution||c.neoEvolution)put(s,task('g32_SBBase',t.p,x.cardId,{target:x.uid,origin,permit:t.permit,face:t.face||0}));
+  else cast(s,t.p,x.uid,true,null,t.face||0,null,origin,'S・バック',false,t.permit??null);
+  break;
+ }
  default:throw Error('未実装のアビス効果：'+t.op);
  }return true;}
  function chosen(s,t,v){if(!t.op.startsWith('g13_'))return false;const own=s.players[t.p];switch(t.op){
