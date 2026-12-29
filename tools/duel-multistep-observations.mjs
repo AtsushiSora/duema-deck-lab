@@ -284,7 +284,12 @@ export function multistepExpectation(s,a,e){
  }
  if(noTarget&&(t.family==='ater'&&v===0||t.family==='fumi'&&v===1||t.family==='icicle'&&v===0||t.family==='darkness'&&v===2)){
   const before=structuredClone(zone('battle',q)),limits=structuredClone(s.extLimits);
+  // A previous trigger removed Canbero. Its queued untap resolves after
+  // the last shield spell, even when that spell cannot bounce anything.
+  const untap=s.triggers?.entries?.find(r=>r.task?.op==='g50_CanberoUntap'&&r.task.p===q);
+  const base=untap&&before.find(x=>untap.task.ids.includes(x.uid)&&e.isCreature(s,x));
   return ()=>{
+   if(base&&!s.triggers)base.tapped=false;
    assert.deepEqual(zone('battle',q),before);
    assert.deepEqual(s.extLimits,limits);
    assert.notEqual(s.decision?.task?.source,source);

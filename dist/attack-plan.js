@@ -3,6 +3,12 @@
 export function visibleFinishRoutes(attackers,blockers,shields,{protectedPlayer=false,maxNodes=1800}={}){
  const winning=new Set(),memo=new Map();let nodes=0;
  if(protectedPlayer||shields>10)return {winning,nodes};
+ // A restriction can make a visible blocker irrelevant to every attack.
+ // Keep the same search budget while evaluating only eligible defenders.
+ if(shields>0&&blockers.length>5&&attackers.length<=12){
+  const eligible=new Set(attackers.flatMap(a=>a.blockers));
+  blockers=blockers.filter(uid=>eligible.has(uid));
+ }
  // Even on a crowded board, an unblockable direct hit needs no search.
  if(attackers.length>12||blockers.length>5){
   if(shields===0)for(const a of attackers)if(!blockers.some(b=>a.blockers.includes(b)))winning.add(a.uid);

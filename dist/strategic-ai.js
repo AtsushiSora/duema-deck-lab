@@ -454,6 +454,17 @@ export function createStrategicAI(api){
  function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
   rows=avoidProtectedTarget(s,rows,p);
+  // Only inspect the cards already offered by Chain. A spent entry limit
+  // cannot be bypassed by choosing another card from the top of the deck.
+  if(task?.op==='g84_Pick'&&task.p===p&&api.canDeploy){
+   const viable=rows.filter(({a})=>{
+    const uid=s.decision.choices[a.choice]?.value;
+    if(uid==null)return true;
+    const revealed=s.players[p].deck.find(x=>x.uid===uid);
+    return revealed&&api.canDeploy(s,p,card(revealed),'deck');
+   });
+   if(viable.length)rows=viable;
+  }
   // Keep the recorded choice indices intact. An evolution without a base
   // cannot enter through putCreature. NEO can still be played by itself.
   if(task?.op==='revive'&&task.p===p&&api.evolutionBases){
@@ -1019,6 +1030,9 @@ export function createStrategicAI(api){
     (gate?y.c.blocker:cap(y.c.cost)<=7&&/ドラゴン/.test(y.c.race)));
    if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=f.cost),cost:f.cost});
   }
+  const setup=tactic&&hand.filter(x=>x.id===tactic.setup);
+  const opening=setup?.length===1&&n<4&&!own.battle.some(x=>!x.faceDown&&!x.sealed&&x.cardId===tactic.setup)
+   ?setup[0]:null;
   const starters=tactic?hand.filter(x=>x.id===tactic.setup).flatMap(x=>faces(x.c).filter(f=>f.cost>=n+1&&f.cost<=n+2)
     .map(f=>({uid:x.uid,cost:f.cost,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
   return a=>{
@@ -1034,7 +1048,12 @@ export function createStrategicAI(api){
     hand.some(x=>x.uid!==a.uid&&supply.every(k=>api.colors(x.c).includes(k))&&
      pairs.some(line=>x.uid!==line.uid&&line.targets.some(y=>y.uid!==x.uid)&&
       (colors.has('光')||api.colors(x.c).includes('光'))&&(line.cost>n+1||api.colors(x.c).length===1)));
-   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0);
+   // Save a unique opening piece when a spare copy provides exactly
+   // the same untapped mana. Do not obstruct the last missing color.
+   const spendSetup=opening&&opening.uid===a.uid&&supply.length===1&&starters.length&&
+    hand.some(x=>x.id!==tactic.setup&&api.colors(x.c).length===1&&api.colors(x.c)[0]===supply[0]&&
+     hand.some(y=>y.id===x.id&&y.uid!==x.uid));
+   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0);
   };
  }
  function analyze(s){

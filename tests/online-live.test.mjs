@@ -158,3 +158,29 @@ test('a newer hint during POST keeps input locked until one read confirms the wi
  assert.equal(state.room.game.winner,1);assert.equal(state.room.revision,2);
  assert.equal(h.reads,2);assert.equal(h.posts,1);h.client.dispose();
 });
+
+for(const duringRead of [false,true])test('a newer live revision blocks stale taps without interrupting recovery '+duringRead,async()=>{
+ let release;
+ const held=new Promise(resolve=>{release=resolve;});
+ const h=harness({fetcher:async h=>{
+  if(h.reads===2)await held;
+  return reply(h.room);
+ }});
+ try{
+  await h.start();
+  const displayed=h.client.getState().room;
+  h.room={...h.room,revision:1};
+  h.watches[0].update({revision:1,fromCache:false});
+  if(duringRead)await tick();
+  assert.equal(await h.client.move(0,undefined,displayed),null);
+  assert.equal(await h.client.move(0,undefined,displayed),null);
+  assert.equal(h.posts,0);
+  release();await tick();await tick();
+  assert.equal(h.reads,2);
+  assert.equal(h.client.getState().room.revision,1);
+  assert.equal(h.client.getState().connected,true);
+  h.room={...h.room,revision:2};
+  await h.client.move(0);
+  assert.equal(h.posts,1);assert.equal(h.client.getState().room.revision,2);
+ }finally{release();h.client.dispose();}
+});

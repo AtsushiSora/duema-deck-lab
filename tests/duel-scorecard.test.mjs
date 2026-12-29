@@ -39,3 +39,24 @@ test('review gate distinguishes collection from verification and checks diversit
  assert.throws(()=>adjudicate([{...sample(1),source:'cpu'}],[]));
  assert.equal(scorecard(plan,logs.map((m,i)=>({...m,resumed:!!i}))).automated.passed,false);
 });
+
+test('review report keeps pending records distinct and withholds private fields',()=>{
+ const sample={format:'duema-review',formatVersion:1,source:'human',mode:'online',verdict:'pending',
+  action:'attack',version:'1.2.3',id:'first',notes:'private'};
+ const result=adjudicate([sample,{...sample,mode:'offline',id:'second',action:'private',version:'private'}],
+  [{id:sample.id,qa:'https://dm.takaratomy.co.jp/rule/qa/44183/',verdict:'incorrect',critical:true}]);
+ assert.equal(JSON.stringify(result).includes('private'),false);
+ const {summary:r}=result;
+ assert.equal(r.byAction.attack.critical,1);assert.equal(r.byMode.offline.accuracy,null);
+ assert.equal(r.byVersion.unknown.pending,1);assert.equal(r.byVersion['1.2.3'].accuracy,0);
+ assert.deepEqual(r.belowTarget,['online']);
+ assert.equal(adjudicate([],[]).summary.accuracy,null);
+});
+test('an overall 95 percent cannot hide a low online result',()=>{
+ const samples=Array.from({length:1000},(_,i)=>({id:'r'+i,format:'duema-review',formatVersion:1,source:'human',
+  mode:i<100?'online':'offline',verdict:'pending'}));
+ const {summary}=adjudicate(samples,samples.map(({id},i)=>({id,qa:'https://dm.takaratomy.co.jp/rule/qa/46568/',
+  critical:false,verdict:i<50?'incorrect':'correct'})));
+ assert.equal(summary.accuracy,.95);assert.equal(summary.byMode.online.accuracy,.5);
+ assert.equal(summary.status,'対戦形式別に要改善');
+});

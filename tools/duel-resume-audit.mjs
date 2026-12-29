@@ -54,7 +54,7 @@ export function auditMove(e,before,action,expectedCount=80){
 // Try the unchosen moves independently. This catches errors in the "skip"
 // path which the main driver rarely takes. A successful branch is NOT an
 // effect match. Use slices to split large name-choice prompts across runs.
-export function auditAlternatives(e,before,action,{start=0,end=Infinity}={}){
+export function auditAlternatives(e,before,action,{start=0,end=Infinity,verifyResume=false}={}){
  const initial=population(e,before),actions=e.getLegalActions(before);
  const selected=actions.findIndex(x=>isDeepStrictEqual(x,action));
  assert.ok(selected>=0,'missing original choice');
@@ -70,6 +70,13 @@ export function auditAlternatives(e,before,action,{start=0,end=Infinity}={}){
    e.step(state,actions[i]);
    assert.deepEqual(population(e,state),initial,'card identities changed');
    const next=e.getLegalActions(state);
+   if(verifyResume){
+    const resumed=saved(before);
+    assert.deepEqual(e.getLegalActions(resumed),actions,'alternative choices changed on resume');
+    e.step(resumed,i);
+    assert.deepEqual(saved(resumed),saved(state),'alternative state changed on resume');
+    assert.deepEqual(e.getLegalActions(resumed),next,'alternative continuation changed on resume');
+   }
    assert.equal(next.length===0,!!e.gameFinished(state),'no moves before finish or moves after finish');
    if(next.length){
     assert.ok([0,1].includes(next[0].player));

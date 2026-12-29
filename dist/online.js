@@ -187,6 +187,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
     if(generation!==epoch||who!==identity||!state.connected||!verifiedRules)return null;
    }
    if(suspended&&state.room?.phase==='playing'||'revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
+   // A notification can precede its queued GET or arrive during the GET.
+   // Do not let a tap cancel that read and POST an already stale action.
+   if(Number.isSafeInteger(body.revision)&&live&&live.code===body.code&&live.revision>body.revision)return null;
    return await run({op,requestId:crypto.randomUUID(),...body});
   }finally{if(submitting===ticket)submitting=null;}
  };
