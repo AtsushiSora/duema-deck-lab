@@ -1,3 +1,4 @@
+import {interactionExpectation} from './duel-interaction-observations.mjs';
 import {alternateEntry,pendingDeparture,stagedExpectation} from './duel-staged-observations.mjs';
 import {chainExpectation} from './duel-chain-observations.mjs';
 import {choiceExpectation} from './duel-choice-observations.mjs';
@@ -10,7 +11,10 @@ import assert from 'node:assert/strict';
 // checked move once. An unrecognized action is never a passing observation.
 export function expectation(s,a,e){
  const pending=pendingDeparture(s,a)??alternateEntry(s,a);
- const verify=stagedExpectation(s,a,e)??normalExpectation(s,a,e);
+ const extra=interactionExpectation(s,a,e);
+ const standard=stagedExpectation(s,a,e)??normalExpectation(s,a,e);
+ // If the continuation is outside this rule, retain the original assertions.
+ const verify=extra&&standard?()=>extra()===false?standard():true:extra??standard;
  if(!pending)return verify;
  return ()=>{
   if(pending()===false)return verify?verify():false;

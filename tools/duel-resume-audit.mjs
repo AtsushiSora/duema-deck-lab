@@ -50,3 +50,34 @@ export function auditMove(e,before,action,expectedCount=80){
  }
  return {state,verdict:error?'different':matched?'matched':'unchecked',error};
 }
+
+// Try the unchosen moves independently. This catches errors in the "skip"
+// path which the main driver rarely takes. A successful branch is NOT an
+// effect match. Use slices to split large name-choice prompts across runs.
+export function auditAlternatives(e,before,action,{start=0,end=Infinity}={}){
+ const initial=population(e,before),actions=e.getLegalActions(before);
+ const selected=actions.findIndex(x=>isDeepStrictEqual(x,action));
+ assert.ok(selected>=0,'missing original choice');
+ assert.ok(Number.isSafeInteger(start)&&start>=0&&start<=actions.length);
+ assert.ok(end===Infinity||Number.isSafeInteger(end)&&end>=start&&end<=actions.length);
+ const failures=[];
+ let attempted=0;
+ for(let i=start;i<Math.min(end,actions.length);i++){
+  if(i===selected)continue;
+  const state=structuredClone(before);
+  attempted++;
+  try{
+   e.step(state,actions[i]);
+   assert.deepEqual(population(e,state),initial,'card identities changed');
+   const next=e.getLegalActions(state);
+   assert.equal(next.length===0,!!e.gameFinished(state),'no moves before finish or moves after finish');
+   if(next.length){
+    assert.ok([0,1].includes(next[0].player));
+    assert.ok(next.every(x=>x.player===next[0].player),'conflicting decision owners');
+   }
+  }catch(error){
+   failures.push({index:i,kind:actions[i].kind,message:error.message.slice(0,180)});
+  }
+ }
+ return {attempted,failures};
+}

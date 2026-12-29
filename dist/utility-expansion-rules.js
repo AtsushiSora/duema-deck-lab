@@ -13,7 +13,29 @@ export function createUtilityExpansionRules(api){
   const title=t.god?'公開して山札の一番上に置くゴッドを1体まで選ぶ':t.top?'公開して山札の一番上に置く呪文を1枚まで選ぶ':'公開して手札に加える呪文を1枚まで探す';
   choice(s,t,title,[...options,opt('選ばずにシャッフル',null,0)]);
  }
- function finishShields535(s,t,uids){const to=t.g554To||'hand',moved=api.moveShields(s,t.p,uids,to,{noST:!!t.g238ShieldHand});api.log(s,t.p,to==='mana'?'shieldMana':'shieldHand',card(t.source).name+'：シールド'+uids.length+'つ（カード'+moved.length+'枚）をまとめて'+(to==='mana'?'マナへ置いた':'手札へ加えた（S・トリガーは使えない）'),{cardId:t.source});}
+ // A face-up G Castle can leave the shield zone for the grave instead.
+ // Report counts only, including mixed stacks, without exposing hidden identities.
+ function shieldReport(s,t,p,moved,to,normal){
+  const owner=s.players[p],ids=new Set(moved.map(x=>x.uid));
+  const count=zone=>owner[zone].filter(x=>ids.has(x.uid)).length;
+  const arrived=count(to),grave=count('grave');
+  const where=to==='mana'?'マナ':'手札';
+  let text=normal;
+  if(!ids.size)text='シールドからの移動は未確定、または移動なし';
+  else if(arrived!==ids.size){
+   const parts=[];
+   if(arrived)parts.push(where+'へ'+arrived+'枚');
+   if(grave)parts.push('墓地へ'+grave+'枚');
+   if(arrived+grave<ids.size)parts.push('その他'+(ids.size-arrived-grave)+'枚');
+   text='シールドから'+parts.join('、');
+   if(to==='hand'&&arrived&&t.g238ShieldHand)text+='（S・トリガーは使えない）';
+  }
+  api.log(s,t.p,to==='mana'?'shieldMana':'shieldHand',card(t.source).name+'：'+text,{cardId:t.source});
+ }
+ function finishShields535(s,t,uids){
+  const to=t.g554To||'hand',moved=api.moveShields(s,t.p,uids,to,{noST:!!t.g238ShieldHand});
+  shieldReport(s,t,t.p,moved,to,'シールド'+uids.length+'つ（カード'+moved.length+'枚）をまとめて'+(to==='mana'?'マナへ置いた':'手札へ加えた（S・トリガーは使えない）'));
+ }
  function run(s,t){if(!/^g5[45]_/.test(t.op))return false;const own=s.players[t.p];switch(t.op){
  case'g55_ShieldHand':{if(t.g535Count==='all'){finishShields535(s,t,own.shields.filter(x=>api.shieldCards(x).some(y=>!y.g37ShieldHeld)).map(x=>x.uid));break;}if(t.g535Count){
   const selected=t.g535Selected||[],rows=own.shields.filter(x=>!selected.includes(x.uid)&&api.shieldCards(x).some(y=>!y.g37ShieldHeld));
@@ -39,7 +61,7 @@ export function createUtilityExpansionRules(api){
  case'g54_Fortune':if(s.players[1-t.p].shields.length<=3)put(s,task('g34_Draw',t.p,t.source,{n:2,optional:true}));break;
  default:throw Error('未実装の追加ユーティリティ効果：'+t.op);
  }return true;}
- function chosen(s,t,v){if(t.op==='g55_ShieldHand'){if(t.g535Count){const selected=t.g535Selected||[];if(v===null){if(selected.length)finishShields535(s,t,selected);}else put(s,{...t,g535Selected:[...selected,v]});return true;}const moved=api.moveShield(s,t.g832ShieldOwner??t.p,v,'hand',{noST:!!t.g238ShieldHand,cardOnly:!!t.g533CardOnly,allowPrintedST:!!t.g1562PrintedST});api.log(s,t.p,'shieldHand',card(t.source).name+(t.g533CardOnly?'：シールドゾーンのカード'+moved.length+'枚':'：シールド1つ（カード'+moved.length+'枚）')+'を手札へ加えた（S・トリガーは'+(t.g238ShieldHand?'使えない':'使える')+'）',{cardId:t.source});return true;}if(t.op!=='g54_Search')return false;const own=s.players[t.p],x=v&&own.deck.find(x=>x.uid===v);if(x){api.remove(own.deck,x.uid);api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});if(!t.god)api.clear(x,t.top?'deck':'hand');else delete x.g11Sideways;}
+ function chosen(s,t,v){if(t.op==='g55_ShieldHand'){if(t.g535Count){const selected=t.g535Selected||[];if(v===null){if(selected.length)finishShields535(s,t,selected);}else put(s,{...t,g535Selected:[...selected,v]});return true;}const moved=api.moveShield(s,t.g832ShieldOwner??t.p,v,'hand',{noST:!!t.g238ShieldHand,cardOnly:!!t.g533CardOnly,allowPrintedST:!!t.g1562PrintedST});shieldReport(s,t,t.g832ShieldOwner??t.p,moved,'hand',(t.g533CardOnly?'シールドゾーンのカード'+moved.length+'枚':'シールド1つ（カード'+moved.length+'枚）')+'を手札へ加えた（S・トリガーは'+(t.g238ShieldHand?'使えない':'使える')+'）');return true;}if(t.op!=='g54_Search')return false;const own=s.players[t.p],x=v&&own.deck.find(x=>x.uid===v);if(x){api.remove(own.deck,x.uid);api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});if(!t.god)api.clear(x,t.top?'deck':'hand');else delete x.g11Sideways;}
   if(x&&!t.top)api.addZone(s,t.p,'hand',x);api.shuffleLibrary(s,t.p,[],t.source);if(x&&t.top)own.deck.unshift(x);api.deckCheck(s,t.p);return true;
  }
  return{run,chosen,

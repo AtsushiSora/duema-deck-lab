@@ -32,3 +32,21 @@ for(const p of[0,1])test('Carrot encryptedSERVICE endfreeSUMMON pendingPERMIT sc
 for(const p of[0,1])test('Father enemyMANAentry blockedbyactualAPUL noillegalDEPLOY '+p,()=>{const s=board(p);add(s,p,'battle','dmrp22-042');const enemy=add(s,1-p,'battle',N);give(s,1-p,'mana',[F]);const target=s.players[1-p].mana[0];cast(s,FA);pick(s,enemy.uid);if(vals(s).includes(target.uid))pick(s,target.uid);finish(s);assert.ok(has(s,1-p,'mana',target)&&!has(s,1-p,'battle',target));});
 for(const p of[0,1])test('Croccus manaNINJA returnatTURNend exactINCARNATION nativebottom '+p,()=>{const s=board(1-p);add(s,p,'battle',K);give(s,p,'mana',['dmex12-103',N,N,N]);const x=s.players[p].mana[0],a=add(s,1-p,'battle',F);attack(s,a);pick(s,true);pick(s,true);finish(s);assert.ok(has(s,p,'battle',x));end(s);finish(s);assert.ok(has(s,p,'deck',x)&&!has(s,p,'battle',x));assert.equal(s.players[p].deck.at(-1).uid,x.uid);});
 for(const p of[0,1])test('Father actualSHIELDtrigger freeCAST casterCHOOSER enemycreatureReentry SAMEuid '+p,()=>{const s=board(1-p);give(s,p,'shields',[FA]);give(s,p,'mana',[]);give(s,1-p,'mana',[N]);const target=s.players[1-p].mana[0],spell=s.players[p].shields[0],a=add(s,1-p,'battle',F);attack(s,a);act(s,'noBlock');act(s,'useTrigger',x=>x.uid===spell.uid);pick(s,a.uid);assert.equal(s.decision.player,p);pick(s,target.uid);finish(s);assert.ok(has(s,1-p,'mana',a)&&has(s,1-p,'battle',target)&&has(s,p,'grave',spell));assert.equal(s.players[p].mana.length,0);});
+
+for(const p of [0,1])test('declining a declared mana Ninja Strike keeps the card and permission after resume '+p,()=>{
+ let s=board(1-p);
+ add(s,p,'battle','dmrp18-s09');
+ give(s,p,'mana',['dm29-037',N,N,N]);
+ const x=s.players[p].mana[0],a=add(s,1-p,'battle',F);
+ attack(s,a);
+ pick(s,true);
+ assert.equal(s.decision?.task?.op,'ninjaZoneResolve2094');
+ s=restore(s);
+ const ids=phys(s);
+ pick(s,null);
+ assert.deepEqual(phys(s),ids);
+ assert.ok(has(s,p,'mana',x)&&!has(s,p,'battle',x));
+ assert.ok(!Object.keys(s.g35Permits||{}).some(k=>k.startsWith('g35:ben:')));
+ assert.notEqual(s.decision?.task?.op,'ninjaZoneResolve2094');
+ assert.ok(legal(s).length);
+});

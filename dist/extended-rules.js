@@ -1283,7 +1283,8 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   case 'attackBlock':{const x=nowCreature(s,1-t.p,value);if(x)for(const kind of ['attack','block'])lock(s,t.p,{kind,player:1-t.p,uid:x.uid,incarnation:x.incarnation||0,...(t.spellCost===undefined?{}:{spellCost:t.spellCost,spellSource:t.spellSource||t.source})});break;}
   case 'shieldCreature':{const owner=s.players.findIndex(p=>p.battle.some(x=>x.uid===value));move(s,[{player:owner,uid:value,to:'shields'}]);break;}
   case 'ninjaZoneDeclare2094':if(value)enqueue(s,t.p,{uid:t.uid,source:t.source,effect:'extended',task:{...t,op:'ninjaZoneResolve2094'}});break;
-  case 'ninjaZoneResolve2094':if(value){
+  case 'ninjaZoneResolve2094':{
+   if(!value)break;
    const x=own[t.origin]?.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
    if(!x||!s.attack&&!t.g2281NinjaToken||ninjaUsage2281(s,t).strike||!ninjaZoneRows2094(s,t.p).some(r=>r.uid===t.uid&&r.permit===t.permit))break;
    markNinja2281(s,t,{any:true,strike:true});
