@@ -9,20 +9,23 @@ const key=m=>JSON.stringify([m.deck,m.rival,m.first,m.seed,m.profile??'normal'])
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const seat=m=>[0,1].includes(m.first)&&count(m.seed)&&m.deck&&m.rival&&m.deck!==m.rival;
 export function reviews(rows){
- const cases=new Set();
+ const cases=new Set(),modes={online:0,offline:0};
  let correct=0,incorrect=0,critical=0;
  for(const r of rows){
   assert.ok(r.source==='human'&&/^[a-z0-9-]{1,48}$/i.test(r.id)&&typeof r.id==='string'&&!cases.has(r.id),'Invalid or duplicate review');
   cases.add(r.id);
+  if(r.mode!==undefined)assert.ok(Object.hasOwn(modes,r.mode)&&typeof r.mode==='string');
   if(r.verdict==='pending')continue;
   assert.ok(/^https:\/\/dm\.takaratomy\.co\.jp\/rule\/qa\/\d+\/$/.test(r.qa)&&typeof r.critical==='boolean','Review needs a ruling and severity');
   assert.ok(['correct','incorrect'].includes(r.verdict));
+  if(r.mode)modes[r.mode]++;
   if(r.verdict==='correct'){assert.ok(!r.critical);correct++;}
   else{incorrect++;if(r.critical)critical++;}
  }
  const reviewed=correct+incorrect,pending=cases.size-reviewed;
- return {reviewed,correct,incorrect,pending,critical,accuracy:ratio(correct,reviewed),
-  status:!reviewed?'未測定':pending?'照合中':critical||correct/reviewed<.95?'要改善':'照合した標本で95%以上'};
+ const target=1000;
+ return {reviewed,correct,incorrect,pending,critical,accuracy:ratio(correct,reviewed),target,remaining:Math.max(0,target-reviewed),modes,
+  status:!reviewed?'未測定':pending?'照合中':critical||correct/reviewed<.95?'要改善':reviewed<target?'標本不足':!modes.online||!modes.offline?'対戦形式の偏りあり':'照合した標本で95%以上'};
 }
 
 export function scorecard(plan,records,human=[]){
@@ -53,7 +56,7 @@ export function scorecard(plan,records,human=[]){
  const both=[...decks].filter(d=>played.every(p=>p.has(d))).length;
  const automated={planned:expected.size,ended,failed:seen.size-ended,notRun:expected.size-seen.size,
   decks:decks.size,bothStarts:both,completion:ratio(ended,expected.size),resumed,failedResume,
-  resumeCompletion:ratio(resumed,resumed+failedResume),monitored,alerts,moves,checked,unknown,differences,coverage:ratio(checked,moves),versions};
+  resumeCompletion:ratio(resumed,seen.size),monitored,alerts,moves,checked,unknown,differences,coverage:ratio(checked,moves),versions};
  // Gate covers only the supplied schedule. Never certify human play here.
  automated.passed=seen.size===expected.size&&both===decks.size&&monitored===ended&&
   !alerts&&!differences&&!automated.failed&&automated.completion>=.999&&automated.resumeCompletion>=.99&&automated.coverage>=.99;

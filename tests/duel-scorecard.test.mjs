@@ -21,3 +21,21 @@ test('human reviews require distinct cases and a ruling. Never count pending cas
  assert.throws(()=>reviews([ok,ok]));assert.throws(()=>reviews([{...ok,source:'cpu'}]));
  assert.throws(()=>reviews([{...ok,qa:''}]));
 });
+
+import {adjudicate} from '../tools/duel-reviews.mjs';
+test('review gate distinguishes collection from verification and checks diversity',()=>{
+ const sample=i=>({format:'duema-review',formatVersion:1,id:'r'+i,source:'human',mode:i%2?'offline':'online',verdict:'pending'});
+ const verdict=i=>({id:'r'+i,verdict:i<950?'correct':'incorrect',qa:'https://dm.takaratomy.co.jp/rule/qa/46951/',critical:false});
+ const all=Array.from({length:1000},(_,i)=>sample(i)),answers=all.map((s,i)=>verdict(i));
+ assert.equal(adjudicate([sample(1)],[verdict(1)]).summary.status,'標本不足');
+ assert.equal(adjudicate(all,answers.slice(1)).summary.pending,1);
+ assert.equal(adjudicate(all,answers).summary.status,'照合した標本で95%以上');
+ assert.equal(adjudicate(all.map(s=>({...s,mode:'online'})),answers).summary.status,'対戦形式の偏りあり');
+ answers[999].critical=true;
+ assert.equal(adjudicate(all,answers).summary.status,'要改善');
+ assert.throws(()=>adjudicate([sample(1)],[verdict(2)]));
+ assert.throws(()=>adjudicate([sample(1),sample(1)],[]));
+ assert.throws(()=>adjudicate([sample(1)],[verdict(1),verdict(1)]));
+ assert.throws(()=>adjudicate([{...sample(1),source:'cpu'}],[]));
+ assert.equal(scorecard(plan,logs.map((m,i)=>({...m,resumed:!!i}))).automated.passed,false);
+});

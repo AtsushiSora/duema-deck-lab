@@ -115,6 +115,11 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
    // A reply to a pre-suspension move can be older than the opponent's
    // next move. Use it as an acknowledgement, then reconcile by read only.
+   // A live update can overtake the acknowledgement without a tab switch.
+   // Keep input locked until the notified revision is fetched from the server.
+   if(body&&room?.phase==='playing'&&live?.code===room.code&&live.revision>room.revision){
+    needsResume=true;live.pending=false;
+   }
    if(body&&needsResume&&room?.phase==='playing'){
     state.feedback=updateOnlineFeedback(previous,room,state.feedback);state.room=room;
     needsFull=true;verifiedRules=false;state.connected=false;state.retry=null;

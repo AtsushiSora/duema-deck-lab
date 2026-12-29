@@ -20,7 +20,7 @@ import {matchups} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
 import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.144';
-import {diagnosticText,reportDiagnostic,duelSummary} from './duel-diagnostic.js?v=0.722.138';
+import {diagnosticText,reportDiagnostic,duelSummary,canReviewLast,manualReviewSample,onlineReview} from './duel-diagnostic.js?v=0.722.138';
 import {createSimulationStore} from './simulation-progress.js?v=0.722.144';
 import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.138';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
@@ -2065,7 +2065,7 @@ function currentDiagnostic(){
 function showBattleReport(artId){
  if(!battle)return;const s=battle.state,last=battle.recentActions?.at(-1);
  const issue=currentDiagnostic();
- showDialog('不具合報告用に保存',`${issue?`<p class="notice" role="status">${esc(diagnosticText[issue])} 記録に含めます。</p>`:''}<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${canTransferReport()?`<label class="lab-board-report"><input type="checkbox" id="lab-include-board"> 盤面の枚数をフォームに添付する<small>${esc(boardCounts(battle))}</small></label>`:''}${reportFormEntry('note',reportCardId?card(reportCardId):null,artId)}<details class="mt16"><summary>個人情報を含まない検証用の集計</summary><p class="small">直近60操作までの種類別件数・異常の種類・アプリの版だけを端末に保存します。メモ・カード名・デッキ・アカウント情報は含みません。自動送信はありません。</p><button class="btn" data-action="save-duel-summary">同意して集計だけを保存</button></details><details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
+ showDialog('不具合報告用に保存',`${issue?`<p class="notice" role="status">${esc(diagnosticText[issue])} 記録に含めます。</p>`:''}<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${canTransferReport()?`<label class="lab-board-report"><input type="checkbox" id="lab-include-board"> 盤面の枚数をフォームに添付する<small>${esc(boardCounts(battle))}</small></label>`:''}${reportFormEntry('note',reportCardId?card(reportCardId):null,artId)}<details class="mt16"><summary>個人情報を含まない検証用の集計</summary><p class="small">直近60操作までの種類別件数・異常の種類・アプリの版だけを端末に保存します。メモ・カード名・デッキ・アカウント情報は含みません。自動送信はありません。</p><button class="btn" data-action="save-duel-summary">同意して集計だけを保存</button>${canReviewLast(battle)?'<p class="small">直前の自分の操作を照合する場合は、操作の種類・ターン・前後の各ゾーンの枚数・版・無作為な照合番号を別ファイルに保存できます。送信はしません。</p><button class="btn" data-action="save-duel-review">同意して直前の操作を保存</button>':''}</details><details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
 }
 function saveBattleReport(){
  if(!battle)return;const report=createBattleReport(battle,{appVersion:APP_VERSION,engineVersion:ENGINE_VERSION,rules:RULE_VERSION,aiVersion:AI_VERSION,note:$('#battle-report-note')?.value||'',viewport:{width:window.innerWidth,height:window.innerHeight}});
@@ -2260,6 +2260,7 @@ function renderManual(){
  const choiceContext=s.decision?`${s.decision.type}:${s.decision.task?.op||''}:${s.decision.source||''}:${s.decision.player}`:'';if(manualUI.choiceContext!==choiceContext)manualUI.choiceOrigin='all';manualUI.choiceContext=choiceContext;
  if(changed){const viewingHand=manualUI.mobilePanel==='card'&&model.hand;manualUI.filter='';manualUI.choicePage=0;manualUI.confirm=null;manualUI.attackChoice=null;manualUI.handOpen=false;if(model.human||gameFinished(s))manualUI.panelMinimized=false;manualUI.mobilePanel=(model.human&&s.decision&&!(nextPromptEnabled&&s.phase==='attack'&&soleDefensePass(model.actions)))||gameFinished(s)?'actions':viewingHand?manualUI.mobilePanel:'closed';}
  if(!previewAttackAction(s,manualUI))manualUI.attackChoice=null;
+ if(manualUI.choiceReview&&!manualChoiceReviewAction(s,manualUI,model.actions))manualUI.choiceReview=null;
  manualUI.hand=model.hand?.uid||null;selectedHand=manualUI.hand;manualUI.attacker=model.attacker;manualUI.context=model.context;
  const previousPrompt=manualNextActionPrompt;
  manualNextActionPrompt=observeNextActionPrompt(previousPrompt,{owner:battle,checkpoint:manualNextCheckpoint(s),group:manualNextGroup(s),model:nextActionPromptModel({human:model.human,finished:gameFinished(s),spectator:battle.spectator,complete:beginner?.complete,tutorial:!!beginner,payment:s.decision?.type==='manaPayment',phase:s.phase,decision:!!s.decision,decisionTitle:model.title,actions:model.actions,grave:s.players[0].grave,attacks:model.actions.filter(a=>a.kind==='attack').length})});
@@ -2316,9 +2317,9 @@ async function humanAction(i,confirmed=false,number=undefined,officialQrReading=
    showDialog('公式QRの能力を確認',`<div class="stack"><p>公式ページを開き、表示された能力を選んでください。</p><a class="btn" href="${QR_ABILITY_SOURCE}" target="_blank" rel="noopener noreferrer">公式の能力ページを開く ↗</a>${Object.entries(QR_ABILITIES2713).map(([key,row])=>`<button class="btn" data-action="manual-qr-choose" data-qr-key="${key}">${esc(row.text)}</button>`).join('')}<p class="small">能力を確認できない場合は、読み取らずに召喚できます。</p></div>`,`<button class="btn" data-action="close-dialog">対戦に戻る</button>`);return;
   }
  }
- if(!confirmed&&a.kind==='attack'){manualUI.attackChoice=clone(a);manualUI.attacker=a.uid;manualUI.confirm=null;manualUI.mobilePanel='actions';selectedHand=null;closeDialog();render();return;}
+ if(!confirmed&&a.kind==='attack'){manualUI.attackChoice=clone(a);manualUI.attackReviewToken=globalThis.crypto.randomUUID();manualUI.attacker=a.uid;manualUI.confirm=null;manualUI.mobilePanel='actions';selectedHand=null;closeDialog();render();return;}
  if(!confirmed&&manualChoiceNeedsReview(s,a,legal)){manualUI.choiceReview=prepareManualChoiceReview(s,a);closeDialog();render();return;}
- if(!confirmed&&confirmEndTurn(s,a,legal)){manualUI.confirm=a.id;manualUI.mobilePanel='actions';render();return;}
+ if(!confirmed&&confirmEndTurn(s,a,legal)){manualUI.confirm=a.id;manualUI.endReviewToken=globalThis.crypto.randomUUID();manualUI.mobilePanel='actions';render();return;}
  if(battle.practice&&s.decision?.type!=='manaPayment'){battleUndo.push(clone(s));battleUndo=battleUndo.slice(-20);}
  const playback=ensureAIPlayback(),before=playback.capture();playback.reset();sampleHand(battle,a);recordBattleAction(battle,a,{manualMana:true,...(officialQrReading?{officialQrReading}:{})},step);playback.recordHuman(before);selectedHand=null;manualUI={...newBattleUI(),zoom:manualUI.zoom,zoomOpen:manualUI.zoomOpen,zoomScroll:manualUI.zoomScroll,aiSpeed:manualUI.aiSpeed,fast:manualUI.fast,logOpen:manualUI.logOpen,logFilter:manualUI.logFilter,logLimit:manualUI.logLimit,choiceOrigin:manualUI.choiceOrigin,choiceContext:manualUI.choiceContext};closeDialog();render();scheduleAI();
 }
@@ -2960,7 +2961,15 @@ function previewOnlineReport(el){
  showDialog('不具合報告の確認',`<p>${esc(draft.card||'カード名はフォームで入力できます。')} ${esc(draft.number)}</p>
   <p>${esc(draft.problem).replaceAll('\n','<br>')}</p>
   <p class="small">上記の公開情報だけを使います。フォームで不具合の内容を追記してください。ここでは送信されません。</p>
+
+  ${r.events[Number(el.dataset.id)].player===r.seat&&r.events[Number(el.dataset.id)].action?'<details><summary>照合用の記録を保存</summary><p class="small">操作の種類・ターン・シールド枚数・版・無作為な照合番号だけを端末に保存します。自動送信はありません。</p><button class="btn" id="online-save-review">同意して操作を保存</button></details>':''}
   <p id="online-report-status" role="status"></p>${canTransferReport()?'<button class="btn primary" id="online-report-transfer">報告フォームに引き継ぐ</button>':'<p>上記をコピーしてフォームに貼り付けてください。</p>'+cardReportLink(c,draft.number)}`);
+ const saveReview=$('#online-save-review'),reviewUser=accountState.user?.uid;
+ if(saveReview)saveReview.onclick=()=>{
+  if(!dialog.open||view!=='online'||onlineState.room?.code!==r.code||onlineState.room?.seat!==r.seat||accountState.user?.uid!==reviewUser)return;
+  const sample=onlineReview(r,Number(el.dataset.id),APP_VERSION);
+  if(sample)download('duema-review-'+sample.id+'.json',JSON.stringify(sample,null,2));
+ };
  const trigger=$('#online-report-transfer');
  if(trigger)trigger.onclick=()=>{
   if(dialog.open&&onlineState.room?.code===r.code&&view==='online')transferReport(draft,$('#online-report-status'),c,draft.number);
@@ -3160,6 +3169,14 @@ if(typeof BroadcastChannel!=='undefined'&&globalThis.crypto?.randomUUID){
 }
 document.addEventListener('click',async event=>{
  const el=event.target.closest('[data-action]');if(!el||el.disabled)return;const action=el.dataset.action,id=el.dataset.id;
+ if(el.isConnected===false&&(action.startsWith('manual-')||action==='battle-step'))return;
+ if(['manual-cancel-payment','manual-confirm-end','manual-cancel-end','manual-cancel-choice','manual-cancel-attack','manual-confirm-attack','manual-clear-hand','manual-clear-attacker'].includes(action)){
+  if(!battle||view!=='manual'||battle.spectator)return;
+  if(el.dataset.context!==undefined&&el.dataset.context!==manualModel(battle.state,manualUI).context)return;
+  if(action==='manual-cancel-choice'&&(!manualUI.choiceReview||el.dataset.review!==undefined&&el.dataset.review!==manualUI.choiceReview.token))return;
+  if(action.endsWith('-end')&&(manualUI.confirm==null||el.dataset.review!==undefined&&el.dataset.review!==manualUI.endReviewToken))return;
+  if(action.endsWith('-attack')&&(!manualUI.attackChoice||el.dataset.review!==undefined&&el.dataset.review!==manualUI.attackReviewToken))return;
+ }
  if(['online-random','online-rematch','online-create','online-join','online-cancel','online-move','online-primary','online-number-submit','online-pay-mana','online-confirm-move','online-condition-update'].includes(action)&&!onlineActionContextMatches(el))return;
  const d=allDecks().find(x=>x.id===id),r=saved.history.find(x=>x.id===id),a=Number(el.dataset.index);
  try{
@@ -3675,6 +3692,10 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-status')showManualStatus(Number(el.dataset.player),el.dataset.uid);
  else if(action==='battle-report'){reportCardId=null;showBattleReport();}
  else if(action==='save-battle-report')saveBattleReport();
+ else if(action==='save-duel-review'&&battle&&view==='manual'&&dialog.open){
+  const sample=manualReviewSample(battle,APP_VERSION);
+  if(sample)download('duema-review-'+sample.id+'.json',JSON.stringify(sample,null,2));
+ }
  else if(action==='save-duel-summary'&&battle&&view==='manual'){
   download('duema-summary.json',JSON.stringify(duelSummary(battle,currentDiagnostic(),APP_VERSION),null,2));
   toast('集計だけを端末に保存しました');

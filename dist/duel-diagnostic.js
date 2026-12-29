@@ -73,3 +73,34 @@ export function duelSummary(battle,issue,version){
  return {format:'duema-summary',formatVersion:1,version:typeof version==='string'&&/^\d+\.\d+\.\d+$/.test(version)?version:null,
   diagnostic:typeof issue==='string'&&Object.hasOwn(diagnosticText,issue)?issue:null,counts};
 }
+
+// Created only on request. No storage, transmission, room codes or free text.
+// Keep the same opaque ID for repeat exports of one decision in this session.
+const reviewIds=new WeakMap();
+function pendingReview(owner,key,mode,action,turn,version){
+ let ids=reviewIds.get(owner);
+ if(!ids){ids=new Map();reviewIds.set(owner,ids);}
+ if(!ids.has(key))ids.set(key,globalThis.crypto.randomUUID());
+ const known=['charge','play','confirmMana','attack','block','noBlock','useTrigger','skipTrigger','orderTrigger','orderEffect','extended','effect','endTurn','toAttack','skipCharge'];
+ return {format:'duema-review',formatVersion:1,id:ids.get(key),source:'human',mode,verdict:'pending',
+  version:typeof version==='string'&&/^\d+\.\d+\.\d+$/.test(version)?version:null,
+  action:known.includes(action)?action:'other',turn:Number.isSafeInteger(turn)&&turn>0?turn:null};
+}
+export function canReviewLast(b){
+ const row=b?.recentActions?.at(-1);
+ return !!(b?.beforeLastAction&&!b.spectator&&!b.practice&&row?.manualMana&&row.player===0&&!row.error&&
+  row.after===b.state?.actions&&row.number===b.beforeLastAction.actions&&row.after>row.number);
+}
+export function manualReviewSample(b,version){
+ if(!canReviewLast(b))return null;
+ const row=b.recentActions.at(-1);
+ const counts=s=>s.players.map(p=>Object.fromEntries(['hand','deck','battle','shields','mana','grave'].map(z=>[z,p[z].length])));
+ return {...pendingReview(row,0,'offline',row.action.kind,row.turn,version),before:counts(b.beforeLastAction),after:counts(b.state)};
+}
+export function onlineReview(room,index,version){
+ const event=room?.events?.[index],p=room?.seat;
+ if(!Number.isSafeInteger(index)||index<0||![0,1].includes(p)||!event||typeof event.action!=='string'||event.player!==p)return null;
+ const shields=event.shields;
+ return {...pendingReview(event,0,'online',event.action,event.turn,version),
+  shields:Array.isArray(shields)&&shields.length===2&&shields.every(n=>Number.isSafeInteger(n)&&n>=0)?[shields[p],shields[1-p]]:null};
+}

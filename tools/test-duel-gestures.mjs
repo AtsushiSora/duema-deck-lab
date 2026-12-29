@@ -1,4 +1,5 @@
 // Run against a loopback server only. Inject deterministic board states in this test tab.
+import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -20,6 +21,10 @@ try{
    await route.fulfill({response,body:await response.text()+`
     window.testDuel=mode=>{
      if(mode==='start'){beginManualBattle(clone(BEGINNER_DECKS[0]),clone(BEGINNER_DECKS[1]),{firstPlayer:0,practice:true});return;}
+     if(mode==='report'){
+      beginManualBattle(clone(BEGINNER_DECKS[0]),clone(BEGINNER_DECKS[1]),{firstPlayer:0});
+      return humanAction(getLegalActions(battle.state).find(a=>a.kind==='charge').id).then(()=>showBattleReport());
+     }
      const s=battle.state;
      if(mode==='attack'){
       s.phase='attack';s.turn=5;s.round=3;s.actions+=5;
@@ -61,6 +66,14 @@ try{
   assert.deepEqual(await run('read'),before);
   await run('result');await page.locator('.duel-recap:visible').first().waitFor();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await run('report');
+  const review=page.locator('dialog [data-action="save-duel-review"]');
+  await review.locator('xpath=../summary').click();
+  const [download]=await Promise.all([page.waitForEvent('download'),review.click()]);
+  const record=JSON.parse(await readFile(await download.path(),'utf8'));
+  assert.equal(record.verdict,'pending');assert.equal(record.action,'charge');
+  assert.equal(record.before[0].hand-record.after[0].hand,1);
+  assert.doesNotMatch(JSON.stringify(record),/uid|cardId|seed|roomCode|label/);
   await page.close();console.log('PASS attack preview, rewind, review');
  }
  assert.deepEqual(errors,[]);

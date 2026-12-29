@@ -141,3 +141,20 @@ test('unlock forces a fresh projection, repairs a same-revision mismatch and rej
  assert.equal(h.posts,0);
  h.client.dispose();
 });
+test('a newer hint during POST keeps input locked until one read confirms the winner',async()=>{
+ let ack,read;
+ const h=harness({fetcher:(h,url,options)=>{
+  if(options.method==='POST')return new Promise(r=>{ack=r;});
+  if(h.posts)return new Promise(r=>{read=r;});
+  return reply(h.room);
+ }});
+ await h.start();await h.hint(0);
+ const sending=h.client.move(0);await tick();await h.hint(2);
+ ack(reply({...h.room,revision:1}));await sending;await tick();
+ assert.equal(h.client.getState().connected,false);assert.equal(h.reads,2);
+ await h.client.move(0);assert.equal(h.posts,1);
+ read(reply({...h.room,phase:'finished',revision:2,game:{winner:1}}));await tick();
+ const state=h.client.getState();assert.equal(state.connected,true);
+ assert.equal(state.room.game.winner,1);assert.equal(state.room.revision,2);
+ assert.equal(h.reads,2);assert.equal(h.posts,1);h.client.dispose();
+});

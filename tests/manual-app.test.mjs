@@ -52,7 +52,10 @@ test('real app board wiring previews an arrow before confirming exactly one atta
  const s=setup();give(s,0,'battle',['dm01-108']);give(s,1,'battle',['dm01-075']);s.players[1].battle[0].tapped=true;s.phase='attack';const h=harness(s),own=s.players[0].battle[0],opp=s.players[1].battle[0];await h.click('manual-creature',{uid:own.uid,player:'0'});assert.equal(s.actions,0);assert.equal(h.read('manualUI.attacker'),own.uid);assert.ok(h.root.innerHTML.includes('攻撃先を選ぼう'));await h.click('manual-creature',{uid:opp.uid,player:'1'});assert.equal(s.actions,0);assert.ok(h.root.innerHTML.includes('attack-overlay'));assert.ok(h.root.innerHTML.includes('この相手に攻撃する'));const id=h.read('manualUI.attackChoice.id');await h.click('manual-confirm-attack',{index:String(id)});assert.equal(s.actions,1);assert.equal(s.attack.target,opp.uid);assert.equal(s.decision.type,'block');assert.equal(h.read('dialog.open'),false);await h.click('manual-confirm-attack',{index:String(id)});assert.equal(s.actions,1);
 });
 test('real app end-turn guard can be cancelled and confirmation advances exactly once',async()=>{
- const s=setup();give(s,0,'battle',['dm01-108']);s.phase='attack';const h=harness(s),end=e.getLegalActions(s).find(a=>a.kind==='endTurn');await h.click('battle-step',{index:String(end.id)});assert.equal(s.actions,0);assert.ok(h.root.innerHTML.includes('まだ攻撃できる'));await h.click('manual-cancel-end');assert.equal(s.actions,0);assert.equal(h.read('manualUI.confirm'),null);await h.click('battle-step',{index:String(end.id)});await h.click('manual-confirm-end',{index:String(end.id),context:h.read('manualUI.context')});assert.equal(s.active,1);assert.equal(s.actions,1);
+ const s=setup();give(s,0,'battle',['dm01-108']);s.phase='attack';const h=harness(s),end=e.getLegalActions(s).find(a=>a.kind==='endTurn');await h.click('battle-step',{index:String(end.id)});assert.equal(s.actions,0);assert.ok(h.root.innerHTML.includes('まだ攻撃できる'));const stale=h.read('manualUI.endReviewToken');await h.click('manual-cancel-end',{review:stale});assert.equal(s.actions,0);assert.equal(h.read('manualUI.confirm'),null);await h.click('battle-step',{index:String(end.id)});const current=h.read('manualUI.endReviewToken');assert.notEqual(current,stale);
+ for(const action of ['manual-confirm-end','manual-cancel-end'])await h.click(action,{index:String(end.id),context:h.read('manualUI.context'),review:stale});
+ assert.equal(s.actions,0);assert.equal(h.read('manualUI.confirm'),end.id);
+ await h.click('manual-confirm-end',{index:String(end.id),context:h.read('manualUI.context'),review:current});assert.equal(s.active,1);assert.equal(s.actions,1);
 });
 
 test('attack preview can be cancelled and retargeted, and stale confirmations cannot execute another action',async()=>{
@@ -681,7 +684,7 @@ test('flow2844 native last selection can be reviewed, cancelled and confirmed on
  const s=setup();give(s,0,'mana',[]);give(s,1,'mana',[]);const source=data.cards.find(c=>c.hyperTap===2);give(s,0,'battle',[source.id,'dm01-097','dm01-108']);e.step(s,e.getLegalActions(s).find(a=>a.kind==='hyper'));
  const h=harness(s,{mobile:true,autoPay:false});await h.click('battle-step',{index:String(e.getLegalActions(s)[0].id)});assert.equal(s.decision.task.selected.length,1);const last=e.getLegalActions(s).find(a=>s.decision.choices[a.choice].value===s.players[0].battle[2].uid),before=JSON.stringify(s);
  await h.click('battle-step',{index:String(last.id)});assert.equal(JSON.stringify(s),before);assert.match(h.root.innerHTML,/この内容で確定/);const oldToken=h.read('manualUI.choiceReview.token');await h.click('manual-cancel-choice');assert.equal(JSON.stringify(s),before);
- await h.click('battle-step',{index:String(last.id)});const token=h.read('manualUI.choiceReview.token');assert.notEqual(token,oldToken);await h.click('manual-confirm-choice',{index:String(last.id),review:oldToken});assert.equal(JSON.stringify(s),before);await h.click('manual-confirm-choice',{index:String(last.id),review:token});assert.equal(s.players[0].battle[0].hyperActive,true);assert.equal(s.players[0].battle.filter(x=>x.tapped).length,2);const after=JSON.stringify(s);await h.click('manual-confirm-choice',{index:String(last.id),review:token});assert.equal(JSON.stringify(s),after);
+ await h.click('battle-step',{index:String(last.id)});const token=h.read('manualUI.choiceReview.token');assert.notEqual(token,oldToken);await h.click('manual-cancel-choice',{review:oldToken});assert.equal(h.read('manualUI.choiceReview.token'),token);await h.click('manual-confirm-choice',{index:String(last.id),review:oldToken});assert.equal(JSON.stringify(s),before);await h.click('manual-confirm-choice',{index:String(last.id),review:token});assert.equal(s.players[0].battle[0].hyperActive,true);assert.equal(s.players[0].battle.filter(x=>x.tapped).length,2);const after=JSON.stringify(s);await h.click('manual-confirm-choice',{index:String(last.id),review:token});assert.equal(JSON.stringify(s),after);
 });
 test('flow2844 attack preview opens its fixed confirmation sheet and only the footer starts the attack',async()=>{
  const s=setup();give(s,0,'mana',[]);give(s,1,'mana',[]);give(s,0,'battle',['dm01-097']);give(s,1,'battle',[]);s.players[0].battle[0].entered=0;s.phase='attack';const a=e.getLegalActions(s).find(a=>a.kind==='attack'),h=harness(s,{mobile:true,autoPay:false}),before=s.actions;
@@ -936,4 +939,17 @@ test('home from a completed match preserves the recorded result and works for CP
   assert.equal(h.read('view'),'home');
   assert.equal(h.read('JSON.stringify(saved.manualResults)'),results);
  }
+});
+
+test('reselecting the same attack rejects stale cancel and confirm even with identical indices',async()=>{
+ const s=setup();give(s,0,'mana',[]);give(s,1,'mana',[]);give(s,0,'battle',['dm01-097']);give(s,1,'battle',[]);s.players[0].battle[0].entered=0;s.phase='attack';const a=e.getLegalActions(s).find(a=>a.kind==='attack'),h=harness(s,{mobile:true,autoPay:false}),before=s.actions;
+ await h.click('battle-step',{index:String(a.id)});
+ const index=String(a.id),review=h.read('manualUI.attackReviewToken');
+ assert.ok(review&&h.root.innerHTML.includes('data-review="'+review+'"'));
+ await h.click('manual-cancel-attack',{review});await h.click('battle-step',{index});
+ const current=h.read('manualUI.attackReviewToken');assert.notEqual(current,review);
+ for(const action of ['manual-cancel-attack','manual-confirm-attack'])await h.click(action,{review,index});
+ assert.equal(s.actions,before);assert.equal(h.read('manualUI.attackChoice.id'),a.id);
+ await h.click('manual-confirm-attack',{index,review:current});
+ await h.click('manual-confirm-attack',{index,review:current});assert.equal(s.actions,before+1);
 });

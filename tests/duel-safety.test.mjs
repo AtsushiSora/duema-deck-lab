@@ -121,3 +121,24 @@ for(const p of [0,1])for(const prevent of [true,false]){
   }
  });
 }
+
+import {manualReviewSample,onlineReview} from '../dist/duel-diagnostic.js';
+test('opt-in review includes only counts from a completed manual action, never hidden data or simulation',()=>{
+ const s=setup(),b={state:s};const a=e.getLegalActions(s)[0];
+ assert.equal(manualReviewSample(b),null);
+ recordBattleAction(b,a,{manualMana:true},e.step);
+ const r=manualReviewSample(b,'1.2.3');assert.equal(r.verdict,'pending');
+ assert.equal(manualReviewSample(b).id,r.id);
+ assert.equal(r.before[0].hand,b.beforeLastAction.players[0].hand.length);
+ assert.equal(r.after[0].hand,s.players[0].hand.length);
+ assert.doesNotMatch(JSON.stringify(r),/cardId|seed|uid|dm01-|name|label/);
+ for(const prop of ['spectator','practice'])assert.equal(manualReviewSample({...b,[prop]:true}),null);
+ b.recentActions.at(-1).manualMana=false;assert.equal(manualReviewSample(b),null);
+});
+test('online review exports only the reporting seat and public counts, stable on repeat',()=>{
+ const room={code:'private',seat:1,events:[{player:0},{player:1,turn:4,action:'private',text:'private',shields:[1,2]}]};
+ assert.equal(onlineReview(room,0),null);assert.equal(onlineReview(room,-1),null);
+ const r=onlineReview(room,1,'private');assert.deepEqual(r.shields,[2,1]);
+ assert.equal(onlineReview(room,1).id,r.id);
+ assert.doesNotMatch(JSON.stringify(r),/private|code|text|seat/);
+});

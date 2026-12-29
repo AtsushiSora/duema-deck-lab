@@ -10,3 +10,19 @@ test('finish search supports twelve attackers but remains conservative beyond it
 test('endgame decisions do not inspect private identities, deck order, seed or live RNG',()=>{const s=position();give(s,0,'battle',[GUARD]);give(s,1,'battle',[F]);give(s,0,'shields',[]);give(s,1,'hand',[N,F]);const a=e.chooseAI(s),t=structuredClone(s);t.seed=0;t.rng=9;t.players[1].hand.forEach(x=>x.cardId=GUARD);for(const x of t.players){x.deck.reverse();x.deck.forEach(y=>y.cardId=GUARD);x.shields.forEach(y=>y.cardId=GUARD);}const before=structuredClone(t);let calls=0;e.setRandomSource(()=>{calls++;return .2;});try{assert.deepEqual(e.chooseAI(t),a);assert.equal(calls,0);assert.deepEqual(t,before);}finally{e.setRandomSource(null);}});
 
 test('keeping the blocker actually survives the following native direct attack',()=>{const s=position();give(s,0,'battle',[GUARD]);give(s,1,'battle',[F]);give(s,0,'shields',[]);const guard=s.players[0].battle[0],enemy=s.players[1].battle[0],ids=e.physicalCards(s).map(x=>x.uid).sort();e.step(s,e.chooseAI(s));resolve(s);if(s.phase==='charge')act(s,'skipCharge');if(s.phase==='main')act(s,'toAttack');act(s,'attack',a=>a.uid===enemy.uid&&a.target==='player');assert.ok(e.getLegalActions(s).some(a=>a.kind==='block'&&a.uid===guard.uid));act(s,'block',a=>a.uid===guard.uid);resolve(s);assert.equal(s.winner,null);assert.ok(s.players[0].battle.some(x=>x.uid===guard.uid));assert.ok(s.players[1].grave.some(x=>x.uid===enemy.uid));assert.deepEqual(e.physicalCards(s).map(x=>x.uid).sort(),ids);});
+
+import {redirectsGate} from '../dist/strategic-ai.js';
+test('direct attacks beyond the search cap respect blockers and protection',()=>{
+ const rows=Array.from({length:14},(_,i)=>({uid:i,damage:1,blockers:i===13?[]:['b']}));
+ assert.deepEqual([...visibleFinishRoutes(rows,['b'],0).winning],[13]);
+ assert.equal(visibleFinishRoutes(rows,['b'],0,{protectedPlayer:true}).winning.size,0);
+ assert.equal(visibleFinishRoutes(rows,['b'],1).winning.size,0);
+});
+test('Gate funding sees only public cards even inside a shield stack',()=>{
+ const read=x=>{assert.ok(x.faceUp);return e.card(x.cardId);};
+ const castle={cardId:'dm26rp1-047'};
+ assert.equal(redirectsGate([castle],read),false);
+ assert.equal(redirectsGate([{shieldStack:[castle]}],read),false);
+ assert.equal(redirectsGate([{shieldStack:[{...castle,faceUp:true}]}],read),true);
+ assert.equal(redirectsGate([{faceUp:true,cardId:F}],read),false);
+});

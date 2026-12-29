@@ -805,10 +805,12 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
     assert.equal(job.cardId,v.cardId);assert.equal(job.source,t.source);
     assert.equal(at(v.origin,id)?.cardId,v.cardId);
    }
-   else if(chosen.length===1&&v.origin==='mana'&&events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===v.cardId)){
-    assert.equal(at('mana',id)?.cardId,v.cardId);assert.ok(!at('battle',id));
+   else for(const row of chosen){
+    if(!at('battle',row.uid)&&events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===row.cardId)){
+     assert.equal(at('mana',row.uid)?.cardId,row.cardId);
+     if(row.origin!=='mana')assert.ok(!at(row.origin,row.uid));
+    }else moved(row.origin,'battle',row.uid);
    }
-   else for(const row of chosen)moved(row.origin,'battle',row.uid);
   };
  }
  if(op==='g15_StarEvo'&&id){

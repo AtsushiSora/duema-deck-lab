@@ -923,9 +923,18 @@ export function resolutionExpectation(s,a,e){
   if(op==='deployEvolve'){
    const cardId=at(from,id,who).cardId;
    return ()=>{
-    assert.ok(!at(from,id,who));
-    if(at('mana',id,who))assert.ok(events('entryReplace').some(x=>x.cardId===cardId));
-    else assert.ok(at(to,id,who));
+    // A non-summon from mana may be redirected back into mana (QA 48488).
+    // A no-op or another copy of the same card must not pass this check.
+    const replaced=events('entryReplace').some(x=>x.cardId===cardId&&x.player===who);
+    if(replaced){
+     assert.ok(events('deploy').some(x=>x.cardId===cardId&&x.player===who));
+     assert.equal(at('mana',id,who)?.cardId,cardId);
+     assert.equal(at('battle',id,who),undefined);
+     if(from!=='mana')assert.ok(!at(from,id,who));
+    }else{
+     assert.ok(!at(from,id,who));
+     assert.ok(at(to,id,who));
+    }
    };
   }
   if(op==='g19MekraidLook'&&t.uids.includes(id)){

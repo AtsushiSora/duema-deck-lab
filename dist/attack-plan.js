@@ -2,9 +2,9 @@
 // shields, future draws, attack triggers or hypothetical revolution cards.
 export function visibleFinishRoutes(attackers,blockers,shields,{protectedPlayer=false,maxNodes=1800}={}){
  const winning=new Set(),memo=new Map();let nodes=0;
- if(protectedPlayer||attackers.length>12||shields>10)return {winning,nodes};
+ if(protectedPlayer||shields>10)return {winning,nodes};
  // Even on a crowded board, an unblockable direct hit needs no search.
- if(blockers.length>5){
+ if(attackers.length>12||blockers.length>5){
   if(shields===0)for(const a of attackers)if(!blockers.some(b=>a.blockers.includes(b)))winning.add(a.uid);
   return {winning,nodes};
  }

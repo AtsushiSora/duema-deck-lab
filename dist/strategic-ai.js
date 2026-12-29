@@ -930,13 +930,14 @@ export function createStrategicAI(api){
   const hand=own.hand.map(x=>({uid:x.uid,id:x.cardId,c:card(x)}));
   const tactic=own.tactic;
   const gateBlocked=root.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,root).caddy);
+  const redirected=redirectsGate(root.players[1-p].shields,card);
   const lines=[];
   for(const {uid,c} of hand)for(const f of faces(c)){
    const gate=f.effect==='heavensGate',sign=f.effect==='dragonSign';
-   if(!gate&&!sign)continue;
+   if(redirected||!gate&&!sign)continue;
    const targets=hand.filter(y=>y.uid!==uid&&body(y.c)&&!y.c.evolution&&api.colors(y.c).includes('光')&&
     (gate?y.c.blocker:cap(y.c.cost)<=7&&/ドラゴン/.test(y.c.race)));
-   if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=n+1),cost:f.cost});
+   if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=f.cost),cost:f.cost});
   }
   const starters=tactic?hand.filter(x=>x.id===tactic.setup).flatMap(x=>faces(x.c).filter(f=>f.cost>=n+1&&f.cost<=n+2)
     .map(f=>({uid:x.uid,cost:f.cost,needs:api.colors(f).filter(k=>!colors.has(k))}))):[];
@@ -1075,4 +1076,9 @@ export function createStrategicAI(api){
   return {action:results[0]?.action||baseline,nodes,fallbacks};
  }
  return {choose:s=>analyze(s).action,analyze};
+}
+
+// Only face-up cards are public. This affects the funding bonus, never legality.
+export function redirectsGate(shields,read){
+ return shields.some(x=>[x,...x.shieldStack||[]].some(y=>y.faceUp&&read(y).g26Hustle));
 }
