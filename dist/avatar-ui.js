@@ -14,6 +14,15 @@ export function frameProgress(data,facts={}){
  if(legendTarget&&heroes>=legendTarget)unlocked.add('platinum');
  return {unlocked,wins,heroes,streak};
 }
+export function nextFrameHint(data,facts){
+ const {unlocked,wins,heroes,streak}=frameProgress(data,facts);
+ const next=[['bronze',wins,10,'勝'],['gold',wins,50,'勝'],['rainbow',wins,100,'勝'],
+  ['flame',streak,10,'連勝'],['platinum',heroes,legendTarget,'人']]
+  .filter(([key])=>!unlocked.has(key)).sort((a,b)=>b[1]/b[2]-a[1]/a[2])[0];
+ if(!next)return '全フレーム解放済み';
+ const [key,now,target,unit]=next;
+ return frames[key][0]+'枠まで '+(key==='flame'?'最高記録 '+now+' / '+target+'連勝':(key==='platinum'?'レジェンド ':'')+'あと'+(target-now)+unit);
+}
 export function availableProfile(p,progress){
  const value=cleanProfile(p);
  if(!progress.unlocked.has(value.frame))value.frame='silver';

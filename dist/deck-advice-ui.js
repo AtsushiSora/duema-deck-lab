@@ -59,7 +59,7 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy,withCa
  };
  const option=(idea,i)=>{
   const {title,add,cuts,amount,context,reason,cut,trade}=idea;
-  const href=!withCardGuide&&!run.manual&&guideURL('analysis',add.id,null,hostname);
+  const href=!withCardGuide&&!busy&&guideURL('analysis',add.id,null,hostname);
   const revised=!run.manual&&!busy&&swapDeck(run.deck,add.id,idea.out.id,registry);
   const list=revised&&purchaseListURL('deck',revised,hostname,id=>registry.get(id)&&!registry.get(id).deckSelectionError);
   return `<article id="advice-${i}" class="advice-choice" ${i?'hidden':''}>
@@ -69,7 +69,7 @@ export function adviceHTML(run,{registry,art,esc,hostname,canCompare,busy,withCa
     <button class="btn primary full" data-action="${run.manual?'review-save':'advice-save'}" ${busy?'disabled':''} data-id="${esc(run.id)}" data-index="${i}">改良版を別に保存</button>
     <small>元のデッキは残ります。${busy?'実行中の自動対戦が終わると保存できます。':run.manual?'挑戦中のデッキは変わりません。':canCompare?'保存後に同じ条件で比較できます。':'前回と条件が異なるため、新しい対戦として試せます。'}</small>
     ${list?`<a class="advice-list" href="${esc(list)}" target="_blank" rel="noopener noreferrer">改良後の不足カードを確認 ↗</a>`:''}
-    ${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">《${esc(add.c.name)}》の詳細・購入先を見る ↗</a>`:''}
+    ${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">《${esc(add.c.name)}》の効果と使い方を読む ↗</a>`:''}
    </article>`;
  };
  return review+`<section class="panel deck-advice" aria-label="デッキ改善アドバイス">${header}

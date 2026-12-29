@@ -963,3 +963,25 @@ test('practice suggestions require two losses using the current pair of recipes'
  await h.click('practice-weak',{id:offlineDecks[0].id});
  assert.equal(h.read('battle.decks[1].id'),offlineDecks[0].id);
 });
+
+test('trial milestones distinguish first completed match and first win',async()=>{
+ const h=harness({empty:true});
+ h.read("accountState.phase='signed-out';renderManual=()=>{};render()");
+ await h.click('quick-play');
+ h.read('battle.state.winner=1;recordManualOutcome()');
+ assert.equal(h.read('battle.firstFinish'),true);
+ assert.equal(h.read('battle.firstVictory'),false);
+ h.read('battle=null;view="home";instantMatch();battle.state.winner=0;recordManualOutcome()');
+ assert.equal(h.read('battle.firstFinish'),false);
+ assert.equal(h.read('battle.firstVictory'),true);
+ h.read('battle=null;view="home";instantMatch();battle.state.winner=0;recordManualOutcome()');
+ assert.equal(h.read('battle.firstVictory'),false);
+});
+test('continue is scoped to a live run or incomplete legend series',()=>{
+ const h=harness();
+ h.read("book.run={wins:3};saved.heroProgress={shobu:{wins:1}}");
+ assert.match(h.read('homeContinuations(false,null,null)'),/3連勝/);
+ assert.match(h.read('progressPanel()'),/勝舞編の続きへ/);
+ h.read("saved.heroProgress={};book.run=null");
+ assert.doesNotMatch(h.read('progressPanel()'),/勝舞編の続きへ/);
+});

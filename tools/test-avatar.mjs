@@ -11,7 +11,8 @@ try{
   await ctx.route('**/*',route=>{
    const u=new URL(route.request().url());
    if(u.origin!==origin){
-    if(route.request().resourceType()==='image')return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="250" height="350"><rect width="250" height="350" fill="teal"/></svg>'});
+    if(width===320&&route.request().resourceType()==='image'&&route.request().headers().origin)return route.abort();
+    if(route.request().resourceType()==='image')return route.fulfill({headers:{'Access-Control-Allow-Origin':'*'},contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="250" height="350"><rect width="250" height="350" fill="teal"/></svg>'});
     return route.abort();
    }
    if(u.pathname.startsWith('/api/'))return route.fulfill({status:204});
@@ -55,6 +56,18 @@ try{
   await p.locator('[data-avatar-range=x]').press('ArrowLeft');
   await fits();await click('[data-action=profile-apply]');
   await p.waitForSelector('#dialog',{state:'hidden'});
+  await click('[data-action=share-player]');
+  await p.waitForSelector('#result-preview');
+  assert.match(await p.locator('#result-preview').getAttribute('src'),/^data:image\/png/);
+  const previewText=await p.locator('#dialog').innerText();
+  assert.equal(previewText.includes('標準アイコン'),width===320,previewText);
+  const targets=await p.locator('#dialog a[target="_blank"]').evaluateAll(links=>links.map(a=>decodeURIComponent(a.href)));
+  assert.equal(targets.length,2);
+  for(const url of targets){
+   assert.match(url,/デッキラボマスター123/);assert.match(url,/#quick-cpu/);
+   assert.doesNotMatch(url,/room=|userId|token|email|@/);
+  }
+  await fits();
   await p.close();p=await ctx.newPage();p.setDefaultTimeout(12000);p.on('pageerror',e=>errors.push(e.message));
   await p.goto(origin+'/');await open();
   assert.equal(await p.locator('[data-avatar-range=zoom]').inputValue(),'151');

@@ -1,5 +1,6 @@
 import previews from './page-covers.json' with {type:'json'};
 import {records as winnersForPages} from './events.mjs';
+import {offlineDecks as practiceRows} from '../dist/offline-decks.js';
 import {winnerPath} from './search-practice.mjs';
 import {archivePages,archivePath,setPath} from './set-index.mjs';
 import scenes from './strategy-scenes.json' with {type:'json'};
@@ -443,7 +444,7 @@ test('card previews on approved hosts expose guide links outside gameplay',()=>{
 test('internal links, ads, canonical URLs and sitemap',()=>{
   const map=new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
   const targets=new Set(),graph=new Map(),titles=new Set(),descriptions=new Set();
-  for(const path of [...Object.values(paths),...metaPages,...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
+  for(const path of [...Object.values(paths),...metaPages,'/decks/practice/',...practiceRows.map(d=>'/decks/practice/'+d.id+'/'),...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
     const html=get(path);
     // An edition-specific ?print link should not substitute for a link to the canonical page.
     if(map.has(origin+path)){

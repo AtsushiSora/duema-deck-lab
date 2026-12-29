@@ -256,3 +256,19 @@ test('optional transaction meter counts actual operations without another lookup
  assert.equal(arenaUsage(storage,null,'tomorrow').reads,0);
  assert.doesNotMatch(raw,/uid|secret|deck|friend/);
 });
+
+test('private friendship uses the authenticated finished room exclusively and requires acceptance',async()=>{
+ const {code,service,joined,call,lobby}=await privateMatch();
+ const args={code,privateRoom:true};
+ await assert.rejects(call(1,'request',args));
+ await service.resign({code,revision:joined.revision,requestId:randomUUID()},player(1));
+ await assert.rejects(call(3,'request',args));
+ await assert.rejects(call(1,'request',{...args,peer:'another'}));
+ await call(1,'request',args);
+ await assert.rejects(call(1,'request',args));
+ const response=await lobby(2,'friends');
+ assert.equal(response.friends.length,0);
+ assert.equal(response.incoming.length,1);
+ await call(2,'accept',{peer:response.incoming[0].id});
+ assert.equal((await lobby(1,'friends')).friends.length,1);
+});

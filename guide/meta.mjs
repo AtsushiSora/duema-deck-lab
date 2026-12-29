@@ -97,10 +97,10 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
     const schema={'@context':'https://schema.org','@type':'ItemList',name:d.name+'の構築例',url:origin+path,numberOfItems:rows.length,
       itemListElement:rows.map(({id,card,count},i)=>({'@type':'ListItem',position:i+1,url:origin+cardPath(id),name:card.name+'　'+count+'枚'}))};
     const focus=d.focus.map(id=>'《'+byID.get(id).name+'》'+d.cards[id]+'枚').join('、');
-    render(path,title,d.name+'の対策は？ '+d.counter+' '+focus+'を採用した40枚のレシピと回し方、弱点を解説します。'+result,
+    render(path,title,d.name+(slug==='jokers'?'（赤ゼロジョーカーズ）':'')+'の対策は？ '+d.counter+' '+focus+'を採用した40枚のレシピと回し方、弱点を解説します。'+result,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>${keyBlock}
-       <aside class="counter-note"><h2>${e(d.name)}の対策</h2><p>${e(d.counter)}</p><p><b>狙いどころ</b>　${e(d.weak)}</p></aside>
+       <aside class="counter-note"><h2>${e(d.name)}の対策</h2><p>${e(d.counter)}</p><p><b>狙いどころ</b>　${e(d.weak)}</p><a class="btn" href="${origin}/#versus=${game}">このデッキを相手に練習 →</a><small>使用中のデッキで先攻。使えない場合は火のデッキで始まります。</small></aside>
        ${slug==='jokers'?`<section><h2>赤零ジョーカーズ（赤ゼロ）の回し方と対策</h2>
        <p><b>使うとき</b>　「Jの旅路」に革命チェンジする攻撃役を先に決めます。マナを置く前に、交代先と攻撃に使うカードが両方手札に残るかを確認しましょう。</p>
        <p><b>対戦するとき</b>　革命チェンジは手札から出るので、手札以外からの登場を止めるだけでは防げません。攻撃される前に攻撃役を除去するか、交代先を手札に残させない動きが有効です。</p>

@@ -5,7 +5,7 @@ const lessons=[
  [26,'一人回し','デュエマの一人回しシミュレーター｜初手とマナの練習','初手の5枚から、最初の3ターンをどう動くか。デュエマデッキラボのCPUを相手に、手札からマナに置くカードを決める練習です。',
  '火のデッキで練習する','quick-cpu',['最初の手札で、2ターン目までに使いたいカードを1枚決めます。','手札の中で使うのが遅くなりそうなカードをマナに置きます。','3ターン目に狙いの動きができたか振り返ります。次の対戦では残すカードを変えてみましょう。'],
  '相手は動きますか？','CPUもプレイします。相手の展開に合わせて手札を残す練習ができます。'],
- [27,'無料対戦','デュエマの無料対戦アプリ｜登録不要でCPUと遊ぶ','ブラウザでデュエマの非公式対戦シミュレーターを体験。デッキを持っていなくても火のデッキで先攻から始められます。',
+ [27,'無料対戦','デュエマの対戦シミュレーター｜登録不要で無料CPU対戦','ブラウザでデュエマの非公式対戦シミュレーターを体験。デッキを持っていなくても火のデッキで先攻から始められます。',
  '無料で1戦始める','quick-cpu',['最初のターンは手札のカードをタップし、マナに置きます。','使えるマナが足りればクリーチャーを召喚します。出したターンに攻撃できない場合は次のターンへ進みます。','相手のシールドをなくして、最後にダイレクトアタックを狙いましょう。'],
  '友達とも遊べますか？','オンライン対戦は双方がGoogleでログインして遊べます。招待リンクかQRコードを使います。'],
  [28,'CPU対戦','デュエマのCPU対戦｜練習相手を選ぶ','まず1戦、苦手な相手の対策、同じ40枚で連勝に挑戦。デュエマのCPU対戦を目的別に選べます。',
@@ -18,13 +18,30 @@ const lessons=[
  '診断用の対戦を準備する','start=auto',['診断したいデッキを選んで自動対戦を行います。','結果で「初手・マナ・相性」を開き、最初に使いたいカードと必要な文明がそろうか確認します。','改善案から役割が重なる1枚を選び、元の構成を残して調整後の結果と比較します。'],
  '提案どおりに変えれば勝てますか？','対戦相手や先攻・後攻によって結果は変わります。お気に入りの切り札を残すなら、マナや手札を整えるカードから検討しましょう。']
 ];
-export function practicePages(render){
+// Only render fixed labels and routes. Never put visitor identifiers or raw counts on public pages.
+export function practiceHighlight(report,now=Date.now()){
+ const rows=report?.[0]?.results??report?.results??report;
+ if(!Array.isArray(rows))return '';
+ const days=rows.filter(r=>r.kind==='day').sort((a,b)=>String(a.label).localeCompare(String(b.label)));
+ if(days.length!==7||days.some((d,i)=>!/^\d{4}-\d\d-\d\d$/.test(d.label)||!Number.isSafeInteger(d.total)||d.total<1||
+  Date.parse(d.label)-Date.parse(days[0].label)!==86400000*i))return '';
+ const age=now+9*3600000-Date.parse(days[6].label);
+ if(age<86400000||age>=8*86400000)return '';
+ const labels={cpu:['CPU対戦','quick-cpu'],legend:['レジェンドデュエル','start=legend'],streak:['連勝チャレンジ','start=endurance']};
+ const modes=rows.filter(r=>r.kind==='mode'&&Object.hasOwn(labels,r.label)&&Number.isSafeInteger(r.total)&&r.total>=10).sort((a,b)=>b.total-a.total);
+ if(!modes.length||modes[0].total===modes[1]?.total)return '';
+ const [label,route]=labels[modes[0].label];
+ return '<aside class="counter-note"><strong>よく遊ばれた練習モード</strong><p><a href="'+origin+'/#'+route+'">'+label+'を試す →</a></p><small>'+days[0].label+'〜'+days[6].label+'の集計参加ブラウザで、CPU対戦・レジェンド・連勝のうち対戦完了者が最多のモードです。</small></aside>';
+}
+export function practicePages(render,counts){
  for(const [id,label,title,desc,cta,route,steps,q,a] of lessons){
   const more=lessons.filter(row=>row[0]!==id).map(([key,name])=>'<a href="'+paths[key]+'">'+e(name)+' →</a>').join('');
   render(paths[id],title,desc,`<article class="learn-game"><div class="learn-intro"><small>デュエマデッキラボ　／　${label}</small>
     <h1>${title.split('｜')[0]}</h1><p>${desc}</p>
     <a class="btn" href="${origin}/#${route}">${cta} →</a></div>
     <h2>${title.split('｜')[1]}</h2><ol>${steps.map(s=>'<li>'+e(s)+'</li>').join('')}</ol>
+    ${id===27?practiceHighlight(counts):''}
+    <h2>次に試すデッキ</h2><p>${id===30||id===29?'同じ相手と比べるなら、<a href="/decks/meta/jokers/">赤零ジョーカーズ</a>の攻撃役を止められるか、入れ替えの前後で確認しましょう。':id===26?'まずは<a href="/decks/budget/">低予算デッキ</a>で、2ターン目に使えるカードを何枚残せたかを確認しましょう。':'<a href="/decks/practice/">大会・新弾デッキ</a>から、自分で使うか、相手にして練習するかを選べます。'}</p>
     <h2>${q}</h2><p>${a}</p><nav aria-label="ほかの練習方法">${more}<a href="${paths[16]}">環境デッキ →</a></nav></article>`);
  }
 }

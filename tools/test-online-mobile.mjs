@@ -389,6 +389,11 @@ try{
   if(!serviceRoot&&!edition){
     const doc=rooms.get(host.room.code).doc;
     arenaFixture.docs.set('duelRooms/'+doc.code,{...doc,expiresAt:{toMillis:()=>doc.expiresAt}});
+    if(process.argv.includes('--friend-after')){
+      await host.page.locator('[data-action="arena-private-friend"]').tap();
+      await host.page.getByText('申請を送りました',{exact:true}).waitFor();
+      console.log('PASS private friend request after verified result');
+    }
     if(process.argv.includes('--gestures')){
       for(const c of clients)await c.page.locator('[data-thank]').click();
       for(const c of clients)await c.page.getByText('相手から「対戦ありがとう！」').waitFor({timeout:12000});

@@ -1,5 +1,6 @@
 import previews from './page-covers.json' with {type:'json'};
 import {records as winnersForPages} from './events.mjs';
+import {offlineDecks as practiceRows} from '../dist/offline-decks.js';
 import {winnerPath} from './search-practice.mjs';
 import {archivePages} from './set-index.mjs';
 import {readdirSync} from 'node:fs';
@@ -28,7 +29,7 @@ export function photoPages(cards){
   return pages;
 }
 export function checkFiles(directory,cards){
-  const pages=[...Object.values(paths),...metaPages,...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
+  const pages=[...Object.values(paths),...metaPages,'/decks/practice/',...practiceRows.map(d=>'/decks/practice/'+d.id+'/'),...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
   const files=[...assets,'cards.json','cards.json.gz','photo-links.json',...photoPages(cards).map(p=>p.file),'guide-prices.json','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')];
   const missing=new Set(files);
   function walk(prefix){

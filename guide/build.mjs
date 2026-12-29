@@ -375,18 +375,21 @@ for(const [slug,deck] of Object.entries(metaDecks)){
   }
 }
 import {createCatalogue} from '../dist/catalogue.js';
-import {winnerPages,lessons,situation} from './search-practice.mjs';
+import {practiceLibrary,winnerPages,lessons,situation} from './search-practice.mjs';
 import {deckActions} from './transfers.mjs';
 const registry=createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]);
 const transfer=deckActions(registry,byID,byPrinting);
+import {offlineDecks as matchLibrary} from '../dist/offline-decks.js';
+const practiceDecks=practiceLibrary(matchLibrary,byID,byPrinting,transfer,render);
 winnerPages(records,byID,byPrinting,transfer,render);
 import {trialBuilder} from '../dist/card-trial.js';
 const trialFor=trialBuilder(registry);
 function trialLink(id){
-  const row=trialFor(id);
-  if(!row)return '';
+  const row=trialFor(id),adopted=practiceDecks.get(id);
+  const recipe=adopted?'<a href="'+adopted.path+'">《'+e(adopted.name)+'》で'+adopted.count+'枚採用 ・ 40枚を見る →</a>':'';
+  if(!row)return recipe;
   const note=row.base?'体験用に「'+row.base+'」の一部を入れ替えています。':'「'+row.deck.name+'」を使います。';
-  return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small></aside>';
+  return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small>'+recipe+'</aside>';
 }
 const archiveSets=collectSets(cards,sets,releaseDate);
 const editionsFor=setHistory(archiveSets,standardNumbers);
@@ -671,9 +674,9 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><small data-fit-count aria-live="polite"></small>
 <div data-matches></div><button class="sub" type="button" data-fit-more hidden></button></details></div>`;
 import {practicePages} from './practice-pages.mjs';
-practicePages(render);
+practicePages(render,process.env.DECKLAB_WEEK_COUNTS?JSON.parse(readFileSync(process.env.DECKLAB_WEEK_COUNTS,'utf8')):null);
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
+  '<h1>デッキ紹介</h1><a class="archive-entry" href="/decks/practice/">大会・新弾デッキ <span>40枚を見てCPU対戦 →</span></a><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const supplyTips=new Map([
   [2,'40枚と予備を同じ柄でそろえる'],
   [3,'スリーブを付けた40枚の厚さで選ぶ'],

@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {metaPages} from './meta.mjs';
 
-export const searchTargets=['デュエマデッキラボ','デュエマ・デッキラボ','/',...metaPages];
+export const searchTargets=['デュエマデッキラボ','デュエマ・デッキラボ','/',...metaPages,'デュエマラボ','赤零ジョーカーズ 対策','赤ゼロジョーカーズ 対策','赤ゼロジョーカーズ 回し方','デュエマ 一人回し','デュエマ 対戦シミュレーター','デュエマ デッキ診断','/decks/solo/','/decks/free-play/','/decks/diagnosis/','/decks/budget/','/decks/practice/'];
 const day=86400000;
 function start(value){
  const t=Date.parse(value);

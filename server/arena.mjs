@@ -424,8 +424,18 @@ export function createArena({transaction,key,now=Date.now}){
     }
     case 'request':case 'accept':case 'reject':case 'remove':case 'block':case 'unblock':case 'report':{
      const byCode=b.task==='request'&&typeof b.friendCode==='string';
+     const byPrivate=b.task==='request'&&b.privateRoom===true;
      let peer;
-     if(byCode){
+     if(byPrivate){
+      ensure(!byCode&&!b.peer,'対戦相手を確認してください。',400);
+      const code=roomCode(b.code),doc=await tx.finishedPrivate(code,user.uid);
+      ensure(doc?.code===code&&doc.expiresAt>time,'対戦履歴を確認してください。',403);
+      const prior=openRoom(doc,key);
+      const other=prior.hostUid===user.uid?prior.guestUid:prior.guestUid===user.uid?prior.hostUid:null;
+      ensure(other&&other!==user.uid&&prior.game&&prior.phase==='finished','対戦終了後に申請できます。',403);
+      const tag=identify(other);
+      peer=await tx.read(playerPath(tag))||{id:tag,name:'プレイヤー'+tag.slice(-5).toUpperCase(),friends:[],incoming:[],blocked:[],seen:0};
+     }else if(byCode){
       const code=b.friendCode.replace(/[ -]/g,'').toUpperCase();
       ensure(!b.code&&/^[0-9A-F]{12}$/.test(code),'フレンドコードは12文字です。',400);
       const record=await tx.read(friendPath(code));
@@ -459,7 +469,7 @@ export function createArena({transaction,key,now=Date.now}){
        ensure(!me.sentTo?.some(x=>x.id===other&&time-x.at<60000),'同じ相手への再申請は1分後にできます。');
        ensure((me.sentTo||[]).filter(x=>time-x.at<60000).length<10,'申請は1分間に10件までです。');
        me.sentTo=[...(me.sentTo||[]).filter(x=>time-x.at<60000),{id:other,at:time}].slice(-30);
-       ensure(byCode||b.code&&(await tx.read(roomPath(b.code)))?.phase==='finished','対戦終了後に申請できます。');
+       ensure(byPrivate||byCode||b.code&&(await tx.read(roomPath(b.code)))?.phase==='finished','対戦終了後に申請できます。');
        ensure(!me.friends.includes(other)&&!peer.incoming.includes(id),'登録または申請済みです。');
        ensure(peer.incoming.length<30,'相手の申請がいっぱいです。');
        peer.incoming.push(id);

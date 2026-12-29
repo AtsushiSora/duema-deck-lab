@@ -1,4 +1,4 @@
-// Never render remote card art, names or private room metadata into the share image.
+// Match results are anonymous. Only an explicit player-card preview can include a portrait and alias.
 export function resultFields({streak,winner,turn,mode}){
  const run=Number.isSafeInteger(streak)&&streak>0;
  return {
@@ -7,7 +7,21 @@ export function resultFields({streak,winner,turn,mode}){
   caption:run?'自己ベストを更新しよう':turn+'ターンで決着'
  };
 }
-export function resultImage(fields){
+function drawPortrait(c,{symbol,profile,image}){
+ const rim=c.createLinearGradient(760,180,1050,445);
+ const palette=({rainbow:['#ff6882','#ffc74c','#43ffae','#53ccff','#c477ff'],platinum:['#83c6ff','#fff','#87fcee','#fff'],gold:['#fff0b3','#bf8229'],flame:['#ff4233','#ffda55'],bronze:['#ebae85','#a46240']})[profile.frame]||['#fff','#92a9c2'];
+ palette.forEach((v,i)=>rim.addColorStop(i/(palette.length-1),v));
+ c.save();c.translate(905,310);c.fillStyle=rim;c.beginPath();c.arc(0,0,175,0,Math.PI*2);c.fill();
+ c.beginPath();c.arc(0,0,161,0,Math.PI*2);c.clip();c.fillStyle='#0b1c2b';c.fillRect(-162,-162,324,324);
+ if(image?.complete&&image.naturalWidth){
+  const w=322*profile.zoom/100,h=w*1.4;
+  c.drawImage(image,-161+(322-w)*profile.x/100,-161+(322-h)*profile.y/100,w,h);
+ }else{
+  c.fillStyle=rim;c.font='bold 180px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(symbol,0,0);
+ }
+ c.restore();
+}
+export function resultImage(fields,portrait=null){
  const canvas=document.createElement('canvas');
  canvas.width=1200;canvas.height=630;
  const c=canvas.getContext('2d');
@@ -16,7 +30,8 @@ export function resultImage(fields){
  fill.addColorStop(0,'#081424');fill.addColorStop(1,special?'#532054':run?'#94422a':'#11403e');
  c.fillStyle=fill;c.fillRect(0,0,1200,630);
  c.lineWidth=3;c.strokeStyle='#d7b165';c.strokeRect(28,28,1144,574);
- for(let i=0;i<3;i++){
+ if(portrait)drawPortrait(c,portrait);
+ else for(let i=0;i<3;i++){
   c.save();c.translate(820+i*85,300);c.rotate((i-1)*.19);
   c.fillStyle=['#102c36','#123e48','#185b57'][i];
   c.beginPath();c.roundRect(-103,-158,206,316,16);c.fill();c.stroke();
@@ -28,10 +43,10 @@ export function resultImage(fields){
  function line(text,x,y,size,color,width){
   c.font='bold '+size+'px system-ui,sans-serif';c.fillStyle=color;c.fillText(text,x,y,width);
  }
- line(special?'LEGEND':run?'WIN STREAK':'MATCH RESULT',740,105,30,'#ffdc92',365);
+ line(portrait?'PLAYER CARD':special?'LEGEND':run?'WIN STREAK':'MATCH RESULT',740,105,30,'#ffdc92',365);
  line('デュエマデッキラボ',80,110,40,'#ffdc92',600);
  line(fields.label,80,222,48,'#b8e6de',590);
- line(fields.score,73,400,156,'#ffdf99',600);
+ line(fields.score,73,400,portrait?90:156,'#ffdf99',600);
  line(fields.caption,82,538,38,'#ffffff',600);
  line('duema-deck-lab.com',742,538,32,'#b8e6de',370);
  return canvas.toDataURL('image/png');

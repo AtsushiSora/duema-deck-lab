@@ -47,6 +47,7 @@ export function newSet(byID,prints,geld){
     <aside class="counter-note"><b>新弾を使ってみよう</b>
       <p>《${e(byID.get('dm26rp4-050').name)}》入りの「${e(sample.name)}」。ログイン不要で、デッキを保存せずに遊べます。</p>
       <a class="btn" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
+      <p><a href="/decks/practice/${sample.id}/">採用カードと対策練習</a>　<a href="/decks/practice/#new-set">ほかの新弾デッキ →</a></p>
     </aside>
     <section class="set-picks">
       <div class="heading"><div><small>PICK UP　｜　4枚で合体</small><h2>境界主クゥオーン・ゲルド</h2></div></div>

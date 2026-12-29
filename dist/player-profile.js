@@ -1,6 +1,7 @@
+import {icons,frames} from './avatar.js';
 import {equippedHonor} from './honor-book.js';
 import {honorBadge} from './honor-ui.js';
-import {availableProfile,frameProgress,emblem} from './avatar-ui.js';
+import {availableProfile,frameProgress,emblem,nextFrameHint} from './avatar-ui.js';
 export {nicknameCache,normalizeNickname} from './nickname.js';
 export {cleanProfile} from './avatar.js';
 export {profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './avatar-ui.js';
@@ -21,11 +22,19 @@ export function playerStats(data,facts){
  const best=[...colors].filter(([,v])=>v.wins>0).sort(([,a],[,b])=>b.wins-a.wins||a.games-b.games)[0];
  return {games,wins,xp,level:1+Math.floor(xp/200),best,top:[...decks].sort((a,b)=>b[1]-a[1]).slice(0,3)};
 }
+// Deliberately accept only an explicit public alias, never the auth profile.
+export function playerCard(data,facts,alias){
+ const profile=availableProfile(data.profile,frameProgress(data,facts));
+ const {level}=playerStats(data,facts);
+ return {profile,symbol:icons[profile.icon][1],fields:{label:'PLAYER  /  Lv. '+level,
+  score:alias||'プレイヤー',caption:[equippedHonor(data)?.name,frames[profile.frame][0]+'フレーム'].filter(Boolean).join(' ・ ')}};
+}
 export function playerProfileHTML(data,facts,deckName,esc,time,nickname=''){
  const {xp,level,games,wins,top,best}=playerStats(data,facts),worn=equippedHonor(data);
  const stat=(key,value)=>'<div><dt>'+key+'</dt><dd>'+value+'</dd></div>';
  return '<section class="lab-player"><div class="lab-id">'+emblem(availableProfile(data.profile,frameProgress(data,facts)))+'<div class="lab-identity"><small>PLAYER LEVEL · Lv. '+level+'</small><strong data-nickname>'+esc(nickname||'プレイヤー')+'</strong><div data-player-honor>'+(worn?honorBadge(worn):'')+'</div></div></div>'+
-  '<div class="lab-profile-actions"><button class="btn sm" data-action="nickname-edit">ニックネームを変更</button><button class="btn sm" data-action="profile-edit">アイコン・枠を変更</button></div>'+
+  '<div class="lab-profile-actions"><button class="btn sm" data-action="nickname-edit">ニックネームを変更</button><button class="btn sm" data-action="profile-edit">アイコン・枠を変更</button><button class="btn sm" data-action="share-player">プレイヤーカードをプレビュー</button></div>'+
+  '<p class="small">'+nextFrameHint(data,facts)+'</p>'+
   '<div class="lab-xp"><span>累計 '+xp.toLocaleString('ja-JP')+' XP</span><span>次のレベルまで '+(200-xp%200)+' XP</span></div><progress value="'+xp%200+'" max="200" aria-label="レベル進捗"></progress>'+
   '<dl>'+stat('手動CPU戦',games+'戦 '+wins+'勝')+stat('最高連勝',facts.streak+'連勝')+stat('得意な文明',best?best[0]+'（'+best[1].wins+'勝）':'集計中')+stat('プレイ時間','<span data-playtime-value>'+time+'</span>')+'</dl>'+
   '<div class="lab-special"><span>最強CPU・超高難易度 <b>'+Math.max(facts.expert||0,data.honorStats.expert||0)+'勝</b></span><span>レジェンド撃破 <b>'+(facts.heroes||0)+'人</b></span></div>'+
