@@ -547,6 +547,8 @@ export function pendingDeparture(s,a){
 // Destination expectations are keyed by the replacement source. Do not
 // derive them from the resulting zone or from the destination in the log.
 const replacements=new Map([
+ ['キャディ・ビートル','mana'],['悪魔神バロム・クエイク','mana'],
+ ['「修羅」の頂 VAN・ベートーベン','grave'],['龍世界 ドラゴ大王','grave'],
  ['我竜塔第七層 ハッスル・キャッスル','mana'],['とこしえの超人','mana'],
  ['PP-「P」','mana'],['地封龍 ギャイア','mana'],['ベイB セガーレ','mana'],
  ['クイーン&かぼちゃうちゃう','mana'],['マンハッタンの心絵','mana'],
@@ -555,39 +557,46 @@ const replacements=new Map([
  ['カレイコの黒像','grave'],['「業流」の頂 ゾロ・ア・スタート','extra']
 ]);
 function destination(event){
+ if(event.text.startsWith('熱き邪道 レッドゾーンZ：'))return 'grave';
  for(const [name,zone] of replacements){
   if(event.text.startsWith(name+'で')||event.text.includes('は'+name+'により'))return zone;
  }
 }
-const useTask=new Set(['putCreature','g19Held','g14_MMM','g23_Invade','g2_Invade','g23_BalPut','ninjaResolve','g7Energy','g10_Next']);
+const useTask=new Set(['putCreature','g19Held','g14_MMM','g23_Invade','g2_Invade','g23_BalPut','ninjaResolve','g7Energy','g37Blue','g34_ShieldEnter2613','g20Deploy']);
 const useTarget=new Set(['g34_Put','g48_HandBases','g25_Put']);
-const useChoice=new Set(['g27_WestUse','g49_Deploy','g14_RevZero','g16NaturalGo','g19MekraidLook',
+const useChoice=new Set(['g10_Next','g1_KiinaryRevive','g37Never','g45_DinnerPick','g11_Search','urEvolve','g13_Lord','g21MinoAttack','g27_WestUse','g49_Deploy','g14_RevZero','g16NaturalGo','g19MekraidLook',
  'g19BojiSelect','g3_JaouDeploy','g26_Deploy','execute','g45_BruceRevive','g15_LightEvolution',
  'g18_Mekraid','g13_JagaRevive','g17_Heavy','revive','g40_Fiona','g25_Milled','g50_JoEvolve',
  'g26_Order','g26_Select','s6DarkRevive','deploy','g2_Sign','g4_Gate']);
 export function alternateEntry(s,a){
  const d=s.decision,t=d?.task;
- if(!t)return;
- const {op,p}=t,v=d.choices?.[a.choice]?.value;
+ const direct=a.kind==='deploy'||a.kind==='summonGaia';
+ if(!t&&!direct)return;
+ const {op,p}=direct?{op:a.kind,p:a.player}:t,v=d?.choices?.[a.choice]?.value;
  let id;
- if(useTask.has(op))id=t.uid;
+ if(direct)id=a.uid;
+ else if(op==='g10_Select'&&v===null&&t.selected?.length===1)id=t.selected[0];
+ else if(op==='g4_Gate'&&t.selected?.length+1===t.n&&v)id=t.uid;
+ else if(op==='g34_Picador2730'&&v==='deploy'&&t.viewed?.length===1)id=t.viewed[0];
+ else if(op==='g35_Custom'&&t.name==='slotPick')id=v;
+ else if(useTask.has(op))id=t.uid;
  else if(useTarget.has(op))id=t.target;
  else if(useChoice.has(op))id=v?.uid??v;
  else if(op==='g20Select'||op==='g34_Select'&&t.deploy)id=t.selected?.[0]??v?.uid??v;
  if(typeof id!=='string'||!s.players[p])return;
- const own=()=>s.players[p],origin=['grave','mana','deck','hand','shields'].find(z=>own()[z].some(x=>x.uid===id));
+ const own=()=>s.players[p],origin=['grave','mana','deck','hand','shields','g20Holding'].find(z=>own()[z]?.some(x=>x.uid===id));
  if(!origin)return;
  const {cardId,tapped}=own()[origin].find(x=>x.uid===id),start=s.log.length;
  const base=op==='putCreature'&&v&&own().battle.find(x=>x.uid===v);
  const incarnation=base?.incarnation;
  return ()=>{
   if(pendingEntry(s,p,id,cardId,origin))return;
-  const matching=s.log.slice(start).filter(x=>x.type==='entryReplace'&&x.cardId===cardId);
+  const matching=s.log.slice(start).filter(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===cardId);
   if(matching.length!==1)return false;
   const to=destination(matching[0]);
   if(!to)return false;
   assert.ok(!own().battle.some(x=>x.uid===id));
-  if(to!==origin)assert.ok(!own()[origin].some(x=>x.uid===id));
+  if(to!==origin)assert.ok(!own()[origin]?.some(x=>x.uid===id));
   if(base){
    const current=own().battle.find(x=>x.uid===v);
    assert.ok(current&&current.incarnation===incarnation);

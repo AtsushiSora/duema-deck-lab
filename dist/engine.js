@@ -4770,9 +4770,12 @@ function advanceLeaving(s){if(s.lossEvent)return;
  for(const row of s.leaving.rows)if(row.psychicUnlink)row.plan={kind:'psychicUnlink'};
  // An exchange requires the complete creature to reach the intended zone.
  // Star evolution with no cards underneath still moves the whole creature (QA41430).
- // Other replacements, including Kappa, fail before any replacement costs occur.
+ // 701.26b: Ω returning a single creature to its owner's hand preserves
+ // a hand exchange. The entering side is checked separately (QA44183).
  if(s.leaving.rows.some(row=>row.exchange&&row.plan.kind!=='leave'&&
-  !(row.plan.kind==='star'&&layers(ownCardForRow(s,row)).length===1))){s.leaving=null;return;}
+  !(row.plan.kind==='star'&&layers(ownCardForRow(s,row)).length===1)&&
+  !(row.plan.kind==='omega'&&row.omega&&row.to==='hand'&&layers(ownCardForRow(s,row)).length===1&&
+   (ownCardForRow(s,row).cardOwner??row.player)===row.player))){s.leaving=null;return;}
  if(seedStayPayment2472(s,true))return;
  if(conditionalLeaves2602(s))return;
  if(resolveRpsLeaving2601(s))return;

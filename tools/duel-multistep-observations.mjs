@@ -33,6 +33,114 @@ export function multistepExpectation(s,a,e){
    assert.equal(at(to,id,i)?.cardId,original);
   };
  };
+ if(op==='g34_Put'&&v===null&&['deck','g34Holding'].includes(t.origin)){
+  const original=at(t.origin,t.target);
+  if(!original)return;
+  const {cardId,uid}=original;
+  return ()=>{
+   const entered=at('battle',uid);
+   if(!entered)return false; // a redirected entry needs its own proof
+   assert.equal(entered.cardId,cardId);
+   assert.ok(!at(t.origin,uid));
+   assert.ok(!entered.under?.length);
+  };
+ }
+ if(op==='g35_Custom'&&t.name==='barugaBurn'&&v){
+  const top=at('battle',t.uid),base=top?.under?.find(x=>x.uid===v);
+  if(!base)return;
+  const rest=ids(top.under).filter(x=>x!==v),max=zone('mana').length-1;
+  return ()=>{
+   assert.equal(at('grave',v)?.cardId,base.cardId);
+   assert.deepEqual(ids(at('battle',t.uid)?.under??[]),rest);
+   assert.equal(at('battle',t.uid)?.incarnation,t.incarnation);
+   if(s.decision?.task?.op==='g34_Select'&&s.decision.task.source===source){
+    const next=follow('g34_Select');
+    assert.equal(next.origin,'mana');
+    assert.ok(next.deploy&&next.filter.max===max);
+   }
+  };
+ }
+ if(op==='g34_Custom'&&t.name==='justiceBreak'&&v?.uid&&at('shields',v.uid,v.p)){
+  const shield=at('shields',v.uid,v.p);
+  if(shield.shieldStack?.length)return;
+  return ()=>{
+   if(!event('break',v.p)&&!event('break',1-v.p))return false;
+   assert.ok(!at('shields',v.uid,v.p));
+   assert.equal(at('hand',v.uid,v.p)?.cardId,shield.cardId);
+  };
+ }
+ if(op==='g10_Select'&&v===null&&!t.selected.length&&t.uids.length>1){
+  const cards=[...t.uids],same=unchanged('deck');
+  return ()=>{
+   same();
+   assert.deepEqual(follow('g10_Order').uids,cards);
+  };
+ }
+ if(op==='g50_OrderBottom'&&v&&t.ids.includes(v)){
+  const before=ids(zone('deck')),pool=t.ids.filter(id=>before.includes(id));
+  const rest=pool.filter(id=>id!==v);
+  const bottom=rest.length===1?[v,...rest]:[v];
+  const expected=[...before.filter(id=>!bottom.includes(id)),...bottom];
+  return ()=>{
+   assert.deepEqual(ids(zone('deck')),expected);
+   if(rest.length>1)assert.deepEqual(follow(op).ids.filter(id=>before.includes(id)),rest);
+  };
+ }
+ if(op==='s6FumiDraw'&&v===null&&t.key){
+  const used=s.s6FumiUsed?.[t.key],deck=unchanged('deck'),hand=unchanged('hand');
+  return ()=>{
+   if(s.log.length!==log)return false;
+   assert.equal(s.s6FumiUsed?.[t.key],used);
+   assert.notEqual(s.decision,d);
+   hand();deck();
+  };
+ }
+ if(op==='g19BojiSelect'&&t.origin==='hand'&&!t.selected.length){
+  const hand=unchanged('hand'),grave=unchanged('grave');
+  return ()=>{
+   if(s.decision?.task?.op!==op)return false;
+   const next=follow(op);
+   assert.ok(next.handDone);
+   assert.equal(next.origin,'grave');
+   assert.deepEqual(next.selected,v?[{uid:v,origin:'hand'}]:[]);
+   hand();grave();
+  };
+ }
+ if(op==='g19BojiSelect'&&t.origin==='grave'&&v&&t.selected.length===1){
+  const checks=[...t.selected,{uid:v,origin:'grave'}].map(x=>move(x.origin,'battle',x.uid));
+  return ()=>{
+   if(s.log.slice(log).some(x=>['entryReplace','entryPrevented'].includes(x.type)))return false;
+   for(const check of checks)check();
+  };
+ }
+ if(op==='g36Love'&&[0,1].includes(v)&&!zone('battle',v).length){
+  const expected=['hand','grave','deck'].flatMap(z=>ids(zone(z,v))).sort();
+  const casting=(s.extSpells??[]).filter(x=>x.owner===v&&!x.virtual&&x.inst.cardId===source).map(x=>x.inst.uid);
+  return ()=>{
+   if(!event('zoneShuffle')||s.log.length!==log+1)return false;
+   assert.deepEqual(ids(zone('deck',v)).sort(),expected);
+   assert.equal(zone('hand',v).length,0);
+   assert.deepEqual(ids(zone('grave',v)),casting);
+  };
+ }
+ if(['g159C_JBig','g34_ChrisUse2632'].includes(op)&&Number.isInteger(v)&&t.entries?.[v]){
+  const copy=t.entries[v].source,rest=t.entries.filter((x,i)=>i!==v).map(x=>x.source);
+  return ()=>{
+   const next=s.decision?.task;
+   if(!next)return false;
+   if(op==='g34_ChrisUse2632'&&next.op===op){
+    assert.deepEqual(follow(op).entries.map(x=>x.source),rest);
+    return;
+   }
+   if(next.source!==copy)return false;
+   if(next.op==='g34_LookPick'||next.op==='g27_BigPick'){
+    const type=next.op==='g34_LookPick'?'reveal':'look';
+    assert.ok(s.log.slice(log).some(x=>x.type===type&&x.player===p&&x.cardId===copy));
+    assert.equal(next.p,p);
+    assert.ok(s.decision.choices.length);
+   }else return false;
+  };
+ }
  if(op==='g34_ExtremeMetalMana2642'&&v?.player===q){
   const mana=at('mana',v.uid,q);
   assert.equal(mana?.zoneSerial??0,v.serial);

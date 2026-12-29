@@ -253,6 +253,38 @@ export function createStrategicAI(api){
   if(c.wellkius||c.g88Lodriess||c.gospelAttack)return 16+Math.min(4,own.hand.length)*2;
   return 0;
  }
+ // Compare single-target removals only. Keep the original ranking for
+ // mandatory choices with no useful alternative and for our own sacrifices.
+ function avoidProtectedTarget(s,rows,p){
+  if(rows.length<2)return rows;
+  const d=s.decision,t=d.task,q=1-p;
+  const ordinary=d.type==='effect';
+  let to;
+  if(ordinary){
+   if(['destroy','destroySmall','destroyUntapped','destroy6000','destroyBattleCard3','manaRemoval'].includes(d.effect))to=d.effect==='manaRemoval'?'mana':'grave';
+   if(['bounce','bounceOptional','bounceSmall'].includes(d.effect))to='hand';
+  }else if(t?.p===p&&(t.controller??p)===p){
+   if(['destroyCost','destroyPower','g33_Destroy','g40_SonkunTarget','g5DestroyElement'].includes(t.op))to='grave';
+   if(['s6Bounce','elementBounce','s6OniBounce','bounceAny','g10_Bounce','g41_Water','g48_MercuryBounce'].includes(t.op))to='hand';
+   if(['shieldCreature','g10_Shield'].includes(t.op))to='shields';
+   if(t.op==='g1_Sky')to='mana';
+   if(t.op==='g34_Target'&&['grave','hand','mana','shields','deck'].includes(t.to))to=t.to;
+  }
+  if(!to)return rows;
+  const blocked=new Set(),alternatives=[];
+  for(const r of rows){
+   const v=ordinary?r.a.targets?.[0]:d.choices[r.a.choice]?.value;
+   if(ordinary&&r.a.targets?.length!==1)continue;
+   if(v===null){alternatives.push(r);continue;}
+   const uid=t?.op==='s6OniBounce'&&v===true?t.uid:v?.uid??v;
+   const x=s.players[q].battle.find(x=>x.uid===uid);
+   if(!x||x.faceDown||x.sealed)continue;
+   if(s.g26Extreme?.[q]&&isCreature(s,x)||!api.canRemove(s,q,x,to))blocked.add(r);
+   else alternatives.push(r);
+  }
+  // Do not redirect an opponent removal onto our own creature.
+  return blocked.has(rows[0])&&alternatives.length?alternatives:rows;
+ }
  function removalChoice(s,rows,p){
   const d=s.decision,t=d?.task;
   const ordinary=d?.type==='effect'&&['destroy','destroySmall','destroyUntapped','destroy6000','destroyBattleCard3','bounce','bounceOptional','bounceSmall','bounceBlockers'].includes(d.effect);
@@ -421,6 +453,7 @@ export function createStrategicAI(api){
  }
  function decisionChoice(s,rows,expertPlayer=expertSeat(s)){
   const task=s.decision?.task,p=rows[0]?.a.player;
+  rows=avoidProtectedTarget(s,rows,p);
   if(task?.op==='g35_Custom'&&task.name==='alternative'&&task.role==='fuji'&&
      task.p===p&&api.entryCap?.(s,p,card(task.source))){
    // The costs have not been paid yet. Do not bounce our team into a hard cap.

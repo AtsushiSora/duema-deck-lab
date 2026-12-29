@@ -363,7 +363,9 @@ export function chainExpectation(s,a,e){
      return;
     }
     assert.ok(!at('battle',id,q)&&at('grave',id,q)&&logged('reconstruct',top));
-    assert.ok(at(basePower<=0?'grave':'battle',base,q));
+    // A restored Tamaseed is not a zero-power creature.
+    const seed=e.card(under).type==='seed'&&e.card(under).power===0;
+    assert.ok(at(!seed&&basePower<=0?'grave':'battle',base,q));
    };
   }
  }
