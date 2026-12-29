@@ -1,3 +1,4 @@
+import {avatarField} from '../dist/avatar.js';
 import {findHonor} from '../dist/honor-book.js';
 import {randomUUID,createHmac} from 'node:crypto';
 import {DuelError,createDuelService,deckInput,openRoom,sealRoom,projectRoom,roomCode,ROOM_LIFETIME} from './duel-core.mjs';
@@ -19,7 +20,7 @@ const compatible=(a,b)=>a.format===b.format&&a.mode===b.mode&&
  (a.style===b.style||a.style==='any'||b.style==='any');
 const without=(a,id)=>a.filter(x=>x!==id);
 const blocked=(a,b)=>a.blocked.includes(b.id)||b.blocked.includes(a.id);
-const ref=p=>({id:p.id,name:p.name});
+const ref=p=>({id:p.id,name:p.name,...avatarField(p.avatar)});
 const emptyScore=p=>({...ref(p),rating:1500,games:0,wins:0,losses:0});
 const cleanDeck=d=>{
  const deck=deckInput(d);
@@ -62,8 +63,8 @@ async function pair(tx,engine,first,second,offer,now){
   ensure(p.deck&&p.rules===ONLINE_COMPATIBILITY.rulesHash,'使用するデッキを選び直してください。');
  }
  const who=p=>({uid:p.id,name:p.name});
- const host=await engine.create({deck:first.deck,honorId:first.honorId,requestId:randomUUID()},who(first));
- const joined=await engine.join({code:host.code,deck:second.deck,honorId:second.honorId,requestId:randomUUID()},who(second));
+ const host=await engine.create({deck:first.deck,...avatarField(first.avatar),honorId:first.honorId,requestId:randomUUID()},who(first));
+ const joined=await engine.join({code:host.code,deck:second.deck,...avatarField(second.avatar),honorId:second.honorId,requestId:randomUUID()},who(second));
  tx.write('arenaMatches/'+host.code,{mode,friendMatch:mode==='invite'||!!offer.friendMatch,progressAt:now,revision:joined.revision,seen:[now,now],month:season(now),ids:[first.id,second.id],stamps:[null,null],
   expiresAt:now+ROOM_LIFETIME,settled:false});
  for(const p of [first,second]){
@@ -80,7 +81,7 @@ async function recordScore(tx,meta,room,now){
  for(const [seat,p] of players.entries()){
   const peer=players[1-seat];
   if(p.last===room.code)delete p.playUntil;
-  const entry={code:room.code,peer:peer.id,name:peer.name,at:now,expiresAt:meta.expiresAt,
+  const entry={code:room.code,peer:peer.id,name:peer.name,...avatarField(peer.avatar),at:now,expiresAt:meta.expiresAt,
    result:room.game.winner===seat?'勝ち':room.game.winner===1-seat?'負け':room.game.draw?'引き分け':'未決着'};
   p.history=[entry,...(p.history||[]).filter(x=>x.expiresAt>now)].slice(0,10);
   tx.write(playerPath(p.id),p);
@@ -221,6 +222,9 @@ export function createArena({transaction,key,now=Date.now}){
    }
    const existing=await tx.read(playerPath(id));
    const me=existing||{id,name:'プレイヤー'+id.slice(-5).toUpperCase(),friends:[],incoming:[],blocked:[],seen:0};
+   const nextAvatar=avatarField(b.avatar).avatar;
+   const avatarChanged=nextAvatar&&JSON.stringify(nextAvatar)!==JSON.stringify(avatarField(me.avatar).avatar);
+   if(avatarChanged)me.avatar=nextAvatar;
    if(b.task!=='status'&&b.requestId!==undefined){
     ensure(typeof b.requestId==='string'&&/^[a-zA-Z0-9-]{16,80}$/.test(b.requestId),'操作IDを確認してください。',400);
     ensure(!me.recent?.includes(b.requestId),'処理済みの操作です。広場を更新してください。');
@@ -500,13 +504,13 @@ export function createArena({transaction,key,now=Date.now}){
    if(current&&seen[id]){delete seen[id];dirty=true;}
    if(dirty)tx.write(path,{entries,seen:Object.fromEntries(Object.entries(seen).slice(-500))});
    if(me.deck&&!entries.some(x=>x.id===id)){clearEntry(me);tx.write(playerPath(id),me);}
-   if(!existing||time-me.seen>=45000||b.task!=='status'){
+   if(!existing||avatarChanged||time-me.seen>=45000||b.task!=='status'){
     me.seen=time;
     tx.write(playerPath(id),me);
    }
    const own=entries.find(x=>x.id===id);
    const others=entries.filter(visible);
-   const summary=x=>({key:x.key,id:x.id,name:x.name,style:x.style,mode:x.mode,format:x.format,...(x.rematchCode?{reuseDeck:true,changed:!!x.changed}:{})});
+   const summary=x=>({key:x.key,...ref(x),style:x.style,mode:x.mode,format:x.format,...(x.rematchCode?{reuseDeck:true,changed:!!x.changed}:{})});
    const lobby={me:{...ref(me),presence:!me.hidePresence,friendCode:me.friendCode||'',canChangeDeck:true,checkInbox:!!(me.friends.length||me.history?.length)},month,current,
     online:Math.min(500,Object.keys(seen).length),
     publicWaiting:others.filter(x=>!x.target).length,

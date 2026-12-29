@@ -77,7 +77,7 @@
 .lab-id small,.lab-id strong{display:block}
 .lab-id small{letter-spacing:1.5px;color:#b9dce5;font-size:10px}
 .lab-id strong{font-size:23px;color:#ffe19c}
-.lab-emblem{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:28px;background:#0a1826;color:var(--frame);border:3px double var(--frame);box-shadow:inset 0 0 16px color-mix(in srgb,var(--frame) 24%,transparent)}
+.lab-emblem{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;font-size:28px;background:#0a1826;color:#fff5d6}
 .lab-player progress{width:100%;height:8px;accent-color:#74ead4}
 .lab-xp,.lab-player details,.lab-player dt{color:#c0d6e4;font-size:12px}
 .lab-xp{margin-top:10px}
@@ -137,3 +137,53 @@
 .legend-rewards>div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;background:#111d30;border:1px solid #364865;border-radius:12px;padding:9px 10px;font-size:12px;color:#e1e8f5}
 .legend-rewards .honor-badge{justify-self:start;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .legend-rewards small{font-size:12px;font-weight:600;color:#92ebd5}
+
+/* Profile frames wrap a circular crop. The card itself keeps its 5:7 ratio. */
+.frame-silver{--rim:linear-gradient(135deg,#f6fbff,#8399ab 52%,#e6f6ff)}
+.frame-bronze{--rim:linear-gradient(135deg,#9d4723,#ffce95 35%,#b9693c 65%,#ffd5b0)}
+.frame-gold{--rim:linear-gradient(135deg,#e39b17,#fff5ac 35%,#edb327 68%,#fff8cf)}
+.frame-rainbow{--rim:conic-gradient(#ff7a9b,#ffbf44,#e8ff69,#58efa6,#60ddff,#7b80ff,#f78aff,#ff7a9b)}
+.frame-flame{--rim:conic-gradient(#ffda60,#ff5121,#ffbb37,#fff9ad,#ff7d24,#dc2444,#ffda60)}
+.frame-platinum{--rim:conic-gradient(#fff,#92ffef,#95a9fb,#fff,#92edff,#fafaff,#c5a8ff,#fff)}
+.lab-emblem{position:relative;box-sizing:border-box;border:0;padding:4px;background:var(--rim);color:#fff5d6;box-shadow:0 0 0 1px #02121f99,0 2px 6px #0005;vertical-align:middle;flex:none;line-height:1}
+.lab-emblem.frame-platinum{box-shadow:0 0 0 1px #fff,0 0 10px #82edff99}
+.lab-emblem.avatar-large{width:100px;height:100px;font-size:44px;padding:6px}
+.lab-emblem.avatar-small{width:34px;height:34px;font-size:17px;padding:3px;margin-inline-end:6px}
+.avatar-crop{display:grid;place-items:center;position:relative;overflow:hidden;isolation:isolate;width:100%;height:100%;border-radius:50%;background:#0b1c2b}
+.lab-emblem .avatar-crop>.official-card{position:absolute;max-width:none;width:var(--zoom);height:calc(var(--zoom)*1.4);top:var(--y);left:var(--x);transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y)));border:0;border-radius:0;background:transparent;box-shadow:none;pointer-events:none}
+.avatar-crop .official-card-fallback{display:none}
+.avatar-crop .official-card-image{object-fit:cover}
+.avatar-pair{display:flex;align-items:center;justify-content:center;gap:10px;margin-block:5px;letter-spacing:normal}
+.avatar-pair .lab-emblem{margin:0}
+.avatar-pair b{font-size:14px;line-height:1.25}
+#dialog:has(.lab-style)[open]{display:flex;flex-direction:column;overflow:hidden;max-height:92dvh}
+#dialog:has(.lab-style)>.dialog-content{min-height:0;overflow:auto;overscroll-behavior:contain}
+#dialog:has(.lab-style)>:is(.dialog-head,.dialog-actions){flex:none}
+.lab-style>.avatar-preview{grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.avatar-preview strong{display:block;overflow-wrap:anywhere;margin-bottom:6px}
+.avatar-preview label{display:flex;gap:6px;align-items:center;font-size:13px}
+.avatar-preview input{min-width:0;flex:1;height:30px;accent-color:#68e5c4}
+.lab-style .avatar-search{display:grid;gap:7px;grid-template-columns:minmax(0,1fr) auto}
+.avatar-search .field{min-width:0;width:100%;padding:8px;font-size:16px}
+.avatar-page{display:flex;gap:4px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:8px;font-size:12px}
+.avatar-page .btn{min-width:50px}
+.avatar-grid,.avatar-symbols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.lab-style .avatar-grid .btn{display:flex;flex-direction:column;gap:5px;padding:6px 2px;min-width:0}
+.avatar-grid .btn>span:last-child{font-size:11px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4;overflow:hidden;overflow-wrap:anywhere;white-space:normal}
+.lab-style summary{padding-block:12px;cursor:pointer}
+.lab-style .avatar-frames,.lab-style>.avatar-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.avatar-frames .btn{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.4}
+.avatar-frames .btn:disabled{opacity:1;color:#b8c6d6;background:#172838;border-style:dashed}
+.avatar-frames small{display:block;font-size:11px;margin-top:3px}
+.avatar-frames i{margin-right:5px;background:var(--rim);vertical-align:middle}
+@media(max-width:460px){
+ .avatar-grid,.avatar-symbols{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lab-style>.avatar-preview{gap:8px}
+ .lab-emblem.avatar-large{width:78px;height:78px;padding:5px}
+ .avatar-grid .lab-emblem{width:48px;height:48px}
+}
+
+.lab-style section[hidden]{display:none}
+.lab-style>.avatar-tabs{margin-top:10px}
+.finish-panel .avatar-pair{gap:6px;flex-wrap:wrap}
+.finish-panel .avatar-pair b{font-size:clamp(13px,3.9vw,20px);letter-spacing:.02em;overflow-wrap:normal}

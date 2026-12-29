@@ -1,3 +1,4 @@
+import {avatarField} from './avatar.js';
 import {findHonor} from './honor-book.js';
 import {updateOnlineFeedback} from './online-feedback.js';
 import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.138';
@@ -5,7 +6,7 @@ import {verifyFriendCatalogue} from './friend-catalogue.js?v=0.722.138';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,onUsage=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
+export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>null,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},onLobby=null,onUsage=null,interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
  let rulesReady,unconfirmedOp=null,arenaCode=null;
  function roomRules(){
@@ -69,6 +70,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,friendSource=null
    if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
    const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
    const honor=entering&&findHonor(getHonor());
+   if(entering||(body?.op==='arena'&&body.task==='status'&&!body.waitKey))body={...body,...avatarField(getAvatar())};
    if(honor)body={...body,honorId:honor.id};
    if(onUsage&&body?.op==='arena')body={...body,meter:true};
    const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});

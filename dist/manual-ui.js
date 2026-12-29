@@ -436,7 +436,7 @@ function mainActions(s,ui,m,h){
  const home=gameFinished(s)?`<button class="btn result-home" data-action="nav" data-view="home">${h.icon('home',16)}ホームに戻る</button>`:'';
  const verdict=s.winner===0?'win':s.winner===1?'loss':'draw';
  const receipt=ui.labResult?`<div class="lab-rank-receipt">${esc(ui.labResult)}</div>`:'';
- const finish=gameFinished(s)?finishHTML(s,{art:h.art,lookup:card,spectator:ui.spectator,review:ui.duelReview,headline:ui.duelHeadline}):'';
+ const finish=gameFinished(s)?finishHTML(s,{avatars:ui.avatars,art:h.art,lookup:card,spectator:ui.spectator,review:ui.duelReview,headline:ui.duelHeadline}):'';
  const reviewButton=ui.reviewAvailable?'<button class="btn full" data-action="postgame-review">対戦の振り返り・改善案</button>'+(ui.shareResult?'<button class="btn sm" data-action="share-result">結果を共有</button>':''):'';
  const review=ui.resultStats||reviewButton?`<details class="finish-review" data-fold="finish-review"><summary>戦績・振り返り・改善案</summary>${resultStatsHTML(ui.resultStats)}${reviewButton}</details>`:'';
  if(gameFinished(s)&&ui.endurance){

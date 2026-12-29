@@ -83,6 +83,10 @@ try{
   for(const [uid,width,height] of [['host',375,667],recovery?['guest',1280,800]:['guest',390,844]]){
     const mobile=width<600;
     const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
+    if(process.argv.includes('--avatars'))await page.addInitScript(who=>{
+      localStorage.setItem('duema-local-play-v1',JSON.stringify({honorStats:{wins:who==='host'?100:50},
+        profile:{creature:who==='host'?'dm01-100':'dm01-001',frame:who==='host'?'rainbow':'gold'}}));
+    },uid);
     const client={uid,page,room:null,offline:false,dropReply:false,missed:[],writes:[],reads:0};
     clients.push(client);
     page.setDefaultTimeout(15000);
@@ -347,6 +351,13 @@ try{
     assert.equal(new URL(c.page.url()).origin,origin);
     assert.equal(c.room.phase,'finished');
     assert.equal(c.room.game.draw,true);
+    if(process.argv.includes('--avatars')){
+      assert.deepEqual(c.room.players.map(x=>x.avatar.frame),['rainbow','gold']);
+      const pair=c.page.locator('.finish-panel .avatar-pair').first();
+      await pair.waitFor();
+      assert.equal(await pair.locator('.lab-emblem').count(),2);
+      assert.ok(await pair.evaluate(x=>x.scrollWidth<=x.clientWidth+1),'both avatars fit');
+    }
   }
   if(!serviceRoot&&!edition){
     const doc=rooms.get(host.room.code).doc;

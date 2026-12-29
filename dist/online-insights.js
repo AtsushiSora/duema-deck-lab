@@ -1,3 +1,5 @@
+import {avatarField} from './avatar.js';
+import {smallAvatar} from './avatar-ui.js';
 // Only independent, random sample IDs leave this browser. Session storage
 // prevents duplicate starts when the player reloads or reconnects.
 export function onlineObserver(getClient,now=Date.now,uuid=()=>crypto.randomUUID()){
@@ -94,7 +96,7 @@ function reviewLines(r,lookup){
  }
  return lines;
 }
-export function onlineReceipt(room,decks,signature,lookup){
+export function onlineReceipt(room,decks,signature,lookup,own){
  const review=reviewLines(room.review,lookup);
  const mode=room.arena?.mode??'private';
  let deckName;
@@ -107,7 +109,8 @@ export function onlineReceipt(room,decks,signature,lookup){
   }
  }catch{}
  if(!room.arena&&room.ownDeckName)deckName=room.ownDeckName;
- return {...(review.length?{review}:{}),...(room.arena?.friendMatch?{friendMatch:true}:{}),...(Object.hasOwn(labels,mode)?{mode}:{}),...(deckName?{deckName:String(deckName).slice(0,120)}:{}),
+ const peer=avatarField(room.players?.[1-room.seat]?.avatar).avatar;
+ return {...avatarField(room.players?.[room.seat]?.avatar||own),...(peer?{peerAvatar:peer}:{}),...(review.length?{review}:{}),...(room.arena?.friendMatch?{friendMatch:true}:{}),...(Object.hasOwn(labels,mode)?{mode}:{}),...(deckName?{deckName:String(deckName).slice(0,120)}:{}),
   ...([0,1].includes(room.game.first)?{first:room.game.first===room.seat}:{})};
 }
 export function onlineTotals(rows){
@@ -153,7 +156,7 @@ export function onlineRecordsHTML(history,uid,usage){
  <p class="small">この端末に残る直近${rows.length}戦。勝率は勝敗がついた試合で計算します。記録のない項目は集計から除き、同名の相手やデッキはまとめています。</p></details>
  <details class="simple-fold" data-fold="online-recent"><summary>最近のオンライン対戦</summary>
  ${rows.length>10?`<p class="small">直近10戦　${recent.wins}勝 ${recent.losses}敗 ・ 引き分け ${recent.draws}戦 ・ 未決着など ${recent.other}戦 ・ 勝率 ${recent.rate}</p>`:''}
- ${rows.slice(0,10).map(r=>`<details><summary>${esc(r.result)}　${esc(r.opponent)} · ${esc(r.round??r.turn)}ターン</summary>
+ ${rows.slice(0,10).map(r=>`<details><summary>${smallAvatar(r.avatar)}${esc(r.result)}　${smallAvatar(r.peerAvatar)}${esc(r.opponent)} · ${esc(r.round??r.turn)}ターン</summary>
  <p class="small">${[new Date(r.date).toLocaleDateString('ja-JP'),r.deckName,r.first===true?'先攻':r.first===false?'後攻':'',r.reason].filter(Boolean).map(esc).join(' · ')}</p>
  ${Array.isArray(r.review)?r.review.slice(0,4).map(x=>'<p class="small">'+esc(x)+'</p>').join(''):''}
  ${Array.isArray(r.board)?r.board.slice(0,2).map((row,i)=>'<p class="small">'+(i?'相手':'自分')+'　'+['盾','場','マナ','山札'].map((x,j)=>x+' '+(Number.isSafeInteger(row?.[j])?row[j]:'—')).join(' / ')+'</p>').join(''):''}</details>`).join('')}</details>${meter}</section>`;

@@ -1,3 +1,4 @@
+import {avatarPair} from './avatar-ui.js';
 import {displayTurn} from './turn-count.js';
 import {escapeBattleText as esc} from './battle-interaction-ui.js';
 
@@ -27,11 +28,11 @@ export function recapHTML(review,art,lookup){
  ${note?`<p><b>転機</b>　${esc(note)}</p>`:''}
  <details><summary>デッキ調整のヒント</summary><p>${tip}</p><small>対戦ログで確認できた回数と、操作後の盤面の最大値です。転機はシールドの減少が最大だった場面です。</small></details></section>`;
 }
-export function finishHTML(game,{art,lookup,online=false,seat=0,spectator=false,review,headline}={}){
+export function finishHTML(game,{art,lookup,avatars,online=false,seat=0,spectator=false,review,headline}={}){
  const winner=winningCard(game,online),name=winner?.name||(!online&&winner&&lookup?.(winner.id)?.name);
  const verdict=![0,1].includes(game.winner)||spectator?'neutral':game.winner===seat?'win':'loss';
  const label=verdict==='win'?'VICTORY':verdict==='loss'?'DEFEAT':'RESULT';
- return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div><b>${label}</b><small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
+ return `<section class="finish-panel" data-finish="${verdict}">${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div>${avatars?avatarPair(...avatars,label):`<b>${label}</b>`}<small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
 }
 
 // One observer per screen, not part of the saved match. Repaints, history
@@ -40,7 +41,7 @@ export function createMatchEffects(){
  let owner=null,last=null,layer=null,timer,remoteCode=null;
  const started=new WeakSet();
  function clear(){clearTimeout(timer);layer?.remove();layer=null;}
- return function sync(root,key,game,{online=false,revision=0,seat=0,lookup,streak=false,skip=false}={}){
+ return function sync(root,key,game,{online=false,revision=0,seat=0,lookup,avatars,streak=false,skip=false}={}){
   if(!game||!key){clear();owner=last=null;return;}
   const fresh=owner!==key,step=online?revision:game.actions;
   if(!fresh&&last.step===step){if(skip)clear();return;}
@@ -85,7 +86,11 @@ export function createMatchEffects(){
   const short=motion==='reduced'||reduce;
   if(target&&!short)target.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:420});
   layer=doc.createElement('div');layer.className='duel-flash';layer.dataset.event=kind;
-  layer.setAttribute('aria-hidden','true');layer.textContent=label;doc.body.append(layer);
+  layer.setAttribute('aria-hidden','true');
+  const pair=kind==='opening'&&avatars?.();
+  if(pair)layer.innerHTML=avatarPair(...pair,label);
+  else layer.textContent=label;
+  doc.body.append(layer);
   timer=setTimeout(clear,short?350:850);
  };
 }

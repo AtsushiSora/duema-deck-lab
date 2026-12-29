@@ -1,5 +1,5 @@
-import {cleanProfile} from './player-profile.js';
-// Device-only records. Only the equipped title ID may be shared at match entry.
+import {cleanProfile,frames} from './avatar.js';
+// Device-only records. Online requests share appearance, never progress or unlock history.
 import {honorList,honorDates,findHonor,restoreHonorStats,countHonorGame,unlockHonors} from './honor-book.js';
 const key='duema-local-play-v1';
 const strings=x=>Array.isArray(x)?[...new Set(x.filter(id=>typeof id==='string'&&id))]:[];
@@ -11,6 +11,8 @@ export function loadCareer(storage){
  return {recent:strings(v?.recent).slice(0,3),order:strings(v?.order),
   folders:Object.fromEntries(Object.entries(v?.folders||{}).filter(([,x])=>typeof x==='string'&&x.trim()).map(([k,x])=>[k,x.trim().slice(0,24)])),
   points:Number.isSafeInteger(v?.points)&&v.points>=0?v.points:0,
+  onlineWins:Number.isSafeInteger(v?.onlineWins)&&v.onlineWins>0?v.onlineWins:0,
+  unlockedFrames:strings(v?.unlockedFrames).filter(id=>Object.hasOwn(frames,id)),
   profile:cleanProfile(v?.profile),honorsInitialized:!!v?.honorsInitialized,achievements,equipped,earnedAt:honorDates(achievements,v?.earnedAt),games,honorStats:restoreHonorStats(v?.honorStats,games)};
 }
 export function storeCareer(storage,data){

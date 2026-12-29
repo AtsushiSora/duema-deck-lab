@@ -56,7 +56,7 @@ test('history and recommendations never reveal hidden or arbitrary names',()=>{
  assert.match(html,/2026\/12\/21/);
  assert.doesNotMatch(html,/鉄壁の城塞/);
  assert.deepEqual(mergeHonors({achievements:['first','<bad>'],equipped:'<bad>',earnedAt:{first:-1}}),{version:1,achievements:['first'],equipped:'',earnedAt:{}});
- assert.deepEqual(cleanProfile({icon:'<bad>',frame:'<bad>'}),{icon:'star',frame:'gold'});
+ assert.deepEqual(cleanProfile({icon:'<bad>',frame:'<bad>'}),{icon:'star',frame:'silver'});
 });
 test('XP, level, favorite civilization and deck use derive only from real outcomes',()=>{
  let d=loadCareer();

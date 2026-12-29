@@ -739,11 +739,15 @@ test('personalization previews without saving and persists only the confirmed ap
  assert.match(h.root.innerHTML,/Lv. 1/);
  await h.click('profile-edit');
  await h.click('profile-style',{kind:'icon',id:'moon'});
- await h.click('profile-style',{kind:'frame',id:'jade'});
+ await h.click('profile-section',{id:'frames'});
+ assert.match(h.dialog.innerHTML,/data-id="rainbow"[^>]*disabled/);
+ assert.equal(h.read('profileDraft.frame'),'silver');
+ h.read('career.honorStats.wins=100;editProfile()');
+ await h.click('profile-style',{kind:'frame',id:'rainbow'});
  assert.equal(h.read('career.profile.icon'),'star');
  await h.click('profile-apply');
- assert.equal(h.read('career.profile.frame'),'jade');
- assert.match(h.root.innerHTML,/翡翠の枠・月/);
+ assert.equal(h.read('career.profile.frame'),'rainbow');
+ assert.match(h.root.innerHTML,/レインボーの枠・月/);
 });
 test('conquest keeps private decks out, changes pages, filters and starts a playable opponent',async()=>{
  const h=harness();

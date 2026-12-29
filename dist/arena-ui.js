@@ -1,3 +1,4 @@
+import {smallAvatar} from './avatar-ui.js';
 import {styles,stamps,reportTypes} from './arena-options.js';
 import {formatLabel} from './deck-format.js';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -21,12 +22,12 @@ const button=(op,label,{arg='',tone='',disabled=false,pressed}={})=>
  '<button type="button" class="ar-btn '+tone+'" data-action="arena-'+op+'" data-arg="'+esc(arg)+'"'+
  (op==='favorite'?' aria-label="お気に入り"':'')+(disabled?' disabled':'')+(pressed!==undefined?' aria-pressed="'+pressed+'"':'')+'>'+esc(label)+'</button>';
 const text=s=>'<p class="ar-note">'+esc(s)+'</p>';
-const row=(name,detail,buttons)=>'<div class="ar-row"><div><strong>'+esc(name)+'</strong><small>'+esc(detail)+'</small></div><div class="ar-actions">'+buttons+'</div></div>';
+const row=(person,detail,buttons)=>'<div class="ar-row"><div><strong>'+smallAvatar(person.avatar)+esc(person.name)+'</strong><small>'+esc(detail)+'</small></div><div class="ar-actions">'+buttons+'</div></div>';
 const statuses={playing:'対戦中',waiting:'対戦待ち',hidden:'接続状況は非公開',online:'● オンライン',offline:'オフライン'};
 function friendRow(x,choose,btn){
  const status=statuses[x.status]??(x.online===null?statuses.hidden:x.online?statuses.online:statuses.offline);
  const star=x.status?btn('favorite',x.favorite?'★':'☆',{arg:x.id,pressed:x.favorite,tone:'ar-star'}):'';
- return row(x.name,status,star+choose('invite','招待',{arg:x.id,disabled:x.status==='playing'||x.status==='waiting'})+btn('person','…',{arg:x.id}));
+ return row(x,status,star+choose('invite','招待',{arg:x.id,disabled:x.status==='playing'||x.status==='waiting'})+btn('person','…',{arg:x.id}));
 }
 const list=(data,render,empty)=>data?.length?data.map(render).join(''):text(empty);
 export function arenaPanel(state,format,hasDeck,link=path=>path){
@@ -40,11 +41,11 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
  if(!d)return render(busy?text('対戦状況を確認しています…'):text('「更新」で接続を確認できます。'));
  const wait=d.waiting,occupied=!!(wait||d.current);
  const choose=(op,label,opts={})=>btn(op,label,{tone:'ar-main',...opts,disabled:!hasDeck||occupied||opts.disabled});
- const join=x=>row(x.name,(x.mode==='host'?styles[x.style]:x.changed?'再戦（デッキ変更）':modes[x.mode])+' ・ '+formatLabel(x.format),
+ const join=x=>row(x,(x.mode==='host'?styles[x.style]:x.changed?'再戦（デッキ変更）':modes[x.mode])+' ・ '+formatLabel(x.format),
   (x.reuseDeck?btn('join','前のデッキで再戦',{tone:'ar-main',arg:x.key,disabled:occupied})+
    btn('join-change','デッキを選ぶ',{arg:x.key,disabled:occupied}):choose('join',x.format===format?'参加する':'形式違い',{arg:x.key,disabled:x.format!==format}))+
   (x.mode!=='host'?btn('decline','辞退',{arg:x.key}):'')+btn('person','…',{arg:x.id}));
- const profile='<div class="ar-id"><span>公開名　<b>'+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
+ const profile='<div class="ar-id"><span>公開名　<b>'+smallAvatar(d.me.avatar)+esc(d.me.name)+'</b></span>'+btn('rename','変更')+'</div>';
  const active=d.current?'<div class="ar-wait ar-ready" role="alert"><small>MATCH READY</small><strong>対戦相手が決まりました</strong>'+btn('enter','対戦を開く',{tone:'ar-main'})+'</div>':
   wait?'<div class="ar-wait ar-search" role="status"><small>'+(error?'再接続中':'マッチング中')+'</small><strong><i></i>'+
    (error?'待機状況を確認中':wait.mode==='rematch'?'再戦の返事を待っています':wait.mode==='random'?'対戦相手を探しています':modes[wait.mode]+'で待機中')+'</strong>'+
@@ -65,13 +66,13 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
     (d.shared?btn('unpublish','公開を取り消す'):btn('publish','選択中のデッキを公開',{disabled:!hasDeck}));
    break;
   case 'friends':
-   body=(d.incoming?.length?'<h3>フレンド申請</h3>'+list(d.incoming,x=>row(x.name,'申請が届きました',btn('accept','承認',{arg:x.id,tone:'ar-main'})+btn('reject','辞退',{arg:x.id})+btn('person','…',{arg:x.id})),'新しい申請はありません。'):'')+
+   body=(d.incoming?.length?'<h3>フレンド申請</h3>'+list(d.incoming,x=>row(x,'申請が届きました',btn('accept','承認',{arg:x.id,tone:'ar-main'})+btn('reject','辞退',{arg:x.id})+btn('person','…',{arg:x.id})),'新しい申請はありません。'):'')+
     (typeof d.me.friendCode==='string'?'<div class="ar-actions">'+btn('friend-add','コードで追加')+btn('friend-show','自分のコード・QR')+'</div>':'')+
     '<h3>フレンド</h3>'+list(d.friends?.slice().sort((a,b)=>Number(!!b.favorite)-Number(!!a.favorite)||Number(!!b.online)-Number(!!a.online)),x=>friendRow(x,choose,btn),'対戦が終わったら、相手にフレンド申請できます。')+
     '<details><summary>最近の対戦相手にフレンド申請</summary>'+text('対戦開始から6時間以内の直近10戦から申請できます。')+
-    list(d.history,x=>row(x.name,x.result+' ・ '+new Date(x.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),
+    list(d.history,x=>row(x,x.result+' ・ '+new Date(x.at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}),
       x.friend?'フレンド':btn('history-request','フレンド申請',{arg:x.code})),'申請できる対戦履歴はありません。')+'</details>'+
-    (d.blocked?.length?'<details><summary>ブロック中</summary>'+d.blocked.map(x=>row(x.name,'',btn('unblock','解除',{arg:x.id}))).join('')+'</details>':'');
+    (d.blocked?.length?'<details><summary>ブロック中</summary>'+d.blocked.map(x=>row(x,'',btn('unblock','解除',{arg:x.id}))).join('')+'</details>':'');
    break;
  }
  return render(profile+invitations+nav+body+last+
@@ -95,7 +96,7 @@ export function arenaResult(room){
 }
 export function arenaTools(room){
  return '<div class="arena"><h3>'+modes[room.arena.mode]+'</h3>'+
-  '<div class="journey-profile"><small>対戦相手</small><strong>'+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+'</div>'+
+  '<div class="journey-profile"><small>対戦相手</small><strong>'+smallAvatar(room.players?.[1-room.seat]?.avatar)+esc(room.players?.[1-room.seat]?.name||'相手')+'</strong>'+'</div>'+
   (room.arena.canEndIdle?text('相手の操作が3分間ありません。中断しても勝敗はつきません。'):'')+'<div class="ar-actions">'+
   (room.arena.canEndIdle?button('idle','未決着で中断する'):'')+
   (room.phase==='playing'?stamps.slice(0,room.arena.stampCount??5).map((label,i)=>button('stamp',label,{arg:i})).join(''):'')+button('person','ブロック・通報',{arg:room.code})+'</div></div>';

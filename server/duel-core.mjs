@@ -1,3 +1,4 @@
+import {avatarField} from '../dist/avatar.js';
 import {countMoves,fieldPeak,higher} from '../dist/duel-review.js';
 import {findHonor} from '../dist/honor-book.js';
 import {manaConfirmationLabel} from '../dist/battle-interaction-ui.js';
@@ -33,7 +34,7 @@ export function deckInput(d){if(!d||typeof d.name!=='string'||d.name.length>120|
  if(errors.length)fail('deck/invalid',errors[0]);return {...deck,...deckArtFields(d),...copyExtraDeck(d,rows=>rows.map(({id,count})=>({id,count})))};}
 // Cosmetic, client-selected ID only. Never used for ranks, eligibility or rewards.
 const honorField=id=>findHonor(id)?{honorId:id}:{};
-const profile=(user,honorId)=>({...honorField(honorId),uid:user.uid,name:String(user.name||'プレイヤー').slice(0,80)});
+const profile=(user,honorId,avatar)=>({...avatarField(avatar),...honorField(honorId),uid:user.uid,name:String(user.name||'プレイヤー').slice(0,80)});
 const indexOf=(s,u)=>s.hostUid===u.uid?0:s.guestUid===u.uid?1:-1;
 function publicCard(s,x,owner,viewer,actions=null){if(x.sealOf)return {uid:x.uid,hidden:true,sealOf:x.sealOf,...(x.forbiddenCorner!==undefined?{forbiddenCorner:x.forbiddenCorner}:{})};if(x.faceDown&&owner!==viewer)return {uid:x.uid,hidden:true,tapped:!!x.tapped};const c=x.sealed?card(x.cardId):effectiveCard(x,s)||card(x),value=power(x,false,s),status=s.players[owner].battle.includes(x)&&!x.sealed&&!x.faceDown?creatureStatusModel(s,owner,x.uid,{viewer,actions}):null;return {uid:x.uid,...(x.faceDown&&owner===viewer&&s.players[owner].mana.includes(x)?{privateFace:{id:x.cardId,name:card(x.cardId).name,...(cardPrinting(x.cardId,x.artId)?{artId:x.artId}:{})}}:{}),id:c.id||x.cardId,...(!x.faceDown&&!x.sealed&&cardPrinting(c.id||x.cardId,x.artId)?{artId:x.artId}:{}),name:c.name,
  // A cell has no cost of its own. In hand the player uses its spell face.
@@ -122,7 +123,7 @@ function observeMove(room,seat,a,legal){
 export function projectRoom(room,user,now=Date.now()){
  const seat=indexOf(room,user),expired=now>=room.expiresAt&&['waiting','playing'].includes(room.phase);
  if(seat<0&&room.phase!=='waiting')fail('room/forbidden','このルームには参加できません。',403);
- const v={schemaVersion:PROTOCOL,engineVersion:room.engineVersion,code:room.code,phase:expired?'expired':room.phase,revision:room.revision,expiresAt:room.expiresAt,updatedAt:room.updatedAt,seat,...(room.decks?.[0]?.format==='advance'?{format:'advance'}:{}),players:room.profiles.map(p=>p?{name:p.name,...(seat>=0&&room.game?honorField(p.honorId):{})}:null),canJoin:seat<0&&room.phase==='waiting'&&!expired,events:room.events.slice(-40),...(room.phase==='playing'&&room.drawOffer?{drawOffer:{seat:room.drawOffer.seat,id:room.drawOffer.id}}:{})};
+ const v={schemaVersion:PROTOCOL,engineVersion:room.engineVersion,code:room.code,phase:expired?'expired':room.phase,revision:room.revision,expiresAt:room.expiresAt,updatedAt:room.updatedAt,seat,...(room.decks?.[0]?.format==='advance'?{format:'advance'}:{}),players:room.profiles.map(p=>p?{name:p.name,...(seat>=0?avatarField(p.avatar):{}),...(seat>=0&&room.game?honorField(p.honorId):{})}:null),canJoin:seat<0&&room.phase==='waiting'&&!expired,events:room.events.slice(-40),...(room.phase==='playing'&&room.drawOffer?{drawOffer:{seat:room.drawOffer.seat,id:room.drawOffer.id}}:{})};
  if(seat<0||!room.game)return v;
  const s=room.game,actions=getLegalActions(s),actor=actions[0]?.player??null;
  if(v.phase==='finished'&&room.review?.[seat]){
@@ -165,10 +166,10 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
  function remember(s,b,user){s.requests.push({uid:user.uid,id:b.requestId});s.requests=s.requests.slice(-32);s.revision++;}
  function already(s,b,user){requestId(b);return s.requests.some(x=>x.uid===user.uid&&x.id===b.requestId);}
  async function resume(user,token){const row=await active(user,token);return row?projectRoom(row.state,user,now()):null;}
- async function create(b,user,token){requestId(b);const {row:existing,sessionVersion}=await active(user,token,true);if(existing){if(existing.state.requests.some(x=>x.uid===user.uid&&x.id===b.requestId))return projectRoom(existing.state,user,now());fail('room/active','進行中のルームがあります。「対戦を再開」から戻ってください。',409);}const deck=deckInput(b.deck),time=now(),s={schemaVersion:PROTOCOL,engineVersion:ENGINE_VERSION,code:roomCode(code()),hostUid:user.uid,guestUid:'',phase:'waiting',revision:0,expiresAt:time+ROOM_LIFETIME,updatedAt:time,profiles:[profile(user,b.honorId),null],decks:[deck,null],game:null,requests:[{uid:user.uid,id:b.requestId}],events:[]};return save(s,null,user,token,{previous:sessionVersion});}
+ async function create(b,user,token){requestId(b);const {row:existing,sessionVersion}=await active(user,token,true);if(existing){if(existing.state.requests.some(x=>x.uid===user.uid&&x.id===b.requestId))return projectRoom(existing.state,user,now());fail('room/active','進行中のルームがあります。「対戦を再開」から戻ってください。',409);}const deck=deckInput(b.deck),time=now(),s={schemaVersion:PROTOCOL,engineVersion:ENGINE_VERSION,code:roomCode(code()),hostUid:user.uid,guestUid:'',phase:'waiting',revision:0,expiresAt:time+ROOM_LIFETIME,updatedAt:time,profiles:[profile(user,b.honorId,b.avatar),null],decks:[deck,null],game:null,requests:[{uid:user.uid,id:b.requestId}],events:[]};return save(s,null,user,token,{previous:sessionVersion});}
  async function join(b,user,token){const row=await load(b.code,user,token),s=row.state;if(indexOf(s,user)>=0){if(s.hostUid===user.uid)fail('room/self','同じアカウント同士では対戦できません。友達にコードを共有してください。',409);return projectRoom(s,user,now());}writable(s);if(s.phase!=='waiting'||s.guestUid)fail('room/full','このルームは既に対戦を開始しています。',409);const {row:existing,sessionVersion}=await active(user,token,true);if(existing)fail('room/active','進行中のルームを終了してから参加してください。',409);requestId(b);const deck=deckInput(b.deck);
  if(!sameDeckFormat(s.decks[0],deck))fail('deck/format','ルームと同じフォーマットのデッキを選んでください。',409);
- s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user,b.honorId);s.phase='playing';s.progressAt=now();s.game=createGame(s.decks,{seed:seed(),first:seed()%2,externalFactActors2742:[0,1]});
+ s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user,b.honorId,b.avatar);s.phase='playing';s.progressAt=now();s.game=createGame(s.decks,{seed:seed(),first:seed()%2,externalFactActors2742:[0,1]});
  const openingUids=new Map();
  for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals',...(s.game.g2765Opening?['g34Holding']:[])])for(const x of p[zone]||[]){const prior=x.uid;x.uid=uid();openingUids.set(prior,x.uid);}
  // Opening hand abilities are queued before private instance IDs are randomized.

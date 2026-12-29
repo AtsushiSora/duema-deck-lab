@@ -139,3 +139,22 @@ test('blocking and renaming update existing listings and public recipes immediat
  assert.equal((await lobby(2,'cpu')).decks.length,1);
  assert.equal((await lobby(2)).rooms.length,1);
 });
+
+test('random match and friends share appearances, never the profile data or image',async()=>{
+ const {call,lobby,game}=setup();
+ const avatar={creature:'dm01-100',icon:'star',frame:'rainbow',x:31,y:38,zoom:187};
+ await call(1,'random',{deck,style:'any',avatar:{...avatar,photo:'secret-url',achievements:['hidden']}});
+ const code=(await call(2,'random',{deck,style:'any',avatar:{icon:'sun'}})).lobby.current;
+ const room=await game(2,code);
+ assert.deepEqual(room.players[0].avatar,avatar);
+ await game(2,code,'resign',{revision:room.revision});
+ await call(1,'request',{code});
+ const incoming=(await lobby(2,'friends')).incoming[0];
+ assert.deepEqual(incoming.avatar,avatar);
+ await call(2,'accept',{peer:incoming.id});
+ const next={icon:'star',frame:'platinum'};
+ await call(1,'status',{tab:'friends',avatar:next});
+ const friends=await lobby(2,'friends');
+ assert.deepEqual(friends.friends[0].avatar,next);
+ assert.deepEqual(friends.history[0].avatar,avatar);
+});

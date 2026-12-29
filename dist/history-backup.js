@@ -1,3 +1,4 @@
+import {avatarField} from './avatar.js';
 import {encodeBattleData,decodeBattleData} from './battle-insights.js';
 export const HISTORY_BACKUP_LIMIT=100,HISTORY_BACKUP_MAX_BYTES=8*1024*1024;
 const fields=['history','onlineHistory','manualResults','heroProgress'],bad=new Set(['__proto__','prototype','constructor']),id=x=>typeof x==='string'&&/^[A-Za-z0-9:_-]{1,160}$/.test(x);
@@ -18,6 +19,7 @@ function run(r,registry){if(!r||!id(r.id)||typeof r.created!=='string'||!Number.
 function counters(r){const out={};for(const k of['wins','losses','draws','mutualLosses','unresolved'])if(r[k]!==undefined){if(!Number.isSafeInteger(r[k])||r[k]<0||r[k]>10000000)fail();out[k]=r[k];}return out;}
 function groups(input){if(!input||Array.isArray(input)||typeof input!=='object'||Object.keys(input).length>1000)fail();const out={};for(const[k,r]of Object.entries(input)){if(k.length>20000||!r||typeof r!=='object'||r.games!==undefined&&(!Array.isArray(r.games)||r.games.length>256||r.games.some(x=>!id(x))))fail();const row={...counters(r),games:[...new Set(r.games||[])]};if(r.results!==undefined){if(!Array.isArray(r.results)||r.results.length>256)fail();row.results=r.results.map(x=>{if(!x||!id(x.game)||![0,1,null].includes(x.winner)||!['win','draw','mutual-loss','unresolved','rematch'].includes(x.kind))fail();return{game:x.game,winner:x.winner,kind:x.kind,reason:String(x.reason||'').slice(0,2000)};});}if(r.decks!==undefined){if(!r.decks||typeof r.decks!=='object'||Array.isArray(r.decks)||Object.keys(r.decks).length>1000)fail();row.decks=Object.fromEntries(Object.entries(r.decks).map(([key,value])=>[key,counters(value)]));}out[k]=row;}return out;}
 function online(r){if(!r||typeof r.code!=='string'||!/^[A-Fa-f0-9]{16}$/.test(r.code)||!id(r.uid)||!['勝ち','負け','引き分け','両者敗北','中断・未決着','再試合'].includes(r.result)||typeof r.date!=='string'||!Number.isFinite(Date.parse(r.date)))fail();return {...pick(r,['code','uid','result','outcome','turn','round','date']),...(r.friendMatch===true?{friendMatch:true}:{}),...(typeof r.first==='boolean'?{first:r.first}:{}),
+ ...avatarField(r.avatar),...(r.peerAvatar?{peerAvatar:avatarField(r.peerAvatar).avatar}:{}),
  ...(Array.isArray(r.review)?{review:r.review.filter(x=>typeof x==='string').slice(0,4).map(x=>x.slice(0,200))}:{}),
  ...(typeof r.deckName==='string'?{deckName:r.deckName.slice(0,120)}:{}),
  ...(['private','invite','random','rematch','host'].includes(r.mode)?{mode:r.mode}:{}),
