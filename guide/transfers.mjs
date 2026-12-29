@@ -20,7 +20,10 @@ export function deckActions(registry,byID,byPrinting){
     else{
       try{
         guideRecipe(hash,registry);
-        game='<a class="btn try-deck" href="'+origin+'/'+e(hash)+'">この40枚で対戦を試す ↗</a>';
+        const payload=e(hash.slice(5));
+        game='<a class="btn play-now" href="'+origin+'/#play='+payload+'">このデッキで遊ぶ →</a>'+
+          '<a class="more" href="'+origin+'/#versus='+payload+'">このデッキに挑戦 →</a>'+
+          '<a class="try-deck" href="'+origin+'/'+e(hash)+'">編集して試す</a>';
       }catch{/* The purchase list remains available for historical formats. */}
     }
     return '<div class="deck-actions">'+game+'<a href="/decks/list/?collection=1#'+e(prints.join(','))+'">所持枚数と比べて不足分を確認 →</a></div>';

@@ -378,6 +378,14 @@ import {createCatalogue} from '../dist/catalogue.js';
 import {deckActions} from './transfers.mjs';
 const registry=createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]);
 const transfer=deckActions(registry,byID,byPrinting);
+import {trialBuilder} from '../dist/card-trial.js';
+const trialFor=trialBuilder(registry);
+function trialLink(id){
+  const row=trialFor(id);
+  if(!row)return '';
+  const note=row.base?'体験用に「'+row.base+'」の一部を入れ替えています。':'「'+row.deck.name+'」を使います。';
+  return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small></aside>';
+}
 const archiveSets=collectSets(cards,sets,releaseDate);
 const editionsFor=setHistory(archiveSets,standardNumbers);
 const hostName='ラボドラ';
@@ -499,7 +507,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${trialLink(id)}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -634,8 +642,8 @@ for(const deck of recipeSet){
     return {from,to,role,note,allowed};
   });
 }
-const weeklyPick='<section class="weekly-pick" hidden><small>今週のおすすめデッキ</small>'+
-  Object.entries(metaDecks).map(([slug,d])=>'<div hidden><a href="'+metaPath(slug)+'">'+e(d.name)+' →</a><p>'+e(d.style)+'</p></div>').join('')+'</section>';
+import {weeklyMatches} from './weekly-match.mjs';
+const weeklyPick=weeklyMatches(records,registry,byPrinting);
 const collection=`<div id="inventory-tools"><details class="box" id="collection"><summary>所持カード・枚数の管理</summary>
 <p>この端末の所持カード　<b data-total></b></p>
 <label>所持一覧を絞り込む<input type="search" placeholder="カード名・収録番号"></label>
@@ -660,8 +668,10 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><small data-fit-count aria-live="polite"></small>
 <div data-matches></div><button class="sub" type="button" data-fit-more hidden></button></details></div>`;
+import {practicePages} from './practice-pages.mjs';
+practicePages(render);
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
+  '<h1>デッキ紹介</h1><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const supplyTips=new Map([
   [2,'40枚と予備を同じ柄でそろえる'],
   [3,'スリーブを付けた40枚の厚さで選ぶ'],

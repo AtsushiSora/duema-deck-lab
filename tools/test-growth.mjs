@@ -2,10 +2,10 @@
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
-const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const root=resolve(process.env.DOMAIN_PUBLIC);
 const origin='https://duema-deck-lab.com';
-const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
+const browser=await (process.argv.includes("--webkit")?webkit.launch():chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'}));
 try{
  for(const width of [320,390,1366]){
   const context=await browser.newContext({viewport:{width,height:width<600?760:920},isMobile:width<600,hasTouch:width<600,serviceWorkers:'block'});
@@ -19,7 +19,7 @@ try{
    const file=resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
    if(!file.startsWith(root+sep)||!existsSync(file))return route.fulfill({status:404,body:''});
    // The compact board hides both names. Expose just the deck labels in this isolated fixture.
-   if(u.pathname==='/app.js')return route.fulfill({contentType:'application/javascript',body:readFileSync(file,'utf8')+'\nglobalThis.fixtureDecks=()=>battle?.decks.map(d=>d.name);'});
+   if(u.pathname==='/app.js')return route.fulfill({contentType:'application/javascript',body:readFileSync(file,'utf8')+'\nglobalThis.fixtureDecks=()=>battle?.decks.map(d=>d.name);globalThis.fixtureCards=()=>battle?.decks[0].cards;globalThis.openShare=()=>shareDeck(BEGINNER_DECKS[0]);globalThis.finishTrial=()=>{battle.state.winner=0;render()};'});
    return route.fulfill({path:file});
   });
   const p=await context.newPage();
@@ -64,8 +64,42 @@ try{
     await launch.click();await battle();
     if(path.includes('/meta/'))assert.deepEqual(await p.evaluate(()=>globalThis.fixtureDecks()),['赤零ジョーカーズ','創世竜系']);
    }
+   await p.goto(origin+'/cards/dm01-101/');await fits();
+   await click('.trial-cta a');await battle();
+   assert.ok(await p.evaluate(()=>fixtureCards().some(c=>c.id==='dm01-101')));
+   if(width===320){
+    // Force only the terminal state to exercise the real post-game controls.
+    await p.evaluate(()=>finishTrial());
+    if(!await p.locator('.finish-review summary:visible').count())await p.getByText('対戦結果',{exact:true}).first().click();
+    await click('.finish-review summary:visible');await click('[data-action=share-result]:visible');
+    assert.equal(await p.locator('dialog .dialog-content').evaluate(el=>el.scrollWidth<=el.clientWidth+1),true);
+    const message=await p.locator('dialog a[href^="https://line.me"]').getAttribute('href');
+    assert.equal(new URL(message).searchParams.get('text').split('\n').at(-1),origin+'/#quick-cpu');
+    await click('dialog [data-action=close-dialog]');
+    await click('[data-action=trial-edit]:visible');await p.locator('.editor-layout').waitFor({state:'attached'});
+    await fits();
+   }
+   await p.goto(origin+'/decks/');
+   await p.locator('.weekly-pick .week-game:visible').waitFor();await fits();
+   const challenge=p.locator('#champions ~ * a[href*="#versus="],.archive a[href*="#versus="]').first();
+   const expected=await challenge.evaluate(a=>JSON.parse(decodeURIComponent(a.hash.slice(8))).name);
+   await p.goto(await challenge.getAttribute('href'));await battle();
+   assert.equal((await p.evaluate(()=>fixtureDecks()))[1],expected);
+   for(const page of ['diagnosis','cpu']){
+    await p.goto(origin+'/decks/'+page+'/');await fits();await click('.learn-intro .btn');
+    await p.locator('.match-prep').waitFor();await fits();
+   }
+   await p.goto(origin+'/guide/');await p.goto(origin+'/');
+   await p.waitForFunction(()=>!!globalThis.openShare&&document.querySelector('.dashboard-grid'));
+   await p.evaluate(()=>openShare());
+   const line=p.locator('#deck-social a[href^="https://line.me"]');
+   const link=new URL(await line.getAttribute('href')).searchParams.get('text').split('\n').at(-1);
+   assert.ok(link.startsWith(origin+'/#deck'));await fits();
+   await p.goto(origin+'/decks/');await p.goto(link);
+   await click('#play-incoming');await battle();
+   assert.equal((await p.evaluate(()=>fixtureDecks()))[0],'火の練習デッキ');
    assert.deepEqual(errors,[]);
-   console.log(width+'px, direct CPU plus four guide paths passed');
+   console.log(width+'px, quick, guide, weekly, trial, challenge, search and sharing passed');
   }catch(err){
    console.error(width,new URL(p.url()).pathname,errors,(await p.locator('body').innerText()).slice(0,200),(await p.locator('#toast').textContent().catch(()=>''))?.slice(0,100));throw err;
   }finally{await context.close()}

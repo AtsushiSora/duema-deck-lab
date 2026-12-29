@@ -210,6 +210,15 @@ try{
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);
   if(!edition){
+    // Capture the explicit LINE click without opening a real destination.
+    await host.page.evaluate(()=>{window.open=url=>{window.testLine=url;return null;};});
+    await button(host,'line').tap();
+    const invite=new URL(await host.page.evaluate(()=>window.testLine));
+    assert.equal(invite.origin,'https://line.me');
+    const destination=new URL(invite.searchParams.get('text').split('\n').at(-1));
+    assert.equal(destination.origin,origin);
+    assert.equal(destination.search,'?view=online&room='+host.room.code);
+    assert.equal(destination.hash,'');
     await button(host,'qr').tap();
     const qr=host.page.locator('[data-room-qr] svg');
     await qr.waitFor();

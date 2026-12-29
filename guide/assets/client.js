@@ -155,11 +155,15 @@ if(week){
 }
 const weekly=document.querySelector('.weekly-pick');
 if(weekly){
-  const picks=weekly.querySelectorAll('div');
+  const groups=weekly.querySelectorAll('section');
   const paintWeek=()=>{
     // Monday 00:00 JST, editorial rotation, independent of sales and results.
     const week=Math.floor((Date.now()+9*3600000-4*86400000)/(7*86400000));
-    picks.forEach((el,i)=>el.hidden=i!==week%picks.length);
+    groups.forEach((group,i)=>{
+      group.hidden=i!==week%groups.length;
+      const decks=group.querySelectorAll('div');
+      decks.forEach((el,j)=>el.hidden=j!==Math.floor(week/groups.length)%decks.length);
+    });
     weekly.hidden=false;
   };
   paintWeek();
