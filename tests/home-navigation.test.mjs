@@ -985,3 +985,22 @@ test('continue is scoped to a live run or incomplete legend series',()=>{
  h.read("saved.heroProgress={};book.run=null");
  assert.doesNotMatch(h.read('progressPanel()'),/勝舞編の続きへ/);
 });
+
+test('最近使ったマイデッキから選んだデッキでCPU戦を開始し、古いリンクは無視する',async()=>{
+ const h=harness();
+ h.read("renderManual=()=>{};career.recent=['own'];view='home';render()");
+ assert.match(h.root.innerHTML,/recent-battle/);
+ h.read("recentBattle('missing')");
+ assert.equal(h.read('view'),'home');
+ await h.click('recent-battle',{id:'own'});
+ assert.equal(h.read('view'),'manual');
+ assert.equal(h.read('battle.decks[0].id'),'own');
+});
+
+test('大会デッキの追加案内は初回表示せず、一覧を確認すると消える',()=>{
+ const h=harness();
+ assert.equal(h.read("eventUpdate()"),'');
+ h.read("const eventsMemory=new Map();localStorage={getItem:k=>eventsMemory.get(k),setItem:(k,v)=>eventsMemory.set(k,v)};localStorage.setItem('decklab.events.seen','[]')");
+ assert.match(h.read("eventUpdate()"),/大会デッキを\d+件追加/);
+ assert.equal(h.read("eventUpdate(true);eventUpdate()"),'');
+});

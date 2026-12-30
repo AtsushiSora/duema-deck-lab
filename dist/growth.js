@@ -135,7 +135,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
 
 }
 export function postCode(value){
- if(typeof value!=='string'||!/^20\d{6}-(?:0[1-9]|[1-9]\d)$/.test(value))return '';
+ if(typeof value!=='string'||!/^20\d{6}-(?:0[1-9]|[1-9]\d|(?:deck|legend|streak|result|online|profile|auto)-[a-f0-9]{8})$/.test(value))return '';
  const day=value.slice(0,4)+'-'+value.slice(4,6)+'-'+value.slice(6,8);
  return Number.isFinite(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day?value:'';
 }

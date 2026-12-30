@@ -22,7 +22,7 @@ async function ensure(db){
 }
 export function validPost(post){
  if(post==='')return true;
- if(typeof post!=='string'||!/^20\d{6}-(?:0[1-9]|[1-9]\d)$/.test(post))return false;
+ if(typeof post!=='string'||!/^20\d{6}-(?:0[1-9]|[1-9]\d|(?:deck|legend|streak|result|online|profile|auto)-[a-f0-9]{8})$/.test(post))return false;
  const date=post.slice(0,4)+'-'+post.slice(4,6)+'-'+post.slice(6,8);
  return Number.isFinite(Date.parse(date))&&new Date(date).toISOString().slice(0,10)===date;
 }

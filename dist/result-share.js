@@ -130,3 +130,15 @@ export function recipeImage(name,rows,code=null,extras=[]){
  }else text('duema-deck-lab.com',61,h-48,28,'#9be3cc',600);
  return canvas.toDataURL('image/png');
 }
+
+// Ephemeral code for this public draft only. Never tag private room or friend links.
+export function publicPost(link,kind,now=Date.now()){
+ const url=new URL(link);
+ if(url.origin!=='https://duema-deck-lab.com'||url.pathname!=='/'||url.search||
+    !['deck','legend','streak','result','online','profile','auto'].includes(kind)||
+    !/^#(?:quick-cpu|start=(?:online|auto|manual|endurance|legend)|deckz?=[A-Za-z0-9%_+=-]+)$/.test(url.hash))return link;
+ const day=new Date(now+32400000).toISOString().slice(0,10).replaceAll('-','');
+ const suffix=crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0');
+ url.searchParams.set('dlx',day+'-'+kind+'-'+suffix);
+ return url.href;
+}

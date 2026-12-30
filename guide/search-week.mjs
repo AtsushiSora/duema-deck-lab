@@ -5,7 +5,7 @@ import {lessons} from './search-practice.mjs';
 import {cardPath} from './assets/shared.js';
 import {metaPages} from './meta.mjs';
 
-export const searchTargets=['デュエマデッキラボ','デュエマ・デッキラボ','/',...metaPages,...Object.keys(lessons).map(cardPath),'デュエマ 無料対戦','デュエマ 無料 対戦','デュエマ 一人回し シミュレーター','デュエマラボ','赤零ジョーカーズ 対策','赤ゼロジョーカーズ 対策','赤ゼロジョーカーズ 回し方','デュエマ 一人回し','デュエマ 対戦シミュレーター','デュエマ デッキ診断','/decks/solo/','/decks/free-play/','/decks/diagnosis/','/decks/budget/','/decks/practice/'];
+export const searchTargets=['デュエマデッキラボ','デュエマ・デッキラボ','/',...metaPages,...Object.keys(lessons).map(cardPath),'デュエマ 無料対戦','デュエマ 無料 対戦','デュエマ 一人回し シミュレーター','デュエマラボ','赤零ジョーカーズ 対策','赤ゼロジョーカーズ 対策','赤ゼロジョーカーズ 回し方','デュエマ 一人回し','デュエマ 対戦シミュレーター','デュエマ デッキ診断','/decks/solo/','/decks/free-play/','/decks/diagnosis/','/decks/budget/','/decks/practice/','デュエマ CPU対戦','/decks/cpu/','/decks/online/','/decks/streak/','/decks/legend/'];
 const day=86400000;
 function start(value){
  const t=Date.parse(value);

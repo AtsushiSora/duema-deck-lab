@@ -53,7 +53,8 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
    (!error&&wait.mode==='random'&&Array.isArray(d.counts)&&state.checkedAt?
     text('同じ形式で待っている他の人 '+d.counts.filter(x=>x.mode==='random'&&x.format===wait.format).length+'人（'+new Date(state.checkedAt).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})+' 時点）'):'')+
    (wait.mode==='random'&&!error?text('CPU戦を遊びながら待てます。相手が決まると「対戦を開く」が表示されます。'):'')+
-   '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦には待機開始時のデッキを使います。通信が約90秒途切れると待機が解除されます。')+
+   '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+
+    (wait.mode==='random'&&!error?btn('recruit','Xで相手を募集',{arg:wait.key}):'')+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦には待機開始時のデッキを使います。通信が約90秒途切れると待機が解除されます。')+
    '<div class="ar-actions ar-secondary">'+(state.entryDeck?.key===wait.key&&state.entryDeck?.deck?btn('wait-list','使用デッキ',{arg:wait.key}):'')+btn('wait-decks','デッキ編集')+btn('wait-records','戦績・分析')+btn('sound','成立音 '+(state.sound?'オン':'オフ'))+'</div></div>':'';
  if(active)return render(active);
  const last=d.finished?btn('result','前回の対戦結果を見る'):'';
