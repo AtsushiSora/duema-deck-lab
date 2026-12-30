@@ -19,6 +19,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
      const fresh={browser:entry.browser,screens:current.screens===true,online:current.online===true,[unique]:true};
      if(current.journey===true)fresh.journey=true;
+     if(current.extras===true)fresh.extras=true;
      if(current.funnel?.day===day)fresh.funnel=current.funnel;
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
      if(current.guide===true){
@@ -125,7 +126,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
    await send({browser:entry.browser,audience:member?'member':'guest',mode,game:'funnel'});
   }catch{/* This optional sample cannot block a match or a deck save. */}
  }
- return {journey,rememberPost,arriveFromGuide,journeyEnabled:()=>read()?.journey===true,enroll,milestone,mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+ return {extrasEnabled:()=>read()?.extras===true,setExtras(on){const old=read();return !!old?.browser&&save({...old,extras:on===true})},journey,rememberPost,arriveFromGuide,journeyEnabled:()=>read()?.journey===true,enroll,milestone,mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
   set(on,journey=false){
    hidden=false;
    if(!on){delivered.clear();clearPost();campaign='';return save(null)}

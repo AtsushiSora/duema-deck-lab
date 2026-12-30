@@ -1,4 +1,5 @@
 import {dailyCron} from './daily.mjs';
+import {endpoints} from './master.mjs';
 // Assemble the app, guide and same-origin battle API for Cloudflare. Never deploy or copy the private ad files.
 import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -45,7 +46,7 @@ for(const file of files){
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src)
-      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach3"></script></head>':'</head>')
+      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach4"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
@@ -80,7 +81,7 @@ for(const file of appFiles){
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
     const preload=['game-cards.json','catalogue.json'].map(file=>`<link rel="preload" href="${file}?v=${version}" as="fetch" crossorigin>`).join('');
-    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1"><link rel="stylesheet" href="/master.css?v=1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);
@@ -101,10 +102,14 @@ if(activityId){
   deployConfig.triggers={...deployConfig.triggers,crons:[...new Set([...(deployConfig.triggers?.crons??[]),dailyCron])]};
   copyFileSync(join(root,'guide/daily.mjs'),join(directory,'daily.mjs'));
   deployConfig.d1_databases=[{binding:'ACTIVITY',database_name:'decklab-activity',database_id:activityId}];
-  deployConfig.assets.run_worker_first=[...deployConfig.assets.run_worker_first,'/api/activity'];
+  deployConfig.assets.run_worker_first=[...deployConfig.assets.run_worker_first,'/api/activity',...endpoints];
   copyFileSync(join(root,'guide/activity.mjs'),join(directory,'activity.mjs'));
   copyFileSync(join(directory,'worker.mjs'),join(directory,'site.mjs'));
-  writeFileSync(join(directory,'worker.mjs'),"import site from './site.mjs';import {withActivity} from './activity.mjs';export default withActivity(site);");
+  const {firebase}=JSON.parse(text(join(root,'dist/account-config.json')));
+  assert(firebase?.projectId==='duema-deck-lab'&&/^AIza[\w-]+$/.test(firebase.apiKey),'Firebaseの公開設定を確認してください');
+  for(const f of ['master.mjs','master-stats.mjs'])copyFileSync(join(root,'guide',f),join(directory,f));
+  deployConfig.ratelimits=[{name:'LAB_LIMIT',namespace_id:'16801',simple:{limit:60,period:60}}];
+  writeFileSync(join(directory,'worker.mjs'),`import site from './site.mjs';import {withActivity} from './activity.mjs';import {withMaster} from './master.mjs';export default withMaster(withActivity(site),${JSON.stringify(firebase.apiKey)});`);
 }
 writeFileSync(join(directory,'wrangler.json'),JSON.stringify(deployConfig,null,2)+'\n');
 console.log(directory);

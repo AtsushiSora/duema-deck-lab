@@ -15,7 +15,7 @@ const schema=[
    PRIMARY KEY(day,post)) WITHOUT ROWID`
 ];
 const ready=new WeakSet();
-async function ensure(db){
+export async function ensure(db){
  if(ready.has(db))return;
  await db.batch(schema.map(sql=>db.prepare(sql)));
  ready.add(db);
