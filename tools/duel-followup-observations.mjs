@@ -54,6 +54,109 @@ export function followupExpectation(s,a,e){
   const n=follow(name,i);
   assert.equal(n.target??n.uid,k);
  };
+ // Repeated modes can legally resolve without a deployment when the
+ // per-turn limit was already reached before selecting the second mode.
+ if(t.remaining===1&&t.selected?.[0]===v){
+  const seat=s.players[p];
+  const capped=seat.entryLimitThisTurn&&seat.enteredThisTurn>=1||
+   seat.enteredThisTurn>=2&&watch(q,c=>c.id==='dm25rp4-012');
+  if(capped&&(op==='g9FireModes'&&v===0||op==='modes'&&t.family==='ater'&&v===2)){
+   const unchanged=same(op==='modes'?'grave':'hand'),field=same('battle'),count=seat.enteredThisTurn;
+   return ()=>{
+    unchanged();field();
+    assert.equal(s.players[p].enteredThisTurn,count);
+    assert.notEqual(next().op,op==='modes'?'revive':'execute');
+   };
+  }
+ }
+ if(op==='g29_LandPick'&&id&&t.ids.includes(id)&&at('deck',id)&&t.ids.length>2){
+  const deploy=move('deck','battle',id),rest=t.ids.filter(k=>k!==id);
+  return ()=>{deploy();assert.deepEqual(follow('g29_Order').ids,rest);};
+ }
+ if(op==='g159C_JBig'&&t.entries[v]?.task?.op==='g159C_TapEnemies'){
+  const targets=zone('battle',q).filter(x=>live(x)&&e.isCreature(s,x)).map(x=>x.uid);
+  if(targets.length)return ()=>{for(const k of targets)assert.ok(enemy(k)?.tapped);};
+ }
+ if(op==='g34_Offer'&&v===true&&t.defs?.length===1&&t.defs[0].op==='ShieldTop'&&
+    t.defs[0].n===2&&t.defs[0].g779Simultaneous&&zone('deck').length>2){
+  const cards=zone('deck').slice(0,2).map(x=>move('deck','shields',x.uid));
+  return ()=>{
+   for(const check of cards)check();
+   assert.equal(events().filter(x=>x.player===p&&x.type==='shieldAdd'&&x.cardId===source).length,2);
+  };
+ }
+ if(op==='g34_GoldShield2688'&&v?.group&&v.refs.length===1){
+  const chosen=[...(t.selected??[]),v];
+  if(chosen.length===1&&zone('shields',q).length>=2){
+   const unchanged=same('shields',q);
+   return ()=>{unchanged();assert.deepEqual(follow(op).selected,chosen);};
+  }
+  if(chosen.length===2&&chosen.every(r=>r.refs.length===1&&e.card(at('shields',r.group,q)).type==='creature')){
+   const keys=chosen.map(r=>r.group),checks=keys.map(k=>move('shields','g34Holding',k,q));
+   return ()=>{
+    for(const check of checks)check();
+    const n=follow('g34_NightmareOrder1651');
+    assert.equal(n.owner,q);
+    assert.deepEqual(ids(n.remaining),keys);
+    for(const r of n.remaining)assert.equal(at('g34Holding',r.uid,q).zoneSerial,r.serial);
+   };
+  }
+ }
+ if(op==='g34_NightmareOrder1651'&&t.owner===q&&v?.p===q&&at('g34Holding',id,q)){
+  const deploy=move('g34Holding','battle',id,q),rest=t.remaining.filter(x=>x.uid!==id);
+  const held=keep('g34Holding',id,q);
+  return ()=>{
+   if(next().op==='g34_Put'&&next().target===id){
+    held();
+    assert.equal(follow('g34_Put',q).origin,'grave');
+    assert.equal(at('g34Holding',id,q).zoneSerial,v.serial);
+    return;
+   }
+   deploy();
+   if(rest.length)assert.deepEqual(follow(op).remaining,rest);
+   else assert.notEqual(next().op,op);
+  };
+ }
+ // The entry trigger still resolves after Black Bean moves Casablanca to mana.
+ if(op==='g34_Select'&&t.deploy&&t.origin==='grave'&&t.n===1&&at('grave',id)?.cardId==='dm24bd5-010'&&
+    watch(q,c=>c.id==='dmrp05-009')&&zone('deck').length){
+  const ramp=move('deck','mana',zone('deck')[0].uid),relocate=move('grave','mana',id);
+  return ()=>{
+   if(!has('leave',p,'dm24bd5-010'))return false;
+   relocate();ramp();
+   assert.ok(!own(id));
+  };
+ }
+ if(op==='g27_Recover'&&id&&t.selected?.length===2&&watch(q,c=>c.g44Apul||c.g1743ManaStay)){
+  const checks=[...t.selected,id].map(k=>keep('mana',k));
+  return ()=>{for(const check of checks)check();assert.ok(has('recover',p,source));};
+ }
+ if(op==='g20Shuffle'&&v===null&&t.owner===p&&t.selected?.length&&watch(q,c=>c.g44Apul)){
+  const checks=t.selected.map(k=>keep('grave',k));
+  return ()=>{for(const check of checks)check();assert.ok(has('shuffleGrave',p,source));};
+ }
+ if(op==='g17_TermMana'&&v===true&&zone('mana').length&&zone('deck').length>zone('mana').length){
+  const dest=s.players.some((_,i)=>watch(i,c=>c.deckRedirect))?'grave':'mana';
+  const checks=zone('deck').slice(0,zone('mana').length).map(x=>move('deck',dest,x.uid));
+  return ()=>{for(const check of checks)check();};
+ }
+ if(op==='g34_Ramp'&&Number.isInteger(v)&&v>0&&v<=zone('deck').length&&
+    s.players.some((_,i)=>watch(i,c=>c.deckRedirect))){
+  const checks=zone('deck').slice(0,v).map(x=>move('deck','grave',x.uid));
+  return ()=>{for(const check of checks)check();};
+ }
+ if(op==='g35_Custom'&&t.name==='copyEntry'&&t.copy==='dm26ex4-092'&&
+    t.entries?.[v]?.effect==='entry'&&!own(t.uid)&&at('hand',t.uid)){
+  // The creature that would fight is no longer in play. A second copy
+  // with a different physical ID must not take its place.
+  const hand=keep('hand',t.uid),mine=same('battle'),theirs=same('battle',q);
+  const queue=s.pendingEffects.map(x=>x.effectId);
+  return ()=>{
+   hand();mine();theirs();
+   assert.notEqual(s.decision?.type,'fight');
+   assert.deepEqual(s.pendingEffects.map(x=>x.effectId),queue);
+  };
+ }
  if(inList(op,'g14_ReturnMana g17_ReturnMana g2_ReturnCreature g8_ArshuReturn')&&at('mana',id)&&
     watch(q,c=>c.g44Apul||c.g1743ManaStay))return keep('mana',id);
  if(op==='g10_Cougar'&&t.uids?.includes(id)&&!s.players.some((_,i)=>watch(i,c=>c.deckRedirect))){
@@ -411,6 +514,7 @@ export function followupExpectation(s,a,e){
    return ()=>{held();assert.equal(enemy(id).powerModifiers[n]?.amount,amount);};
   }
   const c=e.effectiveCard(x,s);
+  if(op==='g24_Minus'&&c.g34Omega&&e.power(x,false,s)+amount<=0)return leave(q,id,'grave');
   if((c.caddy||c.death==='mana')&&(op==='powerMinus'||e.power(x,false,s)+amount<=0))
    return leave(q,id,'grave');
  }
@@ -594,7 +698,16 @@ export function followupExpectation(s,a,e){
    assert.ok(has('gaiaSummon',p,card));check();
   };
  }
- if(op==='g37Hogan'&&v?.spell===false&&at('deck',id))return ()=>assert.equal(follow('g34_Put').target,id);
+ if(op==='g37Hogan'&&v?.spell===false&&at('deck',id)){
+  const deploy=move('deck','battle',id),top=at('deck',id);
+  const handToMana=top.cardId==='dmrp13-km3'?zone('hand',q).map(x=>move('hand','mana',x.uid,q)):[];
+  return ()=>{
+   if(next().op==='g34_Put'){assert.equal(follow('g34_Put').target,id);return;}
+   if(!own(id))return false;
+   deploy();
+   for(const check of handToMana)check();
+  };
+ }
  if(op==='g34_Select'&&!t.origin&&v?.uid&&Array.isArray(t.rows)){
   const rows=[...t.rows,v];
   return ()=>{

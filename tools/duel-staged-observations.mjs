@@ -358,11 +358,12 @@ export function stagedExpectation(s,a,e){
    }
   };
  }
- if(op==='g34_Select'&&t.g183Return&&t.origin==='hand'&&t.to==='deck'&&v?.uid&&t.selected.length+1===t.n){
+ if(op==='g34_Select'&&t.g183Return&&t.origin==='hand'&&['deck','deckTop'].includes(t.to)&&v?.uid&&t.selected.length+1===t.n){
   const picks=[...t.selected,v.uid],moves=picks.map(x=>transfer('hand','deck',x));
   return ()=>{
    for(const move of moves)move();
-   assert.deepEqual(ids(s.players[p].deck.slice(-picks.length)),picks);
+   const deck=s.players[p].deck;
+   assert.deepEqual(ids(t.to==='deckTop'?deck.slice(0,picks.length):deck.slice(-picks.length)),picks);
   };
  }
  if(op==='g34_Put'&&t.source==='dm25rp2-DM1'&&t.payment&&v===null&&t.target===t.uid){
@@ -381,10 +382,17 @@ export function stagedExpectation(s,a,e){
   };
  }
  if(op==='g37GalaxyMax'&&v==='shield'&&s.players[p].hand.length)return ()=>{follow('g37ShieldHand');};
- if(op==='g37Darts'&&v&&at('shields',v,t.owner))return ()=>{
-  assert.equal(follow('g37DartsUse',t.owner).target,v);
-  assert.ok(events('look',t.source).length);
- };
+ if(op==='g37Darts'&&v&&at('shields',v,t.owner)){
+  const shield=at('shields',v,t.owner),c=e.card(shield);
+  const noSpell=!shield.shieldStack?.length&&c.type==='creature'&&!e.playFaces(c).some(face=>face.type==='spell');
+  return ()=>{
+   assert.ok(events('look',t.source).length);
+   if(noSpell){
+    assert.notEqual(next()?.op,'g37DartsUse');
+    assert.equal(at('shields',v,t.owner)?.cardId,c.id);
+   }else assert.equal(follow('g37DartsUse',t.owner).target,v);
+  };
+ }
  if(op==='g37DartsUse'&&v?.uid&&t.remaining.includes(v.uid)){
   const x=at('shields',v.uid);
   if(x)return ()=>assert.ok(events('play',x.cardId).some(r=>r.player===p));
@@ -509,17 +517,26 @@ function radio(s,t,v){
 // must still be on the field and the pending rows must specify every move.
 export function pendingDeparture(s,a){
  const d=s.decision,t=d?.task,v=d?.choices?.[a.choice]?.value;
- if(!t||!v)return;
+ if(!t)return;
  const p=t.p;
  let who,to,targets;
+ const returnCost=t.op==='g35_Custom'&&t.name==='alternative'&&v===null&&t.rows?.length&&
+  t.rows.every(r=>r.origin==='battle');
+ if(!v&&!returnCost)return;
  switch(t.op){
+ case 'g10_Shield':
+  who=1-p;to='shields';targets=[v];break;
  case 'g37Bounce':case 'g9Bounce':
   who=1-p;to='hand';targets=[...(t.selected??[]),v];break;
  case 'g37ChoTargets':case 'g49_InterviewTargets':
   who=1-p;to='grave';targets=[...(t.selected??[]),v];break;
  case 'g37EnemyDestroy':case 'g44_SchoolOpponent':
   who=p;to='grave';targets=[v];break;
+ case 'g34_TargetDestination467':
+  if(!t.target?.uid||!t.g467Destinations?.includes(v))return;
+  who=t.target.p;to=v;targets=[t.target.uid];break;
  case 'g35_Custom':
+  if(returnCost){who=p;to='hand';targets=t.rows.map(r=>r.uid);break;}
   if(t.name!=='rebirth')return;
   who=p;to='grave';targets=[v];break;
  case 'g20Takeback':
@@ -564,7 +581,7 @@ function destination(event){
 }
 const useTask=new Set(['putCreature','g19Held','g14_MMM','g23_Invade','g2_Invade','g23_BalPut','ninjaResolve','g7Energy','g37Blue','g34_ShieldEnter2613','g20Deploy']);
 const useTarget=new Set(['g34_Put','g48_HandBases','g25_Put']);
-const useChoice=new Set(['g10_Next','g1_KiinaryRevive','g37Never','g45_DinnerPick','g11_Search','urEvolve','g13_Lord','g21MinoAttack','g27_WestUse','g49_Deploy','g14_RevZero','g16NaturalGo','g19MekraidLook',
+const useChoice=new Set(['g1_SkyDeploy','g19SelectDeploy','g17_Mekraid','g10_Next','g1_KiinaryRevive','g37Never','g45_DinnerPick','g11_Search','urEvolve','g13_Lord','g21MinoAttack','g27_WestUse','g49_Deploy','g14_RevZero','g16NaturalGo','g19MekraidLook',
  'g19BojiSelect','g3_JaouDeploy','g26_Deploy','execute','g45_BruceRevive','g15_LightEvolution',
  'g18_Mekraid','g13_JagaRevive','g17_Heavy','revive','g40_Fiona','g25_Milled','g50_JoEvolve',
  'g26_Order','g26_Select','s6DarkRevive','deploy','g2_Sign','g4_Gate']);
@@ -579,6 +596,7 @@ export function alternateEntry(s,a){
  else if(op==='g4_Gate'&&t.selected?.length+1===t.n&&v)id=t.uid;
  else if(op==='g34_Picador2730'&&v==='deploy'&&t.viewed?.length===1)id=t.viewed[0];
  else if(op==='g35_Custom'&&t.name==='slotPick')id=v;
+ else if(op==='g31_Reduce')id=t.args[0];
  else if(useTask.has(op))id=t.uid;
  else if(useTarget.has(op))id=t.target;
  else if(useChoice.has(op))id=v?.uid??v;

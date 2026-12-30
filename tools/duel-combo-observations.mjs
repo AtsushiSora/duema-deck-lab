@@ -1,4 +1,4 @@
-import {departure,protectedFromLeaving} from './duel-resolution-observations.mjs';
+import {departure,protectedFromLeaving,pendingEntry} from './duel-resolution-observations.mjs';
 import assert from 'node:assert/strict';
 
 const find=(xs,id)=>xs?.find(x=>x.uid===id);
@@ -31,7 +31,14 @@ export function comboExpectation(s,a,e){
  }
  if(op==='g34_SelfManaEvolution1701'&&id&&at(t.origin,id)&&at('battle',t.uid)){
   assert.equal(at(t.origin,id).zoneSerial||0,v.serial);
-  return ()=>{moved(t.origin,'battle',id);stacked(id,t.uid);};
+  const printed=at(t.origin,id).cardId;
+  return ()=>{
+   if(pendingEntry(s,p,id,printed,t.origin,t.uid)){
+    assert.ok(at('battle',t.uid));
+    return;
+   }
+   moved(t.origin,'battle',id);stacked(id,t.uid);
+  };
  }
  if(op==='g14_Copy'&&v?.id){
   const copied=v.id;
@@ -103,7 +110,15 @@ export function comboExpectation(s,a,e){
     assert.equal(s.decision.player,1-who);
     assert.ok(at('hand',id,who),'discarded before both choices');
    }else{
-    for(const pick of picks)for(const uid of pick.uids)moved('hand','grave',uid,pick.p);
+    for(const pick of picks)for(const uid of pick.uids){
+     const n=next();
+     if(n?.op==='discardChosen'&&n.p===pick.p&&n.uid===uid){
+      assert.equal(n.source,t.source);
+      assert.equal(n.afterDiscard321?.op,'g34_JadencaDiscardResult2731');
+      assert.deepEqual(n.afterDiscard321.picks,picks);
+      assert.ok(at('hand',uid,pick.p)&&!at('grave',uid,pick.p));
+     }else moved('hand','grave',uid,pick.p);
+    }
    }
   };
  }

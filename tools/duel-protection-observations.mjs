@@ -43,7 +43,9 @@ export function protectionExpectation(s,a,e){
    for(const id of pair){
     assert.ok(!s.players[p].shields.some(x=>x.uid===id));
     assert.ok(s.players[p].hand.some(x=>x.uid===id));
-    assert.ok(!s.triggers?.some(x=>x.uid===id));
+    const queue=s.triggers;
+    const eligible=Array.isArray(queue)?queue:[...(queue?.declared??[]),...(queue?.undeclared??[])];
+    assert.ok(!eligible.some(x=>(x.uid??x)===id)&&!queue?.eligibleFaces?.[id]);
    }
   };
  }

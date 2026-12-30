@@ -1512,7 +1512,17 @@ function destroyReplacementCards(s,p,uids,snapshot=null){
  const prune=x=>{const below=(x.under||[]).flatMap(prune);if(ids.has(x.uid))return below;if(below.length)x.under=below;else delete x.under;return [x];};
  for(const top of tops){const selected=layers(top).filter(x=>ids.has(x.uid)),index=own.battle.indexOf(top),wasEvolution=isEvolution(top),survivors=prune(top);if(ids.has(top.uid)&&!wasEvolution){selected.push(...survivors.flatMap(layers));survivors.length=0;}
   if(ids.has(top.uid)&&!wasEvolution)rememberBattleGrave(s,p,selected.filter(x=>!ids.has(x.uid)),null,ids);
-  if(ids.has(top.uid)){own.battle.splice(index,1,...survivors);const base=survivors[0];if(base){const underEntered=base.originalEntryTurn??base.entered??0;base.originalEntryTurn??=underEntered;for(const k of['tapped','entered','buff','unblocked','tapLocks','buffSources','unblockSpellCost','powerModifiers','skipUntap','gospelSpeed','g19Protected','g19Blocker','justDiverActive','g393JCopies','g393JZero'])if(top[k]!==undefined)base[k]=structuredClone(top[k]);base.entered=underEntered;extra.inherit(s,top,base);}if(s.attack)for(const k of['attacker','target','blockUid'])if(s.attack[k]===top.uid){if(base)s.attack[k]=base.uid;else s.attack=null;break;}}
+  if(ids.has(top.uid)){
+   // Paying with individual cards removes only those layers. Apply 801.4a-b
+   // to what remains, without running another leave replacement.
+   const [base,...rest]=reconstructSources(s,p,{...top,under:survivors});
+   own.battle.splice(index,1,...(base?[base]:[]));
+   if(base){
+    if(rest.length)(base.under??=[]).push(...rest);
+    inheritReconstruction(s,top,base);
+   }
+   redirectReconstructedAttack(s,top,base);
+  }
   for(const x of selected){if(card(x.cardId)?.carolReturns)skipCarolReturn.add(x);clearBattleState(x,'grave');addZone(s,own,'grave',x);}
  }
  refreshDynamicTypes(s);
@@ -4510,17 +4520,46 @@ function handReturnOrder2438(s){
  batch.rows=[rows[0],...batch.rows.filter(r=>r!==rows[0])];
  return false;
 }
+// 801.4c-d: effects follow the permanent, entry time follows the physical
+// card. Fields and other non-creature, non-Tamaseed cards return upright.
+function inheritReconstruction(s,top,base){
+ base.originalEntryTurn??=base.entered??0;
+ base.entered=base.originalEntryTurn;
+ for(const key of ['buff','unblocked','tapLocks','buffSources','unblockSpellCost','powerModifiers','skipUntap','gospelSpeed','g19Protected','g19Blocker','justDiverActive','g393JCopies','g393JZero']){
+  if(top[key]!==undefined)base[key]=structuredClone(top[key]);
+ }
+ const type=card(base).type;
+ if(type==='creature'||type==='seed')base.tapped=!!top.tapped;
+ else {base.tapped=false;delete base.g1175DSwitched;}
+ extra.inherit(s,top,base);
+}
+function redirectReconstructedAttack(s,top,base){
+ const attack=s.attack;
+ if(!attack)return;
+ // A declared block remains a block even if the survivor loses Blocker.
+ for(const key of ['attacker','target','blockUid','g209BlockingUid']){
+  if(attack[key]!==top.uid)continue;
+  if(!base){s.attack=null;return;}
+  attack[key]=base.uid;
+ }
+}
 // App-only Soul policy: every direct material is an independent reconstruction bundle.
 function soulActive2770(s,x){return !!x&&!x.sealed&&!x.faceDown&&!nonleaveIgnored2456(s,x)&&!!effectiveCard(x,s).g2770Soul;}
 function splitSoul2770(s,p,top,keepFirst=false){
  if(!soulActive2770(s,top)||!top.under?.length)return false;
- const bundles=top.under.slice(),survivors=[],shared=['tapped','buff','unblocked','tapLocks','buffSources','unblockSpellCost','powerModifiers','skipUntap','gospelSpeed','g19Protected','g19Blocker','justDiverActive','g393JCopies','g393JZero'];
+ const bundles=top.under.slice(),survivors=[];
  delete top.under;
- for(const node of bundles){const holder={...top,under:[node]};const roots=reconstructSources(s,p,holder);if(!roots.length)continue;const [base,...rest]=roots;if(rest.length)(base.under??=[]).push(...rest);const entered=base.originalEntryTurn??base.entered??0;for(const key of shared)if(top[key]!==undefined)base[key]=structuredClone(top[key]);base.entered=entered;base.originalEntryTurn??=entered;if(!keepFirst||survivors.length)extra.inherit(s,top,base);survivors.push(base);}
+ for(const node of bundles){
+  const [base,...rest]=reconstructSources(s,p,{...top,under:[node]});
+  if(!base)continue;
+  if(rest.length)(base.under??=[]).push(...rest);
+  // The regular leave path installs and processes its first survivor below.
+  if(!keepFirst||survivors.length)inheritReconstruction(s,top,base);
+  survivors.push(base);
+ }
  if(keepFirst&&survivors.length)top.under=[survivors.shift()];
  s.players[p].battle.push(...survivors);
- const first=keepFirst?top.under?.[0]:survivors[0];
- if(!keepFirst&&s.attack)for(const key of['attacker','target','blockUid'])if(s.attack[key]===top.uid){if(first)s.attack[key]=first.uid;else s.attack=null;break;}
+ if(!keepFirst)redirectReconstructedAttack(s,top,survivors[0]);
  log(s,p,'appSoulReconstruct2770','暫定仕様：進化元を別々の束に再構築（新たに出た時の能力は使わない）',{cardId:top.cardId});return true;
 }
 function reconstructSoul2770(s,p,top){if(soulActive2770(s,top))splitSoul2770(s,p,top,true);return reconstructSources(s,p,top);}
@@ -5325,13 +5364,11 @@ function advanceLeaving(s){if(s.lossEvent)return;
    if(!soulActive2770(s,top)&&card(base.cardId).g393JWDFaces)base.g393JWDBack=row.plan.g2623ReconstructFace===1;
    const reconstructAuras2275=attachedAuras1352(s,row.player,top);
    for(const aura of reconstructAuras2275)aura.auraTo1352={uid:base.uid,incarnation:base.incarnation||0};
-   const underEntered=base.originalEntryTurn??base.entered??0;underCardsLeft(s,row.player,top,1);const index=own.battle.indexOf(top);own.battle[index]=base;if(other.length)(base.under??=[]).push(...other);
-   // Rule801.4c: retain the surviving physical card's original visit, including older saves.
-   // The new evolution top's entry time must not give an old buried creature summoning sickness.
-   base.originalEntryTurn??=underEntered;
-   for(const key of ['tapped','entered','buff','unblocked','tapLocks','buffSources','unblockSpellCost','powerModifiers','skipUntap','gospelSpeed','g19Protected','g19Blocker','justDiverActive','g393JCopies','g393JZero'])if(top[key]!==undefined)base[key]=structuredClone(top[key]);base.entered=underEntered;
-   if(s.attack?.attacker===top.uid)s.attack.attacker=base.uid;if(s.attack?.target===top.uid)s.attack.target=base.uid;
-   extra.inherit(s,top,base);
+   underCardsLeft(s,row.player,top,1);
+   own.battle[own.battle.indexOf(top)]=base;
+   if(other.length)(base.under??=[]).push(...other);
+   redirectReconstructedAttack(s,top,base);
+   inheritReconstruction(s,top,base);
    if(!canPlaceAbove2275(s,base)){
     for(const aura of reconstructAuras2275){extra.leaving(s,row.player,aura,false,batch.snapshot,'grave',false);remove(own.battle,aura.uid);clearBattleState(aura,'grave');}
     if(reconstructAuras2275.length)addZone(s,row.player,'grave',...reconstructAuras2275);
@@ -7964,7 +8001,7 @@ function advanceAttack(s){if(s.lossEvent)return;
   s.attack.stage='block';s.decision={type:'block',player:1-s.active};
  }
  else if(s.attack.stage.startsWith('redirecting')||s.attack.stage==='unblocked482')resolveAttack(s,null);
- else if(s.attack.stage==='blockedEffects'){const a=s.players[s.active].battle.find(x=>x.uid===s.attack.attacker),b=s.players[1-s.active].battle.find(x=>x.uid===s.attack.blockUid);if(a&&b&&!blockedBattle484(s,a))battle(s,s.active,a,1-s.active,b,a.uid,false,s.attack.g695BlockUntap,true);s.attack=null;}
+ else if(s.attack.stage==='blockedEffects'){const a=s.players[s.active].battle.find(x=>x.uid===s.attack.attacker),b=s.players[1-s.active].battle.find(x=>x.uid===s.attack.blockUid);if(a&&b&&!b.sealed&&isCreature(s,b)&&!blockedBattle484(s,a))battle(s,s.active,a,1-s.active,b,a.uid,false,s.attack.g695BlockUntap,true);s.attack=null;}
 }
 // Capture conditional Slayer at the start of battle, alongside ordinary Slayer.
 function slayerCount534(s,x,y){const c=effectiveCard(x,s);return(c.slayer?(c.g208SlayerCount||1):0)+(c.g534SlayerColors?.some(color=>civilizations(effectiveCard(y,s)).includes(color))?1:0)+(c.g2561GodSlayer&&String(effectiveCard(y,s).race||'').includes('ゴッド')?1:0);}
