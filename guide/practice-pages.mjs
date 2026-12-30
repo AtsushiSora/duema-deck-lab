@@ -35,7 +35,7 @@ export function practiceHighlight(report,now=Date.now()){
 }
 export function practicePages(render,counts){
  for(const [id,label,title,desc,cta,route,steps,q,a] of lessons){
-  const more=lessons.filter(row=>row[0]!==id).map(([key,name])=>'<a href="'+paths[key]+'">'+e(name)+' →</a>').join('');
+  const more=[...lessons,...challenges].filter(row=>row[0]!==id).map(([key,name])=>'<a href="'+paths[key]+'">'+e(name)+' →</a>').join('');
   render(paths[id],title,desc,`<article class="learn-game"><div class="learn-intro"><small>デュエマデッキラボ　／　${label}</small>
     <h1>${title.split('｜')[0]}</h1><p>${desc}</p>
     <a class="btn" href="${origin}/#${route}">${cta} →</a></div>
@@ -45,5 +45,42 @@ export function practicePages(render,counts){
     ${id===27?`<h2>CPU戦と友達対戦の違い</h2><p>登録せずに操作を試すならCPU戦へ。友達と遊ぶときはホームの「対戦する」から「オンライン対戦」を開き、招待リンクを共有します。</p><p>いきなり勝負する前に手札の使い方を覚えたい方は、<a href="${paths[26]}">一人回しで初手の使い方を練習</a>できます。</p>`:''}
     <h2>次に試すデッキ</h2><p>${id===30||id===29?'同じ相手と比べるなら、<a href="/decks/meta/jokers/">赤零ジョーカーズ</a>の攻撃役を止められるか、入れ替えの前後で確認しましょう。':id===26?'まずは<a href="/decks/budget/">低予算デッキ</a>で、2ターン目に使えるカードを何枚残せたかを確認しましょう。':'<a href="/decks/practice/">大会・新弾デッキ</a>から、自分で使うか、相手にして練習するかを選べます。'}</p>
     <h2>${q}</h2><p>${a}</p><nav aria-label="ほかの練習方法">${more}<a href="${paths[16]}">環境デッキ →</a></nav></article>`);
+ }
+}
+
+
+// Dedicated landing pages for distinct play styles. The links open setup, never a live room.
+const challenges=[
+ [31,'オンライン対戦','デュエマのオンライン対戦｜友達を招待する方法とランダム対戦',
+  'スマホとPCでデュエマの友達対戦を始める手順を紹介。招待リンクやコードで合流する方法と、ランダム対戦で相手を探すときのデッキ形式の確認方法をまとめました。',
+  'オンライン対戦を開く','online','友達を招待する手順',[
+   'お互いにGoogleでログインし、「使うデッキ」で対戦可能な40枚を選びます。デッキがない場合は、デッキライブラリから使いたいデッキを保存しましょう。',
+   '「友達と対戦」を開き、片方が部屋を作ります。もう片方に招待リンクかコードを個別に送りましょう。',
+   '招待された人はリンクを開くかコードを入力して参加します。相手が入るまで、招待した側は同じ部屋で待ちます。'],
+   '友達が見つからないときは？','お互いが別々に部屋を作っていないか、同じコードを使っているかを確認しましょう。ランダム対戦では友達を指定できません。使うデッキと同じ形式の相手を探します。'],
+ [32,'連勝チャレンジ','デュエマの連勝チャレンジ｜同じ40枚で挑むCPU対戦',
+  'デッキを固定し、ランダムに選ばれる最強設定のCPUに負けるまで挑戦。連勝記録を伸ばすために初手と守りを見直す手順を紹介します。',
+  '挑戦するデッキを選ぶ','endurance','負けた試合から40枚を見直す',[
+   '挑戦前に、先攻でも後攻でも序盤に使えるカードを数えます。必要な文明をマナに置けるかも確認します。',
+   '勝ったら同じデッキで次の相手へ。対戦相手は毎回ランダムなので、同じデッキと続けて当たることもあります。',
+   '負けたら、手札にあっても使えなかったカードと、その理由を振り返ります。次の挑戦では変更点を1つに絞り、同じ場面で動けるか比べましょう。'],
+   '連勝中にデッキは変更できる？','挑戦中は同じデッキを使います。苦手な相手を繰り返し練習したいときは、通常のCPU対戦で相手を指定しましょう。'],
+ [33,'レジェンドデュエル','デュエマのレジェンドデュエル｜シリーズの選び方と裏の解放条件',
+  '勝舞編や勝太編、ジョー編、ウィン編など、好きなシリーズからCPUに挑戦。未撃破の相手の確認方法や、裏の対戦を解放する条件を解説します。',
+  'シリーズを選ぶ','legend','遊びたいシリーズから始める',[
+   'シリーズ名と撃破人数を見て、挑戦する編を選びます。迷ったら、好きな主人公のいる編から始めましょう。',
+   '相手を選んだら「40枚を見る」で、序盤に出てきそうなカードと切り札を確認します。切り札が出る前に攻めるか、対処するカードを残すか決めます。',
+   '同じ編でまだ勝っていない相手に挑みます。最後の相手を倒したら、その編の一覧に戻って裏の対戦を確認しましょう。'],
+   '裏が表示されないのはなぜ？','その編の全員に勝つと裏に挑戦できます。別の編を先に制覇する必要はありません。まずは選んだ編の撃破人数を確認しましょう。']
+];
+export function challengePages(render){
+ for(const [id,label,title,desc,action,route,heading,steps,q,a] of challenges){
+  const more=[...challenges,...lessons.slice(0,3)].filter(([n])=>n!==id)
+   .map(([n,name])=>'<a href="'+paths[n]+'">'+e(name)+' →</a>').join('');
+  render(paths[id],title,desc,`<article class="learn-game"><div class="learn-intro"><small>デュエマデッキラボ　／　${label}</small>
+   <h1>${title.split('｜')[0]}</h1><p>${desc}</p><a class="btn" href="${origin}/#start=${route}">${action} →</a></div>
+   <h2>${heading}</h2><ol>${steps.map(s=>'<li>'+e(s)+'</li>').join('')}</ol>
+   <h2>${q}</h2><p>${a}</p><p><a href="/decks/practice/">大会・新弾デッキの40枚を見る →</a></p>
+   <nav aria-label="ほかの練習方法">${more}</nav></article>`);
  }
 }

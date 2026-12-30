@@ -1,3 +1,4 @@
+import {dailyCron} from './daily.mjs';
 // Assemble the app, guide and same-origin battle API for Cloudflare. Never deploy or copy the private ad files.
 import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -44,7 +45,7 @@ for(const file of files){
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src)
-      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach1"></script></head>':'</head>')
+      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach2"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
@@ -97,6 +98,8 @@ const config={name:'duema-deck-lab-guide',main:'./worker.mjs',compatibility_date
 const namespace=process.env.GUIDE_RANKING_KV_ID;
 const deployConfig=namespace?stageRanking(directory,config,cards,namespace,process.env.GUIDE_PRICE_SYNC==='1'):config;
 if(activityId){
+  deployConfig.triggers={...deployConfig.triggers,crons:[...new Set([...(deployConfig.triggers?.crons??[]),dailyCron])]};
+  copyFileSync(join(root,'guide/daily.mjs'),join(directory,'daily.mjs'));
   deployConfig.d1_databases=[{binding:'ACTIVITY',database_name:'decklab-activity',database_id:activityId}];
   deployConfig.assets.run_worker_first=[...deployConfig.assets.run_worker_first,'/api/activity'];
   copyFileSync(join(root,'guide/activity.mjs'),join(directory,'activity.mjs'));

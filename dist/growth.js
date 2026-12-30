@@ -1,7 +1,7 @@
 // Opt-in per browser, never send account, deck or room identifiers.
 const screens=['home','duel','endurance','offline','records','tournament','deck','account','online','online-match','editor','challenge','strongest','beginner','practice','battle','analysis','history','manual','replay'];
 const key='decklab.activity.v1';
-export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Date.now){
+export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Date.now,source='',tab=null){
  const read=()=>{try{return JSON.parse(storage.getItem(key))}catch{return null}};
  const save=value=>{try{storage.setItem(key,JSON.stringify(value));return true}catch{return false}};
  const pending=new Set();
@@ -18,6 +18,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
     const current=read();
     if(result.ok&&mode==='visit'&&current?.browser===entry.browser){
      const fresh={browser:entry.browser,screens:current.screens===true,online:current.online===true,[unique]:true};
+     if(current.journey===true)fresh.journey=true;
      if(current.funnel?.day===day)fresh.funnel=current.funnel;
      for(const k of ['member','guest'])if(current[day+k])fresh[day+k]=true;
      if(current.guide===true){
@@ -47,7 +48,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   const entry=read();
   if(!entry?.browser)return false;
   if(on)entry.guide=true;
-  else {delete entry.guide;delete entry['guide-open'];delete entry['guide-arrival'];}
+  else {clearPost();delete entry.guide;delete entry['guide-open'];delete entry['guide-arrival'];}
   return save(entry);
  }
  async function guide(arrival=false){
@@ -67,6 +68,42 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
  // Only new opt-ins. Scope to their first JST day. Session tokens stay local.
  let firstOnline=null;
  const today=()=>new Date(now()+32400000).toISOString().slice(0,10);
+ // A public X link can identify a post, never a referrer URL or an X account.
+ // Keep attribution in this tab. Only a consented guide arrival may carry it to the app.
+ let campaign=postCode(source),landingDay=today();
+ const clearPost=()=>{try{tab?.removeItem(key+'.post')}catch{}};
+ function rememberPost(continuation=false){
+  const entry=read();
+  if(!entry?.browser||entry.journey!==true||entry.guide!==true){clearPost();return}
+  if(continuation)arriveFromGuide();
+  if(!campaign||landingDay!==today()){clearPost();return}
+  try{tab?.setItem(key+'.post',JSON.stringify({browser:entry.browser,day:today(),code:campaign}))}catch{}
+ }
+ function arriveFromGuide(){
+  const entry=read();
+  if(campaign||!entry?.browser||entry.guide!==true||entry.journey!==true)return;
+  try{
+   const from=JSON.parse(tab?.getItem(key+'.post')||'null');
+   if(from?.browser===entry.browser&&from.day===today()){
+    campaign=postCode(from.code);
+    landingDay=today();
+   }
+  }catch{}
+ }
+ const delivered=new Set();
+ async function journey(stage){
+  const entry=read();
+  if(!entry?.browser||entry.journey!==true||!['guide','app','start'].includes(stage))return;
+  const post=landingDay===today()?campaign:'';
+  if(stage==='guide'&&entry.guide!==true)return;
+  const id=[today(),entry.browser,stage,post].join('/');
+  if(delivered.has(id))return;
+  delivered.add(id);
+  try{
+   const result=await send({browser:entry.browser,stage,post});
+   if(!result.ok)delivered.delete(id);
+  }catch{delivered.delete(id)}
+ }
  function enroll(member){
   const entry=read();
   if(!entry?.browser||entry.funnel)return;
@@ -88,9 +125,19 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
    await send({browser:entry.browser,audience:member?'member':'guest',mode,game:'funnel'});
   }catch{/* This optional sample cannot block a match or a deck save. */}
  }
- return {enroll,milestone,mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
-  set(on){hidden=false;return save(on?{...read(),browser:read()?.browser||uuid(),screens:true,online:true}:null)}};
+ return {journey,rememberPost,arriveFromGuide,journeyEnabled:()=>read()?.journey===true,enroll,milestone,mark,visibility,online,guide,setGuide,guideEnabled:()=>read()?.guide===true,onlineEnabled:()=>read()?.online===true,enabled:()=>!!read()?.browser,screensEnabled:()=>read()?.screens===true,
+  set(on,journey=false){
+   hidden=false;
+   if(!on){delivered.clear();clearPost();campaign='';return save(null)}
+   const old=read();
+   return save({...old,browser:old?.browser||uuid(),screens:true,online:true,journey:journey||old?.journey===true});
+  }};
 
+}
+export function postCode(value){
+ if(typeof value!=='string'||!/^20\d{6}-(?:0[1-9]|[1-9]\d)$/.test(value))return '';
+ const day=value.slice(0,4)+'-'+value.slice(4,6)+'-'+value.slice(6,8);
+ return Number.isFinite(Date.parse(day))&&new Date(day).toISOString().slice(0,10)===day?value:'';
 }
 export function fromGuide(referrer,origin){
  try{
@@ -102,9 +149,17 @@ export function siteActivity(){
  if(!globalThis.document?.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return null;
  try{
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return null;
-  return activityClient(window.localStorage,data=>fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}));
+  let tab;
+  try{tab=window.sessionStorage}catch{}
+  return activityClient(window.localStorage,data=>fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}),undefined,undefined,new URLSearchParams(location.search).get('dlx'),tab);
  }catch{return null}
 }
 export function matchMode(b){
  return b.endurance?'streak':b.challengeId?'legend':b.strongestCPU?'strongest':b.tournamentId?'cup':b.ranked?'rank':b.offline?'event':'cpu';
+}
+// A joining player can receive the opening board after the first move.
+// game.actions is an array of legal choices, not a move counter.
+export function onlineOpening(room,previous){
+ return room?.phase==='playing'&&[0,1].includes(room.seat)&&room.game?.turn===1&&
+  (previous?.code!==room.code||previous?.phase!=='playing'||!previous?.game);
 }

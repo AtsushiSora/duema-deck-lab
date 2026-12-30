@@ -681,7 +681,8 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><small data-fit-count aria-live="polite"></small>
 <div data-matches></div><button class="sub" type="button" data-fit-more hidden></button></details></div>`;
-import {practicePages} from './practice-pages.mjs';
+import {practicePages,challengePages} from './practice-pages.mjs';
+challengePages(render);
 practicePages(render,process.env.DECKLAB_WEEK_COUNTS?JSON.parse(readFileSync(process.env.DECKLAB_WEEK_COUNTS,'utf8')):null);
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
   '<h1>デッキ紹介</h1><a class="archive-entry" href="/decks/practice/">大会・新弾デッキ <span>40枚を見てCPU対戦 →</span></a><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);

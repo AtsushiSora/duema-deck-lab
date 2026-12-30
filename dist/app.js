@@ -5,7 +5,7 @@ import {selectionProgressModel} from './selection-progress.js';
 import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage} from './result-share.js?v=0.722.128';
 import {onlineObserver,onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
-import {siteActivity,matchMode,fromGuide} from './growth.js?v=reach1';
+import {siteActivity,matchMode,fromGuide,onlineOpening} from './growth.js?v=reach2';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -199,7 +199,7 @@ function activitySetting(){
  return '<button class="btn sm" data-action="activity-info">利用状況の集計 · '+(activity.enabled()?'参加中':'任意')+'</button>';
 }
 function activityInfo(){
- showDialog('利用状況の集計', '<p>遊びやすさの改善にご協力いただけますか？</p><p class="small">このブラウザにランダムな番号を保存し、利用日、ログインの有無、新規参加当日の初対戦の開始・完了とデッキ保存の有無、終了した対戦の種類と重複防止用の番号を集計します。画面の集計に参加すると、アプリを閉じたり別のタブに移ったりしたときの画面の種類を1日1件、最後の分だけ保存します。オンラインでは、待機・成立・取消、待ち秒数、参加・通信中断・終了、再戦の有無、時間帯と集計専用の番号も記録します。氏名、アカウントID、ルーム番号、デッキや勝敗は送りません。集計対象は直近60日です。</p><p>参加は任意です。アカウント画面からいつでも停止できます。</p>'+(activity.enabled()?'<p class="small">紹介サイトの集計は別途任意です。同じ番号で紹介サイトの閲覧と、そこから対戦アプリを開いたかを日別に記録します。閲覧URLや検索語は送りません。</p>':'')+'<div class="stack">'+(activity.enabled()?'<button class="btn" data-action="activity-guide">'+(activity.guideEnabled()?'紹介サイトの集計を停止':'紹介サイトの集計にも参加')+'</button>':'')+(activity.enabled()&&!activity.onlineEnabled()?'<button class="btn" data-action="activity-screens">画面・オンラインの集計にも参加する</button>':'')+'<button class="btn primary" data-action="activity-toggle">'+(activity.enabled()?'集計を停止する':'画面・オンラインの集計を含めて参加する')+'</button></div>');
+ showDialog('利用状況の集計', '<p>遊びやすさの改善にご協力いただけますか？</p><p class="small">このブラウザにランダムな番号を保存し、利用日、ログインの有無、新規参加当日の初対戦の開始・完了とデッキ保存の有無、終了した対戦の種類と重複防止用の番号を集計します。画面の集計に参加すると、アプリを閉じたり別のタブに移ったりしたときの画面の種類を1日1件、最後の分だけ保存します。オンラインでは、待機・成立・取消、待ち秒数、参加・通信中断・終了、再戦の有無、時間帯と集計専用の番号も記録します。氏名、アカウントID、ルーム番号、デッキや勝敗は送りません。集計対象は直近60日です。</p><p class="small">流入・対戦開始の集計では、アプリを開いた日と対戦を始めた日、専用リンクのX投稿番号を記録します。Xのアカウントや閲覧URLは送りません。紹介サイトは別途参加した場合のみ対象です。</p><p>参加は任意です。アカウント画面からいつでも停止できます。</p>'+(activity.enabled()?'<p class="small">紹介サイトの集計は別途任意です。同じ番号で紹介サイトの閲覧と、そこから対戦アプリを開いたかを日別に記録します。閲覧URLや検索語は送りません。</p>':'')+'<div class="stack">'+(activity.enabled()?'<button class="btn" data-action="activity-guide">'+(activity.guideEnabled()?'紹介サイトの集計を停止':'紹介サイトの集計にも参加')+'</button>':'')+(activity.enabled()&&(!activity.onlineEnabled()||!activity.journeyEnabled())?'<button class="btn" data-action="activity-screens">画面・オンライン・流入と対戦開始の集計にも参加する</button>':'')+'<button class="btn primary" data-action="activity-toggle">'+(activity.enabled()?'集計を停止する':'説明した集計に参加する（紹介サイトを除く）')+'</button></div>');
 }
 function appLocalStorage(){try{return localStorage;}catch{return null;}}
 function deckTagsHTML(deck){return `<div class="deck-tags">${normalizeDeckTags(deck.tags).map(tag=>`<button class="deck-tag" data-action="filter-deck-tag" data-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div>`;}
@@ -2205,7 +2205,10 @@ function beginManualBattle(d,o,{trial=false,ranked=false,endurance=null,legendEx
  if(strongestCPU){arrangeStrongestCPU(state,strongestCPU.expert?strongestCPU.profile:null);state.strongestCPU={key:strongestCPU.key,version:STRONGEST_BUILD_VERSION,learningRevision:strongestCPU.learningRevision||0,expert:!!strongestCPU.expert,orderAdjusted:true};}
  battle={state,decks:clone([d,o]),...(trial?{trial:true}:{}),...(ranked?{ranked:true}:{}),...(endurance?{endurance}:{}),...(offline?{offline}:{}),...(strongestCPU?{strongestCPU:clone(strongestCPU)}:{}),practice:spectator?false:practice,spectator,manualGame:game,...(preparedPractice?{practiceScenario:clone(preparedPractice.scenario)}:{}),...(tournamentId?{tournamentId,tournamentMatchId,tournamentExhibition}:{}),...(challengeId?{challengeId,challengeGame:game}:{})};
  if(select){saved.selected=d.id;persist();}
- if(!spectator&&!preparedPractice)activity?.milestone?.('start',!!accountState.user,battle.manualGame);
+ if(!spectator&&!preparedPractice){
+  void activity?.journey?.('start');
+  activity?.milestone?.('start',!!accountState.user,battle.manualGame);
+ }
  if(!spectator&&!preparedPractice&&saved.decks.some(x=>x.id===d.id))keepCareer(rememberDeck(career,d.id));
  aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battleUndo=[];selectedHand=null;manualUI=newBattleUI();view='manual';render();window.scrollTo(0,0);scheduleAI();
 }
@@ -3209,7 +3212,10 @@ function ensureOnlineClient(){
  }
  if(state.transport?.phase==='repaired'||old?.revision!==state.room?.revision||old?.code!==state.room?.code){onlinePage=0;onlineSelected=null;onlinePending=null;onlineActionsOpen=!!state.room?.game?.decision&&state.room?.game?.actor===state.room?.seat||['finished','expired'].includes(state.room?.phase);}const room=state.room;
  if(room?.game&&[0,1].includes(room.seat)&&state.connected){
-  if(room.phase==='playing'&&(old?.code!==room.code||old?.phase!=='playing'||!old?.game))activity?.milestone?.('start',true,room.code,true);
+  if(room.phase==='playing'&&(old?.code!==room.code||old?.phase!=='playing'||!old?.game)){
+   if(onlineOpening(room,old))void activity?.journey?.('start');
+   activity?.milestone?.('start',true,room.code,true);
+  }
   if(room.phase==='finished'&&([0,1].includes(room.game.winner)||['draw','mutual-loss'].includes(room.game.outcome?.kind)))activity?.milestone?.('finish',true,room.code,true);
  }
  if(room?.phase==='finished'&&room.game&&room.seat>=0){saved.onlineHistory||=[];if(!saved.onlineHistory.some(x=>x.code===room.code&&x.uid===accountState.user?.uid)){if(room.seat===0&&([0,1].includes(room.game.winner)||['draw','mutual-loss'].includes(room.game.outcome?.kind)))activity?.mark(true,room.arena?.mode==='random'?'random':'friend');
@@ -3456,8 +3462,8 @@ document.addEventListener('click',async event=>{
  if((action==='activity-toggle'||action==='activity-screens')&&activity){
   const on=action==='activity-screens'||!activity.enabled();
   onlineMetrics.clear();
-  if(!activity.set(on)){toast('ブラウザの保存設定を確認してください');return;}
-  if(on){activity.mark(!!accountState.user);if(action==='activity-toggle')activity.enroll?.(!!accountState.user);}
+  if(!activity.set(on,true)){toast('ブラウザの保存設定を確認してください');return;}
+  if(on){activity.mark(!!accountState.user);void activity.journey('app');if(action==='activity-toggle')activity.enroll?.(!!accountState.user);}
   closeDialog();render();toast(on?'集計へのご協力ありがとうございます':'集計を停止しました');return;
  }
  if(action==='share-player'&&view==='account'){
@@ -4262,11 +4268,16 @@ window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK|
 async function boot(){try{
  activity=siteActivity();
  if(activity){
-  if(fromGuide(document.referrer,location.origin))void activity.guide(true);
+  if(fromGuide(document.referrer,location.origin)){
+   activity.arriveFromGuide();
+   void activity.guide(true);
+  }
+  void activity.journey('app');
   const screen=()=>view==='online'&&onlineState.room?.phase==='playing'?'online-match':view;
   const visibility=hidden=>activity.visibility(hidden,screen(),!!accountState.user);
   document.addEventListener('visibilitychange',()=>{
    visibility(document.hidden);
+   if(!document.hidden)void activity.journey('app');
    if(!document.hidden&&['signed-in','signed-out'].includes(accountState.phase))activity.mark(!!accountState.user);
   });
   window.addEventListener('pagehide',()=>visibility(true));
@@ -4285,12 +4296,13 @@ async function boot(){try{
   render();
  }
  if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
- if(/^#start=(manual|auto|legend|endurance)$/.test(location.hash)){
+ if(/^#start=(manual|auto|legend|endurance|online)$/.test(location.hash)){
   const route=location.hash.slice(7);
   history.replaceState(history.state??null,'',location.pathname+location.search);
   if(resumed||returned||battle||edit||view!=='home'||dialog.open||updateResumeRecovery){toast('再開中のデータを優先しました');return;}
   if(route==='auto'||route==='manual')prepareMatch(route);
   else if(route==='endurance'){view='endurance';render();}
+  else if(route==='online'){view='online';render();void initOnline();}
   else {
    await loadChallengeDecks();
    if(view==='home'&&!edit&&!battle&&!dialog.open){view='challenge';legendStages=true;render();}

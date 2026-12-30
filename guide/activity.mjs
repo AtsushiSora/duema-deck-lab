@@ -1,9 +1,13 @@
+import {dailyCron,dailyReport,validPost,recordJourney} from './daily.mjs';
 // Reports run privately in D1. No public read endpoint.
 const uuid=/^[a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12}$/;
 const screens=['home','duel','endurance','offline','records','tournament','deck','account','online','online-match','editor','challenge','strongest','beginner','practice','battle','analysis','history','manual','replay'];
 const modes=['cpu','legend','streak','strongest','cup','rank','event','friend','random'];
 export function withActivity(site){
- return {...site,async fetch(request,env,ctx){
+ return {...site,async scheduled(event,env,ctx){
+  if(event.cron===dailyCron)return dailyReport(env.ACTIVITY);
+  return site.scheduled?.(event,env,ctx);
+ },async fetch(request,env,ctx){
   const url=new URL(request.url);
   if(url.pathname!=='/api/activity')return site.fetch(request,env,ctx);
   const reply=status=>new Response(null,{status,headers:{'Cache-Control':'no-store'}});
@@ -25,6 +29,12 @@ export function withActivity(site){
    }
    data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,n)));
   }catch{return reply(400)}
+  if(data?.post!==undefined){
+   const {browser,stage,post}=data;
+   if(Object.keys(data).length!==3||typeof browser!=='string'||!uuid.test(browser)||
+      !['guide','app','start'].includes(stage)||!validPost(post))return reply(400);
+   try{await recordJourney(env.ACTIVITY,data);return reply(204)}catch{return reply(503)}
+  }
   if(data?.sample!==undefined){
    const {browser,sample,kind,stage,seconds,rematch}=data;
    const stages=kind==='queue'?['start','paired','cancel']:kind==='match'?['start','disconnect','finish','abort']:[];
