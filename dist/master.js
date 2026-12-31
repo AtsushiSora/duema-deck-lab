@@ -1,5 +1,14 @@
 // Nothing private is bundled with the client. The Worker authorizes every read and write.
 const sections={overview:'利用者',battles:'対戦',popular:'人気',reach:'集客',shop:'楽天',support:'お問い合わせ',site:'サイト管理'};
+const menuIcons={
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ people:'M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7 M15 3.5a3.5 3.5 0 0 1 0 6.8 M17 13a5 5 0 0 1 5 5v2',
+ pulse:'M2 12h5l3-8 4 16 3-8h5',
+ refresh:'M20 11a8 8 0 1 0-2 6 M20 4v7h-7',
+ close:'M5 5l14 14 M19 5L5 19',
+ down:'M5 9l7 7 7-7'
+};
+const icon=k=>`<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="${menuIcons[k]}"/></svg>`;
 const labels={cpu:'CPU戦',streak:'連勝チャレンジ',legend:'レジェンド',strongest:'最強CPU',cup:'大会',rank:'CPUランク戦',event:'大会・新弾',friend:'友達',random:'ランダム',online:'オンライン',simulation:'自動対戦',manual:'手動対戦',app:'対戦アプリ',guide:'紹介サイト',card:'カード詳細',cards:'カード一覧',decks:'デッキ',products:'サプライ',other:'その他',home:'ホーム',duel:'対戦メニュー',endurance:'連勝チャレンジ',offline:'大会・新弾',records:'戦績',tournament:'トーナメント',deck:'デッキ詳細',account:'アカウント','online-match':'オンライン対戦中',editor:'編集',challenge:'レジェンド',beginner:'初心者',practice:'練習',battle:'対戦準備',analysis:'分析',history:'履歴',replay:'リプレイ'};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,unit='')=>v==null?'未計測':Number(v).toLocaleString('ja-JP')+unit;
@@ -12,7 +21,7 @@ const list=(rows,name='項目',value='件数')=>!rows.length?note('この期間�
 const day=n=>new Date(Date.now()+32400000-n*86400000).toISOString().slice(0,10);
 const opts=(options,selected)=>options.map(x=>`<option${x===selected?' selected':''}>${esc(x)}</option>`).join('');
 const settings={
- members:[['at','確認日'],['total','Firebase 登録者総数']],
+ members:[['at','確認日'],['total','Firebase 登録総数（マスター含む）']],
  sales:[['since','集計開始日'],['until','終了日'],['clicks','クリック数'],['orders','注文数'],['sales','売上（円）'],['rewards','報酬（円）']],
  quota:[['at','確認日（UTC）'],['requests','Workers リクエスト'],['reads','D1 読み取り行数'],['writes','D1 書き込み行数']]
 };
@@ -25,18 +34,27 @@ function form(name,v={}){
   const date=['at','since','until'].includes(k);
   return `<label>${label}<input name="${k}" required ${date?'type="date"':'type="number" inputmode="numeric" min="0" max="1000000000"'} value="${esc(v[k]??(date?day(k==='since'?6:0):''))}"></label>`;
  }).join('');
- return `<details><summary>${notice?'掲載内容を編集':'管理者が集計値を入力・更新'}</summary><form data-save="${name}" data-rev="${v.revision||0}">${html}<button type="submit">${notice?'掲載設定を保存':'集計値を保存'}</button></form></details>`;
+ return `<details><summary>${notice?'掲載内容を編集':name==='members'?'登録数を編集':'集計値を入力・更新'}</summary><form data-save="${name}" data-rev="${v.revision||0}">${name==='members'?'<a href="https://console.firebase.google.com/project/duema-deck-lab/authentication/users" target="_blank" rel="noopener noreferrer">Firebaseで総数を確認 ↗</a>':''}${html}<button type="submit">${notice?'掲載設定を保存':'集計値を保存'}</button></form></details>`;
 }
 function chart(rows,end){
  const map=new Map(rows.map(r=>[r.day,r.n]));
- const max=Math.max(100,...map.values());
+ const max=Math.max(1,...map.values());
  return '<div class="ml-chart">'+Array.from({length:14},(_,i)=>{
   const date=new Date(Date.parse(end)-(13-i)*86400000).toISOString().slice(0,10),n=map.get(date);
-  return `<div title="${date}　${fmt(n)}"><small>${n??'–'}</small><i style="height:${n?Math.max(2,90*n/max):0}px"></i><small>${date.slice(-2)}</small></div>`;
+  return `<div title="${date}　${fmt(n)}" aria-label="${date}　${fmt(n)}" role="img"><small>${n??'–'}</small><i style="height:${n?Math.max(3,52*n/max):0}px"></i><small>${date.slice(-2)}</small></div>`;
  }).join('')+'</div>';
 }
 const offsetDay=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10);
 const trafficMetrics=[['visits','訪問数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
+function trafficShare(row,date){
+ if(!row||!row.visits||![row.google,row.bing,row.direct].every(Number.isSafeInteger))return '';
+ const rest=row.visits-row.google-row.bing-row.direct;
+ if(rest<0)return '';
+ const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest]];
+ const bars=sources.map(([,n],i)=>n?`<i class="ml-source-${i}" style="flex:${n}"></i>`:'').join('');
+ const legend=sources.map(([label,n],i)=>n?`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b></span>`:'').join('');
+ return `<div class="ml-share"><h4>${esc(date.slice(5).replace('-','/'))} の訪問元</h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
+}
 export function trafficHTML(rows,today,selected=today,source='local'){
  const previous=offsetDay(selected,-1),start=offsetDay(today,-59),live=selected===today;
  const col=(label,date)=>`<th scope="col">${label}<time datetime="${date}">${Number(date.slice(5,7))}/${Number(date.slice(8))}</time></th>`;
@@ -53,21 +71,44 @@ export function trafficHTML(rows,today,selected=today,source='local'){
   <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
   </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
-  ${table}${note('日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  ${table}${trafficShare(data.get(selected),selected)}${note('日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
   <details><summary>集計の見方</summary>${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'対戦アプリの追加集計に同意した方が対象です。紹介サイトはその集計にも同意した場合だけ含みます。全体の数値とは異なります。')}</details>`;
+}
+function overview(one,record,history,lastDay,rows){
+ // The private setting stores the full Firebase count, including the single master.
+ const total=record.total,known=Number.isSafeInteger(total)&&total>=0;
+ const members=known?fmt(Math.max(0,total-1)):'—',n=one.today;
+ const verified=known&&record.at?`<time datetime="${esc(record.at)}">${esc(record.at.replaceAll('-','/'))}</time> 確認`:'確認日未登録';
+ const account=`<div class="ml-summary">
+  <div class="ml-pair">
+   <div class="ml-members"><h3>${icon('people')}登録アカウント</h3>
+    <strong>${members}${known?'<small>件</small>':''}</strong>
+    <span>マスターを除く</span>
+   </div>
+   <div class="ml-goal"><h3>${icon('pulse')}今日の利用者</h3>
+    <strong>${n?fmt(n):'—'}<small> / 100</small></strong>
+    <span>集計参加ブラウザ</span>
+    <progress aria-label="今日の利用者目標" max="100" value="${Math.min(n,100)}"></progress>
+   </div>
+  </div>
+  <div class="ml-register">
+   <span>${known?'Firebase 総数 '+fmt(total,'件'):'登録数は未入力'}<small>${verified} · 手入力</small></span>
+   ${form('members',record)}
+  </div>
+ </div>`;
+ const timeline=box('利用者の推移',
+  numbers([['昨日',fmt(one.yesterday||null)],['直近7日',fmt(one.week||null)],['直近30日',fmt(one.month||null)]])+
+  '<h4>過去14日間の参加ブラウザ数</h4>'+chart(history,one.day)+
+  `<p class="ml-split"><span>今日の初回利用 <b>${fmt(n?one.fresh:null)}</b></span><span>再訪 <b>${fmt(n?one.returning_count:null)}</b></span></p>`+
+  '<details><summary>利用者の数え方</summary>'+note('同意したブラウザを期間ごとに集計します。端末やブラウザが異なる場合は別々に数えます。初回は保存期間内での初観測です。')+
+  note('日付は日本時間。– は記録なし。最新の日次集計は '+(lastDay||'未確認')+'。')+'</details>');
+ return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
+  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${timeline}</div>`;
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d,e]=sets,one=a[0]||{};
  const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[name(kind,x.subject),fmt(x.n)])));
- if(section==='overview'){
-  const n=one.today;
-  return `<div class="ml-goal"><span>今日の利用者（参加ブラウザ）　${esc(one.day)}</span><strong>${n?fmt(n):'—'} <small> / 100</small></strong><progress max="100" value="${Math.min(n,100)}"></progress>
-   <span>${n>=100?'目標達成！':n?'目標まであと '+(100-n):'今日の記録はまだありません'}</span></div>`+
-   box('日別アクセス','<div data-traffic aria-live="polite">'+trafficHTML(d||[],one.day)+'</div>')+
-   numbers([['昨日',fmt(one.yesterday||null)],['直近7日',fmt(one.week||null)],['直近30日',fmt(one.month||null)],['今日の初観測',fmt(n?one.fresh:null)],['今日の再訪',fmt(n?one.returning_count:null)],['登録者総数',fmt(v.total,'人')]])+
-   box('14日間の推移',chart(b,one.day)+note('日本時間の日付。– は記録なし。最新の日次集計は '+(c[0]?.day||'未確認')+'。'))+
-   box('登録者数',note(v.at?v.at+' 時点の手入力値です。':'Firebaseの管理画面で確認した総数を登録できます。')+form('members',v));
- }
+ if(section==='overview')return overview(one,v,b,c[0]?.day,d||[]);
  if(section==='battles'){
   const x=c[0],total=b.reduce((t,r)=>t+r.today,0);
   return numbers([['利用中の目安（5分以内）',fmt(one.active)],['ランダム対戦待ち',queue??'取得できません'],['今日の終了対戦',fmt(total)],['オンライン参加数（7日）',fmt(x.sessions)]])+
@@ -131,7 +172,7 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
   if(!title||entry?.isConnected)return;
   entry=document.createElement('button');
   entry.type='button';entry.className='ml-entry';
-  entry.innerHTML='<span aria-hidden="true">♛</span> 管理者メニュー <span aria-hidden="true">›</span>';
+  entry.innerHTML=icon('grid')+'管理者メニュー <span aria-hidden="true">›</span>';
   entry.onclick=open;
   title.after(entry);
  }
@@ -152,12 +193,24 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
   const el=document.createElement('dialog');
   dialog=el;
   el.className='ml-dialog';el.setAttribute('aria-labelledby','ml-title');
-  el.innerHTML=`<div class="ml-head"><h2 id="ml-title">管理者メニュー</h2><button aria-label="閉じる" data-dismiss>×</button></div>
-   <nav aria-label="管理項目">${Object.entries(sections).map(([k,s])=>`<button data-section="${k}">${s}</button>`).join('')}</nav>
-   <div class="ml-bar"><strong></strong><button data-reload>更新</button></div>
-   <p class="ml-msg" role="status"></p><div class="ml-body"></div>`;
+  const items=Object.entries(sections);
+  const buttons=rows=>rows.map(([k,s])=>`<button data-section="${k}">${s}</button>`).join('');
+  el.innerHTML=`<header class="ml-head">
+    <div class="ml-top"><h2 id="ml-title">${icon('grid')}管理者メニュー</h2>
+     <button data-reload aria-label="更新">${icon('refresh')}</button><button aria-label="閉じる" data-dismiss>${icon('close')}</button></div>
+    <nav aria-label="管理項目">${buttons(items.slice(0,4))}
+     <button data-more aria-controls="ml-extra" aria-expanded="false">その他${icon('down')}</button>
+     <div id="ml-extra">${buttons(items.slice(4))}</div>
+    </nav>
+   </header>
+   <div class="ml-bar"><strong></strong><span class="ml-msg" role="status"></span></div>
+   <div class="ml-body"></div>`;
   document.body.append(el);
   const body=el.querySelector('.ml-body'),msg=el.querySelector('.ml-msg');
+  const more=el.querySelector('[data-more]');
+  function expand(open){
+   more.setAttribute('aria-expanded',String(open));
+  }
   let current='overview',page=0;
   let selected='',trafficRequest=0;
   function bindTraffic(data,turn){
@@ -170,11 +223,15 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
     const request=++trafficRequest;
     const renderTraffic=(rows,source)=>{
      if(request!==trafficRequest||turn!==generation||el!==dialog||!allowed)return;
+     const panelHadFocus=panel.contains(document.activeElement);
+     panel.removeAttribute('aria-busy');
      panel.innerHTML=trafficHTML(rows,today,date,source);
-     if(focus)panel.querySelector(focus+':not(:disabled)')?.focus({preventScroll:true});
+     if(focus&&panelHadFocus)(panel.querySelector(focus+':not(:disabled)')||panel.querySelector('input')).focus({preventScroll:true});
     };
     if(!data.webAnalytics){renderTraffic(data.sets[3]||[],'local');return}
-    panel.innerHTML='<p class="ml-note">アクセスを取得中…</p>';
+    panel.setAttribute('aria-busy','true');
+    const caption=panel.querySelector('.ml-traffic-meta span');
+    if(caption)caption.textContent='アクセスを取得中…';
     try{
      const result=await call({action:'traffic',date});
      renderTraffic(result.rows,'cloud');
@@ -191,8 +248,12 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
   async function load(section=current,index=page,saved=false){
    if(!allowed||dialog!==el)return;
    current=section;page=index;
+   el.scrollTop=0;
+   if(more.offsetWidth&&el.querySelector('#ml-extra').contains(document.activeElement))more.focus({preventScroll:true});
+   expand(false);
+   more.classList.toggle('ml-current',items.slice(4).some(([k])=>k===section));
    const turn=++generation;
-   el.querySelector('.ml-bar strong').textContent=sections[section];
+   el.querySelector('.ml-bar strong').textContent=section==='overview'?'今日の概要':sections[section];
    el.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.section===section)));
    msg.textContent='読み込み中…';body.replaceChildren();
    try{
@@ -203,14 +264,19 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
     const names=section==='popular'?await resolveName().catch(()=>null):null;
     if(turn!==generation||!allowed||el!==dialog)return;
     body.innerHTML=reportHTML(section,data,names||((k,x)=>resolveName.basic(k,x)),caption,index)+
-     (['overview','reach','battles','shop','popular'].includes(section)?note('利用者数は集計に参加したブラウザ単位です。同じ人でも端末が違えば別々に数えます。'):'');
-    if(section==='overview')bindTraffic(data,turn);
-    msg.textContent=(saved?'保存しました。 ':'')+new Date().toLocaleTimeString('ja-JP')+' 更新';
+     (['reach','battles','shop','popular'].includes(section)?note('利用者数は集計に参加したブラウザ単位です。同じ人でも端末が違えば別々に数えます。'):'');
+    if(section==='overview'){
+     const date=data.sets[0][0].day;
+     el.querySelector('.ml-bar strong').textContent='今日の概要　'+Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日';
+     bindTraffic(data,turn);
+    }
+    msg.textContent=(saved?'保存しました。 ':'')+new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})+' 更新';
    }catch(err){if(turn===generation)msg.textContent=err.message}
   }
   el.addEventListener('click',e=>{
    const b=e.target.closest('button');if(!b)return;
    if(b.hasAttribute('data-dismiss'))el.close();
+   else if(b===more)expand(more.getAttribute('aria-expanded')!=='true');
    else if(b.hasAttribute('data-reload'))void load();
    else if(b.dataset.section)void load(b.dataset.section,0);
    else if(b.dataset.page)void load(current,Number(b.dataset.page));

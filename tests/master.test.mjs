@@ -269,3 +269,23 @@ test('権限の応答が遅れたり通信が失敗しても除外を解除し�
  }
  assert.deepEqual(decisions,[false]);
 });
+
+test('登録数は確認済みの総数からマスター1件だけを引き、利用数・未入力とは区別する',()=>{
+ const preview=setting=>reportHTML('overview',{setting,sets:[[{today:2,day:'2026-12-31'}],[],[],[]]});
+ const known=preview({total:14,at:'2026-12-31'});
+ assert.match(known,/登録アカウント[\s\S]*?<strong>13<small>件/);
+ assert.match(known,/Firebase 総数 14件/);
+ assert.match(known,/2026\/12\/31[\s\S]*手入力/);
+ assert.match(known,/今日の利用者[\s\S]*?<strong>2<small> \/ 100/);
+ assert.match(known,/name="total"[^>]*value="14"/);
+ assert.match(preview({}),/登録数は未入力/);
+ assert.match(preview({total:1}),/<strong>0<small>件/);
+ assert.doesNotMatch(preview({total:0}),/<strong>-1/);
+});
+test('流入比率は選択日だけを使い、分類なし・訪問ゼロなら表示しない',()=>{
+ const day='2026-12-31';
+ const html=row=>trafficHTML([{day,...row}],day);
+ assert.match(html({visits:10,google:2,bing:1,direct:6}),/Google <b>20%[\s\S]*その他 <b>10%/);
+ assert.doesNotMatch(html({visits:0,google:0,direct:0,bing:0}),/ml-share/);
+ assert.doesNotMatch(html({visits:2,google:1}),/ml-share/);
+});
