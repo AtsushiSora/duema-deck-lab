@@ -5,8 +5,8 @@ import {selectionProgressModel} from './selection-progress.js';
 import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineObserver,onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
-import {siteActivity,matchMode,fromGuide,onlineOpening} from './growth.js?v=reach4';
-import {homeNotice,tracking,streakGroup} from './insights.js?v=2';
+import {siteActivity,matchMode,fromGuide,onlineOpening,measurementGate} from './growth.js?v=reach5';
+import {homeNotice,tracking,streakGroup} from './insights.js?v=3';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -195,7 +195,7 @@ const sum=d=>(d?.cards||[]).reduce((s,r)=>s+r.count,0),fmt=n=>Number(n).toLocale
 function newBattleUI(){return newManualUI(saved.playbackSpeed);}
 let activity=null,masterMenu=null,showAnnouncement=null,insightCount=null;
 function publicTemplates(){return [...PRESETS,...BEGINNER_DECKS,...environmentDecks,...starterDecks]}
-function startManagement(){
+function startManagement(metrics){
  if(location.origin!=='https://duema-deck-lab.com'||!document.querySelector('meta[name="decklab-activity"]'))return;
  showAnnouncement=homeNotice();
  const basic=(kind,id)=>{
@@ -214,13 +214,44 @@ function startManagement(){
   const counts=data?.lobby?.counts;
   return Array.isArray(counts)?counts.filter(x=>x.mode==='random').length+'人':null;
  };
- let pending;
+ let pending,started=false,previous;
+ insightCount=tracking(false,metrics.allowed);
+ let last=0;
+ const beat=()=>{
+  if(metrics.allowed()&&!document.hidden&&Date.now()-last>=100000){last=Date.now();insightCount?.('pulse')}
+ };
+ function onAccess(master){
+  metrics.resolve(master);
+  if(!metrics.allowed())return;
+  if(!started){
+   started=true;
+   insightCount?.('page','app');
+   if(activity&&fromGuide(document.referrer,location.origin)){
+    activity.arriveFromGuide();
+    void activity.guide(true);
+   }
+   void activity?.journey('app');
+  }
+  beat();
+  void activity?.mark(!!accountState.user);
+ }
  function sync(){
-  const who=accountState.busy==='logout'?null:accountState.user?.uid;
+  const {phase,busy,user}=accountState;
+  const who=busy==='logout'?null:user?.uid;
+  if(busy==='logout'||busy==='login'){
+   previous=undefined;
+   metrics.pause();
+  }else if(phase==='signed-out'&&previous!==null){
+   previous=null;
+   onAccess(false);
+  }else if(who&&previous!==who){
+   previous=who;
+   metrics.pause();
+  }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=2').then(({createMaster})=>{
-   masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName});
+  pending=import('./master.js?v=3').then(({createMaster})=>{
+   masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
  }
@@ -228,12 +259,10 @@ function startManagement(){
  window.addEventListener('pagehide',()=>{void masterMenu?.identity(null)});
  window.addEventListener('pageshow',sync);
  window.addEventListener('online',sync);
- insightCount=tracking();
- if(!insightCount)return;
- insightCount('page','app');
- let last=0;
- const beat=()=>{if(!document.hidden&&Date.now()-last>=100000){last=Date.now();insightCount('pulse')}};
- beat();setInterval(beat,120000);document.addEventListener('visibilitychange',beat);
+ if(insightCount){
+  setInterval(beat,120000);
+  document.addEventListener('visibilitychange',beat);
+ }
 }
 let syncMaster=null;
 function recordPublicTemplate(){
@@ -4368,14 +4397,10 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 window.addEventListener('pagehide',()=>{saveReturnTrail();flushEditorDraft();});
 window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK||running?.saveFailed||onlineInProgress()||(battle&&!gameFinished(battle.state))){e.preventDefault();e.returnValue='';}});
 async function boot(){try{
- activity=siteActivity();
- startManagement();
+ const metrics=measurementGate(appLocalStorage());
+ activity=siteActivity(metrics.allowed);
+ startManagement(metrics);
  if(activity){
-  if(fromGuide(document.referrer,location.origin)){
-   activity.arriveFromGuide();
-   void activity.guide(true);
-  }
-  void activity.journey('app');
   const screen=()=>view==='online'&&onlineState.room?.phase==='playing'?'online-match':view;
   const visibility=hidden=>activity.visibility(hidden,screen(),!!accountState.user);
   document.addEventListener('visibilitychange',()=>{

@@ -216,3 +216,56 @@ test('Web Analyticsは管理者のみに日単位の合計を返し、取得失�
  bad=true;
  await assert.rejects(webTraffic(config,'2027-01-01',now));
 });
+
+test('確認中とマスター利用中は同意を保持し、アプリと同じブラウザの紹介サイトで集計だけ停止する',async()=>{
+ const {measurementGate,exclusionKey}=await import('../dist/growth.js');
+ const s=new Map(),storage={getItem:k=>s.get(k),setItem:(k,v)=>s.set(k,v),removeItem:k=>s.delete(k)};
+ const events=[],send=async x=>{events.push(x);return {ok:true}};
+ const gate=measurementGate(storage);
+ const client=activityClient(storage,send,()=> 'local',Date.now,'',null,gate.allowed);
+ const guide=activityClient(storage,send);
+ const app=counter(storage,send,false,()=>'',gate.allowed),shop=counter(storage,send,true,()=>'');
+ client.set(true,true);client.setExtras(true);client.setGuide(true);
+ const consent=s.get('decklab.activity.v1');
+ async function useApp(){
+  await client.mark(true);await client.mark(true,'cpu','battle');
+  await client.visibility(true,'home',true);client.visibility(false,'home',true);
+  await client.online('sample','random','start');await client.enroll(true);
+  await client.journey('app');await client.milestone('start',true,'match');
+  app('page','app');app('pulse');app('deck','env');app('victory','legend');
+ }
+ await useApp();
+ assert.deepEqual(events,[]);
+ gate.resolve(true);
+ await useApp();await guide.guide();await guide.journey('guide');
+ shop('page','card');shop('search','card1');shop('item','card1');
+ assert.deepEqual(events,[]);
+ assert.equal(s.get('decklab.activity.v1'),consent);
+ assert.equal(s.get(exclusionKey),'1');
+ assert.equal(client.enabled(),true);
+ gate.pause();assert.equal(s.get(exclusionKey),'1');
+ gate.resolve(false);
+ assert.equal(s.has(exclusionKey),false);
+ await useApp();await guide.guide();shop('item','card1');
+ assert(events.some(x=>x.mode==='visit')&&events.some(x=>x.mode==='cpu'));
+ assert(events.some(x=>x.mode==='guide-open')&&events.some(x=>x.kind==='item'));
+ const n=events.length;
+ measurementGate(storage).resolve(true);
+ await useApp();shop('item','card1');
+ assert.equal(events.length,n);
+});
+test('権限の応答が遅れたり通信が失敗しても除外を解除しない',async()=>{
+ const decisions=[];
+ let finish;
+ const delayed=new Promise(r=>{finish=r});
+ const menu=createMaster({token:async()=>'token',onAccess:v=>decisions.push(v),fetcher:async()=>delayed});
+ const check=menu.identity('before');
+ await Promise.resolve();await menu.identity(null);
+ finish(Response.json({ok:false},{status:403}));await check;
+ assert.deepEqual(decisions,[]);
+ for(const status of [503,429,401,403]){
+  const other=createMaster({token:async()=>'token',onAccess:v=>decisions.push(v),fetcher:async()=>Response.json({ok:false},{status})});
+  await other.identity('other');
+ }
+ assert.deepEqual(decisions,[false]);
+});

@@ -1,11 +1,31 @@
 // Opt-in per browser, never send account, deck or room identifiers.
 const screens=['home','duel','endurance','offline','records','tournament','deck','account','online','online-match','editor','challenge','strongest','beginner','practice','battle','analysis','history','manual','replay'];
 const key='decklab.activity.v1';
-export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Date.now,source='',tab=null){
+// Only an opt-out bit is shared with the guide and other tabs. Never use it for access control.
+export const exclusionKey='decklab.activity.exclude';
+export function excluded(storage){
+ try{return storage.getItem(exclusionKey)==='1'}catch{return true}
+}
+export function measurementGate(storage){
+ let blocked=true;
+ return {
+  pause(){blocked=true},
+  resolve(master){
+   blocked=master;
+   try{
+    if(master)storage.setItem(exclusionKey,'1');
+    else storage.removeItem(exclusionKey);
+   }catch{/* An unavailable store must not interrupt play. */}
+  },
+  allowed:()=>!blocked&&!excluded(storage)
+ };
+}
+export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Date.now,source='',tab=null,allowed=()=>!excluded(storage)){
  const read=()=>{try{return JSON.parse(storage.getItem(key))}catch{return null}};
  const save=value=>{try{storage.setItem(key,JSON.stringify(value));return true}catch{return false}};
  const pending=new Set();
  async function mark(member,mode='visit',game=''){
+  if(!allowed())return;
   try{
    const entry=read();
    if(!entry?.browser)return;
@@ -40,6 +60,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   return mark(member,'last-'+screen,'last');
  }
  async function online(sample,kind,stage,seconds=0,rematch=false){
+  if(!allowed())return;
   try{
    const entry=read();
    if(entry?.browser&&entry.online===true)await send({browser:entry.browser,sample,kind,stage,seconds,rematch});
@@ -53,6 +74,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   return save(entry);
  }
  async function guide(arrival=false){
+  if(!allowed())return;
   const entry=read();
   if(!entry?.browser||entry.guide!==true)return;
   const day=new Date(now()+32400000).toISOString().slice(0,10);
@@ -74,6 +96,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
  let campaign=postCode(source),landingDay=today();
  const clearPost=()=>{try{tab?.removeItem(key+'.post')}catch{}};
  function rememberPost(continuation=false){
+  if(!allowed())return;
   const entry=read();
   if(!entry?.browser||entry.journey!==true||entry.guide!==true){clearPost();return}
   if(continuation)arriveFromGuide();
@@ -81,6 +104,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   try{tab?.setItem(key+'.post',JSON.stringify({browser:entry.browser,day:today(),code:campaign}))}catch{}
  }
  function arriveFromGuide(){
+  if(!allowed())return;
   const entry=read();
   if(campaign||!entry?.browser||entry.guide!==true||entry.journey!==true)return;
   try{
@@ -93,6 +117,7 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
  }
  const delivered=new Set();
  async function journey(stage){
+  if(!allowed())return;
   const entry=read();
   if(!entry?.browser||entry.journey!==true||!['guide','app','start'].includes(stage))return;
   const post=landingDay===today()?campaign:'';
@@ -106,12 +131,14 @@ export function activityClient(storage,send,uuid=()=>crypto.randomUUID(),now=Dat
   }catch{delivered.delete(id)}
  }
  function enroll(member){
+  if(!allowed())return;
   const entry=read();
   if(!entry?.browser||entry.funnel)return;
   firstOnline=null;
   if(save({...entry,funnel:{day:today()}}))return milestone('eligible',member);
  }
  async function milestone(mode,member,id='',onlineMatch=false){
+  if(!allowed())return;
   const entry=read(),f=entry?.funnel;
   if(!entry?.browser||f?.day!==today()||!['eligible','start','finish','save'].includes(mode)||f[mode])return;
   if(mode==='start'){
@@ -146,13 +173,13 @@ export function fromGuide(referrer,origin){
   return url.origin===origin&&/^\/(guide|cards|decks|guides|about|privacy|contact|terms|faq|updates)\//.test(url.pathname);
  }catch{return false}
 }
-export function siteActivity(){
+export function siteActivity(allowed){
  if(!globalThis.document?.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return null;
  try{
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return null;
   let tab;
   try{tab=window.sessionStorage}catch{}
-  return activityClient(window.localStorage,data=>fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}),undefined,undefined,new URLSearchParams(location.search).get('dlx'),tab);
+  return activityClient(window.localStorage,data=>fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}),undefined,undefined,new URLSearchParams(location.search).get('dlx'),tab,allowed);
  }catch{return null}
 }
 export function matchMode(b){

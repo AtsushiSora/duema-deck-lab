@@ -1,3 +1,4 @@
+import {exclusionKey} from '../dist/growth.js';
 import {dailyCron} from './daily.mjs';
 import {endpoints} from './master.mjs';
 // Assemble the app, guide and same-origin battle API for Cloudflare. Never deploy or copy the private ad files.
@@ -15,6 +16,19 @@ import {battlePaths} from './battle-api.mjs';
 
 const activityId=process.env.DECKLAB_ACTIVITY_ID;
 if(activityId&&!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(activityId))throw Error('利用状況専用のD1 IDを確認してください');
+// Web Analytics inserts a module at the end of the HTML. Set a document-only
+// script policy before it is parsed on a previously verified operator browser.
+// Keep the app, inline import maps and Firebase/Google sign-in scripts available.
+const privacyHead=activityId?`<meta name="decklab-activity" content="1"><script>
+try {
+ if(localStorage.getItem('${exclusionKey}')==='1'){
+  const policy=document.createElement('meta');
+  policy.httpEquiv='Content-Security-Policy';
+  policy.content="script-src-elem 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://accounts.google.com";
+  document.head.append(policy);
+ }
+} catch {}
+</script>`:'';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
 const text=file=>readFileSync(file,'utf8');
@@ -46,7 +60,7 @@ for(const file of files){
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src)
-      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach5"></script></head>':'</head>')
+      .replace('</head>',activityId?privacyHead+'<script type="module" src="/guide-activity.js?v=reach6"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
@@ -81,7 +95,7 @@ for(const file of appFiles){
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
     const preload=['game-cards.json','catalogue.json'].map(file=>`<link rel="preload" href="${file}?v=${version}" as="fetch" crossorigin>`).join('');
-    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1"><link rel="stylesheet" href="/master.css?v=2">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const html=app.replace('</head>',()=>preload+tags+(activityId?privacyHead+'<link rel="stylesheet" href="/master.css?v=2">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);

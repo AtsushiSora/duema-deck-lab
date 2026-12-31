@@ -1,17 +1,19 @@
+import {excluded} from './growth.js?v=reach5';
 // Optional aggregate counters, separate from basic usage consent.
-export function counter(storage,send,guide=false,referrer=()=>document.referrer){
+export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage)){
  const read=()=>{try{return JSON.parse(storage.getItem('decklab.activity.v1'))}catch{return null}};
  return (kind,subject)=>{
+  if(!allowed())return;
   const x=read();
   if(!x?.browser||x.extras!==true||guide&&x.guide!==true)return;
   if(kind!=='pulse'&&(typeof subject!=='string'||!/^[\w-]{1,64}$/.test(subject)))return;
   try{return Promise.resolve(send(kind==='pulse'?{kind,browser:x.browser}:kind==='page'?{kind,subject,source:visitSource(referrer())}:{kind,subject})).catch(()=>{})}catch{}
  };
 }
-export function tracking(guide=false){
+export function tracking(guide=false,allowed){
  try{
   if(!document.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
-  return counter(window.localStorage,data=>post('/api/insights',data),guide);
+  return counter(window.localStorage,data=>post('/api/insights',data),guide,undefined,allowed);
  }catch{}
 }
 function post(url,data){

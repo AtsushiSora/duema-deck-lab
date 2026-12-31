@@ -54,7 +54,7 @@ export function trafficHTML(rows,today,selected=today,source='local'){
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
   </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
   ${table}${note('日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
-  <details><summary>集計の見方</summary>${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'サイト全体の集計です。データがない日や取得できない日は — で表示します。':'対戦アプリの追加集計に同意した方が対象です。紹介サイトはその集計にも同意した場合だけ含みます。全体の数値とは異なります。')}</details>`;
+  <details><summary>集計の見方</summary>${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'対戦アプリの追加集計に同意した方が対象です。紹介サイトはその集計にも同意した場合だけ含みます。全体の数値とは異なります。')}</details>`;
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d,e]=sets,one=a[0]||{};
@@ -102,7 +102,7 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  return '';
 }
 
-export function createMaster({token,waiting,resolveName,fetcher=fetch}){
+export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=()=>{}}){
  let uid='',allowed=false,epoch=0,dialog=null,entry=null,generation=0,lastCheck=0;
  function clear(){
   allowed=false;epoch++;generation++;
@@ -116,7 +116,10 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch}){
   const res=await fetcher('/api/master',{method:'POST',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',
    headers:{Authorization:'Bearer '+jwt,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});
   if(rev!==epoch)throw Error('アカウントが変更されました。');
-  if(res.status===403||res.status===401){clear();throw Error('権限を確認できません。')}
+  if(res.status===403||res.status===401){
+   clear();
+   if(body.action==='access'&&res.status===403)onAccess(false);
+   throw Error('権限を確認できません。')}
   if(!res.ok)throw Error(res.status===409?'別の画面で変更されました。最新の情報に更新してください。':res.status===400?'日付や入力内容を確認してください。':'通信できませんでした。しばらくしてから更新してください。');
   const data=await res.json();
   if(rev!==epoch)throw Error('アカウントが変更されました。');
@@ -141,7 +144,7 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch}){
   try{
    const result=await call({action:'access'});
    if(rev!==epoch||result.ok!==true)return;
-   allowed=true;mount();
+   allowed=true;onAccess(true);mount();
   }catch{if(rev===epoch){clear();lastCheck=0}}
  }
  function open(){
