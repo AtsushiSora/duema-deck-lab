@@ -9,10 +9,30 @@ export function createResultCues({now=()=>Date.now()}={}){
   if(previous)for(let player=0;player<snapshot.players.length;player++){
    const a=previous.players[player],b=snapshot.players[player];if(!a)continue;
    for(const zone of ['hand','mana','grave','shields','battle'])if(b[zone]!==a[zone])items.push({player,zone,delta:b[zone]-a[zone]});
-   for(const card of b.board)if(!a.board.some(x=>x.uid===card.uid))items.push({player,zone:'battle',uid:card.uid,label:'登場'});
-   for(const [key,zone] of [['manaState','mana'],['board','battle']])for(const tapped of [true,false]){
-    const n=b[key].filter(x=>a[key].some(y=>y.uid===x.uid&&y.tapped!==x.tapped)&&x.tapped===tapped).length;
-    if(n)items.push({player,zone,label:`${n}枚${tapped?'タップ':'アンタップ'}`});
+   for(const [key,zone] of [['manaState','mana'],['board','battle']]){
+    const old=new Map(a[key].map(x=>[x.uid,x.tapped]));
+    let arrived=0,taps=0,untaps=0;
+    for(const card of b[key]){
+     if(!old.has(card.uid)){
+      if(zone==='battle'){
+       arrived++;
+       items.push({player,zone,uid:card.uid,label:'登場'});
+      }
+     }else if(old.get(card.uid)!==card.tapped){
+      if(card.tapped)taps++;else untaps++;
+     }
+    }
+    // A swap is invisible to a net count. Describe the visible change,
+    // without guessing which removal, replacement or evolution caused it.
+    const left=a[key].length+arrived-b[key].length;
+    if(arrived&&left>0){
+     const delta=items.find(x=>x.player===player&&x.zone===zone&&x.delta<0);
+     const label=left+'枚が場を離れた';
+     if(delta)delta.label=label;
+     else items.push({player,zone,label,event:'leave'});
+    }
+    if(taps)items.push({player,zone,label:taps+'枚タップ',event:'tap'});
+    if(untaps)items.push({player,zone,label:untaps+'枚アンタップ',event:'untap'});
    }
   }
   previous=snapshot;if(items.length)current={items,at:now()};return current;
@@ -41,14 +61,36 @@ export function bindResultCues(root,cues,{seat=0,view=globalThis.window}={}){
   if(!target||item.zone==='battle'&&item.uid&&target.closest?.('.is-attack-origin,.is-attack-destination'))return null;
   const chip=doc.createElement('span');chip.className='battle-result-cue';
   // Highlight only observable changes. A departure need not mean destruction.
-  if(item.zone==='battle'&&item.uid)chip.setAttribute('data-event','enter');
+  if(item.event)chip.setAttribute('data-event',item.event);
+  else if(item.zone==='battle'&&item.uid)chip.setAttribute('data-event','enter');
   else if(item.zone==='battle'&&item.delta<0)chip.setAttribute('data-event','leave');
   else if(item.zone==='shields'&&item.delta<0)chip.setAttribute('data-event','shield');
   chip.textContent=item.text;chip.style.setProperty('--result-age',`-${item.age}ms`);layer.appendChild(chip);return {target,chip};
  }).filter(Boolean);
  let frame=null,stopped=false;
  const update=()=>{frame=null;if(stopped)return;const used=new Map(),v=view.visualViewport,left=v?.offsetLeft||0,top=v?.offsetTop||0,width=v?.width||view.innerWidth,height=v?.height||view.innerHeight;
-  for(const {target,chip} of entries){const box=visible(target);chip.hidden=!box;if(chip.hidden)continue;const n=used.get(target)||0;used.set(target,n+1);if(n>=3){chip.hidden=true;continue;}chip.style.left=Math.max(left+4,Math.min(box.left+4,left+width-(chip.offsetWidth||90)-4))+'px';chip.style.top=Math.max(top+4,Math.min(box.top+4+n*18,top+height-(chip.offsetHeight||18)-4))+'px';}
+  const boxes=new Map(),placed=[];
+  // Read all geometry before writing positions. Offscreen labels can
+  // become visible again when the player pans or zooms the board.
+  for(const entry of entries){
+   const {target,chip}=entry;
+   if(!boxes.has(target))boxes.set(target,visible(target));
+   const box=boxes.get(target),n=used.get(target)||0;
+   if(!box||n>=3){placed.push({chip});continue;}
+   const w=chip.offsetWidth||entry.width||90,h=chip.offsetHeight||entry.height||22;
+   entry.width=w;entry.height=h;
+   const x=Math.max(left+4,Math.min(box.left+4,left+width-w-4));
+   let y=Math.max(top+4,Math.min(box.top+4,top+height-h-4));
+   const collides=()=>placed.find(r=>r.box&&x<r.x+r.w+2&&r.x<x+w+2&&y<r.y+r.h+2&&r.y<y+h+2);
+   let hit;
+   while((hit=collides()))y=hit.y+hit.h+2;
+   if(y+h>top+height-4||y>=box.bottom){placed.push({chip});continue;}
+   used.set(target,n+1);placed.push({chip,box,x,y,w,h});
+  }
+  for(const {chip,box,x,y} of placed){
+   chip.hidden=!box;
+   if(box){chip.style.left=x+'px';chip.style.top=y+'px';}
+  }
  };
  const schedule=()=>{if(stopped||frame!==null)return;if(view.requestAnimationFrame)frame=view.requestAnimationFrame(update);else update();};
  const observer=view.ResizeObserver?new view.ResizeObserver(schedule):null;for(const {target} of entries)observer?.observe(target);

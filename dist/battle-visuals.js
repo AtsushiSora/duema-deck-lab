@@ -63,9 +63,12 @@ export function attackArrowGeometry(viewport,from,to,{fromClip=null,toClip=null}
 // Scroll/resize only updates the SVG; it never re-renders or advances the game.
 export function bindAttackArrow(area,svg,route,view=globalThis.window){
  if(!area||!svg||!route)return ()=>{};
- const find=key=>[...area.querySelectorAll('[data-visual-key]')].find(el=>el.dataset.visualKey===key);
+ const anchors=()=>{
+  const elements=[...area.querySelectorAll('[data-visual-key]')];
+  return [route.from.key,route.to.key].map(key=>elements.find(el=>el.dataset.visualKey===key));
+ };
  const draw=()=>{
-  const from=find(route.from.key),to=find(route.to.key);if(!from||!to){svg.style.display='none';return;}
+  const [from,to]=anchors();if(!from||!to){svg.style.display='none';return;}
   const scale=Number(area.closest?.('.battle-zoom-canvas')?.dataset.battleZoomScale)||1;
   const rect=el=>{const r=el.getBoundingClientRect();return {left:r.left/scale,top:r.top/scale,right:(r.right??r.left+r.width)/scale,bottom:(r.bottom??r.top+r.height)/scale,width:r.width/scale,height:r.height/scale};};
   const bounds=rect(area),frame=rect(area.parentElement);
@@ -75,9 +78,15 @@ export function bindAttackArrow(area,svg,route,view=globalThis.window){
   svg.querySelector('.attack-arrow-line').setAttribute('d',geometry.path);svg.querySelector('.attack-arrow-origin').setAttribute('cx',geometry.start.x);svg.querySelector('.attack-arrow-origin').setAttribute('cy',geometry.start.y);svg.classList.toggle('has-clipped-end',geometry.clipped);
   const note=area.parentElement.querySelector('.attack-offscreen-note');if(note)note.textContent=geometry.clipped?'画面外の対象あり・盤面をスクロール':'';
  };
- area.parentElement.addEventListener?.('battlezoomchange',draw);area.addEventListener('battlecardsizechange',draw);area.addEventListener('load',draw,true);area.addEventListener('scroll',draw,{capture:true,passive:true});view?.addEventListener('resize',draw);
- const Observer=view?.ResizeObserver||globalThis.ResizeObserver,observer=Observer?new Observer(draw):null;
- const endpoints=[find(route.from.key),find(route.to.key)].filter(Boolean);for(const el of new Set([area,...endpoints,...endpoints.map(el=>el.closest('.play-creatures,.shield-tiles')).filter(Boolean)]))observer?.observe(el);
+ let frameId=null,stopped=false;
+ const schedule=()=>{
+  if(stopped||frameId!==null)return;
+  if(!view?.requestAnimationFrame){draw();return;}
+  frameId=view.requestAnimationFrame(()=>{frameId=null;if(!stopped)draw();});
+ };
+ area.parentElement.addEventListener?.('battlezoomchange',schedule);area.addEventListener('battlecardsizechange',schedule);area.addEventListener('load',schedule,true);area.addEventListener('scroll',schedule,{capture:true,passive:true});view?.addEventListener('resize',schedule);
+ const Observer=view?.ResizeObserver||globalThis.ResizeObserver,observer=Observer?new Observer(schedule):null;
+ const endpoints=anchors().filter(Boolean);for(const el of new Set([area,...endpoints,...endpoints.map(el=>el.closest('.play-creatures,.shield-tiles')).filter(Boolean)]))observer?.observe(el);
  draw();
- return ()=>{area.parentElement.removeEventListener?.('battlezoomchange',draw);area.removeEventListener('battlecardsizechange',draw);area.removeEventListener('load',draw,true);area.removeEventListener('scroll',draw,true);view?.removeEventListener('resize',draw);observer?.disconnect();};
+ return ()=>{stopped=true;if(frameId!==null)view?.cancelAnimationFrame?.(frameId);area.parentElement.removeEventListener?.('battlezoomchange',schedule);area.removeEventListener('battlecardsizechange',schedule);area.removeEventListener('load',schedule,true);area.removeEventListener('scroll',schedule,true);view?.removeEventListener('resize',schedule);observer?.disconnect();};
 }

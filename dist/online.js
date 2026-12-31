@@ -65,10 +65,15 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
   const generation=epoch,account=identity;
   const ownController=new AbortController();if(!lobby)controller=ownController;const limit=timer(()=>ownController.abort(),timeout);
   try{
-   const rules=friendSource?await roomRules():ONLINE_COMPATIBILITY;
+   const interrupted=new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}));
+   const rules=friendSource?await Promise.race([roomRules(),interrupted]):ONLINE_COMPATIBILITY;
    if(ownController.signal.aborted)throw new DOMException('Aborted','AbortError');
-   const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
+   const token=await Promise.race([getToken(),interrupted]);
    if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
+   // The live listener may advance while authentication is in flight.
+   // No POST has left yet. Reconcile by reading instead of sending an old tap.
+   if(!lobby&&Number.isSafeInteger(body?.revision)&&live?.code===body.code&&live.revision>body.revision)
+    throw Object.assign(Error('相手の操作を受信しました。盤面を更新します。'),{status:409});
    const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
    const nickname=normalizeNickname(getNickname());
    if(nickname&&['create','join'].includes(body?.op))body={...body,nickname};
@@ -83,7 +88,11 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
    if(body?.meter&&data.usage&&account===identity){try{onUsage?.(data.usage);}catch{}}
-   if(cached&&data.unchanged===true)return cached;
+   if(cached&&data.unchanged===true&&!data.room){
+    if(data.revision!=null&&data.revision!==cached.revision)
+     throw Object.assign(Error('盤面を再確認しています。'),{missingReply:true});
+    return cached;
+   }
    if(!lobby&&!Object.hasOwn(data,'room'))throw Object.assign(Error('盤面を再取得しています。'),{missingReply:true});
    protectRoomNames(data.room,nickname);
    return lobby?data:data.room;
@@ -117,8 +126,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
     if(live.pending){needsFull=true;state.connected=false;changed=true;return null;}
     throw Object.assign(Error('更新された盤面を再取得しています。'),{missingReply:true});
    }
-   const repaired=same&&previous.revision===room.revision&&JSON.stringify(previous.game)!==JSON.stringify(room.game);
-   needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
+   const differs=room!==previous&&(!same||previous.revision!==room.revision||JSON.stringify(room)!==JSON.stringify(previous));
+   const repaired=differs&&same&&previous.revision===room.revision&&JSON.stringify(previous.game)!==JSON.stringify(room.game);
+   needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=differs||!state.connected||!!state.error;
    // A reply to a pre-suspension move can be older than the opponent's
    // next move. Use it as an acknowledgement, then reconcile by read only.
    // A live update can overtake the acknowledgement without a tab switch.

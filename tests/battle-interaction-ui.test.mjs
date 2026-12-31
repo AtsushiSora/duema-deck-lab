@@ -23,3 +23,14 @@ test('one forced group of targets needs only one tap, choices and payments keep 
  assert.match(html,/aria-atomic="true"/);assert.match(html,/selection-tick/);assert.match(html,/&lt;長い名前&gt;/);
  assert.match(html,/data-index="5"/);
 });
+
+test('one mandatory extended target keeps the tap but skips extra review',()=>{
+ const ctx={decision:true,target:true,onlyAction:true};
+ for(const a of [{kind:'extended',targetUids:['a']},{kind:'extended',targets:[{uid:'a'}]}]){
+  assert.equal(needsReview136(a,null,ctx),false);
+  assert.equal(needsReview136(a,null,{...ctx,onlyAction:false}),true);
+  assert.equal(needsReview136(a,{autoCommit:true,max:2,remaining:1},ctx),true);
+ }
+ assert.equal(needsReview136({kind:'extended',targetUids:['a','b']},null,ctx),true);
+ assert.equal(needsReview136({kind:'attack',targetUids:['a']},null,ctx),true);
+});

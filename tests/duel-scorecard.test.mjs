@@ -25,12 +25,13 @@ test('human reviews require distinct cases and a ruling. Never count pending cas
 import {adjudicate} from '../tools/duel-reviews.mjs';
 test('review gate distinguishes collection from verification and checks diversity',()=>{
  const sample=i=>({format:'duema-review',formatVersion:1,id:'r'+i,source:'human',mode:i%2?'offline':'online',verdict:'pending'});
- const verdict=i=>({id:'r'+i,verdict:i<950?'correct':'incorrect',qa:'https://dm.takaratomy.co.jp/rule/qa/46951/',critical:false});
+ const verdict=i=>({id:'r'+i,verdict:i<980?'correct':'incorrect',qa:'https://dm.takaratomy.co.jp/rule/qa/46951/',critical:false});
  const all=Array.from({length:1000},(_,i)=>sample(i)),answers=all.map((s,i)=>verdict(i));
  assert.equal(adjudicate([sample(1)],[verdict(1)]).summary.status,'標本不足');
  assert.equal(adjudicate(all,answers.slice(1)).summary.pending,1);
- assert.equal(adjudicate(all,answers).summary.status,'照合した標本で95%以上');
+ assert.equal(adjudicate(all,answers).summary.status,'照合した標本で98%以上');
  assert.equal(adjudicate(all.map(s=>({...s,mode:'online'})),answers).summary.status,'対戦形式の偏りあり');
+ assert.equal(adjudicate(all,answers.map((r,i)=>i===979?{...r,verdict:'incorrect'}:r)).summary.status,'要改善');
  answers[999].critical=true;
  assert.equal(adjudicate(all,answers).summary.status,'要改善');
  assert.throws(()=>adjudicate([sample(1)],[verdict(2)]));
@@ -52,11 +53,11 @@ test('review report keeps pending records distinct and withholds private fields'
  assert.deepEqual(r.belowTarget,['online']);
  assert.equal(adjudicate([],[]).summary.accuracy,null);
 });
-test('an overall 95 percent cannot hide a low online result',()=>{
+test('an overall 98 percent cannot hide a low online result',()=>{
  const samples=Array.from({length:1000},(_,i)=>({id:'r'+i,format:'duema-review',formatVersion:1,source:'human',
   mode:i<100?'online':'offline',verdict:'pending'}));
  const {summary}=adjudicate(samples,samples.map(({id},i)=>({id,qa:'https://dm.takaratomy.co.jp/rule/qa/46568/',
-  critical:false,verdict:i<50?'incorrect':'correct'})));
- assert.equal(summary.accuracy,.95);assert.equal(summary.byMode.online.accuracy,.5);
+  critical:false,verdict:i<20?'incorrect':'correct'})));
+ assert.equal(summary.accuracy,.98);assert.equal(summary.byMode.online.accuracy,.8);
  assert.equal(summary.status,'対戦形式別に要改善');
 });

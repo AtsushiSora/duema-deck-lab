@@ -26,7 +26,13 @@ export function targetChoiceNeedsReview(action,progress,{decision=false,target=f
  if(!decision||!target||removing||quiet||['selectMana','confirmMana','cancelMana'].includes(action?.kind))return false;
  // The player still taps the legal target. Only omit a redundant review
  // for a mandatory effect with a single legal set of targets.
- if(onlyAction&&!progress&&action?.kind==='effect'&&(action.targets??action.targetUids)?.length>0)return false;
+ if(onlyAction&&!progress){
+  const ids=action?.targets?.length?action.targets:action?.targetUids;
+  if(action?.kind==='effect'&&ids?.length)return false;
+  // One forced target. Keep the player's initial tap and all reviews for
+  // optional paths, payments, multiple selections and attack declarations.
+  if(action?.kind==='extended'&&ids?.length===1)return false;
+ }
  if(progress?.optional)return false;
  if(progress?.autoCommit&&Number.isFinite(progress.max))return progress.remaining===1;
  return true;

@@ -31,11 +31,22 @@ body.manual-playing .play-board :is(.play-player,.tabletop-zone-heading,.zone-ca
 body.manual-playing :is(.tabletop-tools,.manual-topbar,.manual-mobile-dock) button:disabled{opacity:.68;box-shadow:none;cursor:default}
 body.manual-playing .manual-side :is(.manual-hand-card,.choice-card)>strong{overflow-wrap:anywhere}
 .battle-result-layer .battle-result-cue[data-event]{border-radius:9px;border:1px solid currentColor;background:#0c2428f5;box-shadow:0 2px 6px #0006}
-.battle-result-cue[data-event="enter"]{color:#74ffd6}
+.battle-result-cue[data-event="enter"],.battle-result-cue[data-event="untap"]{color:#74ffd6}
+.battle-result-cue[data-event="tap"]{color:#b7dfff}
+.battle-result-cue[data-event]::before{display:inline-block;margin-right:.28em}
+.battle-result-cue[data-event="enter"]::before{content:"＋"}
+.battle-result-cue[data-event="tap"]::before{content:"↷"}
+.battle-result-cue[data-event="untap"]::before{content:"↶"}
+.battle-result-cue[data-event="shield"]::before{content:"◇"}
+.battle-result-cue[data-event="leave"]::before{content:"↗"}
 .battle-result-cue[data-event="leave"]{color:#ffb297}
 .battle-result-cue[data-event="shield"]{color:#ffdf83}
 @media(prefers-reduced-motion:no-preference){
  .battle-result-layer .battle-result-cue[data-event]{animation-name:lab-cue;animation-duration:3s}
+ .battle-result-layer .battle-result-cue[data-event="enter"]{animation-name:lab-arrival}
+ .battle-result-layer .battle-result-cue[data-event="shield"]{animation-name:lab-shield}
+ @keyframes lab-arrival{0%{opacity:0;transform:translateY(5px)}8%,68%{opacity:1;transform:translateY(0)}100%{opacity:0}}
+ @keyframes lab-shield{0%{opacity:0}9%{opacity:1;box-shadow:0 0 0 4px #ffdf8355}20%,68%{opacity:1;box-shadow:0 0 0 0 transparent}100%{opacity:0}}
  @keyframes lab-cue{0%{opacity:0}8%{opacity:1;box-shadow:0 0 10px currentColor}20%,70%{opacity:1}100%{opacity:0}}
 }
 .lab-strip,.lab-stats,.lab-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}

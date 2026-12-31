@@ -12,7 +12,7 @@ const panels = {
   cpu: ['cpu-routes','duel-late-choices','league-decisions','ai-creature-attack','ai-defense-allocation','ai-endgame','ai-battle-choices','conditional-attack-ai','shield-deck-safety'],
   online: ['online-server','online-client','online-live','friend-edition']
 };
-const threshold=95;
+const threshold=98;
 const owner = new Map();
 for (const [group, names] of Object.entries(panels)) for (const name of names) {
   if(owner.has(name)) throw Error('Duplicate suite: '+name);

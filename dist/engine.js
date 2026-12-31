@@ -4534,6 +4534,13 @@ function inheritReconstruction(s,top,base){
  extra.inherit(s,top,base);
 }
 function redirectReconstructedAttack(s,top,base){
+ // The same blocker survives reconstruction through the end of the attack
+ // (801.4, 510.2), including effects that resolve after s.attack is cleared.
+ const blocker=s.attackLifecycle?.g1201Blocker;
+ if(blocker?.uid===top.uid&&blocker.incarnation===(top.incarnation||0)){
+  if(base)s.attackLifecycle.g1201Blocker={p:blocker.p,uid:base.uid,incarnation:base.incarnation||0};
+  else delete s.attackLifecycle.g1201Blocker;
+ }
  const attack=s.attack;
  if(!attack)return;
  // A declared block remains a block even if the survivor loses Blocker.

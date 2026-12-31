@@ -761,8 +761,12 @@ export function createStrategicAI(api){
   const playerAttacks=rows.filter(r=>r.a.kind==='attack'&&r.value>-1000&&r.a.target==='player');
   const unique=[...new Map(playerAttacks.map(r=>[r.a.uid,r.a])).values()];
   const blockers=them.battle.filter(x=>!x.tapped&&effective(x,ctx).blocker&&isCreature(ctx,x));
-  const routes=visibleFinishRoutes(unique.map(a=>{const x=find(p,a.uid),c=effective(x,ctx);return {uid:a.uid,damage:c.noShieldBreak?0:damage(c),blockers:api.blockersFor(ctx,1-p,x)};}),blockers.map(x=>x.uid),them.shields.length,{protectedPlayer:api.directAttackProtected(s,1-p)});
   const protectedPlayer=api.directAttackProtected(s,1-p);
+  const lanes=new Map(unique.map(a=>{
+   const x=find(p,a.uid),c=effective(x,ctx);
+   return [a.uid,{uid:a.uid,damage:c.noShieldBreak?0:damage(c),blockers:api.blockersFor(ctx,1-p,x)}];
+  }));
+  const routes=visibleFinishRoutes([...lanes.values()],blockers.map(x=>x.uid),them.shields.length,{protectedPlayer});
   const lethal=routes.winning.size>0;
   // A ready New World can cast the known extra-turn spell at this turn's end.
   // Do not give away shield cards before that line; a visible win still comes first.
@@ -819,7 +823,9 @@ export function createStrategicAI(api){
     if(them.shields.length===0)score+=150;
     if(lethal)score+=120+damage(c)*3;
     if(routes.winning.size){score+=routes.winning.has(a.uid)?200:-200;}
-    const legalBlockers=new Set(api.blockersFor(ctx,1-p,x));
+    const legalBlockers=new Set(lanes.get(a.uid).blockers);
+    // Finish immediately instead of offering an unnecessary block first.
+    if(!them.shields.length&&!legalBlockers.size&&lethal)score+=100;
     if(blockers.some(y=>legalBlockers.has(y.uid)&&api.matchupPower(y,x,false,ctx,true,true)>=api.matchupPower(x,y,true,ctx)))score-=35;
     // Trading the only plain attacker for a larger legal blocker opens no lane.
     // Keep the card for a combined attack. Never suppress a forced attack or
@@ -1041,7 +1047,7 @@ export function createStrategicAI(api){
    if(redirected||!gate&&!sign)continue;
    const targets=hand.filter(y=>y.uid!==uid&&body(y.c)&&!y.c.evolution&&api.colors(y.c).includes('光')&&
     (gate?y.c.blocker:cap(y.c.cost)<=7&&/ドラゴン/.test(y.c.race)));
-   if(targets.length&&n<f.cost)lines.push({uid,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=f.cost),cost:f.cost});
+   if(targets.length&&n<f.cost)lines.push({uid,gate,targets:targets.filter(x=>!gateBlocked||cap(x.c.cost)<=f.cost),cost:f.cost});
   }
   const setup=tactic&&hand.filter(x=>x.id===tactic.setup);
   const opening=setup?.length===1&&n<4&&!own.battle.some(x=>!x.faceDown&&!x.sealed&&x.cardId===tactic.setup)
@@ -1066,7 +1072,13 @@ export function createStrategicAI(api){
    const spendSetup=opening&&opening.uid===a.uid&&supply.length===1&&starters.length&&
     hand.some(x=>x.id!==tactic.setup&&api.colors(x.c).length===1&&api.colors(x.c)[0]===supply[0]&&
      hand.some(y=>y.id===x.id&&y.uid!==x.uid));
-   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0);
+   // Preserve both distinct usable Gate targets when an interchangeable
+   // untapped source still casts the spell this turn.
+   const losesSecond=supply.length===1&&pairs.some(line=>line.cost===n+1&&line.targets.length===2&&
+    line.gate&&
+    line.targets.some(y=>y.uid===a.uid)&&hand.some(y=>y.uid!==line.uid&&
+     !line.targets.some(z=>z.uid===y.uid)&&api.colors(y.c).length===1&&api.colors(y.c)[0]===supply[0]));
+   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0)-(losesSecond?10:0);
   };
  }
  function analyze(s){

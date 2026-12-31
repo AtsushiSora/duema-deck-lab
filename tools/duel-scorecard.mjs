@@ -25,10 +25,10 @@ export function reviews(rows){
  const reviewed=correct+incorrect,pending=cases.size-reviewed;
  const target=1000;
  // A larger group must not mask inaccuracies in the other mode.
- const belowTarget=Object.keys(modes).filter(mode=>failed[mode]*20>modes[mode]);
+ const belowTarget=Object.keys(modes).filter(mode=>failed[mode]*50>modes[mode]);
  return {reviewed,correct,incorrect,pending,critical,accuracy:ratio(correct,reviewed),target,remaining:Math.max(0,target-reviewed),modes,belowTarget,
-  status:!reviewed?'未測定':pending?'照合中':critical||correct/reviewed<.95?'要改善':reviewed<target?'標本不足':!modes.online||!modes.offline||modes.online+modes.offline!==reviewed?'対戦形式の偏りあり':
-   belowTarget.length?'対戦形式別に要改善':'照合した標本で95%以上'};
+  status:!reviewed?'未測定':pending?'照合中':critical||correct/reviewed<.98?'要改善':reviewed<target?'標本不足':!modes.online||!modes.offline||modes.online+modes.offline!==reviewed?'対戦形式の偏りあり':
+   belowTarget.length?'対戦形式別に要改善':'照合した標本で98%以上'};
 }
 
 export function scorecard(plan,records,human=[]){

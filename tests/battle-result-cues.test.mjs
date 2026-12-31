@@ -18,3 +18,26 @@ test('result2852 overlays stay in the viewport, ignore hidden anchors and releas
  const stop=bindResultCues(root,{at:Date.now(),items:[{player:0,zone:'hand',delta:2}]},{view});assert.equal(nodes.length,1);assert.equal(nodes[0].textContent,'手札 +2');assert.equal(nodes[0].style.left,'226px');assert.equal(nodes[0].style.top,'576px');rect.top=700;rect.bottom=730;listeners.scroll();assert.equal(nodes[0].hidden,true);stop();assert.equal(removed,true);assert.equal(disconnected,true);assert.deepEqual(listeners,{});assert.deepEqual(vListeners,{});assert.doesNotThrow(()=>bindResultCues({},null)());
  shelf={getBoundingClientRect:()=>({left:0,top:520,right:320,bottom:600,width:320,height:80})};const stop2=bindResultCues(root,{at:Date.now(),items:[{player:0,zone:'hand',delta:-1}]},{view});assert.equal(nodes[1].style.top,'524px');assert.equal(nodes[1].style.left,'4px');stop2();
 });
+test('a same-size swap shows both directions without guessing destruction or revealing identities',()=>{
+ const p=players(),t=createResultCues({now:()=>1});
+ p[0].battle=[{uid:'a'},{uid:'b'}];t.observe('a',resultSnapshot(p,1));
+ p[0].battle=[{uid:'c'},{uid:'b',tapped:true}];
+ const items=resultCueLabels(t.observe('a',resultSnapshot(p,2)),{now:10});
+ assert.deepEqual(items.map(x=>x.text),['登場','1枚が場を離れた','1枚タップ']);
+ assert.equal(items[0].uid,'c');assert.equal(items[1].event,'leave');
+});
+test('overlapping zone anchors stack labels and recover their widths after scrolling',()=>{
+ const nodes=[],listeners={};
+ const rect={left:255,right:315,top:200,bottom:300,width:60,height:100};
+ const targets=['battle','mana'].map(zone=>({dataset:{playbackZone:'0:'+zone},getBoundingClientRect:()=>rect}));
+ const doc={createElement:()=>({style:{setProperty(){}},setAttribute(){},get offsetWidth(){return this.hidden?0:130;},
+  offsetHeight:22,appendChild:n=>nodes.push(n),remove(){}})};
+ const root={ownerDocument:doc,querySelector:()=>null,querySelectorAll:s=>s.includes('data-playback-zone')?targets:[],
+  appendChild(){},addEventListener:(k,f)=>listeners[k]=f,removeEventListener(){}};
+ const view={innerWidth:320,innerHeight:568,addEventListener(){},removeEventListener(){}};
+ const stop=bindResultCues(root,{at:Date.now(),items:['battle','mana'].map(zone=>({player:0,zone,delta:-1}))},{view});
+ assert.deepEqual(nodes.map(x=>x.style.top),['204px','228px']);
+ rect.left=350;listeners.scroll();assert.ok(nodes.every(x=>x.hidden));
+ rect.left=255;listeners.scroll();assert.ok(nodes.every(x=>!x.hidden&&x.style.left==='186px'));
+ stop();
+});

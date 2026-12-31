@@ -184,3 +184,25 @@ for(const duringRead of [false,true])test('a newer live revision blocks stale ta
   assert.equal(h.posts,1);assert.equal(h.client.getState().room.revision,2);
  }finally{release();h.client.dispose();}
 });
+
+test('a newer revision during token refresh cancels the old tap before transmission',async()=>{
+ let release,hint,posts=0,reads=0,rev=1,delay=false;
+ const pending=new Promise(resolve=>{release=resolve;});
+ const c=createOnlineClient({
+  getToken:()=>delay?pending:'token',
+  watchRoom:(_,notify)=>{hint=notify;return ()=>{};},
+  fetcher:async(_,o)=>{
+   if(o.method==='POST')posts++;else reads++;
+   return reply({code:'AAAAAAAAAAAAAAAA',schemaVersion:1,seat:0,revision:rev,phase:'playing'});
+  }
+ });
+ try{
+  c.setIdentity('host');c.setActive(true);await tick();
+  delay=true;const sent=c.move(2);await tick();
+  rev++;hint({revision:rev});release('token');
+  assert.equal(await sent,null);assert.equal(posts,0);
+  assert.equal(c.getState().connected,false);
+  await c.refresh();assert.equal(reads,2);assert.equal(c.getState().room.revision,2);
+  assert.equal(c.getState().connected,true);
+ }finally{release('token');c.dispose();}
+});
