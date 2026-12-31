@@ -173,15 +173,6 @@ export function fromGuide(referrer,origin){
   return url.origin===origin&&/^\/(guide|cards|decks|guides|about|privacy|contact|terms|faq|updates)\//.test(url.pathname);
  }catch{return false}
 }
-export function siteActivity(allowed){
- if(!globalThis.document?.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return null;
- try{
-  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return null;
-  let tab;
-  try{tab=window.sessionStorage}catch{}
-  return activityClient(window.localStorage,data=>fetch('/api/activity',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true}),undefined,undefined,new URLSearchParams(location.search).get('dlx'),tab,allowed);
- }catch{return null}
-}
 export function matchMode(b){
  return b.endurance?'streak':b.challengeId?'legend':b.strongestCPU?'strongest':b.tournamentId?'cup':b.ranked?'rank':b.offline?'event':'cpu';
 }

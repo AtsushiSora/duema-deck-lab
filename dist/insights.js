@@ -1,18 +1,28 @@
-import {excluded} from './growth.js?v=reach5';
-// Optional aggregate counters, separate from basic usage consent.
+import {excluded} from './growth.js?v=reach6';
+// Daily counters only. Never generate a browser, user, session or match identifier.
 export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage)){
- const read=()=>{try{return JSON.parse(storage.getItem('decklab.activity.v1'))}catch{return null}};
  return (kind,subject)=>{
-  if(!allowed())return;
-  const x=read();
-  if(!x?.browser||x.extras!==true||guide&&x.guide!==true)return;
-  if(kind!=='pulse'&&(typeof subject!=='string'||!/^[\w-]{1,64}$/.test(subject)))return;
-  try{return Promise.resolve(send(kind==='pulse'?{kind,browser:x.browser}:kind==='page'?{kind,subject,source:visitSource(referrer())}:{kind,subject})).catch(()=>{})}catch{}
+  try{
+   if(!allowed()||storage.getItem('decklab.activity.v1')==='null')return;
+   if(!['page','battle','card','search','item','deck','victory','loss','streak','error'].includes(kind)||
+     typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
+   const data={kind,subject};
+   if(kind==='page')data.source=visitSource(referrer());
+   return Promise.resolve(send(data)).catch(()=>{});
+  }catch{/* Counters must never interrupt navigation or play. */}
  };
 }
 export function tracking(guide=false,allowed){
  try{
-  if(!document.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com'||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  if(!document.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return;
+  // Discard obsolete identifiers. Keep the explicit stop marker from older versions.
+  const old=localStorage.getItem('decklab.activity.v1');
+  if(old&&old!=='null')localStorage.removeItem('decklab.activity.v1');
+  try{
+   sessionStorage.removeItem('decklab.activity.v1.post');
+   sessionStorage.removeItem('decklab.online.sample');
+  }catch{}
+  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
   return counter(window.localStorage,data=>post('/api/insights',data),guide,undefined,allowed);
  }catch{}
 }

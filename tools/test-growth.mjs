@@ -13,7 +13,7 @@ try{
   await context.route('**/*',route=>{
    const req=route.request(),u=new URL(req.url());
    if(u.origin!==origin)return route.abort();
-   if(u.pathname==='/api/activity'){
+   if(['/api/activity','/api/insights'].includes(u.pathname)){
     events.push(req.postDataJSON());return route.fulfill({status:204});
    }
    const file=resolve(root,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
@@ -46,26 +46,19 @@ try{
    await p.goto(origin+'/');
    const quick='[data-action=quick-play]';
    await p.locator(quick).waitFor();
-   await fits();assert.equal(events.length,0);
+   await fits();
    assert.equal(await p.locator('[data-action=activity-info]').count(),0);
    if(width===390){
     await click('[data-view=account]:visible');
-    await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
-    await p.waitForFunction(()=>!document.querySelector('dialog[open]'));
-    assert.equal(events[0].mode,'visit');
-    await click('[data-action=activity-info]');await click('[data-action=activity-guide]');
-    await p.goto(origin+'/guide/');
-    await p.waitForLoadState('load');
+    assert.equal(await p.locator('[data-action=activity-info]').count(),0);
+    await p.goto(origin+'/guide/',{waitUntil:'networkidle'});
     await p.locator('nav a[href="/"]').first().evaluate(a=>a.click());
     await p.locator(quick).waitFor();
-    assert.equal(events.filter(x=>x.mode==='guide-open').length,1);
-    assert.equal(events.filter(x=>x.mode==='guide-arrival').length,1);
-    assert.equal(await p.locator('[data-action=activity-info]').count(),0);
-    await click('[data-view=account]:visible');
-    await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
-    await p.waitForFunction(()=>!document.querySelector('dialog[open]'));
-    await click('[data-action=nav][data-view=home]:visible');
-    await p.locator(quick).waitFor();
+    await p.waitForLoadState('networkidle');
+    assert(events.some(x=>x.kind==='page'&&x.subject==='app'));
+    assert(events.some(x=>x.kind==='page'&&x.subject==='guide'));
+    assert(events.every(x=>Object.keys(x).every(k=>['kind','subject','source'].includes(k))));
+    assert.equal(await p.evaluate(()=>localStorage.getItem('decklab.activity.v1')),null);
    }
    const picture=await p.evaluate(async()=>{
     const {resultImage,resultFields}=await import('/result-share.js');

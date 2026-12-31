@@ -71,7 +71,7 @@ test('Firebaseの本人確認、初回UIDの固定、再認証・失効・権限
  assert.equal((await call(e,body,'master',jwt(uid))).status,403);
  assert.equal(check.mock.callCount(),5);
 });
-test('7項目の集計はブラウザを重複計上せず、非公開の識別子を返さない',async()=>{
+test('管理者の7項目は旧ブラウザ履歴と非公開の識別子を使わない',async()=>{
  const db=makeDB();await setup(db);await ensure(db);
  db.sql.exec(`INSERT INTO activity VALUES(date('now','+9 hours'),'secret-one','guest','visit','guest'),
  (date('now','+9 hours'),'secret-one','member','visit','member'),
@@ -85,21 +85,21 @@ test('7項目の集計はブラウザを重複計上せず、非公開の識別�
  for(const section of Object.keys(reports)){
   const data=await dashboard(db,section,0),html=reportHTML(section,data);
   assert.doesNotMatch(JSON.stringify(data)+html,/private-|secret-|undefined|NaN/);
-  const [a,b,c]=data.sets;
-  if(section==='overview')assert.deepEqual([a[0].today,a[0].week,a[0].fresh,a[0].returning_count],[2,2,1,1]);
-  if(section==='battles')assert.deepEqual([b[0].n,c[0].wait,c[0].disconnected],[1,25,1]);
-  if(section==='reach')assert.deepEqual([a[0].visits,a[0].starts],[2,1]);
+  assert.doesNotMatch(html,/集計参加|参加ブラウザ|集計に参加|利用中の目安/);
+  if(section==='overview')assert.deepEqual(Object.keys(data.sets[0][0]),['day']);
+  if(['battles','reach'].includes(section))assert.deepEqual(data.sets,[[]]);
  }
 });
-test('追加集計は明示同意制で、紹介サイトは両方の同意が必要。停止はすぐ反映',async()=>{
- const events=[],s=new Map(),storage={getItem:k=>s.get(k),setItem:(k,v)=>s.set(k,v),removeItem:k=>s.delete(k)};
- const client=activityClient(storage,async()=>({ok:true})),send=x=>events.push(x);
+test('初期状態で項目ごとの合計のみを送信し、旧停止設定とマスター除外を尊重する',()=>{
+ const events=[],s=new Map(),storage={getItem:k=>s.get(k)},send=x=>events.push(x);
  const app=counter(storage,send),guide=counter(storage,send,true);
- client.set(true,true);app('page','app');guide('card','c1');assert.equal(events.length,0);
- client.setExtras(true);await client.mark(true);app('deck','env-1');guide('item','c1');assert.equal(events.length,1);
- client.setGuide(true);guide('search','c1');guide('search','private query');client.setExtras(false);app('pulse');
- assert.deepEqual(events,[{kind:'deck',subject:'env-1'},{kind:'search',subject:'c1'}]);
- client.set(false);assert.equal(client.extrasEnabled(),false);
+ app('battle','cpu');guide('card','c1');
+ assert.equal(s.size,0);
+ s.set('decklab.activity.v1',JSON.stringify({browser:'secret'}));
+ guide('search','c1');guide('search','private query');app('pulse');app('pulse','browser');
+ s.set('decklab.activity.v1','null');app('battle','cpu');guide('card','c2');
+ s.delete('decklab.activity.v1');s.set('decklab.activity.exclude','1');guide('item','c2');
+ assert.deepEqual(events,[{kind:'battle',subject:'cpu'},{kind:'card',subject:'c1'},{kind:'search',subject:'c1'}]);
  assert.deepEqual([0,3,5,10,20,50,100].map(streakGroup),['0','1-4','5-9','10-19','20-49','50-99','100']);
 });
 test('追加指標からURLや自由入力を除外し期限を過ぎたデータを消す',async()=>{
@@ -108,14 +108,18 @@ test('追加指標からURLや自由入力を除外し期限を過ぎたデー�
  for(const subject of ['http://bad','user@test.org','名前'])assert.equal((await call(e,{kind:'card',subject},'insights')).status,400);
  assert.equal((await call(e,{kind:'card',subject:'test-1'},'insights',{dnt:'1'})).status,403);
  const browser=crypto.randomUUID();
- for(let i=0;i<2;i++)assert.equal((await call(e,{kind:'pulse',browser},'insights')).status,200);
- assert.equal((await dashboard(db,'battles',0)).sets[0][0].active,1);
+ assert.equal((await call(e,{kind:'pulse',browser},'insights')).status,400);
+ assert.equal((await call(e,{kind:'battle',subject:'cpu',browser},'insights')).status,400);
+ assert.equal((await call(e,{kind:'battle',subject:'private'},'insights')).status,400);
+ assert.equal((await call(e,{browser},'activity')).status,410);
+ for(const subject of ['cpu','cpu','legend'])assert.equal((await call(e,{kind:'battle',subject},'insights')).status,200);
+ assert.deepEqual((await dashboard(db,'battles',0)).sets[0].map(x=>[x.mode,x.today,x.n]),[['cpu',2,2],['legend',1,1]]);
  const [a,b]= (await dashboard(db,'popular',0)).sets;
  assert.equal(a.length,3);assert.equal(b[0].wins,1);assert.equal(b[0].games,2);
  db.sql.exec("UPDATE master_counts SET day=date('now','-70 days');UPDATE master_pulse SET stamp=0");
  await expire(db);
  assert.equal((await dashboard(db,'popular',0)).sets[0].length,0);
- assert.equal((await dashboard(db,'battles',0)).sets[0][0].active,0);
+ assert.equal((await dashboard(db,'battles',0)).sets[0].length,0);
 });
 test('直接報告の受信、競合防止、XSS防止、90日保持',async()=>{
  const e=env(),db=e.ACTIVITY;
@@ -155,16 +159,12 @@ test('ログアウト後に遅れて届いた管理者応答でメニューを�
  assert.doesNotThrow(()=>menu.mount());
 });
 
-test('日別の訪問と閲覧を区別し、拒否・紹介サイトの同意・未知の参照元を扱う',async()=>{
+test('日別の訪問と閲覧を区別し、拒否・紹介サイト・未知の参照元を扱う',async()=>{
  const e=env(),db=e.ACTIVITY,events=[];await ensure(db);
  const send=async data=>{events.push(data);assert.equal((await call(e,data,'insights')).status,200)};
- const consent={browser:'test',extras:false,guide:false};
- const storage={getItem:()=>JSON.stringify(consent)};
+ const storage={getItem:()=>null};
  let ref='https://www.google.co.jp/search?q=private';
  const app=counter(storage,send,false,()=>ref),guide=counter(storage,send,true,()=>ref);
- await app('page','app');consent.extras=true;
- await guide('page','card');assert.equal(events.length,0);
- consent.guide=true;
  await app('page','app');
  for(ref of [origin+'/','https://www.bing.com/search?q=private','https://www.google.com/','','https://bing.com.evil.example/'])await guide('page','cards');
  assert.deepEqual(events.map(d=>d.source),['google','internal','bing','google','direct','other']);
@@ -174,7 +174,7 @@ test('日別の訪問と閲覧を区別し、拒否・紹介サイトの同意�
  db.sql.exec(`INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'page','app',10),
   (date('now','+9 hours','-1 day'),'google','app',2),
   (date('now','+9 hours','-60 days'),'page','cards',8)`);
- const report=await dashboard(db,'overview',0),rows=report.sets[3];
+ const report=await dashboard(db,'overview',0),rows=report.sets[1];
  assert.equal(rows.length,2);
  assert.deepEqual(rows.map(r=>[r.visits,r.views,r.google,r.bing,r.direct]),[[null,10,2,null,null],[5,6,2,1,1]]);
  const html=reportHTML('overview',report);
@@ -271,12 +271,12 @@ test('権限の応答が遅れたり通信が失敗しても除外を解除し�
 });
 
 test('登録数は確認済みの総数からマスター1件だけを引き、利用数・未入力とは区別する',()=>{
- const preview=setting=>reportHTML('overview',{setting,sets:[[{today:2,day:'2026-12-31'}],[],[],[]]});
+ const preview=setting=>reportHTML('overview',{setting,sets:[[{day:'2026-12-31'}],[{day:'2026-12-31',visits:2,views:4}]]});
  const known=preview({total:14,at:'2026-12-31'});
  assert.match(known,/登録アカウント[\s\S]*?<strong>13<small>件/);
  assert.match(known,/Firebase 総数 14件/);
  assert.match(known,/2026\/12\/31[\s\S]*手入力/);
- assert.match(known,/今日の利用者[\s\S]*?<strong>2<small> \/ 100/);
+ assert.match(known,/今日の訪問数[\s\S]*?<strong>2<small>回/);
  assert.match(known,/name="total"[^>]*value="14"/);
  assert.match(preview({}),/登録数は未入力/);
  assert.match(preview({total:1}),/<strong>0<small>件/);

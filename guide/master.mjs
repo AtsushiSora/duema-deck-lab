@@ -88,15 +88,12 @@ export async function manage(db,d,env={}){
  return deny(400);
 }
 const fixed={
+ battle:['cpu','legend','streak','strongest','cup','rank','event','friend','random'],
  streak:['0','1-4','5-9','10-19','20-49','50-99','100'],
  error:['online','simulation','manual'],
  google:['app','guide'],page:['app','guide','cards','card','decks','products','other']
 };
 async function record(db,d){
- if(d.kind==='pulse'&&shape(d,'kind browser')&&uuid(d.browser)){
-  await db.prepare(`INSERT INTO master_pulse VALUES(?,unixepoch()) ON CONFLICT(browser) DO UPDATE SET stamp=excluded.stamp WHERE stamp<unixepoch()-90`).bind(d.browser).run();
-  return reply({ok:true});
- }
  const {kind,subject}=d;
  if(kind==='page'&&shape(d,'kind subject source')){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other'].includes(d.source))return deny(400);
@@ -126,6 +123,8 @@ export function withMaster(site,key){
   return site.scheduled?.(event,env,ctx);
  },async fetch(request,env,ctx){
   const {pathname:path,origin:host}=new URL(request.url);
+  // Older tabs must not write browser-level activity after the switch.
+  if(path==='/api/activity')return deny(410);
   if(!endpoints.includes(path))return site.fetch(request,env,ctx);
   const db=env.ACTIVITY;
   if(!db||host!==origin)return deny();

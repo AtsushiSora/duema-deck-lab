@@ -23,21 +23,9 @@ export async function expire(db){
   "DELETE FROM master_inbox WHERE created < datetime('now','-90 days')"
  ].map(s=>db.prepare(s)));
 }
-const usage=`WITH users AS (
- SELECT day,browser FROM activity WHERE day BETWEEN ${since(60)} AND ${day} AND game NOT IN ('guide','last','funnel')
- UNION SELECT day,browser FROM journey WHERE app=1 AND day BETWEEN ${since(60)} AND ${day}
-), first AS (SELECT browser,min(day) AS seen FROM users GROUP BY browser)`;
 export const reports={
  overview:[
-  usage+` SELECT count(DISTINCT CASE WHEN day=${day} THEN browser END) AS today,
-   count(DISTINCT CASE WHEN day=date(${day},'-1 day') THEN browser END) AS yesterday,
-   count(DISTINCT CASE WHEN day>=${since(7)} THEN browser END) AS week,
-   count(DISTINCT CASE WHEN day>=${since(30)} THEN browser END) AS month,
-   count(DISTINCT CASE WHEN day=${day} AND seen=${day} THEN browser END) AS fresh,
-   count(DISTINCT CASE WHEN day=${day} AND seen<${day} THEN browser END) AS returning_count,
-   ${day} AS day FROM users JOIN first USING(browser)`,
-  usage+` SELECT day,count(*) AS n FROM users WHERE day>=${since(14)} GROUP BY day ORDER BY day`,
-  `SELECT max(day) AS day FROM growth_daily`,
+  `SELECT ${day} AS day`,
   // Legacy page and Google counts don't establish visits or the other sources.
   `WITH totals AS (
     SELECT day,
@@ -55,15 +43,8 @@ export const reports={
    FROM totals ORDER BY day`
  ],
  battles:[
-  `SELECT count(*) AS active FROM master_pulse WHERE stamp>=unixepoch()-300`,
-  `SELECT mode,count(*) AS n,sum(day=${day}) AS today FROM activity WHERE day>=${since(7)}
-   AND game NOT IN ('guest','member','guide','last','funnel') AND mode!='visit' GROUP BY mode ORDER BY n DESC`,
-  `SELECT count(DISTINCT CASE WHEN kind='match' THEN browser END) AS players,
-   count(*) FILTER(WHERE kind='queue') AS searches,count(*) FILTER(WHERE stage='paired') AS paired,
-   round(avg(seconds) FILTER(WHERE stage='paired'),1) AS wait,
-   count(*) FILTER(WHERE kind='match') AS sessions,count(*) FILTER(WHERE stage='finish') AS finished,
-   count(*) FILTER(WHERE kind='match' AND disconnected=1) AS disconnected,
-   count(*) FILTER(WHERE kind='match' AND rematch=1) AS replay FROM online_activity WHERE day>=${since(7)}`
+  `SELECT subject AS mode,sum(n) AS n,sum(CASE WHEN day=${day} THEN n ELSE 0 END) AS today
+   FROM master_counts WHERE kind='battle' AND day>=${since(7)} GROUP BY subject ORDER BY n DESC`
  ],
  popular:[
   `WITH tally AS (SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('card','search','deck','streak') GROUP BY kind,subject)
@@ -72,12 +53,8 @@ export const reports={
     WHERE day>=${since(7)} AND kind IN ('victory','loss') GROUP BY subject ORDER BY games DESC LIMIT 100`
  ],
  reach:[
-  `WITH weekly AS (SELECT browser,max(started) AS played,max(post!='') AS x FROM journey WHERE day>=${since(7)} GROUP BY browser)
-    SELECT count(*) AS visits,sum(played) AS starts,sum(x) AS via_x FROM weekly`,
-  `SELECT post,count(DISTINCT browser) AS n,count(DISTINCT CASE WHEN started=1 THEN browser END) AS starts FROM journey WHERE day>=${since(7)} AND post!='' GROUP BY post ORDER BY n DESC LIMIT 100`,
-  `SELECT mode,count(*) AS n FROM activity WHERE day>=${since(7)} AND game='last' GROUP BY mode ORDER BY n DESC LIMIT 10`,
-  `SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('page','google') GROUP BY kind,subject ORDER BY n DESC LIMIT 100`,
-  `SELECT count(*) AS eligible,sum(instr(mode,'start')>0) AS started,sum(instr(mode,'finish')>0) AS finish FROM activity WHERE game='funnel' AND day BETWEEN ${since(8)} AND date(${day},'-1 day') AND instr(mode,'eligible')>0`
+  `SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('page','source')
+   GROUP BY kind,subject ORDER BY n DESC`
  ],
  shop:[
   `SELECT subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item' GROUP BY subject ORDER BY n DESC LIMIT 20`,

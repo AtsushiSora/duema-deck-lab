@@ -60,17 +60,11 @@ test('startup introduction survives the handoff to the rendered home only',async
  assert.ok(!h.root.innerHTML.includes(intro));
 });
 test('fresh entry is the four-action home with no persistent bottom navigation or sidebar and no saved-data changes',()=>{const h=harness();assert.equal(h.read('view'),'home');for(const target of ['duel','decks','records','account'])assert.match(h.root.innerHTML,new RegExp('data-view="'+target+'"'));assert.ok(!h.root.innerHTML.includes('class="bottom-nav"'));assert.ok(!h.root.innerHTML.includes('class="sidebar"'));assert.equal(h.writes.length,0);assert.match(h.root.innerHTML,/メニューを開く/);});
-test('activity preferences are available only in account without a participation badge',async()=>{
- for(const participating of [false,true]){
-  const h=harness();
-  h.read(`activity={enabled:()=>${participating},onlineEnabled:()=>true,journeyEnabled:()=>true,guideEnabled:()=>false};render()`);
-  assert.doesNotMatch(h.root.innerHTML,/activity-info/);
-  h.read("view='records';render()");
-  assert.doesNotMatch(h.root.innerHTML,/activity-info/);
-  h.read("view='account';render()");
-  assert.match(h.root.innerHTML,/data-action="activity-info">利用状況の集計<\/button>/);
-  await h.click('activity-info');
-  assert.match(h.dialog.innerHTML,participating?/集計を停止する/:/説明した集計に参加する/);
+test('no participation prompt in home, records or account',()=>{
+ const h=harness();
+ for(const screen of ['home','records','account']){
+  h.read(`view='${screen}';render()`);
+  assert.doesNotMatch(h.root.innerHTML,/activity-info|activity-toggle|集計に参加|利用状況の集計/);
  }
 });
 test('home help follows the live counts and reports include only card information and the app version',async()=>{
