@@ -29,14 +29,15 @@ export const reports={
   // Legacy page and Google counts don't establish visits or the other sources.
   `WITH totals AS (
     SELECT day,
+     sum(n) FILTER(WHERE kind='unique') AS uniques,
      sum(n) FILTER(WHERE kind='page') AS views,
      sum(n) FILTER(WHERE kind='source') AS classified,
      sum(n) FILTER(WHERE kind='google') AS google,
      sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
-    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google') GROUP BY day
-   ) SELECT day,views,CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique') GROUP BY day
+   ) SELECT day,uniques,views,CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
     CASE WHEN classified=views THEN visits END AS visits,
     CASE WHEN classified=views THEN bing END AS bing,
     CASE WHEN classified=views THEN direct END AS direct

@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {withMaster,manage} from '../guide/master.mjs';
 import {webTraffic,reports,setup,dashboard,expire} from '../guide/master-stats.mjs';
 import {ensure} from '../guide/daily.mjs';
-import {activityClient} from '../dist/growth.js';
+import {activityClient,measurementGate,exclusionKey} from '../dist/growth.js';
 import {counter,streakGroup} from '../dist/insights.js';
 import {reportHTML,createMaster,trafficHTML} from '../dist/master.js';
 const origin='https://duema-deck-lab.com';
@@ -218,7 +218,6 @@ test('Web Analyticsは管理者のみに日単位の合計を返し、取得失�
 });
 
 test('確認中とマスター利用中は同意を保持し、アプリと同じブラウザの紹介サイトで集計だけ停止する',async()=>{
- const {measurementGate,exclusionKey}=await import('../dist/growth.js');
  const s=new Map(),storage={getItem:k=>s.get(k),setItem:(k,v)=>s.set(k,v),removeItem:k=>s.delete(k)};
  const events=[],send=async x=>{events.push(x);return {ok:true}};
  const gate=measurementGate(storage);
@@ -288,4 +287,61 @@ test('流入比率は選択日だけを使い、分類なし・訪問ゼロな�
  assert.match(html({visits:10,google:2,bing:1,direct:6}),/Google <b>20%[\s\S]*その他 <b>10%/);
  assert.doesNotMatch(html({visits:0,google:0,direct:0,bing:0}),/ml-share/);
  assert.doesNotMatch(html({visits:2,google:1}),/ml-share/);
+});
+
+test('対戦アプリと紹介サイトは同じ日付だけを共有し、日本時間の午前0時に再カウントする',async()=>{
+ const events=[],store=new Map(),send=d=>events.push(d);
+ const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ let time=Date.parse('2026-12-31T14:59:59.999Z');
+ const create=guide=>counter(storage,send,guide,()=>'',undefined,()=>time);
+ await Promise.all([create(true)('page','guide'),create(false)('page','app')]);
+ assert.deepEqual([...store],[['decklab.insights.day','2026-12-31']]);
+ time++;
+ await create(true)('page','card');
+ await create(false)('page','app');
+ assert.deepEqual([...store],[['decklab.insights.day','2027-01-01']]);
+ assert.deepEqual(events.map(x=>!!x.first),[true,false,true,false]);
+ assert.doesNotMatch(JSON.stringify(events),/browser|2026|2027|"uid"/);
+});
+test('除外中は日付を消費せず、通信失敗は再試行し、書き込み不能なら人数に加算しない',async()=>{
+ const store=new Map(),events=[];
+ const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ const gate=measurementGate(storage);
+ const visit=counter(storage,d=>{events.push(d);return {ok:events.length>1}},false,()=>'',gate.allowed);
+ await visit('page','app');gate.resolve(true);await visit('page','app');
+ assert(!store.has('decklab.insights.day'));assert.equal(events.length,0);
+ gate.resolve(false);store.set('decklab.activity.v1','null');await visit('page','app');
+ assert(!store.has('decklab.insights.day'));assert.equal(events.length,0);
+ store.delete('decklab.activity.v1');
+ await visit('page','app');assert(!store.has('decklab.insights.day'));
+ await visit('page','app');await visit('page','app');
+ assert.deepEqual(events.map(x=>!!x.first),[true,true,false]);
+ await counter({getItem:()=>null,setItem(){throw Error()}},d=>events.push(d),true,()=>'')('page','guide');
+ assert.equal(events.length,4);assert.equal(events.at(-1).first,undefined);
+});
+test('日別ユニークは訪問・閲覧と別に加算し、過去の人数やCloudflareの欠測を補完しない',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ const page={kind:'page',source:'direct',subject:'app'};
+ const hit=d=>call(e,d,'insights');
+ for(const extra of [{first:1},{first:'uid'},{first:true,browser:'id'},{first:true,day:'2026-01-01'}]){
+  assert.equal((await hit({...page,...extra})).status,400);
+ }
+ assert.equal((await hit({kind:'unique',subject:'site'})).status,400);
+ for(const d of [{...page,first:true},page,{...page,source:'internal'},{...page,subject:'cards',first:true}]){
+  assert.equal((await hit(d)).status,200);
+ }
+ db.sql.exec(`INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'page','app',7),
+   (date('now','+9 hours','-60 days'),'unique','site',5)`);
+ const report=await dashboard(db,'overview',0);
+ const local=report.sets[1],today=report.sets[0][0].day;
+ assert.deepEqual(local.map(x=>[x.uniques,x.visits,x.views]),[[null,null,7],[2,3,4]]);
+ assert.match(reportHTML('overview',report),/ユニーク利用者数[\s\S]*?<strong>2<small>人/);
+ for(const src of ['cloud','local','error']){
+  const html=trafficHTML(src==='cloud'?[{day:today,visits:13,views:14}]:local,today,today,src,local);
+  assert.match(html,/ユニーク利用者<\/th><td><span aria-label="未計測">—<\/span><\/td><td>2人<\/td>/);
+  assert.ok(html.includes(src==='cloud'?'13回':'3回'));
+ }
+ assert.match(trafficHTML([],today,today,'cloud',local),/2人/);
+ await expire(db);
+ assert.equal(db.sql.prepare("SELECT count(*) AS n FROM master_counts WHERE kind='unique'").get().n,1);
 });

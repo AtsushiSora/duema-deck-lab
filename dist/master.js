@@ -45,7 +45,7 @@ function chart(rows,end){
  }).join('')+'</div>';
 }
 const offsetDay=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10);
-const trafficMetrics=[['visits','訪問数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
+const trafficMetrics=[['uniques','ユニーク利用者'],['visits','訪問数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
 function trafficShare(row,date){
  if(!row||!row.visits||![row.google,row.bing,row.direct].every(Number.isSafeInteger))return '';
  const rest=row.visits-row.google-row.bing-row.direct;
@@ -55,13 +55,15 @@ function trafficShare(row,date){
  const legend=sources.map(([label,n],i)=>n?`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b></span>`:'').join('');
  return `<div class="ml-share"><h4>${esc(date.slice(5).replace('-','/'))} の訪問元</h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
 }
-export function trafficHTML(rows,today,selected=today,source='local'){
+export function trafficHTML(rows,today,selected=today,source='local',local=rows){
  const previous=offsetDay(selected,-1),start=offsetDay(today,-59),live=selected===today;
  const col=(label,date)=>`<th scope="col">${label}<time datetime="${date}">${Number(date.slice(5,7))}/${Number(date.slice(8))}</time></th>`;
  const data=new Map(rows.map(r=>[r.day,r]));
+ // A Cloudflare row may be absent even though first-party counts are available.
+ const uniques=new Map(local.map(r=>[r.day,r.uniques]));
  const cell=(key,date)=>{
-  const n=data.get(date)?.[key];
-  return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,'回')}</td>`;
+  const n=key==='uniques'?uniques.get(date):data.get(date)?.[key];
+  return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,key==='uniques'?'人':'回')}</td>`;
  };
  const table=`<table aria-label="前日とのアクセス比較"><thead><tr><th scope="col">項目</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
  <tbody>${trafficMetrics.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
@@ -71,8 +73,14 @@ export function trafficHTML(rows,today,selected=today,source='local'){
   <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
   </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
-  ${table}${trafficShare(data.get(selected),selected)}${note('日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
-  <details><summary>集計の見方</summary>${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'対戦アプリの追加集計に同意した方が対象です。紹介サイトはその集計にも同意した場合だけ含みます。全体の数値とは異なります。')}</details>`;
+  ${table}${trafficShare(data.get(selected),selected)}${note('ユニーク利用者はサイト内集計の推定人数です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  <details><summary>集計の見方</summary>${note('ユニーク利用者は対戦アプリと紹介サイトを合わせ、同じブラウザを1日1回数えます。別の端末やブラウザ、保存データの削除後は別に数えます。計測開始前の人数は表示できません。')}${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'マスターや集計を停止したブラウザを除くサイト内の記録です。')}</details>`;
+}
+function uniqueSummary(rows,today,date=today){
+ const n=rows.find(r=>r.day===date)?.uniques;
+ const label=date===today?'今日':date.slice(5).replace('-','/');
+ return `<h3>ユニーク利用者数 <small>${label}・推定</small></h3>
+  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>`;
 }
 function visitSummary(rows,today,date=today){
  const visits=rows.find(r=>r.day===date)?.visits;
@@ -87,6 +95,7 @@ function overview(one,record,rows){
  const members=known?fmt(Math.max(0,total-1)):'—';
  const verified=known&&record.at?`<time datetime="${esc(record.at)}">${esc(record.at.replaceAll('-','/'))}</time> 確認`:'確認日未登録';
  const account=`<div class="ml-summary">
+  <div data-uniques>${uniqueSummary(rows,one.day)}</div>
   <div class="ml-pair">
    <div class="ml-members"><h3>${icon('people')}登録アカウント</h3>
     <strong>${members}${known?'<small>件</small>':''}</strong>
@@ -103,7 +112,9 @@ function overview(one,record,rows){
   const values=rows.filter(r=>r.day>=offsetDay(one.day,1-days)&&r.day<=one.day&&r.views!=null);
   return values.length?fmt(values.reduce((n,r)=>n+r.views,0),'回'):'—';
  };
- const timeline=box('ページ閲覧の推移',
+ const timeline=box('日別の推移',
+  '<h4>ユニーク利用者数（推定・14日間）</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day)+
+  '<h4>ページ閲覧数</h4>'+
   numbers([['今日',sum(1)],['直近7日',sum(7)],['直近30日',sum(30)]])+
   '<h4>過去14日間の閲覧数</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
@@ -219,21 +230,23 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
   let selected='',trafficRequest=0;
   function bindTraffic(data,turn){
    const panel=body.querySelector('[data-traffic]'),visits=body.querySelector('[data-visits]'),today=data.sets[0][0].day;
+   const unique=body.querySelector('[data-uniques]'),local=data.sets[1]||[];
    const start=offsetDay(today,-59);
    if(!selected||selected<start||selected>today)selected=today;
    async function show(date,focus=''){
     if(!date||date<start||date>today){panel.querySelector('input').value=selected;return}
     selected=date;
+    unique.innerHTML=uniqueSummary(local,today,date);
     const request=++trafficRequest;
     const renderTraffic=(rows,source)=>{
      if(request!==trafficRequest||turn!==generation||el!==dialog||!allowed)return;
      const panelHadFocus=panel.contains(document.activeElement);
      panel.removeAttribute('aria-busy');
      visits.innerHTML=visitSummary(rows,today,date);
-     panel.innerHTML=trafficHTML(rows,today,date,source);
+     panel.innerHTML=trafficHTML(rows,today,date,source,local);
      if(focus&&panelHadFocus)(panel.querySelector(focus+':not(:disabled)')||panel.querySelector('input')).focus({preventScroll:true});
     };
-    if(!data.webAnalytics){renderTraffic(data.sets[1]||[],'local');return}
+    if(!data.webAnalytics){renderTraffic(local,'local');return}
     visits.innerHTML=visitSummary([],today,date);
     panel.setAttribute('aria-busy','true');
     const caption=panel.querySelector('.ml-traffic-meta span');
@@ -241,7 +254,7 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
     try{
      const result=await call({action:'traffic',date});
      renderTraffic(result.rows,'cloud');
-    }catch{renderTraffic(data.sets[1]||[],'error')}
+    }catch{renderTraffic(local,'error')}
    }
    panel.onchange=e=>{if(e.target.matches('input[type=date]'))void show(e.target.value,'input')};
    panel.onclick=e=>{

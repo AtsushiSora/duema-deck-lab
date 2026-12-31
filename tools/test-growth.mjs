@@ -57,8 +57,10 @@ try{
     await p.waitForLoadState('networkidle');
     assert(events.some(x=>x.kind==='page'&&x.subject==='app'));
     assert(events.some(x=>x.kind==='page'&&x.subject==='guide'));
-    assert(events.every(x=>Object.keys(x).every(k=>['kind','subject','source'].includes(k))));
+    assert(events.every(x=>Object.keys(x).every(k=>['kind','subject','source','first'].includes(k))));
+    assert.equal(events.filter(x=>x.first).length,1);
     assert.equal(await p.evaluate(()=>localStorage.getItem('decklab.activity.v1')),null);
+    assert.match(await p.evaluate(()=>localStorage.getItem('decklab.insights.day')),/^\d{4}-\d{2}-\d{2}$/);
    }
    const picture=await p.evaluate(async()=>{
     const {resultImage,resultFields}=await import('/result-share.js');

@@ -1,13 +1,40 @@
 import {excluded} from './growth.js?v=reach6';
 // Daily counters only. Never generate a browser, user, session or match identifier.
-export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage)){
+const countedDay='decklab.insights.day';
+export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage),now=Date.now){
+ const enabled=()=>allowed()&&storage.getItem('decklab.activity.v1')!=='null';
+ async function page(data){
+  if(!enabled())return;
+  const today=new Date(now()+32400000).toISOString().slice(0,10);
+  // The guide and the game share this one local date. It never leaves the device.
+  try{
+   if(storage.getItem(countedDay)!==today){
+    storage.setItem(countedDay,today);
+    data.first=true;
+   }
+  }catch{/* With no writable storage, count the page only. */}
+  try{
+   const result=await send(data);
+   if(result?.ok!==false)return;
+  }catch{/* Let the next page retry a failed first view. */}
+  if(data.first&&storage.getItem(countedDay)===today)storage.removeItem(countedDay);
+ }
  return (kind,subject)=>{
   try{
-   if(!allowed()||storage.getItem('decklab.activity.v1')==='null')return;
+   if(!enabled())return;
    if(!['page','battle','card','search','item','deck','victory','loss','streak','error'].includes(kind)||
      typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
    const data={kind,subject};
-   if(kind==='page')data.source=visitSource(referrer());
+   if(kind==='page'){
+    data.source=visitSource(referrer());
+    const locks=globalThis.navigator?.locks;
+    // Serialize first views from simultaneous tabs, without waiting for the network.
+    if(locks?.request){
+     let pending;
+     return locks.request(countedDay,()=>{pending=page(data)}).then(()=>pending,()=>page(data)).catch(()=>{});
+    }
+    return page(data).catch(()=>{});
+   }
    return Promise.resolve(send(data)).catch(()=>{});
   }catch{/* Counters must never interrupt navigation or play. */}
  };

@@ -95,10 +95,11 @@ const fixed={
 };
 async function record(db,d){
  const {kind,subject}=d;
- if(kind==='page'&&shape(d,'kind subject source')){
+ if(kind==='page'&&(shape(d,'kind subject source')||shape(d,'kind subject source first')&&d.first===true)){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other'].includes(d.source))return deny(400);
   const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
   const writes=[add('page',subject),add('source',d.source)];
+  if(d.first===true)writes.push(add('unique','site'));
   if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
   await db.batch(writes);
   return reply({ok:true});
