@@ -45,7 +45,7 @@ function chart(rows,end){
  }).join('')+'</div>';
 }
 const offsetDay=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10);
-const trafficMetrics=[['uniques','ユニーク利用者'],['visits','訪問数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
+const trafficMetrics=[['uniques','利用者数（推定）'],['visits','訪問回数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
 function trafficShare(row,date){
  if(!row||!row.visits||![row.google,row.bing,row.direct].every(Number.isSafeInteger))return '';
  const rest=row.visits-row.google-row.bing-row.direct;
@@ -73,19 +73,28 @@ export function trafficHTML(rows,today,selected=today,source='local',local=rows)
   <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
   </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
-  ${table}${trafficShare(data.get(selected),selected)}${note('ユニーク利用者はサイト内集計の推定人数です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
-  <details><summary>集計の見方</summary>${note('ユニーク利用者は対戦アプリと紹介サイトを合わせ、同じブラウザを1日1回数えます。別の端末やブラウザ、保存データの削除後は別に数えます。計測開始前の人数は表示できません。')}${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'マスターや集計を停止したブラウザを除くサイト内の記録です。')}</details>`;
+  ${table}${trafficShare(data.get(selected),selected)}${note('利用者数はサイト内集計による推定です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  <details class="ml-definitions"><summary>集計の見方</summary>
+   <h4>利用者数（推定）</h4>
+   ${note('対戦アプリと紹介サイトを合わせ、同じブラウザを日本時間で1日1回数えます。端末やブラウザを変えたり、保存データを消したりすると、同じ人でも別に数えます。')}
+   <h4>訪問回数</h4>
+   ${note('検索や外部リンク、ブックマークなどからサイトに来た回数です。同じ人の再訪も含みます。サイト内でのページ移動は含みません。')}
+   <h4>ページ閲覧数</h4>
+   ${note('ページが表示された合計回数です。サイト内の移動や再読み込みも含みます。1回の訪問で3ページを開くと3回です。')}
+   <h4>登録アカウント数</h4>
+   ${note('Firebaseで最後に確認した登録総数からマスター1件を除いた数です。手動で更新するため、日付を切り替えても変わりません。')}
+   ${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'マスターや集計を停止したブラウザを除くサイト内の記録です。')}</details>`;
 }
 function uniqueSummary(rows,today,date=today){
  const n=rows.find(r=>r.day===date)?.uniques;
  const label=date===today?'今日':date.slice(5).replace('-','/');
- return `<h3>ユニーク利用者数 <small>${label}・推定</small></h3>
+ return `<h3>利用者数（推定）<small>${label}</small></h3>
   <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>`;
 }
 function visitSummary(rows,today,date=today){
  const visits=rows.find(r=>r.day===date)?.visits;
  const label=date===today?'今日':date.slice(5).replace('-','/');
- return `<h3>${icon('pulse')}${label}の訪問数</h3>
+ return `<h3>${icon('pulse')}${label}の訪問回数</h3>
   <strong>${visits==null?'—':fmt(visits)+'<small>回</small>'}</strong>
   <span>のべ・再訪を含む</span>`;
 }
@@ -97,7 +106,7 @@ function overview(one,record,rows){
  const account=`<div class="ml-summary">
   <div data-uniques>${uniqueSummary(rows,one.day)}</div>
   <div class="ml-pair">
-   <div class="ml-members"><h3>${icon('people')}登録アカウント</h3>
+   <div class="ml-members"><h3>${icon('people')}登録アカウント数</h3>
     <strong>${members}${known?'<small>件</small>':''}</strong>
     <span>マスターを除く</span>
    </div>
@@ -113,10 +122,10 @@ function overview(one,record,rows){
   return values.length?fmt(values.reduce((n,r)=>n+r.views,0),'回'):'—';
  };
  const timeline=box('日別の推移',
-  '<h4>ユニーク利用者数（推定・14日間）</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day)+
+  '<h4>利用者数（推定）・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day)+
   '<h4>ページ閲覧数</h4>'+
   numbers([['今日',sum(1)],['直近7日',sum(7)],['直近30日',sum(30)]])+
-  '<h4>過去14日間の閲覧数</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
+  '<h4>ページ閲覧数・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
   <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${timeline}</div>`;
@@ -138,9 +147,9 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  if(section==='reach'){
   const sources={direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト'};
   const referrals=a.filter(x=>x.kind==='source'&&x.subject!=='internal');
-  return box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問数')+
+  return box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
    note('サイト内集計。サイト内の移動を除き、同じ人の再訪も数えます。'))+
-   box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','閲覧数'));
+   box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','ページ閲覧数'));
  }
  if(section==='shop')return box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
   box('楽天レポート · decklab',note(v.since?v.since+' 〜 '+v.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+

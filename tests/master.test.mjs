@@ -178,7 +178,7 @@ test('日別の訪問と閲覧を区別し、拒否・紹介サイト・未知�
  assert.equal(rows.length,2);
  assert.deepEqual(rows.map(r=>[r.visits,r.views,r.google,r.bing,r.direct]),[[null,10,2,null,null],[5,6,2,1,1]]);
  const html=reportHTML('overview',report);
- for(const label of ['昨日','今日','訪問数','ページ閲覧数','Google検索','Bing検索','直接・参照元不明','5回','6回','未計測'])assert.ok(html.includes(label),label);
+ for(const label of ['昨日','今日','訪問回数','ページ閲覧数','Google検索','Bing検索','直接・参照元不明','5回','6回','未計測'])assert.ok(html.includes(label),label);
 });
 test('日本時間の日付と前日を比較し、年末年始、うるう日、ゼロと欠測を区別する',()=>{
  const html=trafficHTML([{day:'2026-12-31',visits:56,views:84,google:24,bing:0,direct:32}],'2027-01-01');
@@ -272,10 +272,10 @@ test('権限の応答が遅れたり通信が失敗しても除外を解除し�
 test('登録数は確認済みの総数からマスター1件だけを引き、利用数・未入力とは区別する',()=>{
  const preview=setting=>reportHTML('overview',{setting,sets:[[{day:'2026-12-31'}],[{day:'2026-12-31',visits:2,views:4}]]});
  const known=preview({total:14,at:'2026-12-31'});
- assert.match(known,/登録アカウント[\s\S]*?<strong>13<small>件/);
+ assert.match(known,/登録アカウント数[\s\S]*?<strong>13<small>件/);
  assert.match(known,/Firebase 総数 14件/);
  assert.match(known,/2026\/12\/31[\s\S]*手入力/);
- assert.match(known,/今日の訪問数[\s\S]*?<strong>2<small>回/);
+ assert.match(known,/今日の訪問回数[\s\S]*?<strong>2<small>回/);
  assert.match(known,/name="total"[^>]*value="14"/);
  assert.match(preview({}),/登録数は未入力/);
  assert.match(preview({total:1}),/<strong>0<small>件/);
@@ -335,13 +335,26 @@ test('日別ユニークは訪問・閲覧と別に加算し、過去の人数�
  const report=await dashboard(db,'overview',0);
  const local=report.sets[1],today=report.sets[0][0].day;
  assert.deepEqual(local.map(x=>[x.uniques,x.visits,x.views]),[[null,null,7],[2,3,4]]);
- assert.match(reportHTML('overview',report),/ユニーク利用者数[\s\S]*?<strong>2<small>人/);
+ assert.match(reportHTML('overview',report),/利用者数（推定）[\s\S]*?<strong>2<small>人/);
  for(const src of ['cloud','local','error']){
   const html=trafficHTML(src==='cloud'?[{day:today,visits:13,views:14}]:local,today,today,src,local);
-  assert.match(html,/ユニーク利用者<\/th><td><span aria-label="未計測">—<\/span><\/td><td>2人<\/td>/);
+  assert.match(html,/利用者数（推定）<\/th><td><span aria-label="未計測">—<\/span><\/td><td>2人<\/td>/);
   assert.ok(html.includes(src==='cloud'?'13回':'3回'));
  }
  assert.match(trafficHTML([],today,today,'cloud',local),/2人/);
  await expire(db);
  assert.equal(db.sql.prepare("SELECT count(*) AS n FROM master_counts WHERE kind='unique'").get().n,1);
+});
+
+test('管理者の概要と日別比較で4指標の名称と集計方法を統一する',()=>{
+ const day='2026-12-31',rows=[{day,uniques:1,visits:2,views:6}];
+ const html=reportHTML('overview',{sets:[[{day}],rows],setting:{total:14,at:day}});
+ for(const label of ['利用者数（推定）','訪問回数','ページ閲覧数','登録アカウント数']){
+  assert.ok(html.includes('<h4>'+label+'</h4>'));
+ }
+ assert.match(html,/同じブラウザ[\s\S]*再訪[\s\S]*再読み込み[\s\S]*マスター1件/);
+ assert.doesNotMatch(html,/ユニーク利用者|訪問数|登録アカウント<\/h3>/);
+ for(const label of ['利用者数（推定）','訪問回数','ページ閲覧数']){
+  assert.ok(trafficHTML(rows,day).includes('<th scope="row">'+label+'</th>'));
+ }
 });
