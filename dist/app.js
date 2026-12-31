@@ -5,8 +5,8 @@ import {selectionProgressModel} from './selection-progress.js';
 import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
-import {matchMode,measurementGate} from './growth.js?v=reach6';
-import {homeNotice,tracking,streakGroup} from './insights.js?v=5';
+import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
+import {homeNotice,tracking,streakGroup} from './insights.js?v=6';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -216,14 +216,21 @@ function startManagement(metrics){
  };
  let pending,started=false,previous;
  insightCount=tracking(false,metrics.allowed);
+ let opening=false;
+ trackPlayableStart=()=>{
+  if(!started){opening=true;return}
+  insightCount?.('xStart');
+ };
  function firstView(){
   if(started||!metrics.allowed()||document.hidden)return;
   started=true;
   document.removeEventListener('visibilitychange',firstView);
   insightCount?.('page','app');
+  if(opening)trackPlayableStart();
  }
  document.addEventListener('visibilitychange',firstView);
  function onAccess(master){
+  if(master)opening=false;
   metrics.resolve(master);
   firstView();
  }
@@ -242,7 +249,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=7').then(({createMaster})=>{
+  pending=import('./master.js?v=8').then(({createMaster})=>{
    masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -252,7 +259,7 @@ function startManagement(metrics){
  window.addEventListener('pageshow',sync);
  window.addEventListener('online',sync);
 }
-let syncMaster=null;
+let syncMaster=null,trackPlayableStart=null;
 function recordPublicTemplate(){
  if(!insightCount)return;
  try{
@@ -2291,6 +2298,7 @@ function beginManualBattle(d,o,{trial=false,ranked=false,endurance=null,legendEx
  if(strongestCPU){arrangeStrongestCPU(state,strongestCPU.expert?strongestCPU.profile:null);state.strongestCPU={key:strongestCPU.key,version:STRONGEST_BUILD_VERSION,learningRevision:strongestCPU.learningRevision||0,expert:!!strongestCPU.expert,orderAdjusted:true};}
  battle={state,decks:clone([d,o]),...(trial?{trial:true}:{}),...(ranked?{ranked:true}:{}),...(endurance?{endurance}:{}),...(offline?{offline}:{}),...(strongestCPU?{strongestCPU:clone(strongestCPU)}:{}),practice:spectator?false:practice,spectator,manualGame:game,...(preparedPractice?{practiceScenario:clone(preparedPractice.scenario)}:{}),...(tournamentId?{tournamentId,tournamentMatchId,tournamentExhibition}:{}),...(challengeId?{challengeId,challengeGame:game}:{})};
  if(select){saved.selected=d.id;persist();}
+ if(!spectator&&!practice&&!preparedPractice)trackPlayableStart?.();
  if(!spectator&&!preparedPractice&&saved.decks.some(x=>x.id===d.id))keepCareer(rememberDeck(career,d.id));
  aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battleUndo=[];selectedHand=null;manualUI=newBattleUI();view='manual';render();window.scrollTo(0,0);scheduleAI();
 }
@@ -3316,6 +3324,7 @@ function ensureOnlineClient(){
   $('#dialog [data-room-qr]')?.remove();
  }
  if(state.transport?.phase==='repaired'||old?.revision!==state.room?.revision||old?.code!==state.room?.code){onlinePage=0;onlineSelected=null;onlinePending=null;onlineActionsOpen=!!state.room?.game?.decision&&state.room?.game?.actor===state.room?.seat||['finished','expired'].includes(state.room?.phase);}const room=state.room;
+ if(onlineOpening(room,old))trackPlayableStart?.();
  if(room?.phase==='finished'&&room.game&&room.seat>=0){saved.onlineHistory||=[];if(!saved.onlineHistory.some(x=>x.code===room.code&&x.uid===accountState.user?.uid)){if(room.seat===0&&([0,1].includes(room.game.winner)||['draw','mutual-loss'].includes(room.game.outcome?.kind)))insightCount?.('battle',room.arena?.mode==='random'?'random':'friend');
  if(room.game.winner===room.seat)keepCareer({...career,onlineWins:career.onlineWins+1});
  saved.onlineHistory.unshift({code:room.code,...onlineReceipt(room,saved.decks,deckSignature,card,activeProfile()),...(room.arena?{arenaUntil:room.expiresAt}:{}),uid:accountState.user.uid,board:[room.seat,1-room.seat].map(i=>{const p=room.game.players[i];return [p.shieldCount,p.battle.length,p.mana.length,p.deckCount]}),result:outcomeLabel(room.game)||(room.game.winner===room.seat?'勝ち':[0,1].includes(room.game.winner)?'負け':'中断・未決着'),reason:room.game.reason||'',...(room.game.outcome?{outcome:{...room.game.outcome}}:{}),opponent:room.players[1-room.seat].name,turn:room.game.turn,round:displayTurn(room.game),date:new Date().toISOString()});saved.onlineHistory=saved.onlineHistory.slice(0,HISTORY_BACKUP_LIMIT);persist();}}if(view==='online')renderOnline();syncOnlineDialog();syncOnlineResignConfirmation();}});

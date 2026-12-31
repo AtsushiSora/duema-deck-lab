@@ -173,6 +173,7 @@ dialog.ml-dialog{
 .ml-dialog .ml-source-1{background:#f6cc7d}
 .ml-dialog .ml-source-2{background:#8bbaff}
 .ml-dialog .ml-source-3{background:#d0acf5}
+.ml-dialog .ml-source-4{background:#fff}
 @media(min-width:776px){
  .ml-dialog .ml-overview section{padding:13px}
  .ml-dialog .ml-overview section:last-child{padding-bottom:5px}
@@ -180,4 +181,25 @@ dialog.ml-dialog{
  .ml-dialog .ml-overview .ml-daily{align-self:stretch}
  .ml-dialog .ml-overview .ml-summary{padding-block:13px}
  .ml-dialog .ml-chart small{font-size:12px}
+}
+
+/* X attribution stays inside the private reach tab. */
+.ml-dialog .ml-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ml-dialog .ml-periods button{min-width:0;padding-inline:4px}
+.ml-dialog .ml-periods [aria-pressed=true]{background:#145e52;color:#fff;border-color:#80efd0}
+.ml-dialog .ml-x label{display:grid;gap:5px;margin:12px 0;color:#cfe3ed}
+.ml-dialog .ml-x :is(input,select){min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+.ml-dialog .ml-end{grid-template-columns:auto minmax(0,1fr);align-items:center}
+.ml-dialog .ml-x-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 8px;padding:16px;border:1px solid #33796f;border-radius:14px;background:linear-gradient(120deg,#0c453f,#102b40)}
+.ml-dialog .ml-x-hero small{grid-column:1/-1;color:#cfe5ee}
+.ml-dialog .ml-x-hero strong{font-size:1.8em;color:#a2f8dc}
+.ml-dialog .ml-x-hero span{color:#ffe1a6}
+.ml-dialog .ml-x dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+.ml-dialog .ml-x :is(td,th){width:23%;text-align:right;font-size:.85em;font-variant-numeric:tabular-nums}
+.ml-dialog .ml-x th:first-child{width:31%;text-align:left}
+.ml-dialog .ml-x [data-copy-link]{width:100%;margin-top:8px}
+@media(max-width:440px){
+ .ml-dialog .ml-end{grid-template-columns:1fr}
+ .ml-dialog .ml-x dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ml-dialog .ml-x dl div:last-child{grid-column:1/-1}
 }

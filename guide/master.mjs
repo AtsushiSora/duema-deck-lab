@@ -1,5 +1,5 @@
 import {setup,expire,reports,dashboard,day,webTraffic} from './master-stats.mjs';
-import {ensure} from './daily.mjs';
+import {ensure,validPost} from './daily.mjs';
 const origin='https://duema-deck-lab.com';
 const project='duema-deck-lab';
 const ownerHash='495d4b6b8f6fc92f8d7c07762754dc47f2e660eef1fbb88ed3e9a9144cb1841e';
@@ -95,18 +95,31 @@ const fixed={
 };
 async function record(db,d){
  const {kind,subject}=d;
- if(kind==='page'&&(shape(d,'kind subject source')||shape(d,'kind subject source first')&&d.first===true)){
-  if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other'].includes(d.source))return deny(400);
-  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+ const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+ if(kind==='xStart'){
+  if(!shape(d,'kind subject')||!subject||!(subject==='untagged'||validPost(subject)))return deny(400);
+  await add('xStart',subject).run();
+  return reply({ok:true});
+ }
+ if(kind==='page'){
+  if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post'].includes(k))||
+   ('first' in d&&d.first!==true)||('firstSource' in d&&(d.firstSource!==true||d.source==='internal'))||
+   ('post' in d&&(d.source!=='x'||!d.post||!validPost(d.post))))return deny(400);
   const writes=[add('page',subject),add('source',d.source)];
-  if(d.first===true)writes.push(add('unique','site'));
+  if(d.first)writes.push(add('unique','site'));
+  if(d.firstSource)writes.push(add('audience',d.source));
   if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
+  if(d.source==='x'){
+   writes.push(add('xVisit',d.post||'untagged'));
+   if(d.firstSource)writes.push(add('xUser',d.post||'untagged'));
+  }
   await db.batch(writes);
   return reply({ok:true});
  }
  if(!shape(d,'kind subject')||!safe(kind,12)||!safe(subject,64)||
    !(Object.hasOwn(fixed,kind)?fixed[kind].includes(subject):['card','search','item','deck','victory','loss'].includes(kind)&&/^[a-z0-9_-]{1,64}$/i.test(subject)))return deny(400);
- await db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(kind,subject).run();
+ await add(kind,subject).run();
  return reply({ok:true});
 }
 async function contact(db,d){

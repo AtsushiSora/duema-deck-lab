@@ -45,12 +45,106 @@ function chart(rows,end){
  }).join('')+'</div>';
 }
 const offsetDay=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10);
-const trafficMetrics=[['uniques','利用者数（推定）'],['visits','訪問回数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
+const channels=[['xUsers','X（旧Twitter）'],['googleUsers','Google検索'],['bingUsers','Bing検索'],['directUsers','直接・不明'],['otherUsers','その他']];
+const destinations=[
+ ['対戦アプリ','/'],['すぐにCPU対戦','/#quick-cpu'],['連勝チャレンジ','/#start=endurance'],
+ ['レジェンドデュエル','/#start=legend'],['CPUと対戦','/#start=manual'],['オンライン対戦','/#start=online'],
+ ['自動シミュレーション','/#start=auto'],['紹介サイト','/guide/'],['カード一覧','/cards/'],['大会デッキ','/decks/practice/']
+];
+export function xLink(day,number,target){
+ if(!/^20\d\d-\d\d-\d\d$/.test(day)||!Number.isFinite(Date.parse(day))||offsetDay(day,0)!==day||
+  !Number.isInteger(number)||number<1||number>99||!destinations.some(([,url])=>url===target))return '';
+ const link=new URL(target,'https://duema-deck-lab.com');
+ link.searchParams.set('dlx',day.replaceAll('-','')+'-'+String(number).padStart(2,'0'));
+ return link.href;
+}
+function xPanel(today,rows,posts){
+ if(!today)return '';
+ return `<section class="ml-x"><h3>Xからの利用状況</h3>
+  <div class="ml-periods">${[[1,'日別'],[7,'7日間'],[30,'30日間']].map(([n,label])=>`<button type="button" data-span="${n}" aria-pressed="${n===1}">${label}</button>`).join('')}</div>
+  <label class="ml-end">集計の最終日<input type="date" min="${offsetDay(today,-59)}" max="${today}" value="${today}" data-until></label>
+  <div data-x-stats aria-live="polite">${xStats(rows,posts,today,today,1)}</div>
+  <details data-x-maker><summary>投稿用リンクを作る</summary>
+   <label>リンク先<select data-target>${destinations.map(([name,path])=>`<option value="${path}">${name}</option>`).join('')}</select></label>
+   <label>投稿日<input type="date" value="${today}" data-post-day></label>
+   <label>その日の投稿番号（1〜99）<input type="number" min="1" max="99" value="1" inputmode="numeric" data-number></label>
+   <input readonly aria-label="X投稿用リンク" data-url><button type="button" data-copy-link>リンクをコピー</button>
+   <p class="ml-note" role="status"></p>
+   ${note('別の投稿には別の番号を指定してください。同じ日付と番号のリンクは、リンク先が違っても合算されます。コピーしても投稿はされません。')}
+  </details>
+  <details><summary>集計の見方</summary>
+   ${note('Xの参照元または専用リンクを確認できた訪問が対象です。転載を含み、参照元のない通常リンクは判別できません。')}
+   ${note('日本時間で同じブラウザを1日1人と推定。全体比は同じ日のサイト内利用者数に占める割合です。対戦開始は、その日最初のX経由の訪問後にCPU戦やオンライン対戦を始めた人数です。観戦・練習・自動対戦は除きます。')}
+   ${note('投稿別の人数と対戦開始はその日最初のX流入に割り当てます。訪問はその後に開いたリンクごとに集計します。複数日の人数は日別の延べ人数で、今日は途中経過です。')}
+  </details></section>`;
+}
+export function xStats(rows,posts,today,end,span){
+ const start=offsetDay(end,1-span),stamp=d=>d.slice(5).replace('-','/');
+ const measured=rows.filter(r=>r.day>=start&&r.day<=end&&r.xUsers!=null);
+ const sum=k=>measured.length?measured.reduce((n,r)=>n+(r[k]??0),0):null;
+ const users=sum('xUsers'),starts=sum('starts'),count=span===1?'':'延べ';
+ const share=measured.every(r=>r.uniques!=null)?pct(users,sum('uniques')):'—';
+ const heading=span===1?(end===today?'今日 · ':'')+stamp(end):stamp(start)+' 〜 '+stamp(end);
+ const view=`<div class="ml-x-hero"><small>${heading}　${count}利用者数（推定）</small>
+  <strong>${users==null?'—':fmt(users,'人')}</strong><span>全体比　${share}</span></div>`+
+  numbers([['訪問回数',fmt(sum('xVisits'),'回')],[count+'対戦開始人数',fmt(starts,'人')],['対戦開始率',pct(starts,users)]])+
+  (measured.length===span?'':note('計測できた日だけを集計（'+measured.length+' / '+span+'日）。— は未計測または算出不可です。'));
+ const byPost=new Map();
+ for(const r of posts.slice(0,1500)){
+  if(r.day<start||r.day>end)continue;
+  const item=byPost.get(r.subject)||{visits:0,users:0,starts:0};
+  for(const k of ['visits','users','starts'])item[k]+=r[k];
+  byPost.set(r.subject,item);
+ }
+ const table=(key,lines)=>`<table><thead><tr><th>${key}</th><th>利用者</th><th>訪問</th><th>対戦開始</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
+ const line=(name,n,v,b)=>`<tr><th scope="row">${esc(name)}</th>${[[n,'人'],[v,'回'],[b,'人']].map(([x,u])=>'<td>'+(x==null?'—':fmt(x,u))+'</td>').join('')}</tr>`;
+ const breakdown=Array.from(byPost).sort((a,b)=>b[1].users-a[1].users||b[1].visits-a[1].visits)
+  .map(([id,r])=>line(id==='untagged'?'番号なし':id,r.users,r.visits,r.starts));
+ const history=new Map(rows.map(r=>[r.day,r]));
+ const dates=Array.from({length:span===1?7:span},(_,i)=>offsetDay(end,-i)).filter(d=>d>=offsetDay(today,-59));
+ const daily=dates.map(d=>{const r=history.get(d);return line(stamp(d),r?.xUsers,r?.xVisits,r?.starts)});
+ return view+'<h4>投稿別の効果</h4>'+(breakdown.length?table('投稿番号',breakdown):note(measured.length?'この期間に記録されたX経由の訪問はありません。':'この期間には計測データがありません。'))+
+  (posts.length>1500?note('投稿別は最新1,500件の日別記録まで表示しています。'):'')+
+  '<details><summary>日別の推移（'+dates.length+'日分）</summary>'+table('日付',daily)+'</details>';
+}
+function bindReach(body,[,dates,rows,posts]){
+ const panel=body.querySelector('.ml-x');
+ if(!panel)return;
+ const today=dates[0].day,until=panel.querySelector('[data-until]');
+ let span=1;
+ const update=()=>{
+  if(!until.value||!until.validity.valid)until.value=today;
+  panel.querySelector('[data-x-stats]').innerHTML=xStats(rows,posts,today,until.value,span);
+ };
+ until.onchange=update;
+ const buttons=panel.querySelectorAll('[data-span]');
+ for(const button of buttons)button.onclick=()=>{
+  span=Number(button.dataset.span);
+  for(const b of buttons)b.setAttribute('aria-pressed',String(button===b));
+  update();
+ };
+ const maker=panel.querySelector('[data-x-maker]'),pick=k=>maker.querySelector('[data-'+k+']');
+ const url=pick('url'),copy=pick('copy-link'),status=maker.querySelector('[role=status]');
+ const generate=()=>{
+  url.value=xLink(pick('post-day').value,pick('number').valueAsNumber,pick('target').value);
+  copy.disabled=!url.value;
+  status.textContent=!url.value?'投稿日と番号を確認してください。':
+   posts.some(r=>r.subject===new URL(url.value).searchParams.get('dlx'))?'この番号には既に訪問記録があります。':'';
+ };
+ maker.oninput=generate;
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(url.value);status.textContent='コピーしました。'}
+  catch{url.focus();url.select();status.textContent='リンクを選択しました。手動でコピーしてください。'}
+ };
+ generate();
+}
+
+const trafficMetrics=[['uniques','利用者数（推定）'],['visits','訪問回数'],['views','ページ閲覧数'],['xVisits','X経由の訪問'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
 function trafficShare(row,date){
  if(!row||!row.visits||![row.google,row.bing,row.direct].every(Number.isSafeInteger))return '';
- const rest=row.visits-row.google-row.bing-row.direct;
+ const x=row.xVisits??0,rest=row.visits-row.google-row.bing-row.direct-x;
  if(rest<0)return '';
- const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest]];
+ const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest],['X',x]];
  const bars=sources.map(([,n],i)=>n?`<i class="ml-source-${i}" style="flex:${n}"></i>`:'').join('');
  const legend=sources.map(([label,n],i)=>n?`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b></span>`:'').join('');
  return `<div class="ml-share"><h4>${esc(date.slice(5).replace('-','/'))} の訪問元</h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
@@ -60,13 +154,14 @@ export function trafficHTML(rows,today,selected=today,source='local',local=rows)
  const col=(label,date)=>`<th scope="col">${label}<time datetime="${date}">${Number(date.slice(5,7))}/${Number(date.slice(8))}</time></th>`;
  const data=new Map(rows.map(r=>[r.day,r]));
  // A Cloudflare row may be absent even though first-party counts are available.
- const uniques=new Map(local.map(r=>[r.day,r.uniques]));
+ const localByDay=new Map(local.map(r=>[r.day,r]));
  const cell=(key,date)=>{
-  const n=key==='uniques'?uniques.get(date):data.get(date)?.[key];
-  return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,key==='uniques'?'人':'回')}</td>`;
+  const people=key==='uniques'||key.endsWith('Users');
+  const n=(people?localByDay:data).get(date)?.[key];
+  return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,people?'人':'回')}</td>`;
  };
  const table=`<table aria-label="前日とのアクセス比較"><thead><tr><th scope="col">項目</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
- <tbody>${trafficMetrics.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
+ <tbody>${[...trafficMetrics.slice(0,3),['xUsers','X経由の利用者'],...trafficMetrics.slice(3)].map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
  const caption=source==='cloud'?'Cloudflare Web Analytics':source==='error'?'Cloudflare取得失敗・サイト内集計を表示':'サイト内集計';
  return `<div class="ml-dates">
   <button data-offset="-1" aria-label="前の日へ" ${selected===start?'disabled':''}>‹</button>
@@ -74,10 +169,16 @@ export function trafficHTML(rows,today,selected=today,source='local',local=rows)
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
   </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
   ${table}${trafficShare(data.get(selected),selected)}${note('利用者数はサイト内集計による推定です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  <details><summary>流入元別の利用者数（推定）</summary>
+   <table><thead><tr><th>流入元</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
+   <tbody>${channels.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>
+   ${note('各流入元で1日1回。同じ人が複数の経路で訪れると重複します。Xの投稿別の効果は「集客」で確認できます。')}
+  </details>
   <details class="ml-definitions"><summary>集計の見方</summary>
    <h4>利用者数（推定）</h4>
    ${note('対戦アプリと紹介サイトを合わせ、同じブラウザを日本時間で1日1回数えます。端末やブラウザを変えたり、保存データを消したりすると、同じ人でも別に数えます。')}
    <h4>訪問回数</h4>
+   ${note(source==='cloud'?'X経由の訪問はCloudflareが参照元を判別できた回数です。X経由の利用者と「集客」では専用リンクも含めてサイト内で集計するため、人数の方が多くなることがあります。':'X経由の訪問には専用リンクからの訪問も含みます。')}
    ${note('検索や外部リンク、ブックマークなどからサイトに来た回数です。同じ人の再訪も含みます。サイト内でのページ移動は含みません。')}
    <h4>ページ閲覧数</h4>
    ${note('ページが表示された合計回数です。サイト内の移動や再読み込みも含みます。1回の訪問で3ページを開くと3回です。')}
@@ -145,9 +246,9 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
   box('レジェンド撃破率',list(b.map(x=>[name('legend',x.subject),pct(x.wins,x.games)+'（'+x.wins+'/'+x.games+'）']),'対戦相手','勝利 / 挑戦'))+
   box('連勝チャレンジ終了時の記録',list(a.filter(x=>x.kind==='streak').sort((x,y)=>parseInt(x.subject)-parseInt(y.subject)).map(x=>[x.subject+'勝',fmt(x.n)])));
  if(section==='reach'){
-  const sources={direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト'};
+  const sources={x:'X（旧Twitter）',direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト'};
   const referrals=a.filter(x=>x.kind==='source'&&x.subject!=='internal');
-  return box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
+  return xPanel(b?.[0]?.day,c,d)+box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
    note('サイト内集計。サイト内の移動を除き、同じ人の再訪も数えます。'))+
    box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','ページ閲覧数'));
  }
@@ -292,6 +393,7 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
     const names=section==='popular'?await resolveName().catch(()=>null):null;
     if(turn!==generation||!allowed||el!==dialog)return;
     body.innerHTML=reportHTML(section,data,names||((k,x)=>resolveName.basic(k,x)),caption,index);
+    if(section==='reach')bindReach(body,data.sets);
     if(section==='overview'){
      const date=data.sets[0][0].day;
      el.querySelector('.ml-bar strong').textContent='利用状況　'+Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日';

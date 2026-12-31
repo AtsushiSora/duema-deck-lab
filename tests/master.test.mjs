@@ -7,7 +7,7 @@ import {webTraffic,reports,setup,dashboard,expire} from '../guide/master-stats.m
 import {ensure} from '../guide/daily.mjs';
 import {activityClient,measurementGate,exclusionKey} from '../dist/growth.js';
 import {counter,streakGroup} from '../dist/insights.js';
-import {reportHTML,createMaster,trafficHTML} from '../dist/master.js';
+import {reportHTML,createMaster,trafficHTML,xLink,xStats} from '../dist/master.js';
 const origin='https://duema-deck-lab.com';
 const site=withMaster({fetch:()=>Response.json({site:true})},'test-only');
 function makeDB(){
@@ -87,7 +87,11 @@ test('管理者の7項目は旧ブラウザ履歴と非公開の識別子を使�
   assert.doesNotMatch(JSON.stringify(data)+html,/private-|secret-|undefined|NaN/);
   assert.doesNotMatch(html,/集計参加|参加ブラウザ|集計に参加|利用中の目安/);
   if(section==='overview')assert.deepEqual(Object.keys(data.sets[0][0]),['day']);
-  if(['battles','reach'].includes(section))assert.deepEqual(data.sets,[[]]);
+  if(section==='battles')assert.deepEqual(data.sets,[[]]);
+  if(section==='reach'){
+   assert.deepEqual(data.sets.map(a=>a.length),[0,1,0,0]);
+   assert.match(html,/Xからの利用状況/);
+  }
  }
 });
 test('初期状態で項目ごとの合計のみを送信し、旧停止設定とマスター除外を尊重する',()=>{
@@ -202,7 +206,7 @@ test('Web Analyticsは管理者のみに日単位の合計を返し、取得失�
   else assert.deepEqual([variables.start,variables.end],['2026-12-30T15:00:00Z','2026-12-31T15:00:00Z']);
   const group=(refererHost,count,visits)=>({dimensions:{refererHost},count,sum:{visits}});
   return Response.json({data:{viewer:{accounts:[{rumPageloadEventsAdaptiveGroups:[
-   group('www.google.com',8,8),group('www.bing.com',2,2),group('',7,7),group('duema-deck-lab.com',1,0)
+   group('www.google.com',8,8),group('www.bing.com',2,2),group('',7,7),group('duema-deck-lab.com',1,0),group('t.co',2,2),group('mobile.twitter.com',1,1),group('x.com.example.com',1,1)
   ]}]}}});
  });
  assert.equal((await call(e,{action:'traffic',date:'2027-01-01'})).status,403);
@@ -211,7 +215,7 @@ test('Web Analyticsは管理者のみに日単位の合計を返し、取得失�
  assert.equal(fetchMock.mock.callCount(),0);
  const {rows}=await webTraffic(config,'2027-01-01',now);
  assert.deepEqual(rows.map(r=>r.day),['2026-12-31','2027-01-01']);
- assert.deepEqual(rows[1],{day:'2027-01-01',visits:17,views:18,google:8,bing:2,direct:7});
+ assert.deepEqual(rows[1],{day:'2027-01-01',visits:21,views:22,google:8,bing:2,direct:7,xVisits:3});
  assert.doesNotMatch(JSON.stringify(rows),/google\.com|fixture|token-test/);
  bad=true;
  await assert.rejects(webTraffic(config,'2027-01-01',now));
@@ -285,21 +289,24 @@ test('流入比率は選択日だけを使い、分類なし・訪問ゼロな�
  const day='2026-12-31';
  const html=row=>trafficHTML([{day,...row}],day);
  assert.match(html({visits:10,google:2,bing:1,direct:6}),/Google <b>20%[\s\S]*その他 <b>10%/);
+ assert.match(html({visits:10,google:2,bing:1,direct:3,xVisits:3}),/その他 <b>10%[\s\S]*X <b>30%/);
  assert.doesNotMatch(html({visits:0,google:0,direct:0,bing:0}),/ml-share/);
  assert.doesNotMatch(html({visits:2,google:1}),/ml-share/);
 });
 
-test('対戦アプリと紹介サイトは同じ日付だけを共有し、日本時間の午前0時に再カウントする',async()=>{
+test('対戦アプリと紹介サイトは日別の集計フラグを共有し、日本時間の午前0時に再カウントする',async()=>{
  const events=[],store=new Map(),send=d=>events.push(d);
  const storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
  let time=Date.parse('2026-12-31T14:59:59.999Z');
  const create=guide=>counter(storage,send,guide,()=>'',undefined,()=>time);
  await Promise.all([create(true)('page','guide'),create(false)('page','app')]);
- assert.deepEqual([...store],[['decklab.insights.day','2026-12-31']]);
+ assert.equal(store.get('decklab.insights.day'),'2026-12-31');
+ assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2026-12-31',seen:['direct']});
  time++;
  await create(true)('page','card');
  await create(false)('page','app');
- assert.deepEqual([...store],[['decklab.insights.day','2027-01-01']]);
+ assert.equal(store.get('decklab.insights.day'),'2027-01-01');
+ assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2027-01-01',seen:['direct']});
  assert.deepEqual(events.map(x=>!!x.first),[true,false,true,false]);
  assert.doesNotMatch(JSON.stringify(events),/browser|2026|2027|"uid"/);
 });
@@ -357,4 +364,80 @@ test('管理者の概要と日別比較で4指標の名称と集計方法を統�
  for(const label of ['利用者数（推定）','訪問回数','ページ閲覧数']){
   assert.ok(trafficHTML(rows,day).includes('<th scope="row">'+label+'</th>'));
  }
+});
+
+test('Xの専用リンクと参照元を分類し、初回X訪問と対戦開始を投稿別に日次集計する',async()=>{
+ const e=env(),store=new Map(),events=[];
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ const send=async payload=>{
+  events.push(payload);
+  return call(e,payload,'insights');
+ };
+ let time=Date.parse('2026-12-31T14:59:59Z');
+ const visit=(ref='',query='',guide=false)=>counter(storage,send,guide,()=>ref,undefined,()=>time,()=>query);
+ const app=visit(origin+'/guide/'),post='20261231-01',next='20261231-deck-adef0901';
+ await visit('https://google.com/search?q=secret')('page','cards');
+ await app('xStart');
+ await visit('','?dlx='+post+'&name=secret',true)('page','guide');
+ await app('page','app');
+ await visit('https://mobile.twitter.com/path?name=secret','?dlx='+next)('page','app');
+ await visit('https://t.co/secret')('page','cards');
+ await visit('https://x.com/name')('page','app');
+ await visit('https://x.com.example.org','?dlx=secret')('page','card');
+ await visit('','?utm_source=X')('page','app');
+ await app('xStart');await app('xStart');
+ assert.deepEqual(events.filter(d=>d.kind==='xStart'),[{kind:'xStart',subject:post}]);
+ assert.doesNotMatch(JSON.stringify(events)+JSON.stringify([...store]),/secret|https:|browser|"uid"/);
+ const data=await dashboard(e.ACTIVITY,'reach',0),[,dates,rows,posts]=data.sets;
+ const [r]=rows;
+ assert.deepEqual([r.uniques,r.googleUsers,r.otherUsers,r.xUsers,r.xVisits,r.starts],[1,1,1,1,5,1]);
+ assert.equal(posts.find(x=>x.subject===next).users,0);
+ assert.equal(posts.find(x=>x.subject===post).starts,1);
+ assert.equal(posts.find(x=>x.subject==='untagged').visits,3);
+ assert.match(reportHTML('reach',data),/100%/);
+ assert.match(trafficHTML([],dates[0].day,dates[0].day,'cloud',rows),/X経由の利用者[\s\S]*?1人/);
+ time+=1000;
+ await app('xStart');
+ assert.equal(events.filter(d=>d.kind==='xStart').length,1);
+ await visit('https://t.co/')('page','app');await app('xStart');
+ assert.equal(events.at(-1).subject,'untagged');
+ assert.equal(events.filter(d=>d.firstSource&&d.source==='x').length,2);
+});
+test('X集計は停止・マスター・送信エラー・不正な投稿番号を扱う',async()=>{
+ const e=env(),state=new Map(),events=[];
+ const storage={getItem:k=>state.get(k)??null,setItem:(k,v)=>state.set(k,v),removeItem:k=>state.delete(k)};
+ const app=counter(storage,x=>{events.push(x);return {ok:events.length%2===0}},false,()=>'https://x.com');
+ for(const k of ['decklab.activity.exclude','decklab.activity.v1']){
+  state.set(k,k.endsWith('v1')?'null':'1');
+  await app('page','app');await app('xStart');state.delete(k);
+ }
+ assert.equal(events.length,0);
+ await app('page','app');await app('xStart');await app('page','app');
+ assert.deepEqual(events.map(x=>x.firstSource),[true,true]);
+ await app('xStart');await app('xStart');await app('xStart');
+ assert.equal(events.length,4);
+ const hit=d=>call(e,d,'insights'),page={kind:'page',subject:'cards',source:'x',firstSource:true};
+ for(const value of ['','http://example.com','20261231-00','20260230-01','20261231-deck-zzz',null,{},2]){
+  assert.equal((await hit({...page,post:value})).status,400);
+  assert.equal((await hit({kind:'xStart',subject:value})).status,400);
+ }
+ for(const bad of [{source:'internal'},{firstSource:1},{source:'google',post:'20261231-01'},{uid:'secret'}]){
+  assert.equal((await hit({...page,...bad})).status,400);
+ }
+ assert.equal((await call(e,page,'insights',{dnt:'1'})).status,403);
+ assert.equal((await call(e,{kind:'xStart',subject:'untagged'},'insights',{'sec-gpc':'1'})).status,403);
+});
+test('投稿用リンク、日別・7日・30日の延べ人数、欠測、年またぎを区別する',()=>{
+ assert.equal(xLink('2027-01-01',3,'/#quick-cpu'),origin+'/?dlx=20270101-03#quick-cpu');
+ for(const args of [['2026-02-29',1,'/'],['2027-01-01',0,'/'],['2027-01-01',1,'//example.org'],['2027-01-01',100,'/']])
+  assert.equal(xLink(...args),'');
+ const end='2027-01-01';
+ const rows=['2026-11-30','2026-12-20','2026-12-31',end].map(day=>({day,xUsers:2,starts:1,xVisits:4,uniques:5}));
+ for(const [span,n] of [[1,2],[7,4],[30,6]]){
+  const html=xStats(rows,[],end,end,span);
+  assert.ok(html.includes('<strong>'+n+'人</strong>'));
+  assert.match(html,/40%/);assert.match(html,/50%/);
+ }
+ assert.match(xStats([],[],end,end,1),/<strong>—/);
+ assert.match(xStats([{day:end,xUsers:0,uniques:1,xVisits:0,starts:0}],[],end,end,1),/<strong>0人/);
 });

@@ -1,41 +1,64 @@
-import {excluded} from './growth.js?v=reach6';
-// Daily counters only. Never generate a browser, user, session or match identifier.
-const countedDay='decklab.insights.day';
-export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage),now=Date.now){
+import {excluded,postCode} from './growth.js?v=reach6';
+// Day flags are shared by the guide and app. No account or browser identifier.
+const countedDay='decklab.insights.day',channels='decklab.insights.sources';
+export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage),now=Date.now,search=()=>globalThis.location?.search||''){
  const enabled=()=>allowed()&&storage.getItem('decklab.activity.v1')!=='null';
- async function page(data){
-  if(!enabled())return;
-  const today=new Date(now()+32400000).toISOString().slice(0,10);
-  // The guide and the game share this one local date. It never leaves the device.
+ const today=()=>new Date(now()+32400000).toISOString().slice(0,10);
+ function read(day){
   try{
-   if(storage.getItem(countedDay)!==today){
-    storage.setItem(countedDay,today);
-    data.first=true;
+   const v=JSON.parse(storage.getItem(channels));
+   if(v?.day===day&&Array.isArray(v.seen))return v;
+  }catch{}
+  return {day,seen:[]};
+ }
+ async function record(data){
+  if(!enabled())return;
+  const day=today(),state=read(day),start=data.kind==='xStart';
+  const previous=storage.getItem(countedDay);
+  if(start){
+   if(guide||!state.seen.includes('x')||state.started)return;
+   data.subject=postCode(state.post)||'untagged';
+   state.started=true;
+  }else{
+   if(previous!==day){
+    try{storage.setItem(countedDay,day);data.first=true}catch{}
    }
-  }catch{/* With no writable storage, count the page only. */}
+   if(data.source!=='internal'&&!state.seen.includes(data.source)){
+    state.seen.push(data.source);
+    data.firstSource=true;
+    if(data.source==='x')state.post=data.post||'';
+   }
+  }
+  const before=storage.getItem(channels),after=JSON.stringify(state);
+  try{if(after!==before)storage.setItem(channels,after)}
+  catch{if(start)return;delete data.firstSource}
   try{
    const result=await send(data);
    if(result?.ok!==false)return;
-  }catch{/* Let the next page retry a failed first view. */}
-  if(data.first&&storage.getItem(countedDay)===today)storage.removeItem(countedDay);
+  }catch{/* A later visit can retry failed marks. */}
+  if(data.first&&storage.getItem(countedDay)===day)storage.removeItem(countedDay);
+  if(storage.getItem(channels)===after){
+   if(before===null)storage.removeItem(channels);else storage.setItem(channels,before);
+  }
  }
  return (kind,subject)=>{
   try{
    if(!enabled())return;
-   if(!['page','battle','card','search','item','deck','victory','loss','streak','error'].includes(kind)||
-     typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
-   const data={kind,subject};
-   if(kind==='page'){
-    data.source=visitSource(referrer());
-    const locks=globalThis.navigator?.locks;
-    // Serialize first views from simultaneous tabs, without waiting for the network.
-    if(locks?.request){
-     let pending;
-     return locks.request(countedDay,()=>{pending=page(data)}).then(()=>pending,()=>page(data)).catch(()=>{});
+   if(kind==='page'||kind==='xStart'){
+    const data={kind,subject};
+    if(kind==='page'){
+     const params=new URLSearchParams(search()),post=postCode(params.get('dlx'));
+     data.source=visitSource(referrer());
+     if(data.source!=='internal'&&(post||['x','twitter'].includes(params.get('utm_source')?.toLowerCase())))data.source='x';
+     if(data.source==='x'&&post)data.post=post;
     }
-    return page(data).catch(()=>{});
+    // Background requests only. Resolve the first X arrival before an immediate quick game.
+    const locks=globalThis.navigator?.locks;
+    return (locks?.request?locks.request(countedDay,()=>record(data)):record(data)).catch(()=>{});
    }
-   return Promise.resolve(send(data)).catch(()=>{});
+   if(!['battle','card','search','item','deck','victory','loss','streak','error'].includes(kind)||
+     typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
+   return Promise.resolve(send({kind,subject})).catch(()=>{});
   }catch{/* Counters must never interrupt navigation or play. */}
  };
 }
@@ -50,11 +73,15 @@ export function tracking(guide=false,allowed){
    sessionStorage.removeItem('decklab.online.sample');
   }catch{}
   if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
-  return counter(window.localStorage,data=>post('/api/insights',data),guide,undefined,allowed);
+  const nav=performance.getEntriesByType('navigation')[0]?.type;
+  const repeat=nav==='reload'||nav==='back_forward';
+  const query=repeat?'':location.search;
+  return counter(window.localStorage,data=>post('/api/insights',data),guide,
+   ()=>repeat?location.origin:document.referrer,allowed,Date.now,()=>query);
  }catch{}
 }
 function post(url,data){
- return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,body:JSON.stringify(data)});
+ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,signal:AbortSignal.timeout(8000),body:JSON.stringify(data)});
 }
 // Only a category leaves the browser. Internal links count towards page views only.
 export function visitSource(referrer){
@@ -62,6 +89,7 @@ export function visitSource(referrer){
   const host=new URL(referrer).hostname.toLowerCase().replace(/\.$/,'');
   if(!host)return 'direct';
   if(host==='duema-deck-lab.com')return 'internal';
+  if(/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host))return 'x';
   if(/^(www\.)?google\.(com|co\.jp)$/.test(host))return 'google';
   if(/(^|\.)bing\.com$/.test(host))return 'bing';
   return 'other';

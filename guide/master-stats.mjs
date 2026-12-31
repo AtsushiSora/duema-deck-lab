@@ -23,25 +23,42 @@ export async function expire(db){
   "DELETE FROM master_inbox WHERE created < datetime('now','-90 days')"
  ].map(s=>db.prepare(s)));
 }
-export const reports={
- overview:[
-  `SELECT ${day} AS day`,
-  // Legacy page and Google counts don't establish visits or the other sources.
-  `WITH totals AS (
+const dailyTraffic=`WITH totals AS (
     SELECT day,
      sum(n) FILTER(WHERE kind='unique') AS uniques,
+     sum(n) FILTER(WHERE kind='audience') AS known,
+     sum(n) FILTER(WHERE kind='audience' AND subject='x') AS xUsers,
+     sum(n) FILTER(WHERE kind='audience' AND subject='google') AS googleUsers,
+     sum(n) FILTER(WHERE kind='audience' AND subject='bing') AS bingUsers,
+     sum(n) FILTER(WHERE kind='audience' AND subject='direct') AS directUsers,
+     sum(n) FILTER(WHERE kind='audience' AND subject='other') AS otherUsers,
+     sum(n) FILTER(WHERE kind='source' AND subject='x') AS xVisits,
+     sum(n) FILTER(WHERE kind='xStart') AS starts,
      sum(n) FILTER(WHERE kind='page') AS views,
      sum(n) FILTER(WHERE kind='source') AS classified,
      sum(n) FILTER(WHERE kind='google') AS google,
      sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
-    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique') GROUP BY day
-   ) SELECT day,uniques,views,CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart') GROUP BY day
+   ) SELECT day,uniques,views,
+    CASE WHEN known>0 THEN coalesce(xUsers,0) END AS xUsers,
+    CASE WHEN known>0 THEN coalesce(googleUsers,0) END AS googleUsers,
+    CASE WHEN known>0 THEN coalesce(bingUsers,0) END AS bingUsers,
+    CASE WHEN known>0 THEN coalesce(directUsers,0) END AS directUsers,
+    CASE WHEN known>0 THEN coalesce(otherUsers,0) END AS otherUsers,
+    CASE WHEN known>0 THEN coalesce(xVisits,0) ELSE xVisits END AS xVisits,
+    CASE WHEN known>0 THEN coalesce(starts,0) END AS starts,
+    CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
     CASE WHEN classified=views THEN visits END AS visits,
     CASE WHEN classified=views THEN bing END AS bing,
     CASE WHEN classified=views THEN direct END AS direct
-   FROM totals ORDER BY day`
+   FROM totals ORDER BY day`;
+export const reports={
+ overview:[
+  `SELECT ${day} AS day`,
+  // Legacy page and Google counts don't establish visits or the other sources.
+  dailyTraffic
  ],
  battles:[
   `SELECT subject AS mode,sum(n) AS n,sum(CASE WHEN day=${day} THEN n ELSE 0 END) AS today
@@ -55,7 +72,15 @@ export const reports={
  ],
  reach:[
   `SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('page','source')
-   GROUP BY kind,subject ORDER BY n DESC`
+   GROUP BY kind,subject ORDER BY n DESC`,
+  `SELECT ${day} AS day`,
+  dailyTraffic,
+  `SELECT day,subject,
+    sum(CASE WHEN kind='xVisit' THEN n ELSE 0 END) AS visits,
+    sum(CASE WHEN kind='xUser' THEN n ELSE 0 END) AS users,
+    sum(CASE WHEN kind='xStart' THEN n ELSE 0 END) AS starts
+   FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('xVisit','xUser','xStart')
+   GROUP BY day,subject ORDER BY day DESC,visits DESC,subject LIMIT 1501`
  ],
  shop:[
   `SELECT subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item' GROUP BY subject ORDER BY n DESC LIMIT 20`,
@@ -103,7 +128,7 @@ export async function analyticsDay(env,date,now=Date.now(),send=fetch){
  const groups=accounts?.[0]?.rumPageloadEventsAdaptiveGroups;
  if(errors?.length||accounts?.length!==1||!Array.isArray(groups)||groups.length>=1000)throw Error('analytics');
  if(!groups.length)return null;
- const row={day:date,views:0,visits:0,google:0,bing:0,direct:0};
+ const row={day:date,views:0,visits:0,google:0,bing:0,direct:0,xVisits:0};
  for(const group of groups){
   const visits=group.sum?.visits;
   if(!Number.isSafeInteger(visits)||visits<0||!Number.isSafeInteger(group.count)||group.count<0||
@@ -111,6 +136,7 @@ export async function analyticsDay(env,date,now=Date.now(),send=fetch){
   const host=(group.dimensions.refererHost??'').trim().toLowerCase().replace(/\.$/,'');
   row.views+=group.count;row.visits+=visits;
   if(!host||['unknown','(direct)','direct','-'].includes(host))row.direct+=visits;
+  else if(/(^|\.)(x\.com|twitter\.com|t\.co)$/.test(host))row.xVisits+=visits;
   else if(/^(www\.)?google\.(com|co\.jp)$/.test(host))row.google+=visits;
   else if(/(^|\.)bing\.com$/.test(host))row.bing+=visits;
  }

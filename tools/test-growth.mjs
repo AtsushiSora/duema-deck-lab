@@ -51,13 +51,16 @@ try{
    if(width===390){
     await click('[data-view=account]:visible');
     assert.equal(await p.locator('[data-action=activity-info]').count(),0);
-    await p.goto(origin+'/guide/',{waitUntil:'networkidle'});
+    await p.goto(origin+'/guide/?dlx=20261231-01',{waitUntil:'networkidle'});
+    assert.equal(events.filter(x=>x.source==='x'&&x.firstSource&&x.post==='20261231-01').length,1);
+    await p.reload({waitUntil:'networkidle'});
+    assert.equal(events.filter(x=>x.source==='x').length,1);
     await p.locator('nav a[href="/"]').first().evaluate(a=>a.click());
     await p.locator(quick).waitFor();
     await p.waitForLoadState('networkidle');
     assert(events.some(x=>x.kind==='page'&&x.subject==='app'));
     assert(events.some(x=>x.kind==='page'&&x.subject==='guide'));
-    assert(events.every(x=>Object.keys(x).every(k=>['kind','subject','source','first'].includes(k))));
+    assert(events.every(x=>Object.keys(x).every(k=>['kind','subject','source','first','firstSource','post'].includes(k))));
     assert.equal(events.filter(x=>x.first).length,1);
     assert.equal(await p.evaluate(()=>localStorage.getItem('decklab.activity.v1')),null);
     assert.match(await p.evaluate(()=>localStorage.getItem('decklab.insights.day')),/^\d{4}-\d{2}-\d{2}$/);
@@ -71,11 +74,17 @@ try{
    });
    assert.deepEqual(picture,[1200,630]);
    await click(quick);await battle();
+   if(width===390){
+    await p.waitForLoadState('networkidle');
+    assert.deepEqual(events.filter(x=>x.kind==='xStart'),[{kind:'xStart',subject:'20261231-01'}]);
+   }
    await p.goto(origin+'/guide/');
    const fast=p.locator('a[href="/#quick-cpu"]').first();
    assert.equal(await fast.count(),1);
    await p.goto(new URL(await fast.getAttribute('href'),origin).href);await battle();
    assert.equal(new URL(p.url()).hash,'');
+   await p.waitForLoadState('networkidle');
+   assert.equal(events.filter(x=>x.kind==='xStart').length,width===390?1:0);
    for(const path of ['/cards/dm26rp4/','/decks/meta/jokers/','/decks/beginner/','/decks/budget/']){
     await p.goto(origin+path);await fits();
     const launch=p.locator('a[href*="#play="]').first();
