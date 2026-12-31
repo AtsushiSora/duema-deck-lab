@@ -28,3 +28,20 @@ dialog.ml-dialog::backdrop{background:#020a10ba}
 .ml-dialog details{border-top:1px solid #335060;padding:6px 0}.ml-dialog summary,.ml-dialog a{color:#90e1ce;padding:8px 0;cursor:pointer}
 .ml-dialog form{display:grid;gap:10px}.ml-dialog .ml-copy{white-space:pre-wrap}
 @media(max-width:550px){dialog.ml-dialog{padding:0 11px 16px;font-size:14px}.ml-dialog nav button{padding:6px 9px}.ml-dialog section{padding:9px}.ml-dialog dl{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-dialog .ml-chart{gap:2px}.ml-dialog .ml-chart div{flex-basis:20px}}
+.ml-dialog .ml-dates{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:6px}
+.ml-dialog .ml-dates button{padding:0;font-size:24px;line-height:1}
+.ml-dialog .ml-dates button:disabled{opacity:.45;cursor:default}
+.ml-dialog .ml-dates input{text-align:center;min-width:0;padding:6px;color:#f5fffb}
+.ml-dialog .ml-dates input::-webkit-date-and-time-value{text-align:center}
+.ml-dialog .ml-traffic-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#b8cbd1;font-size:.9em;margin:8px 0}
+.ml-dialog .ml-traffic-meta button{flex:none;min-height:34px;padding:4px 10px}
+.ml-dialog [data-traffic] table{font-size:inherit}
+.ml-dialog [data-traffic] :is(th,td){font-size:inherit;padding-block:10px;width:29%;text-align:right;font-variant-numeric:tabular-nums}
+.ml-dialog [data-traffic] th:first-child{width:42%;text-align:left}
+.ml-dialog [data-traffic] time{display:block;color:#c4d8dd;font-size:.92em}
+.ml-dialog [data-traffic] tbody th{font-weight:400;color:#e3ebf3}
+.ml-dialog [data-traffic] td:last-child{color:#91f2d3;font-weight:700}
+.ml-dialog [data-traffic] td span{color:#91a9b7}
+.ml-dialog [data-traffic] tbody tr:first-child>*{color:#ffe6b5;font-weight:700}
+.ml-dialog [data-traffic] details{border:0;padding:0}
+@media(max-width:360px){.ml-dialog [data-traffic] table{font-size:13px}.ml-dialog .ml-dates input{padding:2px}}

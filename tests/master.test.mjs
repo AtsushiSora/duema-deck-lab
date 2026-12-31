@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {withMaster,manage} from '../guide/master.mjs';
-import {reports,setup,dashboard,expire} from '../guide/master-stats.mjs';
+import {webTraffic,reports,setup,dashboard,expire} from '../guide/master-stats.mjs';
 import {ensure} from '../guide/daily.mjs';
 import {activityClient} from '../dist/growth.js';
 import {counter,streakGroup} from '../dist/insights.js';
-import {reportHTML,createMaster} from '../dist/master.js';
+import {reportHTML,createMaster,trafficHTML} from '../dist/master.js';
 const origin='https://duema-deck-lab.com';
 const site=withMaster({fetch:()=>Response.json({site:true})},'test-only');
 function makeDB(){
@@ -153,4 +153,66 @@ test('ログアウト後に遅れて届いた管理者応答でメニューを�
  await Promise.resolve();await menu.identity(null);
  finish(Response.json({ok:true}));await first;
  assert.doesNotThrow(()=>menu.mount());
+});
+
+test('日別の訪問と閲覧を区別し、拒否・紹介サイトの同意・未知の参照元を扱う',async()=>{
+ const e=env(),db=e.ACTIVITY,events=[];await ensure(db);
+ const send=async data=>{events.push(data);assert.equal((await call(e,data,'insights')).status,200)};
+ const consent={browser:'test',extras:false,guide:false};
+ const storage={getItem:()=>JSON.stringify(consent)};
+ let ref='https://www.google.co.jp/search?q=private';
+ const app=counter(storage,send,false,()=>ref),guide=counter(storage,send,true,()=>ref);
+ await app('page','app');consent.extras=true;
+ await guide('page','card');assert.equal(events.length,0);
+ consent.guide=true;
+ await app('page','app');
+ for(ref of [origin+'/','https://www.bing.com/search?q=private','https://www.google.com/','','https://bing.com.evil.example/'])await guide('page','cards');
+ assert.deepEqual(events.map(d=>d.source),['google','internal','bing','google','direct','other']);
+ assert.doesNotMatch(JSON.stringify(events),/private|https:|browser/);
+ assert.equal((await call(e,{kind:'page',subject:'app',source:'secret'},'insights')).status,400);
+ assert.equal((await call(e,{kind:'page',subject:'app',source:'direct'},'insights',{'sec-gpc':'1'})).status,403);
+ db.sql.exec(`INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'page','app',10),
+  (date('now','+9 hours','-1 day'),'google','app',2),
+  (date('now','+9 hours','-60 days'),'page','cards',8)`);
+ const report=await dashboard(db,'overview',0),rows=report.sets[3];
+ assert.equal(rows.length,2);
+ assert.deepEqual(rows.map(r=>[r.visits,r.views,r.google,r.bing,r.direct]),[[null,10,2,null,null],[5,6,2,1,1]]);
+ const html=reportHTML('overview',report);
+ for(const label of ['昨日','今日','訪問数','ページ閲覧数','Google検索','Bing検索','直接・参照元不明','5回','6回','未計測'])assert.ok(html.includes(label),label);
+});
+test('日本時間の日付と前日を比較し、年末年始、うるう日、ゼロと欠測を区別する',()=>{
+ const html=trafficHTML([{day:'2026-12-31',visits:56,views:84,google:24,bing:0,direct:32}],'2027-01-01');
+ assert.match(html,/昨日<time datetime="2026-12-31">12\/31/);
+ assert.match(html,/今日<time datetime="2027-01-01">1\/1/);
+ assert.match(html,/0回/);assert.match(html,/未計測/);
+ assert.match(trafficHTML([],'2028-03-30','2028-03-01'),/前日<time datetime="2028-02-29">2\/29/);
+});
+test('Web Analyticsは管理者のみに日単位の合計を返し、取得失敗をゼロにしない',async t=>{
+ const config={DECKLAB_ANALYTICS_ACCOUNT:'fixture',DECKLAB_ANALYTICS_TOKEN:'token-test'};
+ const e={...env(),...config},now=Date.parse('2026-12-31T15:35:00Z');
+ let bad=false;
+ const fetchMock=t.mock.method(globalThis,'fetch',async (url,init)=>{
+  assert.equal(url,'https://api.cloudflare.com/client/v4/graphql');
+  assert.equal(init.headers.Authorization,'Bearer token-test');
+  assert.equal(init.redirect,'manual');
+  const {variables,query}=JSON.parse(init.body);
+  assert.ok(query.includes('requestHost: "duema-deck-lab.com"'));
+  if(bad)return Response.json({errors:[{message:'unavailable'}]});
+  if(variables.start==='2026-12-31T15:00:00Z')assert.equal(variables.end,'2026-12-31T15:35:00Z');
+  else assert.deepEqual([variables.start,variables.end],['2026-12-30T15:00:00Z','2026-12-31T15:00:00Z']);
+  const group=(refererHost,count,visits)=>({dimensions:{refererHost},count,sum:{visits}});
+  return Response.json({data:{viewer:{accounts:[{rumPageloadEventsAdaptiveGroups:[
+   group('www.google.com',8,8),group('www.bing.com',2,2),group('',7,7),group('duema-deck-lab.com',1,0)
+  ]}]}}});
+ });
+ assert.equal((await call(e,{action:'traffic',date:'2027-01-01'})).status,403);
+ assert.equal(await webTraffic(config,'2027-01-02',now),null);
+ assert.equal(await webTraffic(config,'2026-10-02',now),null);
+ assert.equal(fetchMock.mock.callCount(),0);
+ const {rows}=await webTraffic(config,'2027-01-01',now);
+ assert.deepEqual(rows.map(r=>r.day),['2026-12-31','2027-01-01']);
+ assert.deepEqual(rows[1],{day:'2027-01-01',visits:17,views:18,google:8,bing:2,direct:7});
+ assert.doesNotMatch(JSON.stringify(rows),/google\.com|fixture|token-test/);
+ bad=true;
+ await assert.rejects(webTraffic(config,'2027-01-01',now));
 });

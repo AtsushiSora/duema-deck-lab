@@ -1,4 +1,4 @@
-import {setup,expire,reports,dashboard,day} from './master-stats.mjs';
+import {setup,expire,reports,dashboard,day,webTraffic} from './master-stats.mjs';
 import {ensure} from './daily.mjs';
 const origin='https://duema-deck-lab.com';
 const project='duema-deck-lab';
@@ -63,11 +63,17 @@ function validSetting(k,v){
  if(k==='quota')return shape(v,'at requests reads writes')&&date(v.at)&&['requests','reads','writes'].every(f=>integer(v[f]));
  return false;
 }
-export async function manage(db,d){
+export async function manage(db,d,env={}){
  if(shape(d,'action')&&d.action==='access')return reply({ok:true});
  if(shape(d,'action section page')&&d.action==='read'&&typeof d.section==='string'&&Object.hasOwn(reports,d.section)&&integer(d.page,1000)){
   await ensure(db);
-  return reply(await dashboard(db,d.section,d.page));
+  const report=await dashboard(db,d.section,d.page);
+  if(d.section==='overview')report.webAnalytics=!!(env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT);
+  return reply(report);
+ }
+ if(shape(d,'action date')&&d.action==='traffic'&&date(d.date)&&env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT){
+  const result=await webTraffic(env,d.date);
+  return result?reply(result):deny(400);
  }
  if(shape(d,'action id status previous')&&d.action==='resolve'&&uuid(d.id)&&safe(d.previous,10)&&['未対応','調査中','修正済み'].includes(d.status)){
   const r=await db.prepare('UPDATE master_inbox SET status=? WHERE id=? AND status=?').bind(d.status,d.id,d.previous).run();
@@ -92,6 +98,14 @@ async function record(db,d){
   return reply({ok:true});
  }
  const {kind,subject}=d;
+ if(kind==='page'&&shape(d,'kind subject source')){
+  if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other'].includes(d.source))return deny(400);
+  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+  const writes=[add('page',subject),add('source',d.source)];
+  if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
+  await db.batch(writes);
+  return reply({ok:true});
+ }
  if(!shape(d,'kind subject')||!safe(kind,12)||!safe(subject,64)||
    !(Object.hasOwn(fixed,kind)?fixed[kind].includes(subject):['card','search','item','deck','victory','loss'].includes(kind)&&/^[a-z0-9_-]{1,64}$/i.test(subject)))return deny(400);
  await db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(kind,subject).run();
@@ -128,7 +142,7 @@ export function withMaster(site,key){
    if(path==='/api/master'&&!await owner(request,db,key))return deny();
    const d=await read(request);
    if(!d||typeof d!=='object'||Array.isArray(d))return deny(400);
-   if(path==='/api/master')return await manage(db,d);
+   if(path==='/api/master')return await manage(db,d,env);
    await setup(db);
    return await (path==='/api/inbox'?contact(db,d):record(db,d));
   }catch{return deny(503)}

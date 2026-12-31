@@ -46,7 +46,7 @@ for(const file of files){
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src)
-      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach4"></script></head>':'</head>')
+      .replace('</head>',activityId?'<meta name="decklab-activity" content="1"><script type="module" src="/guide-activity.js?v=reach5"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
@@ -81,7 +81,7 @@ for(const file of appFiles){
 <script type="application/ld+json">${JSON.stringify(schema)}</script>`;
     const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
     const preload=['game-cards.json','catalogue.json'].map(file=>`<link rel="preload" href="${file}?v=${version}" as="fetch" crossorigin>`).join('');
-    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1"><link rel="stylesheet" href="/master.css?v=1">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    const html=app.replace('</head>',()=>preload+tags+(activityId?'<meta name="decklab-activity" content="1"><link rel="stylesheet" href="/master.css?v=2">':'')+friendTag+'</head>').replace('</section><noscript>',links+'</section><noscript>');
     assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);

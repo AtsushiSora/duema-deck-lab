@@ -1,11 +1,11 @@
 // Optional aggregate counters, separate from basic usage consent.
-export function counter(storage,send,guide=false){
+export function counter(storage,send,guide=false,referrer=()=>document.referrer){
  const read=()=>{try{return JSON.parse(storage.getItem('decklab.activity.v1'))}catch{return null}};
  return (kind,subject)=>{
   const x=read();
   if(!x?.browser||x.extras!==true||guide&&x.guide!==true)return;
   if(kind!=='pulse'&&(typeof subject!=='string'||!/^[\w-]{1,64}$/.test(subject)))return;
-  try{return Promise.resolve(send(kind==='pulse'?{kind,browser:x.browser}:{kind,subject})).catch(()=>{})}catch{}
+  try{return Promise.resolve(send(kind==='pulse'?{kind,browser:x.browser}:kind==='page'?{kind,subject,source:visitSource(referrer())}:{kind,subject})).catch(()=>{})}catch{}
  };
 }
 export function tracking(guide=false){
@@ -17,8 +17,16 @@ export function tracking(guide=false){
 function post(url,data){
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,body:JSON.stringify(data)});
 }
-export function googleVisit(){
- try{return /^(www\.)?google\.(com|co\.jp)$/.test(new URL(document.referrer).hostname)}catch{return false}
+// Only a category leaves the browser. Internal links count towards page views only.
+export function visitSource(referrer){
+ try{
+  const host=new URL(referrer).hostname.toLowerCase().replace(/\.$/,'');
+  if(!host)return 'direct';
+  if(host==='duema-deck-lab.com')return 'internal';
+  if(/^(www\.)?google\.(com|co\.jp)$/.test(host))return 'google';
+  if(/(^|\.)bing\.com$/.test(host))return 'bing';
+  return 'other';
+ }catch{return 'direct'}
 }
 export function setupGuide(){
  directContact();
@@ -31,7 +39,6 @@ export function setupGuide(){
   const category=location.pathname.split('/')[1];
   count('page',card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other');
   if(card)count('card',card);
-  if(googleVisit())count('google','guide');
  }
  document.addEventListener('visibilitychange',visible);visible();
  document.addEventListener('click',event=>{

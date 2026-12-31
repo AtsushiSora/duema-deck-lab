@@ -37,7 +37,22 @@ export const reports={
    count(DISTINCT CASE WHEN day=${day} AND seen<${day} THEN browser END) AS returning_count,
    ${day} AS day FROM users JOIN first USING(browser)`,
   usage+` SELECT day,count(*) AS n FROM users WHERE day>=${since(14)} GROUP BY day ORDER BY day`,
-  `SELECT max(day) AS day FROM growth_daily`
+  `SELECT max(day) AS day FROM growth_daily`,
+  // Legacy page and Google counts don't establish visits or the other sources.
+  `WITH totals AS (
+    SELECT day,
+     sum(n) FILTER(WHERE kind='page') AS views,
+     sum(n) FILTER(WHERE kind='source') AS classified,
+     sum(n) FILTER(WHERE kind='google') AS google,
+     sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
+     sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
+     sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google') GROUP BY day
+   ) SELECT day,views,CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
+    CASE WHEN classified=views THEN visits END AS visits,
+    CASE WHEN classified=views THEN bing END AS bing,
+    CASE WHEN classified=views THEN direct END AS direct
+   FROM totals ORDER BY day`
  ],
  battles:[
   `SELECT count(*) AS active FROM master_pulse WHERE stamp>=unixepoch()-300`,
@@ -86,4 +101,48 @@ export async function dashboard(db,section,page){
  const quota=section==='site'?unpack(rows.pop()):undefined;
  const setting=pref?unpack(rows.pop()):undefined;
  return {sets:rows.map(r=>r.results),setting,quota};
+}
+
+// The caller has already verified the master. Request only this site's aggregates.
+// The account tag and read-only token are Worker secrets, never client parameters.
+const trafficQuery=`query Visits($account: String!, $start: Time!, $end: Time!) {
+ viewer { accounts(filter: {accountTag: $account}) {
+  rumPageloadEventsAdaptiveGroups(limit: 1000, filter: {
+   requestHost: "duema-deck-lab.com", datetime_geq: $start, datetime_lt: $end
+  }) { dimensions { refererHost } count sum { visits } }
+ } }
+}`;
+export async function analyticsDay(env,date,now=Date.now(),send=fetch){
+ const start=new Date(date+'T00:00:00+09:00'),end=new Date(Math.min(now,+start+86400000));
+ const iso=d=>d.toISOString().replace(/\.\d{3}Z$/,'Z');
+ const res=await send('https://api.cloudflare.com/client/v4/graphql',{
+  method:'POST',redirect:'manual',signal:AbortSignal.timeout(6000),
+  headers:{'Content-Type':'application/json',Authorization:'Bearer '+env.DECKLAB_ANALYTICS_TOKEN},
+  body:JSON.stringify({query:trafficQuery,variables:{account:env.DECKLAB_ANALYTICS_ACCOUNT,start:iso(start),end:iso(end)}})
+ });
+ if(!res.ok)throw Error('analytics');
+ const {data,errors}=await res.json(),accounts=data?.viewer?.accounts;
+ const groups=accounts?.[0]?.rumPageloadEventsAdaptiveGroups;
+ if(errors?.length||accounts?.length!==1||!Array.isArray(groups)||groups.length>=1000)throw Error('analytics');
+ if(!groups.length)return null;
+ const row={day:date,views:0,visits:0,google:0,bing:0,direct:0};
+ for(const group of groups){
+  const visits=group.sum?.visits;
+  if(!Number.isSafeInteger(visits)||visits<0||!Number.isSafeInteger(group.count)||group.count<0||
+    !Object.hasOwn(group.dimensions||{},'refererHost'))throw Error('analytics');
+  const host=(group.dimensions.refererHost??'').trim().toLowerCase().replace(/\.$/,'');
+  row.views+=group.count;row.visits+=visits;
+  if(!host||['unknown','(direct)','direct','-'].includes(host))row.direct+=visits;
+  else if(/^(www\.)?google\.(com|co\.jp)$/.test(host))row.google+=visits;
+  else if(/(^|\.)bing\.com$/.test(host))row.bing+=visits;
+ }
+ return row;
+}
+export async function webTraffic(env,date,now=Date.now()){
+ const diff=Date.parse(new Date(now+32400000).toISOString().slice(0,10))-Date.parse(date);
+ if(!Number.isFinite(diff)||diff<0||diff>59*86400000)return null;
+ const prior=new Date(Date.parse(date)-86400000).toISOString().slice(0,10);
+ const dates=diff===59*86400000?[date]:[prior,date];
+ const rows=await Promise.all(dates.map(day=>analyticsDay(env,day,now)));
+ return {rows:rows.filter(Boolean)};
 }

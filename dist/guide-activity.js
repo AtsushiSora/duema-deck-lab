@@ -1,6 +1,6 @@
 // Included only by the combined domain when anonymous reporting is configured.
 import {siteActivity,fromGuide} from './growth.js?v=reach4';
-import {setupGuide} from './insights.js?v=1';
+import {setupGuide} from './insights.js?v=2';
 setupGuide();
 const activity=siteActivity();
 function visible(){

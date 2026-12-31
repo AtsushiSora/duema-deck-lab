@@ -35,13 +35,35 @@ function chart(rows,end){
   return `<div title="${date}　${fmt(n)}"><small>${n??'–'}</small><i style="height:${n?Math.max(2,90*n/max):0}px"></i><small>${date.slice(-2)}</small></div>`;
  }).join('')+'</div>';
 }
+const offsetDay=(iso,n)=>new Date(Date.parse(iso)+n*86400000).toISOString().slice(0,10);
+const trafficMetrics=[['visits','訪問数'],['views','ページ閲覧数'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
+export function trafficHTML(rows,today,selected=today,source='local'){
+ const previous=offsetDay(selected,-1),start=offsetDay(today,-59),live=selected===today;
+ const col=(label,date)=>`<th scope="col">${label}<time datetime="${date}">${Number(date.slice(5,7))}/${Number(date.slice(8))}</time></th>`;
+ const data=new Map(rows.map(r=>[r.day,r]));
+ const cell=(key,date)=>{
+  const n=data.get(date)?.[key];
+  return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,'回')}</td>`;
+ };
+ const table=`<table aria-label="前日とのアクセス比較"><thead><tr><th scope="col">項目</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
+ <tbody>${trafficMetrics.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
+ const caption=source==='cloud'?'Cloudflare Web Analytics':source==='error'?'全体の取得に失敗。追加集計の参加分のみ表示':'追加集計の参加分のみ';
+ return `<div class="ml-dates">
+  <button data-offset="-1" aria-label="前の日へ" ${selected===start?'disabled':''}>‹</button>
+  <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
+  <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
+  </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
+  ${table}${note('日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  <details><summary>集計の見方</summary>${note('訪問数は外部からのアクセスと直接の訪問を数えます。ページ閲覧数はサイト内の移動も含みます。検索経由は参照元で判定するため、他のサイトからの訪問を含む合計とは差が出ます。')}${note(source==='cloud'?'サイト全体の集計です。データがない日や取得できない日は — で表示します。':'対戦アプリの追加集計に同意した方が対象です。紹介サイトはその集計にも同意した場合だけ含みます。全体の数値とは異なります。')}</details>`;
+}
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d,e]=sets,one=a[0]||{};
  const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[name(kind,x.subject),fmt(x.n)])));
  if(section==='overview'){
   const n=one.today;
-  return `<div class="ml-goal"><span>今日の利用状況　${esc(one.day)}</span><strong>${n?fmt(n):'—'} <small> / 100</small></strong><progress max="100" value="${Math.min(n,100)}"></progress>
+  return `<div class="ml-goal"><span>今日の利用者（参加ブラウザ）　${esc(one.day)}</span><strong>${n?fmt(n):'—'} <small> / 100</small></strong><progress max="100" value="${Math.min(n,100)}"></progress>
    <span>${n>=100?'目標達成！':n?'目標まであと '+(100-n):'今日の記録はまだありません'}</span></div>`+
+   box('日別アクセス','<div data-traffic aria-live="polite">'+trafficHTML(d||[],one.day)+'</div>')+
    numbers([['昨日',fmt(one.yesterday||null)],['直近7日',fmt(one.week||null)],['直近30日',fmt(one.month||null)],['今日の初観測',fmt(n?one.fresh:null)],['今日の再訪',fmt(n?one.returning_count:null)],['登録者総数',fmt(v.total,'人')]])+
    box('14日間の推移',chart(b,one.day)+note('日本時間の日付。– は記録なし。最新の日次集計は '+(c[0]?.day||'未確認')+'。'))+
    box('登録者数',note(v.at?v.at+' 時点の手入力値です。':'Firebaseの管理画面で確認した総数を登録できます。')+form('members',v));
@@ -134,6 +156,35 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch}){
   document.body.append(el);
   const body=el.querySelector('.ml-body'),msg=el.querySelector('.ml-msg');
   let current='overview',page=0;
+  let selected='',trafficRequest=0;
+  function bindTraffic(data,turn){
+   const panel=body.querySelector('[data-traffic]'),today=data.sets[0][0].day;
+   const start=offsetDay(today,-59);
+   if(!selected||selected<start||selected>today)selected=today;
+   async function show(date,focus=''){
+    if(!date||date<start||date>today){panel.querySelector('input').value=selected;return}
+    selected=date;
+    const request=++trafficRequest;
+    const renderTraffic=(rows,source)=>{
+     if(request!==trafficRequest||turn!==generation||el!==dialog||!allowed)return;
+     panel.innerHTML=trafficHTML(rows,today,date,source);
+     if(focus)panel.querySelector(focus+':not(:disabled)')?.focus({preventScroll:true});
+    };
+    if(!data.webAnalytics){renderTraffic(data.sets[3]||[],'local');return}
+    panel.innerHTML='<p class="ml-note">アクセスを取得中…</p>';
+    try{
+     const result=await call({action:'traffic',date});
+     renderTraffic(result.rows,'cloud');
+    }catch{renderTraffic(data.sets[3]||[],'error')}
+   }
+   panel.onchange=e=>{if(e.target.matches('input[type=date]'))void show(e.target.value,'input')};
+   panel.onclick=e=>{
+    const button=e.target.closest('button');
+    if(button?.hasAttribute('data-today'))void show(today,'input');
+    else if(button?.dataset.offset)void show(offsetDay(selected,Number(button.dataset.offset)),`[data-offset="${button.dataset.offset}"]`);
+   };
+   void show(selected);
+  }
   async function load(section=current,index=page,saved=false){
    if(!allowed||dialog!==el)return;
    current=section;page=index;
@@ -149,7 +200,8 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch}){
     const names=section==='popular'?await resolveName().catch(()=>null):null;
     if(turn!==generation||!allowed||el!==dialog)return;
     body.innerHTML=reportHTML(section,data,names||((k,x)=>resolveName.basic(k,x)),caption,index)+
-     (['overview','reach','battles','shop','popular'].includes(section)?note('サイト内の集計は任意参加のブラウザ単位です。同じ人でも端末が違えば別々に数えます。'):'');
+     (['overview','reach','battles','shop','popular'].includes(section)?note('利用者数は集計に参加したブラウザ単位です。同じ人でも端末が違えば別々に数えます。'):'');
+    if(section==='overview')bindTraffic(data,turn);
     msg.textContent=(saved?'保存しました。 ':'')+new Date().toLocaleTimeString('ja-JP')+' 更新';
    }catch(err){if(turn===generation)msg.textContent=err.message}
   }

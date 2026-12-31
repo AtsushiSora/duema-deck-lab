@@ -6,7 +6,7 @@ import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineObserver,onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
 import {siteActivity,matchMode,fromGuide,onlineOpening} from './growth.js?v=reach4';
-import {homeNotice,tracking,googleVisit,streakGroup} from './insights.js?v=1';
+import {homeNotice,tracking,streakGroup} from './insights.js?v=2';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -219,7 +219,7 @@ function startManagement(){
   const who=accountState.busy==='logout'?null:accountState.user?.uid;
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=1').then(({createMaster})=>{
+  pending=import('./master.js?v=2').then(({createMaster})=>{
    masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName});
    sync();
   }).catch(()=>{pending=null});
@@ -231,7 +231,6 @@ function startManagement(){
  insightCount=tracking();
  if(!insightCount)return;
  insightCount('page','app');
- if(googleVisit())insightCount('google','app');
  let last=0;
  const beat=()=>{if(!document.hidden&&Date.now()-last>=100000){last=Date.now();insightCount('pulse')}};
  beat();setInterval(beat,120000);document.addEventListener('visibilitychange',beat);
@@ -252,7 +251,7 @@ function activitySetting(){
  return '<button class="btn sm" data-action="activity-info">利用状況の集計</button>';
 }
 function activityInfo(){
- showDialog('利用状況の集計', '<p>遊びやすさの改善にご協力いただけますか？</p><p class="small">このブラウザにランダムな番号を保存し、利用日、ログインの有無、新規参加当日の初対戦の開始・完了とデッキ保存の有無、終了した対戦の種類と重複防止用の番号を集計します。画面の集計に参加すると、アプリを閉じたり別のタブに移ったりしたときの画面の種類を1日1件、最後の分だけ保存します。オンラインでは、待機・成立・取消、待ち秒数、参加・通信中断・終了、再戦の有無、時間帯と集計専用の番号も記録します。氏名、アカウントID、ルーム番号、デッキや勝敗は送りません。集計対象は直近60日です。</p><p class="small">流入・対戦開始の集計では、アプリを開いた日と対戦を始めた日、専用リンクのX投稿番号を記録します。Xのアカウントや閲覧URLは送りません。紹介サイトは別途参加した場合のみ対象です。</p><p>参加は任意です。アカウント画面からいつでも停止できます。</p>'+(activity.enabled()?'<p class="small">追加集計は別途任意です。利用中の確認用にブラウザ番号と直近の時刻を記録します。画面の分類、Google経由か、閲覧カード、公開デッキの使用、レジェンド勝敗、連勝帯、エラー分類は個人と結び付けずに集計します。紹介サイトでも参加すると検索結果で選んだカードと楽天へのクリックも数えます。</p><p class="small">紹介サイトの集計は別途任意です。同じ番号で紹介サイトの閲覧と、そこから対戦アプリを開いたかを日別に記録します。閲覧URLや検索語は送りません。</p>':'')+'<div class="stack">'+(activity.enabled()?'<button class="btn" data-action="activity-extra">'+(activity.extrasEnabled?.()?'追加集計を停止':'追加集計にも参加')+'</button><button class="btn" data-action="activity-guide">'+(activity.guideEnabled()?'紹介サイトの集計を停止':'紹介サイトの集計にも参加')+'</button>':'')+(activity.enabled()&&(!activity.onlineEnabled()||!activity.journeyEnabled())?'<button class="btn" data-action="activity-screens">画面・オンライン・流入と対戦開始の集計にも参加する</button>':'')+'<button class="btn primary" data-action="activity-toggle">'+(activity.enabled()?'集計を停止する':'説明した集計に参加する（紹介サイトを除く）')+'</button></div>');
+ showDialog('利用状況の集計', '<p>遊びやすさの改善にご協力いただけますか？</p><p class="small">このブラウザにランダムな番号を保存し、利用日、ログインの有無、新規参加当日の初対戦の開始・完了とデッキ保存の有無、終了した対戦の種類と重複防止用の番号を集計します。画面の集計に参加すると、アプリを閉じたり別のタブに移ったりしたときの画面の種類を1日1件、最後の分だけ保存します。オンラインでは、待機・成立・取消、待ち秒数、参加・通信中断・終了、再戦の有無、時間帯と集計専用の番号も記録します。氏名、アカウントID、ルーム番号、デッキや勝敗は送りません。集計対象は直近60日です。</p><p class="small">流入・対戦開始の集計では、アプリを開いた日と対戦を始めた日、専用リンクのX投稿番号を記録します。Xのアカウントや閲覧URLは送りません。紹介サイトは別途参加した場合のみ対象です。</p><p>参加は任意です。アカウント画面からいつでも停止できます。</p>'+(activity.enabled()?'<p class="small">追加集計は別途任意です。利用中の確認用にブラウザ番号と直近の時刻を記録します。画面の分類、参照元の種別（Google・Bing・直接・サイト内・その他）、閲覧カード、公開デッキの使用、レジェンド勝敗、連勝帯、エラー分類は個人と結び付けずに集計します。紹介サイトでも参加すると検索結果で選んだカードと楽天へのクリックも数えます。</p><p class="small">紹介サイトの集計は別途任意です。同じ番号で紹介サイトの閲覧と、そこから対戦アプリを開いたかを日別に記録します。閲覧URLや検索語は送りません。</p>':'')+'<div class="stack">'+(activity.enabled()?'<button class="btn" data-action="activity-extra">'+(activity.extrasEnabled?.()?'追加集計を停止':'追加集計にも参加')+'</button><button class="btn" data-action="activity-guide">'+(activity.guideEnabled()?'紹介サイトの集計を停止':'紹介サイトの集計にも参加')+'</button>':'')+(activity.enabled()&&(!activity.onlineEnabled()||!activity.journeyEnabled())?'<button class="btn" data-action="activity-screens">画面・オンライン・流入と対戦開始の集計にも参加する</button>':'')+'<button class="btn primary" data-action="activity-toggle">'+(activity.enabled()?'集計を停止する':'説明した集計に参加する（紹介サイトを除く）')+'</button></div>');
 }
 function appLocalStorage(){try{return localStorage;}catch{return null;}}
 function deckTagsHTML(deck){return `<div class="deck-tags">${normalizeDeckTags(deck.tags).map(tag=>`<button class="deck-tag" data-action="filter-deck-tag" data-tag="${esc(tag)}">${esc(tag)}</button>`).join('')}</div>`;}
