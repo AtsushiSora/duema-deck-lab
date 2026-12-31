@@ -47,7 +47,9 @@ try{
    const quick='[data-action=quick-play]';
    await p.locator(quick).waitFor();
    await fits();assert.equal(events.length,0);
+   assert.equal(await p.locator('[data-action=activity-info]').count(),0);
    if(width===390){
+    await click('[data-view=account]:visible');
     await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
     await p.waitForFunction(()=>!document.querySelector('dialog[open]'));
     assert.equal(events[0].mode,'visit');
@@ -58,7 +60,12 @@ try{
     await p.locator(quick).waitFor();
     assert.equal(events.filter(x=>x.mode==='guide-open').length,1);
     assert.equal(events.filter(x=>x.mode==='guide-arrival').length,1);
+    assert.equal(await p.locator('[data-action=activity-info]').count(),0);
+    await click('[data-view=account]:visible');
     await click('[data-action=activity-info]');await click('[data-action=activity-toggle]');
+    await p.waitForFunction(()=>!document.querySelector('dialog[open]'));
+    await click('[data-action=nav][data-view=home]:visible');
+    await p.locator(quick).waitFor();
    }
    const picture=await p.evaluate(async()=>{
     const {resultImage,resultFields}=await import('/result-share.js');
@@ -121,7 +128,10 @@ try{
    assert.equal(await p.locator('#deck-social img').count(),0);
    await click('#deck-social summary');
    await p.locator('#deck-social img').waitFor();
-   assert.equal(new URL(await p.locator('#deck-social a[href^="https://twitter.com"]').getAttribute('href')).searchParams.get('url'),link);
+   const xLink=new URL(new URL(await p.locator('#deck-social a[href^="https://twitter.com"]').getAttribute('href')).searchParams.get('url'));
+   assert.match(xLink.search,/^\?dlx=\d{8}-deck-[a-f0-9]{8}$/);
+   xLink.searchParams.delete('dlx');
+   assert.equal(xLink.href,link);
    assert.equal(await p.locator('#deck-social a[download]').getAttribute('href'),await p.locator('#deck-social img').getAttribute('src'));
    await click('#deck-social button');
    assert.deepEqual(await p.evaluate(()=>[sentImage[0],sentImage[1].split('\n').at(-1)]),['decklab-deck.png',link]);
