@@ -53,7 +53,7 @@ export function winnerPages(records,byID,byPrinting,transfer,render){
   let miss=1;
   for(let i=0;i<5;i++)miss*=Math.max(0,d.mainCount-count-i)/(d.mainCount-i);
   const chance=(100*(1-miss)).toFixed(1);
-  render(winnerPath(d.id),title+'｜'+label+'の優勝構築',
+  render(winnerPath(d.id),title+'｜'+label+'の優勝デッキ・採用カードと初手',
    label+'の'+title+'。'+key+'を含むメイン'+d.mainCount+'枚をコスト順に確認。大会当時の出典と個別カードの解説も掲載。',
    '<article class="article"><a href="/decks/#'+e(d.id)+'">歴代大会の優勝デッキへ</a><p>'+e(label)+'</p><h1>'+e(title)+'</h1>'+
    '<p>優勝時のメイン'+d.mainCount+'枚・'+rows.length+'種類。'+e(key)+'を採用しています。</p>'+
@@ -77,7 +77,7 @@ export function practiceLibrary(decks,byID,byPrinting,transfer,render){
   links.set(d,'<li><a href="'+path+'"><strong>'+e(d.name)+'</strong><small>'+e(context)+'</small></a></li>');
   for(const {card,count} of rows)if(!adoptions.has(card.id))adoptions.set(card.id,{path,name:d.name,count});
   const source=d.url?'<p><a href="'+e(d.url)+'">大会の出典 ↗</a></p>':'';
-  render(path,d.name+'の40枚とCPU対戦｜'+context,context+'の'+d.name+'。'+(d.plan||'')+key+'を採用。使う側と対策する側の両方を練習できます。',
+  render(path,d.name+'のデッキレシピ・40枚とCPU対戦｜'+context,context+'の'+d.name+'。'+(d.plan||'')+key+'を採用。使う側と対策する側の両方を練習できます。',
    '<article class="article"><a href="'+home+'">大会・新弾デッキ一覧</a><p>'+e(context)+'</p><h1>'+e(d.name)+'</h1><p>'+e(d.plan||key)+'</p>'+actions+recipePanel(rows,d.plan)+
    '<h2>採用カード40枚</h2><ul class="meta-list">'+rows.map(({card,count})=>'<li><a href="'+cardPath(card.id)+'">'+e(card.name)+'</a><b>'+count+'枚</b></li>').join('')+
    '</ul>'+source+'<a href="/decks/solo/">初手からの動きを練習する →</a></article>');

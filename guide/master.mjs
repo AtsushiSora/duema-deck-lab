@@ -1,4 +1,4 @@
-import {setup,expire,reports,dashboard,day,webTraffic} from './master-stats.mjs';
+import {setup,expire,summarizeHighlights,reports,dashboard,day,webTraffic} from './master-stats.mjs';
 import {ensure,validPost} from './daily.mjs';
 const origin='https://duema-deck-lab.com';
 const project='duema-deck-lab';
@@ -136,6 +136,11 @@ async function record(db,d,topics){
   await db.batch(writes);
   return reply({ok:true});
  }
+ if(kind==='guideExit'&&shape(d,'kind subject area')){
+  if(!fixed.guideExit.includes(subject)||!fixed.page.includes(d.area)||d.area==='app')return deny(400);
+  await db.batch([add(kind,subject),add(subject==='shop'?'shopFrom':'appFrom',d.area)]);
+  return reply({ok:true});
+ }
  if(!shape(d,'kind subject')||!safe(kind,12)||!safe(subject,64)||
    !(Object.hasOwn(fixed,kind)?fixed[kind].includes(subject):['card','search','item','deck','victory','loss'].includes(kind)&&/^[a-z0-9_-]{1,64}$/i.test(subject)))return deny(400);
  await add(kind,subject).run();
@@ -149,10 +154,10 @@ async function contact(db,d){
   .bind(crypto.randomUUID(),d.category,d.card.trim(),d.detail.trim()).run();
  return r.meta.changes?reply({ok:true}):deny(429);
 }
-export const endpoints=['/api/master','/api/notice','/api/insights','/api/inbox'];
-export function withMaster(site,key,topics={}){
+export const endpoints=['/api/highlights','/api/master','/api/notice','/api/insights','/api/inbox'];
+export function withMaster(site,key,topics={},publications={}){
  return {...site,async scheduled(event,env,ctx){
-  if(event.cron==='10 15 * * *'&&env.ACTIVITY)ctx.waitUntil(expire(env.ACTIVITY));
+  if(event.cron==='10 15 * * *'&&env.ACTIVITY)ctx.waitUntil(expire(env.ACTIVITY).then(()=>summarizeHighlights(env,publications)));
   return site.scheduled?.(event,env,ctx);
  },async fetch(request,env,ctx){
   const {pathname:path,origin:host}=new URL(request.url);
@@ -162,6 +167,13 @@ export function withMaster(site,key,topics={}){
   const db=env.ACTIVITY;
   if(!db||host!==origin)return deny();
   try{
+   if(path==='/api/highlights'){
+    if(request.method!=='GET')return deny(405);
+    await setup(db);
+    const row=await db.prepare(`SELECT value FROM master_settings WHERE name='publicPicks'
+     AND json_extract(value,'$.until')=date(${day},'-1 day')`).first();
+    return Response.json(row?JSON.parse(row.value):null,{headers:{'Cache-Control':'public, max-age=900','X-Content-Type-Options':'nosniff'}});
+   }
    if(path==='/api/notice'&&request.method==='GET'){
     await setup(db);
     const row=await db.prepare("SELECT value FROM master_settings WHERE name='notice'").first();

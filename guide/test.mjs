@@ -1184,7 +1184,8 @@ test('homepage features, categories, search and bookmarks lead to the right page
   assert(!get('/cards/').includes('/sky.jpg'));
   for(const file of ['shopping','collection','options']){
     const hint='<link rel="modulepreload" href="/'+file+'.js">';
-    assert(get('/cards/').includes(hint));
+    // Shopping tools are loaded on first filtering, not for the static list.
+    assert.equal(get('/cards/').includes(hint),file==='collection');
     assert(!html.includes(hint));
     assert(!get('/cards/dm01-100/').includes(hint));
   }
@@ -1908,4 +1909,22 @@ test('5つの入口から構成や不足分を確認し、カード総数を維�
   check(get(paths[id]),40);
  }
  assert.equal(get('/guides/').split('class="shelf">')[1].split('</div>')[0].split('data-sku=').length-1,4);
+});
+
+test('連続入力は複合検索、短縮、別名への切り替えで全件検索と一致する',()=>{
+ const min=cards.slice(0,1300);
+ const run=createSearch(min);
+ for(const q of ['火','火 ド','火 ドラゴン','ドラゴン','デドダム','DM01-1','','火']){
+   const options={q};
+   const actual=run(options).hits.map(c=>c.id);
+   const fromScratch=createSearch(min.slice())(options).hits.map(c=>c.id);
+   assert.deepEqual(actual,fromScratch);
+ }
+});
+test('価格の上昇・下落は有効な同一商品の確認済み価格だけで判定する',()=>{
+ const url='https://item.rakuten.co.jp/example/item/',q={url,price:320,previous:220,time:1000,soldOut:false};
+ assert.equal(checkedQuote(q,url,1001).rise,100);
+ assert.equal(checkedQuote({...q,previous:410},url,1001).drop,90);
+ assert.equal(checkedQuote(q,url+'b',1001),null);
+ assert.equal(checkedQuote(q,url,1001+12*3600000),null);
 });

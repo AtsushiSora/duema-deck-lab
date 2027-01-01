@@ -235,12 +235,18 @@ export function trafficHTML(rows,today,selected=today,webAnalytics=false){
 }
 function uniqueSummary(rows,today,date=today){
  const row=rows.find(r=>r.day===date),n=row?.uniques;
+ const difference=days=>{
+  const prior=rows.find(r=>r.day===offsetDay(date,-days))?.uniques;
+  if(n==null||prior==null)return '—';
+  return (n>prior?'+':'')+fmt(n-prior,'人');
+ };
  const breakdown=row?.newUsers==null?'':`<div class="ml-audience"><span>新規 <b>${fmt(row.newUsers,'人')}</b></span>
   <span>リピーター <b>${fmt(row.returningUsers,'人')}</b></span>${row.unclassifiedUsers?`<span>未分類 ${fmt(row.unclassifiedUsers,'人')}</span>`:''}</div>`;
  const label=date===today?'今日':date.slice(5).replace('-','/');
  return `<h3>利用者数（推定）<small>${label}</small></h3>
   <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>${breakdown}
-  ${n==null?'':`<small>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}</small>`}`;
+  ${n==null?'':`<small>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}（達成率 ${fmt(n,'%')}）</small>
+  <small>前日比 ${difference(1)}　前週同曜日比 ${difference(7)}${date===today?'（今日は途中経過）':''}</small>`}`;
 }
 function visitSummary(rows,today,date=today){
  const visits=rows.find(r=>r.day===date)?.visits;
@@ -298,6 +304,15 @@ function overview(one,record,rows,modes){
   const values=rows.filter(r=>r.day>=offsetDay(one.day,1-days)&&r.day<=one.day&&r.views!=null);
   return values.length?fmt(values.reduce((n,r)=>n+r.views,0),'回'):'—';
  };
+ const channels=['Google','X','直接・不明'];
+ const sources=rows.filter(r=>r.day>=offsetDay(one.day,-14)&&r.day<one.day);
+ const comparison=box('訪問元の比較',list(['google','xVisits','direct'].map((key,i)=>{
+  const count=recent=>{
+   const days=sources.filter(r=>(r.day>=offsetDay(one.day,-7))===recent&&r[key]!=null);
+   return days.length?fmt(days.reduce((n,r)=>n+r[key],0),'回')+'（'+days.length+'日）':'—';
+  };
+  return [channels[i],count(true)+' / '+count(false)];
+ }),'訪問元','昨日までの7日 / その前の7日')+note('記録のある日だけを合計します。未計測の日は0回に含めません。'));
  const timeline=box('日別の推移',
   '<h4>利用者数（推定）・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day)+
   '<h4>ページ閲覧数</h4>'+
@@ -305,7 +320,7 @@ function overview(one,record,rows,modes){
   '<h4>ページ閲覧数・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
-  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${timeline}</div>`;
+  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${comparison}${timeline}</div>`;
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
@@ -330,9 +345,13 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  }
  if(section==='shop'){
   const {views,shop,app}=c?.[0]||{};
+  const groups={guide:'紹介トップ',card:'カード詳細',cards:'カード一覧・特集',decks:'デッキ',products:'サプライ',other:'その他'};
+  const paths=(d||[]).map(row=>[groups[row.subject]||'その他',fmt(row.clicks,'回')+' / '+fmt(row.views,'回')+' ・ '+(row.clicks>row.views?'要確認':pct(row.clicks,row.views))]);
   const rate=n=>n>views?'要確認':pct(n??0,views);
   return box('紹介サイトからの移動・7日間',numbers([['閲覧数',fmt(views,'回')],['楽天クリック率',rate(shop)],['対戦アプリへの移動率',rate(app)]])+
    note('新しい計測を開始した後の閲覧が対象です。1ページ表示につき各移動先を1回まで数えます。リンクの操作を集計し、購入や対戦開始は含みません。'))+
+   box('楽天に移動したページ・7日間',list(paths,'ページの種類','クリックあり / 閲覧 ・ 割合')+
+    note('クリックがあったページ表示を数えます。売上や購入者の特定はできません。'))+
    box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[Object.hasOwn(products,x.subject)?products[x.subject]:name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
   box('楽天レポート · decklab',note(v.since?v.since+' 〜 '+v.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+
   numbers([['クリック',fmt(v.clicks)],['注文',fmt(v.orders)],['購入率',pct(v.orders,v.clicks)],['売上',fmt(v.sales,'円')],['報酬',fmt(v.rewards,'円')]])+form('sales',v));

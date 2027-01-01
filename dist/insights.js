@@ -53,7 +53,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
    if(before===null)storage.removeItem(channels);else storage.setItem(channels,before);
   }
  }
- return (kind,subject,topic)=>{
+ return (kind,subject,topic,area)=>{
   try{
    if(!enabled())return;
    if(kind==='page'||kind==='xStart'||kind==='debut'){
@@ -74,7 +74,8 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
    }
    if(!['battle','card','search','item','deck','victory','loss','streak','error','guideExit'].includes(kind)||
      typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
-   return Promise.resolve(send({kind,subject})).catch(()=>{});
+   const extra=guide&&kind==='guideExit'&&area?{area}:{};
+   return Promise.resolve(send({kind,subject,...extra})).catch(()=>{});
   }catch{/* Counters must never interrupt navigation or play. */}
  };
 }
@@ -116,12 +117,13 @@ export function setupGuide(){
  const count=tracking(true);
  if(!count)return;
  const card=document.querySelector('.name-row .bookmark[data-card]')?.dataset.card;
+ const category=location.pathname.split('/')[1];
+ const area=card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other';
  function visible(){
   if(document.visibilityState!=='visible')return;
   document.removeEventListener('visibilitychange',visible);
-  const category=location.pathname.split('/')[1];
   const topic=document.querySelector('meta[name="guide-topic"]')?.content||'';
-  count('page',card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other',topic);
+  count('page',area,topic);
   if(card)count('card',card);
  }
  document.addEventListener('visibilitychange',visible);visible();
@@ -129,7 +131,7 @@ export function setupGuide(){
  function exit(kind){
   if(exits.has(kind))return;
   exits.add(kind);
-  count('guideExit',kind);
+  count('guideExit',kind,undefined,area);
  }
  function activate(event){
   // Red buttons may delegate to a signed image. Count the trusted gesture only.

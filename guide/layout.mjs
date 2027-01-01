@@ -55,7 +55,7 @@ export function page(path,title,desc,main,index=true){
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/${cover}"><meta property="og:image:alt" content="${brandName}　${e(previews[path]?.[1]||caption)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brandName}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${name}"><meta name="twitter:description" content="${e(desc)}"><meta name="twitter:image" content="${origin}/${cover}"><meta name="twitter:image:alt" content="${e(title)}"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
-<link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><link rel="modulepreload" href="/shared.js"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/client.js">${path==='/cards/'?['reading','market','discover','navigation','shopping','options','collection'].map(file=>'<link rel="modulepreload" href="/'+file+'.js">').join(''):''}<script type="module" src="/client.js"></script></head>
+<link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><link rel="modulepreload" href="/shared.js"><link rel="modulepreload" href="/catalog.js"><link rel="modulepreload" href="/client.js">${path==='/cards/'?['reading','market','discover','navigation','collection'].map(file=>'<link rel="modulepreload" href="/'+file+'.js">').join(''):''}<script type="module" src="/client.js"></script></head>
 <body>${siteHeader(path,current)}
 <main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}${shareLinks(path)}</main>
 <footer><div class="wrap">${logo('mark')}<nav><a href="/about/">このサイトについて</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシー</a><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a><a href="/updates/">お知らせ・修正状況</a></nav><small>個人運営の非公式ガイドです。商品の価格・在庫・送料は販売店でご確認ください。</small></div></footer>${shortcuts(current||path)}<div id="feedback" role="status"></div></body></html>`;
@@ -123,6 +123,8 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catal
       <div class="recent-strip"></div>
       ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
     </section>
+    <section id="lab-picks" hidden aria-labelledby="lab-picks-title"><h2 id="lab-picks-title">みんなの注目ランキング</h2>
+      <small></small><div class="rank-groups"></div></section>
     ${picks}
     ${headline('DECKS','目的からデッキを探す','/decks/')}${grid([17,18,16,14])}`;
 }

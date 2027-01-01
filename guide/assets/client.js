@@ -1,7 +1,8 @@
 import {initReading,rememberResults} from './reading.js';
 
 import {printOffers,watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
-import {catalogParams,catalogSelection,initSuggestions,initResults,initSet,initArchive} from './discover.js';
+const discovery=document.querySelector('form[role=search],#filters,#archive-list,.showcase.new-set')
+  ?import('./discover.js'):null;
 import {jstDay,dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 const theme=document.getElementById('theme-choice');
@@ -111,6 +112,17 @@ if(spotlight){
   window.addEventListener('pageshow',refreshSpots);
 }
 initNavigation();deckRecent();
+const spotlightRanks=document.getElementById('lab-picks');
+if(spotlightRanks)import('./returning.js').then(({news,rankings})=>{
+  try{news(document,localStorage)}catch{}
+  if(!document.querySelector('meta[name="decklab-activity"]'))return;
+  if(!window.IntersectionObserver)return rankings(spotlightRanks);
+  const seen=new IntersectionObserver(entries=>{
+    if(!entries.some(e=>e.isIntersecting))return;
+    seen.disconnect();rankings(spotlightRanks);
+  },{rootMargin:'300px'});
+  seen.observe(spotlightRanks.nextElementSibling||spotlightRanks.parentElement);
+}).catch(()=>{});
 const moreRanks=document.getElementById('more-ranks');
 if(moreRanks){
   const rows=[...document.querySelectorAll('.rank-list li')];
@@ -187,10 +199,10 @@ if(weekly){
   document.addEventListener('visibilitychange',paintWeek);
 }
 const archive=document.getElementById('archive-list');
-if(archive)initArchive(archive);
+if(archive)(await discovery).initArchive(archive);
 const showcase=document.querySelector('.showcase');
 if(showcase){
-  if(showcase.classList.contains('new-set'))initSet(showcase);
+  if(showcase.classList.contains('new-set'))(await discovery).initSet(showcase);
   showPhotos(showcase);
 }
 for(const block of document.querySelectorAll('[data-product-photos]'))showPhotos(block);
@@ -370,6 +382,7 @@ if(picker){
     note.textContent='比較機能を読み込めませんでした。再読み込みしてください。';
     compare.after(note);
   });
+  const illustrated=new Set([...document.querySelectorAll('template[data-image]')].map(t=>t.dataset.image));
   const price=document.createElement('div');
   const alternatives=document.createElement('details'),failed=new Set();
   alternatives.className='other-prints';
@@ -394,6 +407,17 @@ if(picker){
     const q=quoteFor(picker.value,products[picker.value]);
     price.innerHTML=quoteNote(q)||(picker.value?'<small>この収録番号の価格・在庫は未確認です。購入前に販売店でご確認ください。</small>':'');
     const offers=printOffers(versions,products,picker.value,failed);
+    const quick=get('quick-product')?.closest('.product-action');
+    if(quick){
+      let status=quick.querySelector('.offer-status');
+      if(!status){
+        status=document.createElement('small');status.className='offer-status';
+        quick.append(status);
+      }
+      status.hidden=!q;
+      status.textContent=q?.soldOut?'この店舗で売り切れ。別の販売店を検索できます。':
+        q?yen(q.price)+'（送料別）・'+new Date(q.time).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' 確認（日本時間）':'';
+    }
     const fallback=q?.soldOut||failed.has(picker.value)||!products[picker.value];
     const first=offers[0];
     pair.hidden=!first||!picker.value;
@@ -415,7 +439,19 @@ if(picker){
         button.type='button';button.className='sub';
         button.textContent=(number||id).toUpperCase()+'　'+(quote?yen(quote.price):'価格・在庫未確認');
         button.onclick=()=>{picker.value=id;picker.dispatchEvent(new Event('change'));picker.focus()};
-        list.append(button);
+        const row=document.createElement('div');
+        row.className='print-choice';
+        row.append(button);
+        // Both IDs come from this card’s own printing list. Keep saved comparisons intact.
+        if(!fallback&&illustrated.has(id)&&illustrated.has(picker.value)){
+          const see=document.createElement('a');
+          see.className='more';
+          see.href='/cards/compare/?pair='+encodeURIComponent(picker.value)+','+encodeURIComponent(id);
+          see.textContent='絵柄比較';
+          see.setAttribute('aria-label',(number||id).toUpperCase()+' と選択中の絵柄を比較');
+          row.append(see);
+        }
+        list.append(row);
       }
       const note=document.createElement('small');
       note.textContent='収録番号を選ぶと表示を切り替えます。確認できた価格の安い順（送料別）。';
@@ -427,6 +463,7 @@ if(picker){
         note.append(' 最も古い確認日時 '+stamp.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間） ',source);
       }
       if(fallback)alternatives.open=true;
+      if(q?.soldOut)note.prepend('選択中の版はこの店舗で売り切れです。');
       pair.onclick=fallback?event=>{
         if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
         event.preventDefault();
@@ -552,8 +589,9 @@ for(const button of document.querySelectorAll('.copy'))button.onclick=async()=>{
 };
 const form=get('filters');
 const searchForm=form||document.querySelector('form[role=search]');
-if(searchForm)initSuggestions(searchForm);
+if(searchForm)(await discovery).initSuggestions(searchForm);
 if(form){
+  const {catalogParams,catalogSelection,initResults}=await discovery;
   const {pageSize:size,catalogData,createSearch}=await import('./catalog.js');
   const params=catalogParams(location.search,form);
   for(const field of form.elements){
@@ -625,7 +663,7 @@ if(form){
   toggle.onclick=()=>{expanded=form.hidden;filters(form.hidden)};
   filters(false);
   let page=Number.parseInt(params.get('page'),10)||1;
-  const {favoriteTile,initFavoriteList}=await import('./shopping.js');
+  let favoriteTile;
   const restore=initResults(form,get('results'));
   let search,pending,paintList,lastSearch;
   async function display(){
@@ -637,7 +675,9 @@ if(form){
       get('page').parentElement.hidden=true;
       try{
         pending=catalogData();
-        const cards=await pending;
+        const [cards,shopping]=await Promise.all([pending,import('./shopping.js')]);
+        const {initFavoriteList}=shopping;
+        favoriteTile=shopping.favoriteTile;
         search=createSearch(cards);
         paintList=initFavoriteList(cards,get('results'),display);
       }catch{

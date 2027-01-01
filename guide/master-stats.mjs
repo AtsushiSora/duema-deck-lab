@@ -101,7 +101,12 @@ export const reports={
   `SELECT sum(n) FILTER(WHERE kind='guideView') AS views,
     sum(n) FILTER(WHERE kind='guideExit' AND subject='shop') AS shop,
     sum(n) FILTER(WHERE kind='guideExit' AND subject='app') AS app
-   FROM master_counts WHERE day>=${since(7)} AND kind IN ('guideView','guideExit')`
+   FROM master_counts WHERE day>=${since(7)} AND kind IN ('guideView','guideExit')`,
+  `SELECT subject,sum(n) FILTER(WHERE kind='guideView') AS views,
+    coalesce(sum(n) FILTER(WHERE kind='shopFrom'),0) AS clicks,
+    coalesce(sum(n) FILTER(WHERE kind='appFrom'),0) AS games
+   FROM master_counts WHERE day>=${since(7)} AND kind IN ('guideView','shopFrom','appFrom')
+   GROUP BY subject HAVING views>0 ORDER BY clicks DESC,views DESC,subject`
  ],
  support:[
   `SELECT id,datetime(created,'+9 hours') AS created,category,card,detail,status FROM master_inbox WHERE created>=datetime('now','-90 days') ORDER BY created DESC,id DESC LIMIT 51 OFFSET ?`,
@@ -166,4 +171,47 @@ export async function webTraffic(env,date,now=Date.now()){
  const dates=diff===59*86400000?[date]:[prior,date];
  const rows=await Promise.all(dates.map(day=>analyticsDay(env,day,now)));
  return {rows:rows.filter(Boolean)};
+}
+
+// Aggregate once per JST day, never for each public page view. Do not return
+// raw subjects, counts or private deck names to the public endpoint.
+export async function summarizeHighlights(env,publications){
+ const db=env.ACTIVITY;
+ await setup(db);
+ const {results}=await db.prepare(`SELECT kind,subject,
+  sum(CASE WHEN day>=${since(8)} THEN n ELSE 0 END) AS recent,
+  sum(CASE WHEN day<${since(8)} THEN n ELSE 0 END) AS prior,
+  count(CASE WHEN day>=${since(8)} THEN 1 END) AS days
+  FROM master_counts WHERE day>=${since(15)} AND day<${day}
+  AND kind IN ('card','recipe','item') GROUP BY kind,subject
+  HAVING recent>=5 AND days>=2 ORDER BY recent DESC,subject LIMIT 400`).all();
+ const eligible=new Map();
+ if(results.some(r=>r.kind==='card'||r.kind==='item')){
+  const res=await env.ASSETS.fetch('https://duema-deck-lab.com/cards.json');
+  if(!res.ok)throw Error('public catalogue unavailable');
+  const ids=new Set(results.map(r=>r.subject));
+  for(const {name,id,prints} of await res.json()){
+   const href='/cards/'+encodeURIComponent(id)+'/';
+   if(ids.has(id))eligible.set(id,{name,href});
+   for(const print of prints)if(ids.has(print))eligible.set(print,{name:name+'（'+print.toUpperCase()+'）',href:href+'?print='+encodeURIComponent(print)});
+  }
+ }
+ const groups={};
+ for(const kind of ['card','recipe','rising','item']){
+  let rows=results.filter(r=>r.kind===(kind==='rising'?'card':kind));
+  if(kind==='rising')rows=rows.filter(r=>r.prior>=2&&r.recent>r.prior)
+    .sort((a,b)=>(b.recent-b.prior)-(a.recent-a.prior));
+  const picks=[];
+  for(const {subject} of rows){
+   const article=Object.hasOwn(publications,subject)&&publications[subject];
+   const target=kind==='recipe'?(article?.href?.startsWith('/decks/')&&article):
+     eligible.get(subject)||(kind==='item'&&article?.href?.startsWith('/guides/')&&article);
+   if(target)picks.push(target);
+   if(picks.length===3)break;
+  }
+  if(picks.length>=2)groups[kind]=picks;
+ }
+ const until=(await db.prepare(`SELECT ${since(2)} AS d`).first()).d;
+ const snapshot=JSON.stringify({until,groups});
+ await db.prepare("INSERT INTO master_settings VALUES('publicPicks',?,1) ON CONFLICT(name) DO UPDATE SET value=excluded.value,revision=revision+1").bind(snapshot).run();
 }

@@ -1,3 +1,4 @@
+import {guideURL} from './guide-link.js';
 import {avatarPair} from './avatar-ui.js';
 import {displayTurn} from './turn-count.js';
 import {escapeBattleText as esc} from './battle-interaction-ui.js';
@@ -34,8 +35,10 @@ export function finishHTML(game,{art,lookup,avatars,nickname,online=false,seat=0
  const player=online?game.players?.[seat]?.name:nickname;
  const opponent=online?game.players?.[1-seat]?.name:'CPU';
  const matchup=!spectator&&player&&opponent?`<small class="finish-matchup">${esc(player)} vs ${esc(opponent)}</small>`:'';
+ const url=winner&&name&&guideURL('history',winner.id,winner.artId,globalThis.location?.hostname);
+ const more=url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:underline">決め手のカードを解説で見る ↗</a>`:'';
  const label=verdict==='win'?'VICTORY':verdict==='loss'?'DEFEAT':'RESULT';
- return `<section class="finish-panel" data-finish="${verdict}"${!online&&game.challenge&&verdict==='win'?' data-legend-win':''}>${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div>${avatars?avatarPair(...avatars,label):`<b>${label}</b>`}${matchup}<small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
+ return `<section class="finish-panel" data-finish="${verdict}"${!online&&game.challenge&&verdict==='win'?' data-legend-win':''}>${name&&art?`<div class="finish-art">${art(winner.id,{artId:winner.artId})}</div>`:''}<div>${avatars?avatarPair(...avatars,label):`<b>${label}</b>`}${matchup}<small>${verdict==='loss'?'敗北 · ':verdict==='win'?'勝利 · ':''}${displayTurn(game)}ターン目</small>${name?`<strong>${esc(name)}</strong>`:''}<p>${esc(game.reason)}</p>${more}${headline?`<strong class="duel-medal">${esc(headline)}</strong>`:''}</div></section>${recapHTML(review,art,lookup)}`;
 }
 
 // One observer per screen, not part of the saved match. Repaints, history

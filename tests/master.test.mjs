@@ -543,3 +543,50 @@ test('紹介サイトの公開レシピ・サプライの閲覧と移動率を�
  assert.deepEqual({...shop.sets[2][0]},{views:2,shop:1,app:1});
  assert.match(reportHTML('shop',shop),/楽天クリック率.*50%.*対戦アプリへの移動率.*50%/);
 });
+
+test('公開ランキングは前日まで、複数日・5回以上の公開項目に限定し、日付切替後は隠す',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ await setup(db);
+ const insert=db.sql.prepare("INSERT INTO master_counts VALUES(date('now','+9 hours',?),?,?,?)");
+ for(const [kind,key,n] of [['card','dm01-001',4],['card','dm01-002',3],['item','alt-a',4],['item','S01',4],['card','unknown',40],['recipe','private',100],['recipe','meta-a',5],['recipe','meta-b',2]]){
+  for(const shift of ['-7 days','-1 day'])insert.run(shift,kind,key,n);
+  insert.run('-14 days',kind,key,2);
+ }
+ insert.run('-1 day','card','dm01-003',20);
+ insert.run('0 days','card','dm01-003',70);
+ e.ASSETS={fetch:async url=>{
+  assert.equal(url,origin+'/cards.json');
+  return Response.json([1,2,3].map(n=>({id:'dm01-00'+n,name:'公開'+n,prints:n===1?['alt-a']:[]})));
+ }};
+ const worker=withMaster({},'fixture',{},{
+  'meta-a':{name:'公開デッキ',href:'/decks/meta/a/'},'meta-b':{name:'少数',href:'/decks/meta/b/'},
+  S01:{name:'黒スリーブ',href:'/guides/sleeves/'}
+ });
+ const read=()=>worker.fetch(new Request(origin+'/api/highlights'),e).then(r=>r.json());
+ const promises=[];
+ assert.equal(await read(),null);
+ await worker.scheduled({cron:'10 15 * * *'},e,{waitUntil:p=>promises.push(p)});
+ await Promise.all(promises);
+ const report=await read();
+ assert.deepEqual(report.groups.card.map(x=>x.name),['公開1','公開2']);
+ assert.deepEqual(report.groups.rising,report.groups.card);
+ assert.equal(report.groups.recipe,undefined);
+ assert.equal(report.groups.item.length,2);
+ assert.deepEqual(Object.keys(report.groups.card[0]),['name','href']);
+ assert.doesNotMatch(JSON.stringify(report),/private|unknown|公開3|少数|prior|recent/);
+ db.sql.exec("UPDATE master_settings SET value=json_set(value,'$.until','2020-01-01') WHERE name='publicPicks'");
+ assert.equal(await read(),null);
+});
+
+test('楽天の移動元はページの種類だけを受け付け、前日比も欠測と区別する',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ const send=data=>call(e,data,'insights');
+ assert.equal((await send({kind:'page',subject:'card',guide:true,source:'direct',first:true})).status,200);
+ assert.equal((await send({kind:'guideExit',subject:'shop',area:'card'})).status,200);
+ for(const area of ['app','https://example.com/','private',''])assert.equal((await send({kind:'guideExit',subject:'shop',area})).status,400);
+ const report=await dashboard(db,'shop',0);
+ assert.equal(report.sets[2][0].shop,1);
+ assert.match(reportHTML('shop',report),/カード詳細.*1回 \/ 1回 ・ 100%/);
+ db.sql.exec("INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'unique','returning',4)");
+ assert.match(reportHTML('overview',await dashboard(db,'overview',0)),/前日比 -3人　前週同曜日比 —/);
+});

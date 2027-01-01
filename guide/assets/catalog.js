@@ -88,7 +88,16 @@ export function matchingCards(cards,keys,namesOnly=false){
     index={namesOnly,rows};
     indexes.set(cards,index);
   }
-  return cards.filter((_,i)=>keys.every(k=>index.rows[i].includes(k)));
+  // A longer input can narrow the previous result without rescanning 11,930 names.
+  // Use normalized keys so erasing, reordering and replacing aliases remain correct.
+  const narrow=index.keys?.every(old=>keys.some(k=>k.includes(old)));
+  const ids=[];
+  const match=i=>{if(keys.every(k=>index.rows[i].includes(k)))ids.push(i)};
+  if(narrow)index.ids.forEach(match);
+  else for(let i=0;i<cards.length;i++)match(i);
+  index.keys=keys.slice();
+  index.ids=ids;
+  return ids.map(i=>cards[i]);
 }
 export function createSearch(cards){
   const races=new Map();

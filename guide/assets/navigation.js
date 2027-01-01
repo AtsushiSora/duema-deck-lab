@@ -5,13 +5,19 @@ import {quoteFor,watchQuotes} from './market.js';
 const photoLinks=new Map();
 function loadPhotos(page){
   const url=page===undefined?'/photo-links.json':'/photo-links-'+page+'.json';
-  if(!photoLinks.has(url)){
-    photoLinks.set(url,fetch(url).then(response=>{
-      if(!response.ok)throw Error('photo links');
-      return response.json();
-    }).catch(error=>{photoLinks.delete(url);throw error}));
+  if(photoLinks.has(url)){
+    const cached=photoLinks.get(url);
+    photoLinks.delete(url);photoLinks.set(url,cached);
+    return cached;
   }
-  return photoLinks.get(url);
+  // Limit retained markup even when a visitor pages through hundreds of prints.
+  if(photoLinks.size>=24)photoLinks.delete(photoLinks.keys().next().value);
+  const request=fetch(url).then(response=>{
+    if(!response.ok)throw Error('photo links');
+    return response.json();
+  }).catch(error=>{if(photoLinks.get(url)===request)photoLinks.delete(url);throw error});
+  photoLinks.set(url,request);
+  return request;
 }
 // Only observe mounted tiles. Keep the issued markup inert while its exact
 // store listing is sold out, without replacing the selected printing.
@@ -366,7 +372,11 @@ export function deckRecent(){
       const clear=document.createElement('button');
       clear.className='sub';clear.textContent='デッキの履歴を消す';
       clear.onclick=()=>{try{localStorage.removeItem(key);display()}catch{notify('履歴を削除できませんでした。')}};
-      list.append(clear);panel.append(list);
+      list.append(clear);
+      const resume=document.createElement('a');
+      resume.className='deck-continue';resume.href=rows[0].path;
+      resume.textContent='続きから読む　'+rows[0].name.split('のデッキレシピ')[0]+' ›';
+      panel.append(resume,list);
     }catch{if(panel)panel.hidden=true}
   }
   display();

@@ -159,11 +159,11 @@ export function initFavoriteList(cards,root,refreshResults){
       if(!card)continue;
       const id=resultPrinting(card,[],pins.get(key)||recent.get(key));
       const quote=quoteFor(id,card.products?.[id]);
-      if(!quote?.drop)continue;
+      if(!quote?.drop&&!quote?.rise)continue;
       links.push(`<a href="${cardPath(key)}?print=${encodeURIComponent(id)}">${e(card.name)}（${e(numberFor(card,id))}）</a>${quoteNote(quote)}`);
     }
     drops.hidden=!links.length;
-    drops.querySelector('summary').textContent='お気に入り全体の値下がり（'+links.length+'件）';
+    drops.querySelector('summary').textContent='お気に入りの価格変動（'+links.length+'件）';
     drops.querySelector('div').innerHTML=links.join('');
     let rows;
     try{rows=personalRows(cards)}catch{rows=[];notify('購入リストを読み込めませんでした。')}
@@ -172,7 +172,9 @@ export function initFavoriteList(cards,root,refreshResults){
     for(const item of root.querySelectorAll('.favorite-item')){
       const id=item.querySelector('select').value;
       const card=byId.get(item.dataset.id);
-      item.querySelector('.favorite-price').innerHTML=quoteNote(quoteFor(id,card.products?.[id]));
+      const quote=quoteFor(id,card.products?.[id]);
+      item.querySelector('.favorite-price').innerHTML=quoteNote(quote)+
+        (quote?.soldOut?'<a class="more" href="'+cardPath(card.id)+'?print='+encodeURIComponent(id)+'#printing">別の購入先を探す →</a>':'');
       const need=counts.get(id)||0;
       item.querySelector('.favorite-action a').hidden=!need;
       item.querySelector('.quantity').innerHTML=controls(need,card.name+' '+numberFor(card,id));
@@ -258,6 +260,7 @@ export async function startList(root){
     const total=totalNeeded(rows);
     root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
+      <div class="missing-jump" hidden><button type="button" class="sub">不足分を見る ↓</button><small></small></div>
       <div class="basket-tools basket-inventory"><label><input type="checkbox"> 不足のみ表示</label>
       <button class="sub" data-import>所持一覧を反映</button><button class="sub" data-reset>入力をクリア</button></div>
       <div class="basket-tools"><label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label></div>
@@ -287,7 +290,7 @@ export async function startList(root){
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
       <div class="line-quote"></div>
       <div class="unit-row"><label>単価（円）<input data-price inputmode="numeric" type="text" maxlength="8" value="${manual[id]??''}" placeholder="未入力" aria-label="${e(card.name+' '+id+' の単価')}"></label><b data-subtotal></b></div>
-      <div class="product-action"><span class="product-pr" hidden>PR</span>${storeLink(card,id)}</div><div class="options"></div>
+      <div class="product-action"><span class="product-pr" hidden>PR</span>${storeLink(card,id)}</div><a class="more sold-help" hidden></a><div class="options"></div>
     </section>`}).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
@@ -334,6 +337,16 @@ export async function startList(root){
       find('[data-plan]').textContent=!unit.validity.valid||!budget.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
         [assumed?'概算 '+yen(cost)+'（未確認 '+unknown+'枚 × '+yen(settings.unit)+'）':'',budgetNote(cost,settings.budget)].filter(Boolean).join(' ／ ');
       find('[data-estimate]').textContent=unknown?(total?'小計 '+yen(total)+' ／ ':'')+'単価未確認 '+unknown+'枚':'不足分の合計 '+yen(total);
+      const jump=find('.missing-jump');
+      const pending=[...root.querySelectorAll('.buy-row')].filter(box=>labels.has(box.dataset.id));
+      jump.hidden=!pending.length;
+      jump.querySelector('button').onclick=()=>{
+        const target=pending.find(el=>!el.hidden);
+        target?.focus({preventScroll:true});
+        target?.scrollIntoView({block:'center'});
+      };
+      const known=amounts.filter((r,i)=>needed[i].missing&&r.quote?.price).length;
+      jump.querySelector('small').textContent=known?'価格確認済み '+known+' / '+pending.length+'件（送料別）':'販売価格・在庫は各店舗でご確認ください。';
       const sold=amounts.reduce((n,row,i)=>n+(row.quote?.soldOut?needed[i].missing:0),0);
       if(sold)find('[data-estimate]').textContent+=' ／ 売り切れ '+sold+'枚（別の絵柄・代替候補を確認）';
       amounts.forEach(({quote,amount},i)=>{
@@ -354,6 +367,12 @@ export async function startList(root){
         box.querySelector('[data-subtotal]').textContent=amount==null?'—':yen(amount);
         const url=quote?.soldOut?null:card.products?.[id];
         const link=box.querySelector('.store-link');
+        const rescue=box.querySelector('.sold-help');
+        rescue.hidden=!quote?.soldOut||!needed[i].missing;
+        if(!rescue.hidden){
+          rescue.href=cardPath(card.id)+'?print='+encodeURIComponent(id)+'#printing';
+          rescue.textContent=settings.exact?'この収録番号を確認する →':'別の収録番号・購入先を確認 →';
+        }
         link.parentElement.hidden=!needed[i].missing;
         const slot=box.querySelector('[data-photo]');
         link.previousElementSibling.hidden=!url||!slot;

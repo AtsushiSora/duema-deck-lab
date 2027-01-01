@@ -35,6 +35,8 @@ async function check(width){
  try{
   const p=await context.newPage();
   const hit=async selector=>mobile?p.locator(selector).first().tap():p.locator(selector).first().click();
+  const requested=[];
+  p.on('request',req=>requested.push(new URL(req.url()).pathname));
   const home='.home-card[data-view=decks]',list='.home-new-deck',detail='.deck-overview';
   await p.goto(origin+'/');
   await hit(home);
@@ -135,6 +137,7 @@ async function check(width){
   await p.goto(origin+'/decks/beginner/');
   await p.goto(origin+'/guide/');
   await p.locator('#deck-recent summary').waitFor();
+  assert.equal(await p.locator('#deck-recent .deck-continue').getAttribute('href'),'/decks/beginner/');
   assert.equal(await p.locator('.digest>a').count(),2);
   assert.equal(await p.locator('.release-strip[href^="/cards/"]').count(),1);
   assert.equal(await p.locator('.lineup-card').count(),3);
@@ -171,6 +174,31 @@ async function check(width){
   await shop.waitForLoadState('domcontentloaded');
   assert.deepEqual(out.slice(3),[signed]);
   await shop.close();
+  requested.length=0;
+  await p.goto(origin+'/cards/');
+  await p.locator('form.quick-query').waitFor({state:'attached'});
+  assert.equal(requested.some(path=>['/shopping.js','/options.js','/cards.json.gz','/cards.json'].includes(path)),false);
+  if(await p.locator('meta[name="decklab-activity"]').count()){
+    await p.route('**/api/highlights',r=>r.fulfill({json:{
+      until:new Date(Date.now()-15*3600000).toISOString().slice(0,10),groups:{
+        card:[{name:'確認用1',href:'/cards/dm01-100/'},{name:'確認用2',href:'/cards/dm01-101/'},{name:'外部',href:'//example.org/'}],
+        recipe:[{name:'1件では表示しない',href:'/decks/beginner/'}]}}}));
+    await p.evaluate(()=>localStorage.setItem('guide.seenEditions.v1','["previous"]'));
+    await p.goto(origin+'/guide/');
+    await p.locator('.lineups').first().scrollIntoViewIfNeeded();
+    await p.locator('#lab-picks').waitFor();
+    assert.equal(await p.locator('.rank-groups a').count(),2);
+    assert.equal(await p.locator('.new-badge').count(),3);
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  await p.route('**/guide-prices.json',r=>r.fulfill({json:{'dm25rp4-050':{price:350,previous:420,url:products['dm25rp4-050'],soldOut:false,time:Date.now()}}}));
+  await p.goto(url);
+  await p.locator('.offer-status').filter({hasText:'350円'}).waitFor();
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await hit('#read-tabs a[href="#printing"]');
+  await hit('.other-prints summary');
+  assert.equal(new URL(await p.locator('.print-choice a').first().getAttribute('href'),origin).searchParams.get('pair'),'dm25rp4-050,dm26rp4-T010');
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
   console.log(width,'guide, edition comparison, shortage list, original links, sold-out and image failure OK');
  }finally{await context.close()}

@@ -1633,3 +1633,31 @@ main:has(#read-tabs) .crumb{margin-block:14px}
  .card-media .photo-stage:not(:has(button:not([hidden]))) .ad img{max-height:192px;object-fit:contain}
  .card-media .ad .ad-note{font-size:11px;margin-top:4px}
 }
+
+/* Publication changes, returning visits and public weekly summaries */
+.new-badge,.release-strip .new-badge{display:inline-block;background:#dff8ef;color:#095d4a;font-size:12px;font-weight:780;padding:2px 9px;border-radius:99px}
+.resume-guide #deck-recent:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;min-width:0;flex:1 1 270px}
+#deck-recent .deck-continue{display:block;overflow-wrap:anywhere;font-size:15px;line-height:1.55}
+#deck-recent details{min-width:0;max-width:100%}
+#lab-picks{margin-block:30px}
+#lab-picks>h2{margin-bottom:4px}
+.rank-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(248px,100%),1fr));gap:12px;margin-top:14px}
+.rank-groups>section{padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.rank-groups h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+.rank-groups ol{list-style:none;margin:0;padding:0;counter-reset:place}
+.rank-groups li{display:flex;align-items:center;gap:10px;counter-increment:place}
+.rank-groups li+li{border-top:1px solid var(--line)}
+.rank-groups li:before{content:counter(place);background:var(--soft);color:var(--blue);min-width:26px;text-align:center;font-weight:bold;border-radius:8px}
+.rank-groups li:first-child:before{background:#ffebaf;color:#694100}
+.rank-groups a{flex:1;min-width:0;font-size:14px;font-weight:650;text-decoration:none;padding-block:11px;overflow-wrap:anywhere}
+.rank-groups a:hover,.deck-continue:hover{text-decoration:underline}
+.print-choice,.missing-jump:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.print-choice button{flex:1 1 120px;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.print-choice .more{font-size:13px;display:flex;align-items:center;min-height:44px}
+.edition-actions .product-action:has(.offer-status:not([hidden])){flex-wrap:wrap;max-width:100%;min-width:0}
+.offer-status{flex:1 0 100%;text-align:right;overflow-wrap:anywhere}
+.missing-jump{margin-block:10px}
+.missing-jump small{flex:1 1 150px}
+.kit-link,.try-recipe{display:block;background:var(--soft);padding:14px 16px;margin-block:18px;border-radius:14px;font-weight:700}
+.try-recipe h2{margin:0 0 6px;font-size:18px}
+@media(max-width:520px){.rank-groups{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}.rank-groups>section{flex:0 0 89%;scroll-snap-align:start}}

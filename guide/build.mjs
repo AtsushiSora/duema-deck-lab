@@ -294,11 +294,11 @@ function supplyShelf(){
   }).join('')+'</div>';
 }
 const digest=`<section class="digest"><h2>大会結果と出典</h2>
-  <a href="${metaPath(lead.slug)}"><small>CS入賞数 ${lead.rank}位 ・ ${e(week.from)}〜${e(week.to)}</small><strong>${e(lead.deck.name)}のレシピと対策</strong></a>
-  ${winner?`<a href="/decks/#${e(winner.id)}"><small>${e(winner.checkedAt)} 確認 ・ ${e(winner.event)} 優勝</small><strong>${e(winner.name)}</strong></a>`:''}
+  <a data-edition-key="cs-${week.to}-${e(lead.slug)}" href="${metaPath(lead.slug)}"><small>CS入賞数 ${lead.rank}位 ・ ${e(week.from)}〜${e(week.to)}</small><strong>${e(lead.deck.name)}のレシピと対策</strong></a>
+  ${winner?`<a data-edition-key="win-${e(winner.id)}" href="${winnerPath(winner.id)}"><small>${e(winner.checkedAt)} 確認 ・ ${e(winner.event)} 優勝</small><strong>${e(winner.name)}</strong></a>`:''}
 </section>`;
 render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp,
-  `<a class="release-strip" href="${paths[21]}"><span>新弾特集</span><b>${e(release.name)}</b><small>収録カードを見る ›</small></a>`,
+  `<a class="release-strip" data-edition-key="pack-${e(release.id)}" href="${paths[21]}"><span>新弾特集</span><b>${e(release.name)}</b><small>収録カードを見る ›</small></a>`,
   weeklyShelf(week,weeklyRows(week,metaDecks),byID,3))+digest+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+supplyShelf()+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
@@ -399,7 +399,7 @@ for(const [slug,deck] of Object.entries(metaDecks)){
   }
 }
 import {createCatalogue} from '../dist/catalogue.js';
-import {practiceLibrary,winnerPages,lessons,situation} from './search-practice.mjs';
+import {practiceLibrary,winnerPages,lessons,situation,winnerPath} from './search-practice.mjs';
 import {deckActions} from './transfers.mjs';
 const registry=createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]);
 const transfer=deckActions(registry,byID,byPrinting);
@@ -412,8 +412,11 @@ function trialLink(id){
   const row=trialFor(id),adopted=practiceDecks.get(id);
   const recipe=adopted?'<a href="'+adopted.path+'">《'+e(adopted.name)+'》で'+adopted.count+'枚採用 ・ 40枚を見る →</a>':'';
   if(!row)return recipe;
+  const matchup=adopted?matchLibrary.find(d=>adopted.path==='/decks/practice/'+d.id+'/'):null;
+  const opponent=matchup?transfer(matchup.name,matchup.cards).match(/href="([^"]+\/#versus=[^"]+)"/)?.[1]:'';
   const note=row.base?'体験用に「'+row.base+'」の一部を入れ替えています。':'「'+row.deck.name+'」を使います。';
-  return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small>'+recipe+'</aside>';
+  return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small>'+recipe+
+    (opponent?'<a class="more" href="'+opponent+'">《'+e(adopted.name)+'》を相手に練習 →</a>':'')+'</aside>';
 }
 const archiveSets=collectSets(cards,sets,releaseDate);
 const editionsFor=setHistory(archiveSets,standardNumbers);
@@ -438,7 +441,7 @@ function detail(c){
   for(const {count} of examples)distribution.set(count,(distribution.get(count)||0)+1);
   const breakdown=[...distribution].sort(([a],[b])=>a-b).map(([n,d])=>n+'枚入りが'+d+'件').join('、');
   const summary=examples.length?`収録した大会デッキ${records.length}件のうち${examples.length}件で採用。${breakdown}です。`:'';
-  const rows=examples.map(({d,count})=>`<li>${d.result==='優勝'?`<a href="/decks/#${e(d.id)}">優勝リスト</a>　`:''}<a href="${e(d.source)}">${e(d.year)}年度　${e(d.event)}　${e(d.result)} ↗</a>　${count}枚</li>`).join('');
+  const rows=examples.map(({d,count})=>`<li>${d.result==='優勝'?`<a href="${winnerPath(d.id)}">優勝リスト</a>　`:''}<a href="${e(d.source)}">${e(d.year)}年度　${e(d.event)}　${e(d.result)} ↗</a>　${count}枚</li>`).join('');
   const related=new Map();
   for(const {main} of examples)for(const key of main.keys())if(key!==id)related.set(key,(related.get(key)||0)+1);
   const companions=new Map();
@@ -505,7 +508,6 @@ function detail(c){
   const example=recipes.slice(0,2).map(({deck,count})=>deck.name+'の構築例で'+count+'枚').join('、');
   const stats=faces.map(f=>[f.civilizationText||civ,f.costText?'コスト'+f.costText:'',f.typeText].filter(Boolean).join('・')).join(' / ');
   const adoption=examples.length?`掲載した大会デッキ${records.length}件のうち${examples.length}件で採用。`:mention;
-  const printing=prints.length?`収録番号${versions.length}種類の絵柄と購入先を確認できます。`:'収録番号は'+(c.number||id).toUpperCase()+'です。';
   // Pick a real recipe containing both cards; never infer a deck from separate lists.
   let pairingTip='';
   for(const {key,n} of partnersByUse.slice(0,3)){
@@ -522,9 +524,17 @@ function detail(c){
   const partner=common?.[0]||focusLinks[0]?.other||companions.keys().next().value;
   const together=highest?`《${byID.get(highest.key).name}》と大会デッキ${highest.n}件で同時採用。`:
     partner?'《'+byID.get(partner).name+'》との組み合わせを紹介。':'';
-  const topics=lessons[id]?.[2]?'使い方と'+lessons[id][2]:['使い方',partner?'相性のよいカード':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号',historyList?'収録商品':''].filter(Boolean).join('・');
-  render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    (lessons[id]?lessons[id][0].replace(/([^？])$/,'$1。')+lessons[id][1].split('。')[0]+'。':'')+name+'（'+stats+'）。'+together+(example?example+'採用。':'')+keywordNote+adoption+printing,
+  const practice=practiceDecks.get(id);
+  const detailTopic=lessons[id]?.[2]||(first||practice?'採用デッキ':partner?'相性のよいカード':(rows||citations)?'大会採用例':'収録番号');
+  const ident=(c.number||id).toUpperCase();
+  const illustrated=versions.filter(p=>cardImages.has(p)).length;
+  const topics='使い方・'+detailTopic+(illustrated>1?'・絵柄比較':matched[id]?'・価格の確認':'');
+  const focus=lessons[id]?lessons[id][0].replace(/([^？])$/,'$1。')+lessons[id][1].split('。')[0]+'。':
+    example?example+'採用。':practice?practice.name+'で'+practice.count+'枚採用。':together||adoption||keywordNote;
+  const intent=versions.length>1?'収録番号'+versions.length+'種類の'+(illustrated>1?'絵柄と':'')+'購入先を比較。':'収録番号は'+ident+'。';
+  const description=name+'（'+stats+'）。'+focus+intent+'使い方と、楽天市場で価格・在庫を確認する方法を紹介します。';
+  render(cardPath(id),name+(prints.length?'':'（'+ident+'）')+'｜'+topics,
+    description,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
       <a class="jump-edition" href="#printing" title="絵柄・収録番号と購入先を確認"><span id="current-print">${e((c.number||id).toUpperCase())}</span></a>
@@ -559,7 +569,8 @@ function detail(c){
 
     <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a id="compare-link" href="/cards/compare/" hidden>カード比較を見る →</a></div>
     <section id="adoptions">
-    ${!first&&!rows&&!citations?'<p>収録済みの環境デッキ・大会記録に採用例はありません。</p><a href="/decks/">デッキ紹介を見る →</a>':''}
+    ${practice?'<article class="try-recipe"><h2>このカードで練習</h2><a href="'+practice.path+'">'+e(practice.name)+' ・ '+practice.count+'枚採用のレシピと対戦方法 →</a></article>':''}
+    ${!practice&&!first&&!rows&&!citations?'<p>収録済みの環境デッキ・大会記録に採用例はありません。</p><a href="/decks/">デッキ紹介を見る →</a>':''}
     ${assembly}${pairingTip}${pairings}
     ${first?`<article><h2>このカードを使う環境デッキ</h2><ul>${recipes.map(({slug,deck,count})=>
       `<li><a href="${metaPath(slug)}">${e(deck.name)}</a>　${count}枚<small>${e(deck.style)}</small></li>`).join('')}</ul>
@@ -571,7 +582,7 @@ function detail(c){
     ${substitutes.size?'<details class="box"><summary>入れ替え・比較候補を見る</summary><p>条件や効果は異なります。「使い方」で違いを確認してください。</p>'+suggestions(substitutes,'役割やコストから比べる')+'</details>':''}
     </section>
     <section id="detail-recent" hidden data-catalog="${catalogStamp}" data-summary="${e(JSON.stringify(recentSummary(c)))}"><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
-    ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(lessons[id]||intro||strategyNotes[id]||rows||first||family||citations));
+    ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(lessons[id]||intro||strategyNotes[id]||rows||first||family||citations||practice));
 }
 for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{
@@ -830,7 +841,15 @@ function articleText(id,body){
   if(id===10)return contactPage(html);
   if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
   const [intro,...parts]=html.split('<h2>');
-  if(supplyArticles.has(id))return intro+supplyLinks(id)+parts.map(p=>'<h2>'+p).join('');
+  if(supplyArticles.has(id)){
+    const [target,reason]=new Map([
+      [2,[3,'スリーブを付けた40枚が入るケースを選ぶ']],
+      [3,[2,'ケースの内寸に合うスリーブを選ぶ']],
+      [4,[2,'保管前にカードを傷から守るスリーブを選ぶ']],
+      [19,[3,'マットと一緒に持ち歩くケースを選ぶ']]
+    ]).get(id);
+    return intro+supplyLinks(id)+'<a class="kit-link" href="'+paths[target]+'">'+reason+' →</a>'+parts.map(p=>'<h2>'+p).join('');
+  }
   const steps=id===17?beginnerPractice()+'<h2>② 選んだデッキで遊んでみよう</h2>':'';
   return intro+steps+parts.map(part=>{
     const [heading,text]=part.split('</h2>');
