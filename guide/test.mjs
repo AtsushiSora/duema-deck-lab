@@ -1151,7 +1151,8 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
   }
   assert(expected.size>0);
   const sources=expectedSpots().map(s=>s.source);
-  if(sources.length)expected.set('index.html',sources);
+  const suppliesOnHome=expected.get('guides/index.html')||[];
+  if(sources.length||suppliesOnHome.length)expected.set('index.html',[...sources,...suppliesOnHome]);
   for(const path of files){
     const raw=readFileSync(tree+'/'+path);
     // Exact ID and source equality for this file is audited in the photo index test.
@@ -1161,7 +1162,9 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
     const block=path==='index.html'?'<div class="spot-product">':'<aside class="ad">';
     const firstLink=html.indexOf('https://hb.afl.rakuten.co.jp/');
     assert(html.indexOf('<b>広告</b>')>0&&html.indexOf('<b>広告</b>')<firstLink,path);
-    assert.equal(html.split(block).length-1,expected.get(path).length,path);
+    const supplyBlocks=path==='index.html'?html.split('<aside class="ad">').length-1:0;
+    if(path==='index.html')assert.equal(supplyBlocks,suppliesOnHome.length);
+    assert.equal(html.split(block).length-1+supplyBlocks,expected.get(path).length,path);
     for(const snippet of expected.get(path)){
       assert(html.includes(snippet),path);
       html=html.replace(snippet,'');
@@ -1198,7 +1201,9 @@ test('homepage features, categories, search and bookmarks lead to the right page
   const expected=expectedSpots();
   assert.equal(html.includes('注目のカード'),expected.length>0);
   assert.equal(html.split('class="spot"').length-1,expected.length);
-  assert.equal(html.split('hb.afl.rakuten.co.jp').length-1,expected.length);
+  const reviewedSupplies=adsPath?JSON.parse(readFileSync(adsPath,'utf8')).filter(row=>['S01','S02','S03','S07'].includes(row.id)&&!paused.has(row.id)):[];
+  for(const row of reviewedSupplies)assert(html.includes(row.source));
+  assert.equal(html.split('hb.afl.rakuten.co.jp').length-1,expected.length+reviewedSupplies.length);
   for(const [i,{card,edition,source,reason}] of expected.entries()){
     const row=html.split('<div class="spot">')[i+1].split('</button>')[0];
     assert(row.includes(source));
@@ -1882,4 +1887,25 @@ test('単面クリーチャーの入れ替え候補は攻撃先の制限をま�
     if(peer)assert.equal(limits.get(peer),kind,path+' -> '+peer);
     if(kind==='不可'||kind==='相手プレイヤーを')assert.doesNotMatch(html,/最後の攻撃役が足りない場合は|手札に温存して最後の一撃を任せる手/,path);
   }
+});
+
+test('5つの入口から構成や不足分を確認し、カード総数を維持する',()=>{
+ const index=get('/decks/').split('class="deck-directory">')[1].split('</section>')[0];
+ assert.equal(index.split('class="lineup-card"').length-1,5);
+ assert.equal(index.split('class="sample"').length-1,15);
+ assert.equal(index.split('class="lineup-links"').length-1,5);
+ const check=(html,n)=>{
+  const panel=html.split('class="recipe-view"')[1].split('</section>')[0];
+  assert.equal([...panel.matchAll(/<b>×(\d+)<\/b>/g)].reduce((a,x)=>a+Number(x[1]),0),n);
+  assert.equal([...panel.matchAll(/aria-label="コスト[^　]*　(\d+)枚"/g)].reduce((a,x)=>a+Number(x[1]),0),n);
+  assert.match(panel,/文明の割合/);
+  assert.match(panel,/序盤.*中盤.*終盤/s);
+ };
+ for(const path of [...deckPaths,...practiceRows.map(d=>'/decks/practice/'+d.id+'/')])check(get(path),40);
+ for(const row of winnersForPages.filter(d=>d.result==='優勝'))check(get(winnerPath(row.id)),row.mainCount);
+ for(const id of [17,18]){
+  assert.equal(get(paths[id]).split('id="starter-recipe"').length-1,1);
+  check(get(paths[id]),40);
+ }
+ assert.equal(get('/guides/').split('class="shelf">')[1].split('</div>')[0].split('data-sku=').length-1,4);
 });

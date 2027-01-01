@@ -78,7 +78,7 @@ export const reports={
    FROM master_counts WHERE kind='battle' AND day>=${since(7)} GROUP BY subject ORDER BY n DESC`
  ],
  popular:[
-  `WITH tally AS (SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('card','search','deck','streak') GROUP BY kind,subject)
+  `WITH tally AS (SELECT kind,subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind IN ('card','search','deck','streak','recipe','supply') GROUP BY kind,subject)
    SELECT * FROM (SELECT *,row_number() OVER(PARTITION BY kind ORDER BY n DESC,subject) AS pos FROM tally) WHERE pos<=10 ORDER BY kind,pos`,
   `SELECT subject,sum(CASE WHEN kind='victory' THEN n ELSE 0 END) AS wins,sum(n) AS games FROM master_counts
     WHERE day>=${since(7)} AND kind IN ('victory','loss') GROUP BY subject ORDER BY games DESC LIMIT 100`
@@ -97,7 +97,11 @@ export const reports={
  ],
  shop:[
   `SELECT subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item' GROUP BY subject ORDER BY n DESC LIMIT 20`,
-  `SELECT sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item'`
+  `SELECT sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item'`,
+  `SELECT sum(n) FILTER(WHERE kind='guideView') AS views,
+    sum(n) FILTER(WHERE kind='guideExit' AND subject='shop') AS shop,
+    sum(n) FILTER(WHERE kind='guideExit' AND subject='app') AS app
+   FROM master_counts WHERE day>=${since(7)} AND kind IN ('guideView','guideExit')`
  ],
  support:[
   `SELECT id,datetime(created,'+9 hours') AS created,category,card,detail,status FROM master_inbox WHERE created>=datetime('now','-90 days') ORDER BY created DESC,id DESC LIMIT 51 OFFSET ?`,

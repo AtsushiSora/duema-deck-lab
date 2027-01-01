@@ -413,6 +413,9 @@ try{
       await page.close();
       if(catalogOnly){console.log('Checked catalogue layout '+width+'px');continue}
     }
+    // Cards in the deck previews and the supply shelf load independently.
+    const spotImages=page=>page.locator('template[data-spot]').evaluateAll(ts=>
+      ts.map(t=>t.content.querySelector('img')?.getAttribute('src')).filter(Boolean).map(src=>new URL(src,location.href).href));
     if(process.argv.includes('--spots-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
       const now=Date.parse('2026-12-20T21:00:00+09:00');
@@ -485,14 +488,21 @@ try{
       assert.equal(await page.locator('.spot-source').count(),0);
       assert.equal(new Set(await picks()).size,4);
       await fits();
+      const urls=new Set(await spotImages(page));
       let blocked=0;
-      await page.route('https://hbb.afl.rakuten.co.jp/**',r=>{blocked++;return r.abort()});
+      await page.route('https://hbb.afl.rakuten.co.jp/**',r=>{
+        if(urls.has(r.request().url()))blocked++;
+        return r.abort();
+      });
       await page.reload();
       await page.locator('.spot').first().waitFor({state:'detached',timeout:5000});
+      // The same printing can also be lazy-loaded outside the spotlight.
+      await page.waitForLoadState('networkidle');
       const failed=blocked;
       assert(failed>0);
       await stock({});
       await page.evaluate(()=>window.dispatchEvent(new Event('pageshow')));
+      await page.waitForLoadState('networkidle');
       assert.equal(blocked,failed);
       assert.equal(await page.locator('.spot').count(),0);
       await page.close();
@@ -1597,13 +1607,17 @@ try{
         assert.equal(await page.locator('.spotlight:visible').count(),0);
         assert.equal(await page.locator('.spot').count(),0);
         const mock=route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'});
+        const spotURLs=new Set(await spotImages(page));
         if(total>=2){
-          await page.route(picture,mock,{times:1});
+          await page.route(url=>spotURLs.has(url.href),mock,{times:1});
           await page.reload();
           assert.equal(await page.locator('.spot').count(),1);
         }
         let requested=0;
-        await page.route(picture,route=>{requested++;return mock(route)});
+        await page.route(picture,route=>{
+          if(spotURLs.has(route.request().url()))requested++;
+          return mock(route);
+        });
         if(total){
           await page.reload();
           assert.equal(await page.locator('.spot').count(),total);
@@ -1624,7 +1638,9 @@ try{
             await page.reload();
             const after=await picks();
             assert.equal(after.length,4);
-            assert(before.every((id,i)=>id!==after[i]));
+            assert.equal(before[0],after[0]);
+            assert(before.slice(1).every((id,i)=>id!==after[i+1]));
+            assert.match(await page.locator('.spot .spot-reason').first().textContent(),/今週の1枚/);
             assert.equal(requested,3*total);
             // Inject a mock ranking for a card that already occupies the winner slot.
             const row=page.locator('.spot').first();
@@ -1835,7 +1851,7 @@ try{
     await page.goto(preview+'/cards/dm01-100/');
     await page.locator('#current-print').waitFor();
     const quickProduct=async()=>{
-      const quick=page.locator('.name-row + .edition-actions #quick-product');
+      const quick=page.locator('.edition-actions #quick-product');
       assert(await quick.isVisible());
       assert.equal(await quick.getAttribute('href'),await page.getAttribute('#product','href'));
       assert.equal(await quick.textContent(),await page.textContent('#product'));

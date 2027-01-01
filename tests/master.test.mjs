@@ -520,3 +520,26 @@ test('初日のみ紹介サイトからの対戦開始を1件計上し、7日集
  assert.doesNotMatch(weekReport([],'2027-01-02'),/0%|NaN/);
  assert.match(weekReport([{...sample,firstPlays:51}],'2027-01-02'),/要確認/);
 });
+
+test('紹介サイトの公開レシピ・サプライの閲覧と移動率を注文と分ける',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ const topics={'meta-jokers':'赤零ジョーカーズ','guides-storage':'収納の選び方'};
+ const worker=withMaster({fetch:()=>Response.json({})},'test',topics);
+ const send=data=>worker.fetch(new Request(origin+'/api/insights',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)}),e);
+ const view={kind:'page',source:'direct',subject:'decks',guide:true,topic:'meta-jokers'};
+ assert.equal((await send(view)).status,200);
+ assert.equal((await send({...view,subject:'products',topic:'guides-storage'})).status,200);
+ for(const bad of [{topic:'private-id'},{subject:'products'},{subject:'app'},{guide:false},{topic:34}]){
+  assert.equal((await send({...view,...bad})).status,400);
+ }
+ for(const subject of ['shop','app'])assert.equal((await send({kind:'guideExit',subject})).status,200);
+ assert.equal((await send({kind:'guideExit',subject:'private'})).status,400);
+ assert.equal((await send({kind:'page',source:'internal',subject:'app'})).status,200);
+ const result=await (await manage(db,{action:'read',section:'popular',page:0},{},topics)).json();
+ const panel=reportHTML('popular',result);
+ assert.match(panel,/赤零ジョーカーズ/);
+ assert.match(panel,/収納の選び方/);
+ const shop=await dashboard(db,'shop',0);
+ assert.deepEqual({...shop.sets[2][0]},{views:2,shop:1,app:1});
+ assert.match(reportHTML('shop',shop),/楽天クリック率.*50%.*対戦アプリへの移動率.*50%/);
+});

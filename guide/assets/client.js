@@ -71,7 +71,16 @@ if(spotlight){
     const sales=[...group('sales')].filter(eligible);
     const used=new Set([...shown.keys(),...sales].map(cardId));
     const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>!used.has(cardId(t))&&eligible(t)));
-    const picks=dailySpots([...pools,sales.filter(t=>!shown.has(t))],now).slice(0,4-shown.size);
+    // Keep one editorial pick for the JST week, rotate the other slots daily.
+    const weeklyIndex=Math.floor((now+9*3600000-4*86400000)/(7*86400000));
+    const weekly=group('winner')[weeklyIndex%group('winner').length];
+    const rotate=[...pools,sales.filter(t=>!shown.has(t))];
+    if(weekly&&pools[0].includes(weekly)){
+      const winners=pools[0].filter(t=>t!==weekly);
+      rotate[0]=[weekly];
+      rotate.push(winners);
+    }
+    const picks=dailySpots(rotate,now).slice(0,4-shown.size);
     const reserves=dailySpots(pools.map(pool=>pool.filter(t=>!picks.includes(t))),now);
     for(const template of picks)place(template);
     spotlight.hidden=!slots.childElementCount;
@@ -81,6 +90,7 @@ if(spotlight){
       const spot=template.content.firstElementChild.cloneNode(true);
       shown.set(template,spot);
       spot.dataset.group=template.dataset.spot;
+      if(template===weekly)spot.querySelector('.spot-reason').prepend('今週の1枚 ・ ');
       if(failed)failed.replaceWith(spot);
       else slots.append(spot);
       watchImage(spot,()=>{
@@ -153,6 +163,12 @@ if(week){
   watchQuotes(repaint);
   addEventListener('pageshow',repaint);
 }
+const starter=document.getElementById('starter-recipe');
+if(starter){
+  const reveal=()=>{if(location.hash==='#starter-recipe'){starter.open=true;starter.scrollIntoView()}};
+  addEventListener('hashchange',reveal);
+  reveal();
+}
 const weekly=document.querySelector('.weekly-pick');
 if(weekly){
   const groups=weekly.querySelectorAll('section');
@@ -197,6 +213,22 @@ function watchImage(ad,onFailure){
   }
 }
 for(const ad of document.querySelectorAll('article .ad, .shelf .ad'))watchImage(ad);
+// Use the matching original supply ad for a primary activation only.
+for(const section of document.querySelectorAll('[data-sku]')){
+  const button=section.querySelector('.store-link'),ad=section.querySelector('.ad a[href]');
+  if(!button||!ad)continue;
+  const original=ad.cloneNode(true),url=new URL(ad.href);
+  if(url.protocol!=='https:'||!url.pathname.startsWith('/ichiba/')||url.searchParams.get('link_type')!=='pict'||url.searchParams.get('pc')!==button.href)continue;
+  const pr=document.createElement('small');
+  pr.className='supply-pr';pr.textContent='PR';
+  button.before(pr);
+  button.addEventListener('click',event=>{
+    if(!event.isTrusted||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    if(!ad.isConnected||!ad.isEqualNode(original)||button.href!==url.searchParams.get('pc'))return;
+    event.preventDefault();
+    ad.click();
+  });
+}
 // Use only the active, intact Rakuten creative. A different printing, store or
 // stale offer must never receive the user's purchase action.
 function selectedAd(id,item){
@@ -531,6 +563,28 @@ if(form){
   }
   const advanced=form.querySelector('.advanced');
   advanced.open=!!advanced.querySelector('input:checked')||[...advanced.querySelectorAll('input:not([type=checkbox]),select')].some(el=>el.value);
+  const civilization=form.elements.civ;
+  function paintCivilization(){
+    civilization.parentElement.dataset.color=civilization.value;
+  }
+  paintCivilization();
+  civilization.addEventListener('change',paintCivilization);
+  const {inventory,storageKey}=await import('./collection.js');
+  function paintOwned(){
+    let owned={};
+    try{owned=inventory()}catch{}
+    for(const copy of get('results').querySelectorAll('.catalog-copy')){
+      const count=owned[copy.dataset.edition];
+      const old=copy.querySelector('.owned-print');
+      if(!count){old?.remove();continue}
+      const badge=old||document.createElement('span');
+      badge.className='owned-print';
+      badge.textContent='所持 '+count+'枚';
+      if(!old)copy.append(badge);
+    }
+  }
+  addEventListener('storage',event=>{if(!event.key||event.key===storageKey)paintOwned()});
+  addEventListener('pageshow',paintOwned);
   const quick=document.createElement('form');
   quick.className='quick-query search';quick.hidden=true;
   quick.innerHTML='<input type="search" aria-label="カードを再検索" placeholder="カード名・収録番号"><button type="submit">検索</button><button type="button" class="sub">条件</button>';
@@ -622,7 +676,7 @@ if(form){
         '<div class="lab-empty"><img class="lab-dragon" src="/dragon-search.png" width="88" height="88" alt=""><div><strong>一致するカードがありません。</strong><p>条件を減らしてみてください。</p><a href="/cards/'+(saved?'?saved=1':'')+'">条件をすべて解除 →</a></div></div>');
     paintBookmarks();
     showPhotos(get('results'));
-    paintList();
+    paintList();paintOwned();paintCivilization();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;
@@ -643,7 +697,7 @@ if(form){
   document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
   if(page!==1||catalogSelection(form).size)display();
   else {
-    showPhotos(get('results'));restore();
+    paintOwned();showPhotos(get('results'));restore();
     // Browsing the prebuilt first page does not need the full search index.
     rememberResults(get('results'));
   }

@@ -1,3 +1,4 @@
+import {recipePanel} from './recipe-ui.mjs';
 import {escapeHTML as e,cardPath} from './assets/shared.js';
 import {championName} from '../dist/tournament-deck-names.js';
 
@@ -56,7 +57,7 @@ export function winnerPages(records,byID,byPrinting,transfer,render){
    label+'の'+title+'。'+key+'を含むメイン'+d.mainCount+'枚をコスト順に確認。大会当時の出典と個別カードの解説も掲載。',
    '<article class="article"><a href="/decks/#'+e(d.id)+'">歴代大会の優勝デッキへ</a><p>'+e(label)+'</p><h1>'+e(title)+'</h1>'+
    '<p>優勝時のメイン'+d.mainCount+'枚・'+rows.length+'種類。'+e(key)+'を採用しています。</p>'+
-   transfer(title,d.cards,d.extraCount)+'<h2>初手で確認したいこと</h2><p>代表面のコストが2以下のカードは'+count+'枚。山札を無作為に混ぜたとき、初手5枚に少なくとも1枚入る確率は約'+chance+'%です。実際に使えるかは文明や条件で変わります。最初に使うカードと、必要な文明をマナに置けるカードを分けて考えましょう。ツインパクトは別の面のコストも確認してください。 <a href="/decks/diagnosis/">デッキ診断の手順 →</a></p>'+
+   transfer(title,d.cards,d.extraCount)+recipePanel(rows.map(({c,n})=>({card:c,count:n})))+'<h2>初手で確認したいこと</h2><p>代表面のコストが2以下のカードは'+count+'枚。山札を無作為に混ぜたとき、初手5枚に少なくとも1枚入る確率は約'+chance+'%です。実際に使えるかは文明や条件で変わります。最初に使うカードと、必要な文明をマナに置けるカードを分けて考えましょう。ツインパクトは別の面のコストも確認してください。 <a href="/decks/diagnosis/">デッキ診断の手順 →</a></p>'+
    '<h2>コスト順の採用リスト</h2><ul class="meta-list">'+rows.map(({c,n})=>'<li><a href="'+cardPath(c.id)+'">'+e(String(c.cost??'−'))+'　'+e(c.name)+'</a><b>'+n+'枚</b></li>').join('')+
    '</ul><p>大会当時の構築です。現在の使用制限と異なる場合があります。</p><a href="'+e(d.source)+'">大会の公式リスト ↗</a></article>');
  }
@@ -77,7 +78,7 @@ export function practiceLibrary(decks,byID,byPrinting,transfer,render){
   for(const {card,count} of rows)if(!adoptions.has(card.id))adoptions.set(card.id,{path,name:d.name,count});
   const source=d.url?'<p><a href="'+e(d.url)+'">大会の出典 ↗</a></p>':'';
   render(path,d.name+'の40枚とCPU対戦｜'+context,context+'の'+d.name+'。'+(d.plan||'')+key+'を採用。使う側と対策する側の両方を練習できます。',
-   '<article class="article"><a href="'+home+'">大会・新弾デッキ一覧</a><p>'+e(context)+'</p><h1>'+e(d.name)+'</h1><p>'+e(d.plan||key)+'</p>'+actions+
+   '<article class="article"><a href="'+home+'">大会・新弾デッキ一覧</a><p>'+e(context)+'</p><h1>'+e(d.name)+'</h1><p>'+e(d.plan||key)+'</p>'+actions+recipePanel(rows,d.plan)+
    '<h2>採用カード40枚</h2><ul class="meta-list">'+rows.map(({card,count})=>'<li><a href="'+cardPath(card.id)+'">'+e(card.name)+'</a><b>'+count+'枚</b></li>').join('')+
    '</ul>'+source+'<a href="/decks/solo/">初手からの動きを練習する →</a></article>');
  }

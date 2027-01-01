@@ -250,7 +250,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=10').then(({createMaster})=>{
+  pending=import('./master.js?v=11').then(({createMaster})=>{
    masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});

@@ -103,7 +103,7 @@ export function spotTemplate({card:{id,name,civ,type},edition,group,reason},imag
       ${source}</div>
       ${bookmark(id,name)}</div></template>`;
 }
-export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catalogStamp=''){
+export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catalogStamp='',release='',picks=''){
   const slides=features.map(([id,line1,line2])=>`<a class="slide" href="${paths[id]}">
     <span><strong>${line1}<br>${line2}</strong><span class="feature-link">特集を見る <i>›</i></span></span></a>`).join('');
   const dots=features.map(([,a,b],i)=>`<button type="button" aria-label="${a+b}" aria-current="${i===0}"></button>`).join('');
@@ -113,6 +113,7 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catal
   return `<h1 class="sr-only">${brand}</h1>
     <div class="cover"><section class="carousel" aria-label="特集"><div class="slides">${slides}</div><div class="indicators" hidden>${dots}</div></section>
     <nav class="supplies" aria-label="サプライを選ぶ">${cats}</nav></div>
+    ${release}
     ${spots.length?`<section class="spotlight" hidden><div class="pick-heading"><h2>注目のカード<b>広告</b></h2><a href="/cards/">一覧へ <i>›</i></a></div>
     <div class="spots"></div><!-- daily-ranking -->${spots.join('')}
     <small>画像から購入すると、当サイトに報酬が入る場合があります。</small></section>`:''}
@@ -122,6 +123,7 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catal
       <div class="recent-strip"></div>
       ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
     </section>
+    ${picks}
     ${headline('DECKS','目的からデッキを探す','/decks/')}${grid([17,18,16,14])}`;
 }
 function inline(text){

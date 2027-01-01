@@ -142,7 +142,7 @@ export function highlightSaved(active){
     else link.removeAttribute('aria-current');
   }
   document.querySelector('.catalog-title h1').textContent=active?'お気に入り':'カード一覧';
-  document.querySelector('.catalog-title .more').hidden=active;
+  document.querySelector('.catalog-tools').hidden=active;
   document.getElementById('my-list').hidden=!active;
 }
 let timeout;
@@ -340,7 +340,7 @@ export function initRecent(root){
 export function deckRecent(){
   const key='guide.recentDecks.v1',path=location.pathname;
   const panel=document.getElementById('deck-recent');
-  const allowed=p=>typeof p==='string'&&/^\/decks\/(?:meta\/[a-z0-9-]+|beginner|budget|starter|dm24-sd2)\/$/.test(p);
+  const allowed=p=>typeof p==='string'&&/^\/decks\/(?:(?:meta|practice|winners)\/[a-z0-9_-]+|beginner|budget|starter|dm24-sd2)\/$/.test(p);
   const read=()=>{
     const entries=JSON.parse(localStorage.getItem(key)||'[]');
     return Array.isArray(entries)?entries.filter(r=>allowed(r?.path)&&typeof r.name==='string').slice(0,10):[];

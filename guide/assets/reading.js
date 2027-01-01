@@ -21,7 +21,8 @@ export function initReading(picker){
   usage.classList.add('box');info.after(usage);usage.after(decks);
   const tabs=get('read-tabs'),tools=document.querySelector('.compare-tools');
   tabs.hidden=false;
-  tabs.before(tools);
+  // Keep secondary actions available across all tabs without pushing the artwork down.
+  detail.after(tools);
   const panels=[info,usage,decks,buy];
   const links=[...tabs.querySelectorAll('a')];
   const recent=get('detail-recent');
@@ -41,10 +42,11 @@ export function initReading(picker){
   const save=get('save-print');
   if(save)head.after(save);
   shared.hidden=false;
-  // One lower action, beside the photo on Basic and beside the offers on Purchase.
-  const purchase=get('product').closest('.product-action');
-  const anchor=document.createComment('purchase');
-  purchase.before(anchor);
+  // Use the same printing selector and tracked button, even after rotation.
+  const actions=document.querySelector('.edition-actions');
+  const anchor=document.createComment('edition-actions');
+  actions.before(anchor);
+  const phone=matchMedia('(max-width:760px)');
   const tab=()=>{
     let i=panels.findIndex(p=>'#'+p.id===location.hash);
     if(i<0)i=picker.value?0:3;
@@ -53,8 +55,8 @@ export function initReading(picker){
       links[j].setAttribute('aria-current',i===j?'page':'false');
     });
     const gallery=get('gallery');
-    if(i===0&&gallery)gallery.after(purchase);
-    else anchor.after(purchase);
+    if(i===0&&gallery&&!gallery.hidden&&phone.matches)gallery.after(actions);
+    else anchor.after(actions);
     media.hidden=i===1||i===2;
     shared.hidden=media.hidden;
     if(!media.hidden){
@@ -67,6 +69,7 @@ export function initReading(picker){
     if(panels.some(p=>'#'+p.id===location.hash))tabs.scrollIntoView({block:'start'});
   }
   tab();
+  phone.addEventListener('change',tab);
   addEventListener('hashchange',reveal);
   if(location.hash)requestAnimationFrame(reveal);
   for(const a of [...links,document.querySelector('.jump-edition')]){

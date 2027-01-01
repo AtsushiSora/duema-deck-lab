@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {weeklyShelf,directory,recipePanel} from './recipe-ui.mjs';
 import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory,quantities} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath,setPath} from './set-index.mjs';
@@ -264,19 +265,42 @@ const catalog=JSON.stringify(cards);
 const catalogStamp=createHash('sha256').update(catalog).digest('hex').slice(0,16);
 write('/cards.json',catalog);
 write('/cards.json.gz',gzipSync(catalog,{level:9}));
-const guideGrid=grid([2,3,4,19]);
+
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 renderFeatures(render,byID,setPrints,records,evidence,geld);
 const week=read('meta-week.json'),release=read('updates.json').release;
 const lead=weeklyRows(week,metaDecks)[0];
 const winner=records.filter(d=>d.result==='優勝'&&d.checkedAt).sort((a,b)=>b.checkedAt.localeCompare(a.checkedAt)||b.year-a.year)[0];
-const digest=`<section class="digest"><h2>新弾と大会情報</h2>
-  <a href="${paths[21]}"><small>${e(release.date)} 発売</small><strong>${e(release.name)} の収録カード</strong></a>
+const supplyTips=new Map([
+  [2,'40枚と予備を同じ柄でそろえる'],
+  [3,'スリーブを付けた40枚の厚さで選ぶ'],
+  [4,'予備のカードと仕切りの分も確保する'],
+  [19,'机の幅と奥行きを測ってから選ぶ']
+]);
+const choice=new Map([
+  [2,'黒と透明で裏面の見え方を比較。40枚＋予備を同じ柄で。'],
+  [3,'仕切り付きとマグネット式。二重なら束の厚みと内寸を確認。'],
+  [4,'HG400は二重で約300枚が目安。仕切りの数も確認。'],
+  [19,'黒無地・収納袋付き。机の奥行きと表面の素材を確認。']
+]);
+function supplyShelf(){
+  return '<div class="shelf">'+[...supplyTips].map(([id,tip])=>{
+    const {label,key,name}=supplyArticles.get(id);
+    const product=ads.get(key);
+    return `<section data-topic="${id}" data-sku="${key}"><h2><a href="${paths[id]}">${e(label)} ›</a></h2>${product||''}
+      ${!paused.has(key)?'<b>'+e(name)+'</b>':''}<small>${e(paused.has(key)?tip:choice.get(id))}</small>
+      <a class="learn-choice" href="${paths[id]}">選び方を見る →</a>
+      ${paused.has(key)?storeLink('楽天市場で検索',label):storeLink('楽天市場で見る',name,destinations.get(key))}</section>`;
+  }).join('')+'</div>';
+}
+const digest=`<section class="digest"><h2>大会結果と出典</h2>
   <a href="${metaPath(lead.slug)}"><small>CS入賞数 ${lead.rank}位 ・ ${e(week.from)}〜${e(week.to)}</small><strong>${e(lead.deck.name)}のレシピと対策</strong></a>
   ${winner?`<a href="/decks/#${e(winner.id)}"><small>${e(winner.checkedAt)} 確認 ・ ${e(winner.event)} 優勝</small><strong>${e(winner.name)}</strong></a>`:''}
 </section>`;
-render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp)+digest+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
-  headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp,
+  `<a class="release-strip" href="${paths[21]}"><span>新弾特集</span><b>${e(release.name)}</b><small>収録カードを見る ›</small></a>`,
+  weeklyShelf(week,weeklyRows(week,metaDecks),byID,3))+digest+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
+  headline('SUPPLIES','サプライを選ぶ','/guides/')+supplyShelf()+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));
 function select(label,key,items){
@@ -284,8 +308,6 @@ function select(label,key,items){
 }
 render('/cards/','デュエマのカード一覧・収録番号検索',`デュエル・マスターズのカード${count}種類をカード名や収録番号で検索。文明・種族・コスト・能力で絞り込み、絵柄違いや大会での採用例を確認できます。`,
   `<div class="catalog-title"><h1>カード一覧</h1><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
-  ${featureLinks(true)}
-  <a class="archive-entry" href="${archivePath}">歴代パック・デッキ特集 <span>発売年で探す →</span></a>
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
   <form id="filters" class="box"><div>${search}</div><div class="order-row">
   <label>並べ替え<select name="order">
@@ -310,7 +332,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   </select></label>
   <button class="sub" id="refine" type="button" aria-expanded="true" aria-controls="refinements" hidden>絞り込み</button></div>
   <div class="filters" id="refinements">
-  ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
+  <div class="civil-select">${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}</div>
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
   <label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label>
@@ -325,6 +347,8 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
     </div></details>
   <div class="filter-actions"><button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
   <details id="saved-filters" hidden></details></form>
+  ${featureLinks(true)}
+  <a class="archive-entry" href="${archivePath}">歴代パック・デッキ特集 <span>発売年で探す →</span></a>
   <details id="favorite-drops" hidden><summary></summary><div></div></details>
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
   <div role="group" aria-label="表示形式">
@@ -684,23 +708,16 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 import {practicePages,challengePages} from './practice-pages.mjs';
 challengePages(render);
 practicePages(render,process.env.DECKLAB_WEEK_COUNTS?JSON.parse(readFileSync(process.env.DECKLAB_WEEK_COUNTS,'utf8')):null);
+const sample=matchLibrary[0];
+const champion=winner||records.find(d=>d.result==='優勝');
+const deckDirectory=directory([
+  {label:'大会・新弾デッキ',name:sample.name,rows:sample.cards,url:'/decks/practice/'+sample.id+'/',more:'/decks/practice/',description:sample.category,level:'中級'},
+  {label:'環境デッキ',name:lead.deck.name,rows:Object.entries(lead.deck.cards).map(([id,count])=>({id,count})),url:metaPath(lead.slug)+'#recipe',more:paths[16],description:lead.deck.style,level:'中級'},
+  {label:'歴代優勝デッキ',name:champion.name,rows:champion.cards,extra:champion.extraCount,url:'/decks/winners/'+champion.id+'/',more:'#champions',description:champion.event,level:'上級'},
+  ...[17,18].map(id=>({label:id===17?'初心者向け':'低予算デッキ',name:starterRecipes[id].name,rows:starterRecipes[id].cards,url:paths[id]+'#starter-recipe',more:paths[id],description:id===17?'墓地を使って展開':'進化元から侵略',level:'入門'}))
+],transfer,id=>byID.get(byPrinting.get(id)||id));
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1><a class="archive-entry" href="/decks/practice/">大会・新弾デッキ <span>40枚を見てCPU対戦 →</span></a><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
-const supplyTips=new Map([
-  [2,'40枚と予備を同じ柄でそろえる'],
-  [3,'スリーブを付けた40枚の厚さで選ぶ'],
-  [4,'予備のカードと仕切りの分も確保する'],
-  [19,'机の幅と奥行きを測ってから選ぶ']
-]);
-function supplyShelf(){
-  return '<div class="shelf">'+[...supplyTips].map(([id,tip])=>{
-    const {label,key,name}=supplyArticles.get(id);
-    const product=ads.get(key);
-    return `<section data-topic="${id}"><h2>${e(label)}</h2>${product||''}
-      ${product?'<b>'+e(name)+'</b>':''}<small>${e(tip)}</small>
-      <a href="${paths[id]}">選び方を見る →</a></section>`;
-  }).join('')+'</div>';
-}
+  '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+deckDirectory+'<a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const retail=`<section class="digest retail"><h2>カードも一緒にそろえる</h2>
   <div><a href="${paths[21]}"><small>パックの中身を確認</small><strong>${e(release.name)} 新弾特集 →</strong></a>
     <p>狙いが特定の1枚なら、単品の値段と比べてから。BOXでも欲しいカードが出るとは限りません。</p>
@@ -710,7 +727,13 @@ const retail=`<section class="digest retail"><h2>カードも一緒にそろえ�
     ${storeLink('楽天市場で構築済みデッキを検索','いきなりつよいデッキ')}</div>
   <small>楽天市場の検索結果には単品やセットも含まれます。数量と送料をご確認ください。</small></section>`;
 render('/guides/','デュエマのサプライ選び｜スリーブ・ケース・ストレージ・プレイマット','40枚を持ち歩くときのサイズ、収納枚数、予算を比較。新弾BOXと構築済みデッキの選び方も紹介。',
-  '<h1>サプライ</h1>'+supplyShelf()+retail+`<section class="box"><h2>予算に合わせた買い方</h2>
+  '<h1>サプライ</h1>'+supplyShelf()+
+  `<section class="starter-kit"><div><small>初めての方へ</small><h2>40枚を持ち歩くなら、この2点</h2>
+  <p><a href="${paths[2]}">スリーブ</a>は予備まで同じ柄でそろえ、厚みを測ってから<a href="${paths[3]}">ケース</a>を選びましょう。個別にそろえる組み合わせです。</p></div>
+  <a class="btn" href="${paths[8]}">採寸メモを開く ›</a></section>
+  <details class="extras"><summary>その他のサプライ</summary>
+  <div>${[['カードローダー','大事な1枚を保護'],['カードファイル','絵柄を並べて保管'],['ダイス','数を記録']].map(([name,use])=>
+    '<section><h3>'+name+'</h3><small>'+use+'</small>'+storeLink('楽天市場で検索',name)+'</section>').join('')}</div></details>`+retail+`<section class="box"><h2>予算に合わせた買い方</h2>
 <p>すでに持っている用品を外し、各商品の送料込みの金額を下の予算と比べましょう。</p>
 <ul><li>1,000円以内なら、まずは<a href="/guides/sleeves/">同じ柄のスリーブ</a>を40枚と予備の分だけ。</li>
 <li>3,000円以内で持ち歩くなら、残りを<a href="/guides/deck-cases/">デッキケース</a>に。二重スリーブの厚さも測ります。</li>
@@ -721,7 +744,8 @@ function practiceDeck(deck,tip){
   const cards=deck.cards.map(({id,count})=>({id,count}));
   const list=cards.map(({id,count})=>encodeURIComponent(id)+':'+count).join(',');
   const game=encodeURIComponent(JSON.stringify({name:deck.name,cards}));
-  return `<details class="archive"><summary>${e(deck.name)}</summary><p>${e(tip)}</p>
+  return `<details ${deck.number?'id="starter-'+deck.number+'"':'id="starter-recipe"'} class="archive"><summary>${e(deck.name)}</summary><p>${e(tip)}</p>
+    ${recipePanel(cards.map(({id,count})=>({card:byID.get(id),count})),tip)}
     <ul class="meta-list">${cards.map(({id,count})=>'<li><a href="'+cardPath(id)+'">'+e(byID.get(id).name)+'</a><b>'+count+'枚</b></li>').join('')}</ul>
     <a href="${e(deck.source)}">公式の構築例 ↗</a><a class="play-now" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
     <a class="btn try-deck" href="${origin}/#try=${game}">編集してマイデッキに保存 ↗</a>
@@ -747,9 +771,9 @@ function supplyLinks(id){
   const main=paused.has(key)?storeLink('楽天市場で'+label+'を検索',label):
     (ads.get(key)||'')+storeLink('楽天市場でこの'+label+'を見る',name,destinations.get(key));
   const alt=alternatives.get(id);
-  const first=`<div><h3>${e(name)}</h3><p>${e(supplyTips.get(id))}</p>${main}</div>`;
+  const first=`<div data-sku="${key}"><h3>${e(name)}</h3><p>${e(supplyTips.get(id))}</p>${main}</div>`;
   if(!alt||paused.has(alt.key))return '<section class="products">'+first+'</section>';
-  return '<section class="products">'+first+'<div><h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
+  return '<section class="products">'+first+'<div data-sku="'+alt.key+'"><h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
     storeLink('楽天市場で'+alt.name+'を見る',alt.name,destinations.get(alt.key))+'</div></section>';
 }
 const contactIcon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;

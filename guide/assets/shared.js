@@ -76,7 +76,7 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,debut},
   const meta=`${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}`;
   if(catalog){
     const print=(selected||number||id).toUpperCase();
-    return `<a class="tile" href="${href}">${gem}<span class="catalog-copy">
+    return `<a class="tile" href="${href}">${gem}<span class="catalog-copy" data-edition="${e(printing||id)}">
       <small class="catalog-number">${e(print)}</small><b>${badge}${e(name)}</b>
       ${faceName?'<small>'+e(faceName)+'</small>':''}<small class="catalog-type">${meta}</small>
       ${note?'<small>'+e(note)+'</small>':''}

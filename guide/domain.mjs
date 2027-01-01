@@ -51,6 +51,19 @@ const target=file=>{
   mkdirSync(dirname(dest),{recursive:true});
   return dest;
 };
+// Only IDs for public guides enter aggregate counters. Titles stay in the worker.
+const topics={};
+function topicTag(path,html){
+ const match=path.match(/^\/(decks|guides)\/(?:(meta|winners|practice)\/)?([a-z0-9_-]+)\/$/i);
+ if(!match)return '';
+ const [,area,series,slug]=match;
+ if(!series&&!(area==='guides'?['sleeves','deck-cases','storage','playmats']:['beginner','budget','starter','dm24-sd2']).includes(slug))return '';
+ const key=[series||area,slug].join('-');
+ const title=html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g,'').trim().replaceAll('&amp;','&');
+ assert(title&&key.length<=64&&!Object.hasOwn(topics,key),key);
+ topics[key]=title;
+ return '<meta name="guide-topic" content="'+key+'">';
+}
 const home=origin+'/guide/';
 const guideIndex=text(join(guide,'index.html'));
 const verify=guideIndex.match(/<meta name="google-site-verification" content="[\w-]+">/)?.[0]||'';
@@ -59,8 +72,9 @@ for(const file of files){
   const dest=target(file==='index.html'?'guide/index.html':file);
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
-    const html=text(src)
-      .replace('</head>',activityId?privacyHead+'<script type="module" src="/guide-activity.js?v=reach11"></script></head>':'</head>')
+    const source=text(src);
+    const html=source
+      .replace('</head>',activityId?privacyHead+topicTag(pagePath.get(file),source)+'<script type="module" src="/guide-activity.js?v=reach12"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')
@@ -123,7 +137,7 @@ if(activityId){
   assert(firebase?.projectId==='duema-deck-lab'&&/^AIza[\w-]+$/.test(firebase.apiKey),'Firebaseの公開設定を確認してください');
   for(const f of ['master.mjs','master-stats.mjs'])copyFileSync(join(root,'guide',f),join(directory,f));
   deployConfig.ratelimits=[{name:'LAB_LIMIT',namespace_id:'16801',simple:{limit:60,period:60}}];
-  writeFileSync(join(directory,'worker.mjs'),`import site from './site.mjs';import {withActivity} from './activity.mjs';import {withMaster} from './master.mjs';export default withMaster(withActivity(site),${JSON.stringify(firebase.apiKey)});`);
+  writeFileSync(join(directory,'worker.mjs'),`import site from './site.mjs';import {withActivity} from './activity.mjs';import {withMaster} from './master.mjs';export default withMaster(withActivity(site),${JSON.stringify(firebase.apiKey)},${JSON.stringify(topics)});`);
 }
 writeFileSync(join(directory,'wrangler.json'),JSON.stringify(deployConfig,null,2)+'\n');
 console.log(directory);

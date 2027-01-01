@@ -1,4 +1,5 @@
 // Nothing private is bundled with the client. The Worker authorizes every read and write.
+const products={S01:'KMC ブラック',S02:'ケース ANS-TC036',S03:'ストレージ HG400',S07:'mini2x マット',S08:'クリアソフト',S09:'マグネットケース',S10:'ストレージ HG800'};
 const sections={overview:'利用者',battles:'対戦',popular:'人気',reach:'集客',shop:'楽天',support:'お問い合わせ',site:'サイト管理'};
 const menuIcons={
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -308,7 +309,7 @@ function overview(one,record,rows,modes){
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
- const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[name(kind,x.subject),fmt(x.n)])));
+ const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[x.title||name(kind,x.subject),fmt(x.n)])));
  if(section==='overview')return overview(one,v,b,c);
  if(section==='battles'){
   const total=a.reduce((t,r)=>t+r.today,0);
@@ -316,8 +317,8 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
    box('終了した対戦モード',list(a.map(r=>[labels[r.mode]||r.mode,fmt(r.today)+' / '+fmt(r.n)]),'モード','今日 / 7日間')+
    note('オンラインは部屋を作った側からのみ集計します。'));
  }
- if(section==='popular')return note('直近7日間。デッキは公開構築と40枚が一致したときだけ集計します。')+
-  ranks('card','よく見られたカード')+ranks('deck','対戦に使われた公開デッキ')+ranks('search','検索結果から選ばれたカード')+
+ if(section==='popular')return note('直近7日間。紹介ページの閲覧数と、公開構築の40枚を使った対戦数は別々に集計します。')+
+  ranks('card','よく見られたカード')+ranks('recipe','よく見られたデッキ')+ranks('supply','よく見られたサプライの選び方')+ranks('deck','対戦に使われた公開デッキ')+ranks('search','検索結果から選ばれたカード')+
   box('レジェンド撃破率',list(b.map(x=>[name('legend',x.subject),pct(x.wins,x.games)+'（'+x.wins+'/'+x.games+'）']),'対戦相手','勝利 / 挑戦'))+
   box('連勝チャレンジ終了時の記録',list(a.filter(x=>x.kind==='streak').sort((x,y)=>parseInt(x.subject)-parseInt(y.subject)).map(x=>[x.subject+'勝',fmt(x.n)])));
  if(section==='reach'){
@@ -327,9 +328,15 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
    note('サイト内集計。同日のサイト内移動は除き、日をまたいだ最初の表示や外部からの再訪は含みます。'))+
    box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','ページ閲覧数'));
  }
- if(section==='shop')return box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
+ if(section==='shop'){
+  const {views,shop,app}=c?.[0]||{};
+  const rate=n=>n>views?'要確認':pct(n??0,views);
+  return box('紹介サイトからの移動・7日間',numbers([['閲覧数',fmt(views,'回')],['楽天クリック率',rate(shop)],['対戦アプリへの移動率',rate(app)]])+
+   note('新しい計測を開始した後の閲覧が対象です。1ページ表示につき各移動先を1回まで数えます。リンクの操作を集計し、購入や対戦開始は含みません。'))+
+   box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[Object.hasOwn(products,x.subject)?products[x.subject]:name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
   box('楽天レポート · decklab',note(v.since?v.since+' 〜 '+v.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+
   numbers([['クリック',fmt(v.clicks)],['注文',fmt(v.orders)],['購入率',pct(v.orders,v.clicks)],['売上',fmt(v.sales,'円')],['報酬',fmt(v.rewards,'円')]])+form('sales',v));
+ }
  if(section==='support')return box('対応状況・90日間',list(d.map(x=>[x.status,fmt(x.n)])))+
   box('受信一覧',note('サイト内で直接送信された報告のみ。メールは含みません。')+
    a.slice(0,50).map(x=>`<details><summary>${esc(x.status)}　${esc(x.card||x.category)}<small>${esc(x.created)}　${esc(x.category)}</small></summary><p class="ml-copy">${esc(x.detail)}</p>

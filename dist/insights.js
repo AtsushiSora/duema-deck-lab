@@ -53,12 +53,16 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
    if(before===null)storage.removeItem(channels);else storage.setItem(channels,before);
   }
  }
- return (kind,subject)=>{
+ return (kind,subject,topic)=>{
   try{
    if(!enabled())return;
    if(kind==='page'||kind==='xStart'||kind==='debut'){
     const data={kind,subject};
     if(kind==='page'){
+     if(guide&&topic!==undefined){
+      data.guide=true;
+      if(topic)data.topic=topic;
+     }
      const params=new URLSearchParams(search()),post=postCode(params.get('dlx'));
      data.source=visitSource(referrer());
      if(data.source!=='internal'&&(post||['x','twitter'].includes(params.get('utm_source')?.toLowerCase())))data.source='x';
@@ -68,7 +72,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
     const locks=globalThis.navigator?.locks;
     return (locks?.request?locks.request(countedDay,()=>record(data)):record(data)).catch(()=>{});
    }
-   if(!['battle','card','search','item','deck','victory','loss','streak','error'].includes(kind)||
+   if(!['battle','card','search','item','deck','victory','loss','streak','error','guideExit'].includes(kind)||
      typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
    return Promise.resolve(send({kind,subject})).catch(()=>{});
   }catch{/* Counters must never interrupt navigation or play. */}
@@ -116,20 +120,35 @@ export function setupGuide(){
   if(document.visibilityState!=='visible')return;
   document.removeEventListener('visibilitychange',visible);
   const category=location.pathname.split('/')[1];
-  count('page',card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other');
+  const topic=document.querySelector('meta[name="guide-topic"]')?.content||'';
+  count('page',card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other',topic);
   if(card)count('card',card);
  }
  document.addEventListener('visibilitychange',visible);visible();
- document.addEventListener('click',event=>{
+ const exits=new Set();
+ function exit(kind){
+  if(exits.has(kind))return;
+  exits.add(kind);
+  count('guideExit',kind);
+ }
+ function activate(event){
+  // Red buttons may delegate to a signed image. Count the trusted gesture only.
+  if(!event.isTrusted||(event.type==='auxclick'&&event.button!==1))return;
   const link=event.target.closest?.('a[href]');
   if(!link)return;
+  if(link.origin===location.origin&&link.pathname==='/')exit('app');
   const row=link.closest('.result-row'),id=row?.querySelector('.bookmark')?.dataset.card;
   if(id&&link.matches('#results a.tile')&&document.querySelector('#filters [name=q]')?.value.trim())count('search',id);
   if(/^(?:hb|hbb|afl|item|search)\.(?:afl\.)?rakuten\.co\.jp$/.test(link.hostname)){
-   const product=link.closest('[data-photo]')?.dataset.photo||id||card||link.closest('[data-id]')?.dataset.id;
+   exit('shop');
+   const product=link.closest('[data-sku]')?.dataset.sku||link.closest('[data-photo]')?.dataset.photo||
+    link.closest('.spot')?.querySelector('[data-card]')?.dataset.card||
+    (card&&document.getElementById('edition')?.value)||id||card||link.closest('[data-id]')?.dataset.id;
    count('item',product||'other');
   }
- },true);
+ }
+ document.addEventListener('click',activate,true);
+ document.addEventListener('auxclick',activate,true);
 }
 function directContact(){
  const form=document.getElementById('report-fields');

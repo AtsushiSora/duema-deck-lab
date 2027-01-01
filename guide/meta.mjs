@@ -1,3 +1,4 @@
+import {recipePanel} from './recipe-ui.mjs';
 import {escapeHTML as e,cardPath,photoSlot} from './assets/shared.js';
 import {origin,paths} from './layout.mjs';
 import decks from './meta-decks.json' with {type:'json'};
@@ -120,6 +121,9 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
     render(path,title,d.name+(slug==='jokers'?'（赤ゼロジョーカーズ）':'')+'の対策は？ '+d.counter+' '+focus+'を採用した40枚のレシピと回し方、弱点を解説します。'+result,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>${keyBlock}
+       <div id="recipe"><a class="play-now" href="${origin}/#play=${game}">この40枚ですぐCPU対戦 ↗</a>
+       <a class="more" href="/decks/list/?collection=1#${list}">所持枚数と比べて不足分を確認 →</a>
+       ${recipePanel(rows,d.plan)}</div>
        <aside class="counter-note"><h2>${e(d.name)}の対策</h2><p>${e(d.counter)}</p><p><b>狙いどころ</b>　${e(d.weak)}</p><a class="btn" href="${origin}/#versus=${game}">このデッキを相手に練習 →</a><small>使用中のデッキで先攻。使えない場合は火のデッキで始まります。</small></aside>
        ${slug==='jokers'?`<section><h2>赤零ジョーカーズ（赤ゼロ）の回し方と対策</h2>
        <p><b>使うとき</b>　「Jの旅路」に革命チェンジする攻撃役を先に決めます。マナを置く前に、交代先と攻撃に使うカードが両方手札に残るかを確認しましょう。</p>

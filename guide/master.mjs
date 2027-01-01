@@ -63,12 +63,15 @@ function validSetting(k,v){
  if(k==='quota')return shape(v,'at requests reads writes')&&date(v.at)&&['requests','reads','writes'].every(f=>integer(v[f]));
  return false;
 }
-export async function manage(db,d,env={}){
+export async function manage(db,d,env={},topics={}){
  if(shape(d,'action')&&d.action==='access')return reply({ok:true});
  if(shape(d,'action section page')&&d.action==='read'&&typeof d.section==='string'&&Object.hasOwn(reports,d.section)&&integer(d.page,1000)){
   await ensure(db);
   const report=await dashboard(db,d.section,d.page);
   if(d.section==='overview')report.webAnalytics=!!(env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT);
+  if(d.section==='popular')for(const row of report.sets[0]){
+   if(['recipe','supply'].includes(row.kind)&&Object.hasOwn(topics,row.subject))row.title=topics[row.subject];
+  }
   return reply(report);
  }
  if(shape(d,'action date')&&d.action==='traffic'&&date(d.date)&&env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT){
@@ -90,10 +93,11 @@ export async function manage(db,d,env={}){
 const fixed={
  battle:['cpu','legend','streak','strongest','cup','rank','event','friend','random'],
  streak:['0','1-4','5-9','10-19','20-49','50-99','100'],
+ guideExit:['shop','app'],
  error:['online','simulation','manual'],
  google:['app','guide'],page:['app','guide','cards','card','decks','products','other']
 };
-async function record(db,d){
+async function record(db,d,topics){
  const {kind,subject}=d;
  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
  if(kind==='debut'){
@@ -108,7 +112,10 @@ async function record(db,d){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic'].includes(k))||
+   ('guide' in d&&(subject==='app'||d.guide!==true))||
+   ('topic' in d&&(!d.guide||!safe(d.topic,64)||!Object.hasOwn(topics,d.topic)||
+     subject!==(d.topic.startsWith('guides-')?'products':'decks')))||
    ('funnel' in d&&(d.funnel!==true||d.visitor!=='new'))||
    ('visitor' in d&&(!d.first||!['new','returning'].includes(d.visitor)))||
    ('first' in d&&d.first!==true)||('firstSource' in d&&(d.firstSource!==true||d.source==='internal'))||
@@ -117,6 +124,8 @@ async function record(db,d){
   // Count that day's entry without attributing it to an external referrer.
   const source=d.first&&d.source==='internal'?'continued':d.source;
   const writes=[add('page',subject),add('source',source)];
+  if(d.guide)writes.push(add('guideView',subject));
+  if(d.topic)writes.push(add(subject==='products'?'supply':'recipe',d.topic));
   if(d.first)writes.push(add('unique',d.funnel?'entrant':d.visitor??'site'));
   if(d.firstSource)writes.push(add('audience',d.source));
   if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
@@ -141,7 +150,7 @@ async function contact(db,d){
  return r.meta.changes?reply({ok:true}):deny(429);
 }
 export const endpoints=['/api/master','/api/notice','/api/insights','/api/inbox'];
-export function withMaster(site,key){
+export function withMaster(site,key,topics={}){
  return {...site,async scheduled(event,env,ctx){
   if(event.cron==='10 15 * * *'&&env.ACTIVITY)ctx.waitUntil(expire(env.ACTIVITY));
   return site.scheduled?.(event,env,ctx);
@@ -165,9 +174,9 @@ export function withMaster(site,key){
    if(path==='/api/master'&&!await owner(request,db,key))return deny();
    const d=await read(request);
    if(!d||typeof d!=='object'||Array.isArray(d))return deny(400);
-   if(path==='/api/master')return await manage(db,d,env);
+   if(path==='/api/master')return await manage(db,d,env,topics);
    await setup(db);
-   return await (path==='/api/inbox'?contact(db,d):record(db,d));
+   return await (path==='/api/inbox'?contact(db,d):record(db,d,topics));
   }catch{return deny(503)}
  }};
 }

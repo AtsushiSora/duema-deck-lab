@@ -39,14 +39,16 @@ async function check(width){
   await p.goto(origin+'/');
   await hit(home);
   for(const browserBack of [false,true]){
-   if(browserBack)await hit('[data-action="view-deck"]');
+   await p.locator(list).waitFor();
+   assert.equal(await p.locator('.card-guide-link').count(),0);
+   await hit('[data-action="view-deck"]');
    await hit('.card-guide-link');
    await p.locator('#quick-product').waitFor();
    if(browserBack)await p.goBack();
    else await hit('.guide-back');
-   await p.locator(browserBack?detail:list).first().waitFor();
+   await p.locator(detail).first().waitFor();
    assert.equal(await p.evaluate(()=>performance.getEntriesByType('navigation')[0].type),'back_forward');
-   if(browserBack){await hit('.site-back');await p.locator(list).waitFor()}
+   await hit('.site-back');await p.locator(list).waitFor()
   }
   await p.goBack();
   await p.locator(home).waitFor();
@@ -103,7 +105,9 @@ async function check(width){
   await checkAd('#quick-product');
   await checkAd('#product');
   await p.goto(url);
-  await p.locator('.card-media #product').waitFor();
+  await p.locator('#quick-product').waitFor();
+  assert.equal(await p.locator('#product:visible').count(),0);
+  if(mobile)assert.equal(await p.locator('.card-media #quick-product:visible').count(),1);
   await hit('.edition-pair');
   await p.locator('#comparison .list-photo.loaded').nth(1).waitFor();
   assert.equal(await p.locator('#comparison .list-photo.loaded').count(),2);
@@ -131,7 +135,9 @@ async function check(width){
   await p.goto(origin+'/decks/beginner/');
   await p.goto(origin+'/guide/');
   await p.locator('#deck-recent summary').waitFor();
-  assert.equal(await p.locator('.digest>a').count(),3);
+  assert.equal(await p.locator('.digest>a').count(),2);
+  assert.equal(await p.locator('.release-strip[href^="/cards/"]').count(),1);
+  assert.equal(await p.locator('.lineup-card').count(),3);
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   await p.goto(origin+'/guides/');
   assert.equal(await p.locator('.retail .store-link').count(),2);
@@ -155,6 +161,16 @@ async function check(width){
   assert.equal(await quick.getAttribute('href'),await lower.getAttribute('href'));
   assert.equal(await p.locator('.product-pr:not([hidden])').count(),0);
   assert.equal(out.length,3);
+  imageError=false;
+  await p.goto(origin+'/guides/');
+  const shelf=p.locator('.shelf [data-sku]').first();
+  await shelf.locator('.supply-pr').waitFor();
+  const signed=await shelf.locator('.ad a').getAttribute('href');
+  assert.equal(new URL(signed).searchParams.get('pc'),await shelf.locator('.store-link').getAttribute('href'));
+  const [shop]=await Promise.all([context.waitForEvent('page'),hit('.shelf [data-sku] .store-link')]);
+  await shop.waitForLoadState('domcontentloaded');
+  assert.deepEqual(out.slice(3),[signed]);
+  await shop.close();
   assert.deepEqual(errors,[]);
   console.log(width,'guide, edition comparison, shortage list, original links, sold-out and image failure OK');
  }finally{await context.close()}
