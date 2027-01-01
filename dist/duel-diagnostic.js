@@ -8,6 +8,7 @@ export const diagnosticText=Object.freeze({
  'repeated-choice':'同じ選択が繰り返されました。',
  'invalid-choice':'CPUの選択を確認できませんでした。',
  'processing-limit':'対戦の処理上限に達しました。',
+ 'extra-card':'元のデッキにないカードが増えています。',
  'missing-card':'盤面のカード枚数が合いません。',
  'pending-effect':'処理を終えていない効果が残っています。',
  'duplicate-card':'同じカードが複数の場所にあります。',
@@ -29,7 +30,25 @@ export function diagnoseDuel(state){
   return null;
  }catch{return 'invalid-state';}
 }
+// Keep only warning counts for the lifetime of this tab. Redraws of the
+// same action must not multiply a warning. Never persist cards or player IDs.
+const warnings=new Map(),seenWarnings=new WeakMap();
+export function diagnosticCounts(){return [...warnings].map(([code,count])=>({code,count,label:diagnosticText[code]}));}
 export function reportDiagnostic(battle,playback,actions){
+ const issue=detectIssue(battle,playback,actions);
+ if(issue&&actions){
+  const s=battle.state;
+  let last=seenWarnings.get(s);
+  if(!last||last.action!==s.actions){
+   last={action:s.actions,codes:new Set()};seenWarnings.set(s,last);
+  }
+  if(!last.codes.has(issue)){
+   last.codes.add(issue);warnings.set(issue,(warnings.get(issue)||0)+1);
+  }
+ }
+ return issue;
+}
+function detectIssue(battle,playback,actions){
  const code=battle.recentActions?.at(-1)?.error?'action-error':playback?.cue?.diagnostic;
  if(Object.hasOwn(diagnosticText,code))return code;
  const issue=inspectTurn(battle);
@@ -46,19 +65,20 @@ const turns=new WeakMap();
 function inspectTurn(battle){
  const s=battle.state;
  if(s.outcome?.cause==='processing-limit')return 'processing-limit';
- if(gameOutcome(s)||!['charge','main','attack'].includes(s.phase)||s.attack||s.decision)return null;
+ const ended=!!gameOutcome(s);
+ if((!ended&&!['charge','main','attack'].includes(s.phase))||s.attack||s.decision)return null;
  // Triggers may hold a card outside a zone. Only a new turn requires empty queues.
  const pending=!!(s.extTasks?.length||s.pendingEffects?.length);
- if(s.phase!=='charge'&&(pending||s.resolvingSpell||s.triggers?.entries?.length||s.extSpells?.length||s.lossEvent))return null;
+ if((ended||s.phase!=='charge')&&(pending||s.resolvingSpell||s.triggers?.entries?.length||s.extSpells?.length||s.lossEvent))return null;
  const last=turns.get(battle);
- if(last?.state===s&&last.turn===s.turn&&last.phase===s.phase&&last.actions===s.actions)return last.issue;
+ if(last?.state===s&&last.turn===s.turn&&last.phase===s.phase&&last.actions===s.actions&&last.ended===ended)return last.issue;
  try{
   const ids=physicalCards(s).map(x=>x.uid),set=new Set(ids);
   const previous=last?.state===s?last.initial:null;
   const issue=ids.some(x=>x==null)?'invalid-state':set.size!==ids.length?'duplicate-card':
    pending?'pending-effect':
-   previous?.some(uid=>!set.has(uid))?'missing-card':null;
-  turns.set(battle,{state:s,turn:s.turn,phase:s.phase,actions:s.actions,initial:previous??(issue?null:ids),issue});
+   previous?.some(uid=>!set.has(uid))?'missing-card':previous&&ids.length>previous.length?'extra-card':null;
+  turns.set(battle,{state:s,ended,turn:s.turn,phase:s.phase,actions:s.actions,initial:previous??(issue?null:ids),issue});
   return issue;
  }catch{return 'invalid-state';}
 }

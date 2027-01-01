@@ -80,3 +80,16 @@ test('online effects ignore hidden attackers and never infer breaks from hidden 
  g.players[1].shields=[];g.log.push({type:'break'});run(6);run(6);
  sync(root,key,null);assert.deepEqual(observed,['シールドへ攻撃','シールド減少 ×2']);
 });
+
+test('block and trigger highlights show once and never name hidden cards',()=>{
+ const g=start(),seen=[],sync=createMatchEffects(),key={};
+ const root={querySelector(){},querySelectorAll(){return []},ownerDocument:{documentElement:{dataset:{motion:'reduced'}},
+  body:{append:node=>seen.push(node.textContent)},createElement:()=>({dataset:{},setAttribute(){},remove(){}})}};
+ const run=()=>{g.actions++;sync(root,key,g);sync(root,key,g);};
+ g.players[0].battle=[{uid:1}];g.players[1].battle=[{uid:2,hidden:true}];g.attack={attacker:1,target:'player'};run();
+ g.attack.blockUid=2;run();assert.deepEqual(seen,[]);
+ g.players[1].battle[0].hidden=false;run();run();
+ g.attack=null;g.log.push({type:'trigger',text:'secret'});run();
+ root.ownerDocument.documentElement.dataset.motion='light';g.log.push({type:'block'});run();
+ sync(root,key,null);assert.deepEqual(seen,['ブロック','S・トリガー発動']);
+});

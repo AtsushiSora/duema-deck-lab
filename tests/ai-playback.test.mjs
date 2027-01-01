@@ -115,3 +115,14 @@ test('only a forced pass gets shorter when there is a block decision',()=>{
   p.start();assert.equal(delay,expected);p.dispose();
  }
 });
+
+test('only an uneventful CPU phase result shortens the second wait',()=>{
+ for(const [speed,watch,effect,expected] of [['normal',false,false,450],['slow',false,false,3000],['normal',true,false,2000],['normal',false,true,2000],['fastest',false,false,200]]){
+  const s=setup();s.active=1;s.phase='main';const a={kind:'toAttack',player:1};
+  let cb,delay;
+  const p=createAIPlayback({getState:()=>s,spectator:watch,speed,choose:()=>a,legal:()=>[a],
+   execute:()=>{s.actions++;s.phase='attack';s.log.push({type:effect?'trigger':'phase',text:'phase',player:1});},
+   timer:(fn,ms)=>{cb=fn;delay=ms;return 1;},cancelTimer(){}});
+  p.start();cb();assert.equal(delay,expected);p.dispose();
+ }
+});

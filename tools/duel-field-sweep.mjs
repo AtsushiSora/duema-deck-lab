@@ -33,10 +33,11 @@ export function field(){
  for(const d of decks){assert.deepEqual(e.validateDeck(d),[],d.id);assert.equal(registry.coverage(d).unsupported,0,d.name);}
  return decks;
 }
-export function* fixtures(decks,rounds=19){
+export function* fixtures(decks,rounds=19,from=0){
  const n=decks.length;
  assert.ok(n%2===0&&Number.isInteger(rounds)&&rounds>0&&rounds<n);
- for(let r=0;r<rounds;r++)for(let i=0;i<n/2;i++){
+ assert.ok(Number.isInteger(from)&&from>=0&&from<rounds);
+ for(let r=from;r<rounds;r++)for(let i=0;i<n/2;i++){
   const left=decks[(r+i)%(n-1)],right=decks[i?(n-1+r-i)%(n-1):n-1];
   for(const first of [0,1])yield {left,right,first,round:r,seed:1460000+r*n/2+i};
  }
@@ -54,7 +55,9 @@ export function exercise({left,right,first,seed},{audit=false,capture}={}){
   while(!e.gameFinished(state)&&moves<2500&&state.turn<160){
    const actions=e.getLegalActions(state);assert.ok(actions.length,'no legal move');
    if(!resumed&&(moves===18||state.decision&&actions.length>1)){
-    state=decodeBattleData(encodeBattleData(state));
+    const saved=encodeBattleData(state);
+    state=decodeBattleData(saved);
+    assert.deepEqual(encodeBattleData(state),saved,'resume state');
     assert.equal(encodeBattleData(e.getLegalActions(state)),encodeBattleData(actions),'resume');
     resumed=true;
    }
@@ -76,7 +79,14 @@ export function exercise({left,right,first,seed},{audit=false,capture}={}){
     op=state.decision?.task?.op||a.kind;
     try{verify=expectation(state,a,e);}catch(error){issue=error;}
    }
+   // A replacement prompt can defer the original action until its final choice.
+   const before=state.actions,oldChoice=state.decision;
    e.step(state,a);moves++;
+   if(state.actions===before){
+    assert.ok(['drawReplacement','deckMove1365','manaPayment'].includes(state.decision?.type)&&
+     (oldChoice!==state.decision||a.kind==='bayMana2061'),'action stalled');
+   }else assert.equal(state.actions,before+1,'unexpected action count');
+   if(audit)assert.deepEqual(ids(state),initial,'physical cards changed during action');
    if(audit){
     let passed=false;
     try{
@@ -99,9 +109,9 @@ export function exercise({left,right,first,seed},{audit=false,capture}={}){
  }catch(error){return {moves,resumed,trail,error:error.message.slice(0,150)};}
 }
 const matchKey=({deck,rival,seed,first})=>JSON.stringify([deck,rival,first,seed]);
-export function fieldProgress(decks,records,rounds=19){
+export function fieldProgress(decks,records,rounds=19,from=0){
  const plan=new Map(),starts=[new Set(),new Set()],done=new Set();
- for(const {left,right,seed,first,round} of fixtures(decks,rounds)){
+ for(const {left,right,seed,first,round} of fixtures(decks,rounds,from)){
   plan.set(matchKey({deck:left.id,rival:right.id,first,seed}),round);
  }
  let moves=0,resumed=0,failed=0;
@@ -132,20 +142,21 @@ export function fieldProgress(decks,records,rounds=19){
 if(resolve(process.argv[1]||'')===fileURLToPath(import.meta.url)){
  const [shard=0,shards=1,rounds=19]=process.argv.slice(2).map(Number);
  assert.ok(Number.isInteger(shard)&&Number.isInteger(shards)&&shard>=0&&shard<shards);
- const decks=field(),log=process.env.DUEL_SKIP;
+ const decks=field(),log=process.env.DUEL_SKIP,from=Number(process.env.DUEL_FROM_ROUND||0);
+ const audit=process.env.DUEL_AUDIT==='1';
  const records=log?readFileSync(log,'utf8').split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x)):[];
- const {done,summary}=fieldProgress(decks,records,rounds);
+ const {done,summary}=fieldProgress(decks,audit?records.filter(x=>x.checks):records,rounds,from);
  console.error(JSON.stringify(summary));
  const start=Date.now(),seconds=Number(process.env.DUEL_SECONDS||480);
  assert.ok(Number.isFinite(seconds)&&seconds>=0&&seconds<=540);
  let i=0;
- for(const game of fixtures(decks,rounds)){
+ for(const game of fixtures(decks,rounds,from)){
   if((Date.now()-start)>=seconds*1000)break;
   if(i++%shards!==shard)continue;
   const {left,right,first,round,seed}=game;
   const fixture={deck:left.id,rival:right.id,first,round,seed};
   if(done.has(matchKey(fixture)))continue;
-  const record=exercise(game,{audit:process.env.DUEL_AUDIT==='1'});
+  const record=exercise(game,{audit});
   console.log(JSON.stringify({...fixture,...record}));
   if(record.error)process.exitCode=1;
  }

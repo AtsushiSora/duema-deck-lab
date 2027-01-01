@@ -28,6 +28,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
   const delay=onLobby&&!room&&!arenaCode?60000:arenaCode?(room?.game?.actor===room?.seat?12000:5000):live?.ready?Math.max(interval,liveInterval):interval;
   handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??delay);
  };
+ // Server hints survive a temporary unsubscribe, never a change of user or room.
+ let latest=null;
+ const notifiedRevision=code=>latest?.code===code?latest?.revision:-1;
  function stopWatching(){const previous=live;live=null;previous?.stop?.();}
  function flushLive(){
   const scope=live;
@@ -50,7 +53,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
     if(!current()||scope.failed)return;
     if(hint?.fromCache){scope.ready=false;schedulePoll();return;}
     if(!Number.isSafeInteger(hint?.revision)||hint.revision<0)return;
-    scope.ready=true;scope.revision=Math.max(scope.revision,hint.revision);
+    scope.ready=true;scope.revision=Math.max(scope.revision,hint.revision,notifiedRevision(scope.code));
+    latest={code:scope.code,revision:scope.revision};
     if(hint.revision>(state.room?.revision??-1)){scope.pending=true;queueMicrotask(flushLive);}
     schedulePoll();
    },failed);
@@ -131,11 +135,15 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    }
    if(same&&[0,1].includes(previous.seat)&&room.seat!==previous.seat)
     throw Object.assign(Error('対戦席を再確認しています。'),{missingReply:true});
-   if(!body&&room&&live?.code===room.code&&live.revision>room.revision){
+   if(same&&((previous.phase==='playing'&&room.phase==='waiting')||
+     (previous.phase==='finished'&&['waiting','playing'].includes(room.phase))))
+    throw Object.assign(Error('対戦の進行状況を再確認しています。'),{missingReply:true});
+   if(!body&&room&&notifiedRevision(room.code)>room.revision){
     // Consume one queued notification immediately. Back off on repeated stale reads.
-    if(live.pending){needsFull=true;state.connected=false;changed=true;return null;}
+    if(live?.code===room.code&&live.pending){needsFull=true;state.connected=false;changed=true;return null;}
     throw Object.assign(Error('更新された盤面を再取得しています。'),{missingReply:true});
    }
+   if(!same)latest=null;
    const differs=room!==previous&&(!same||previous.revision!==room.revision||JSON.stringify(room)!==JSON.stringify(previous));
    const repaired=differs&&same&&previous.revision===room.revision&&JSON.stringify(previous.game)!==JSON.stringify(room.game);
    needsFull=false;verifiedRules=!suspended;unconfirmedOp=null;failures=0;changed=differs||!state.connected||!!state.error;
@@ -143,8 +151,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    // next move. Use it as an acknowledgement, then reconcile by read only.
    // A live update can overtake the acknowledgement without a tab switch.
    // Keep input locked until the notified revision is fetched from the server.
-   if(body&&room?.phase==='playing'&&live?.code===room.code&&live.revision>room.revision){
-    needsResume=true;live.pending=false;
+   if(body&&room?.phase==='playing'&&notifiedRevision(room.code)>room.revision){
+    needsResume=true;if(live)live.pending=false;
    }
    if(body&&needsResume&&room?.phase==='playing'){
     state.feedback=updateOnlineFeedback(previous,room,state.feedback);state.room=room;
@@ -186,7 +194,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
   const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
   return run(null,resumeSession?undefined:state.room?.code,{notified});
  }
- function reset(){needsFull=needsResume=false;nextLobby=0;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ function reset(){latest=null;needsFull=needsResume=false;nextLobby=0;arenaCode=null;unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
   suspended=!value;

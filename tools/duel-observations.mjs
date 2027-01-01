@@ -1,3 +1,4 @@
+import {fieldExpectation} from './duel-field-observations.mjs';
 import {continuationExpectation} from './duel-continuation-observations.mjs';
 import {followupExpectation} from './duel-followup-observations.mjs';
 import {protectionExpectation} from './duel-protection-observations.mjs';
@@ -14,11 +15,13 @@ import assert from 'node:assert/strict';
 // Compare concrete transitions with their expected postconditions. Count each
 // checked move once. An unrecognized action is never a passing observation.
 export function expectation(s,a,e){
+ const fieldCheck=fieldExpectation(s,a,e);
  const continuation=continuationExpectation(s,a,e);
  const check=followupExpectation(s,a,e);
  const primary=primaryExpectation(s,a,e);
- if(!continuation&&!check)return primary;
+ if(!fieldCheck&&!continuation&&!check)return primary;
  return ()=>{
+  if(fieldCheck&&fieldCheck()!==false)return true;
   if(continuation&&continuation()!==false)return true;
   if(check&&check()!==false)return true;
   return primary?primary():false;

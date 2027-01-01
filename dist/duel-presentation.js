@@ -59,8 +59,10 @@ export function createMatchEffects(){
   const log=online?[]:game.log||[];
   const attacker=game.attack&&game.players[game.active]?.battle?.find(x=>
    x.uid===game.attack.attacker&&!x.hidden&&!x.faceDown&&!x.sealed);
+  const blocker=attacker&&game.attack.blockUid!=null&&game.players[1-game.active]?.battle?.find(x=>
+   x.uid===game.attack.blockUid&&!x.hidden&&!x.faceDown&&!x.sealed);
   const ended=[0,1].includes(game.winner)||!!game.outcome;
-  owner=key;last={step,players,logs:log.length,attacker:attacker?.uid,ended};clear();
+  owner=key;last={step,players,logs:log.length,attacker:attacker?.uid,blocker:blocker?.uid,ended};clear();
   const doc=root.ownerDocument;
   if(skip||!doc||!doc.createElement||doc.hidden||!doc.body?.append||prev&&step<prev.step)return;
   const motion=doc.documentElement?.dataset?.motion;
@@ -82,6 +84,13 @@ export function createMatchEffects(){
     const delta=prev.players[lost].shields-players[lost].shields;
     kind='shield';label=(broken?'シールドブレイク':'シールド減少')+(delta>1?' ×'+delta:'');
     target=root.querySelector((lost===seat?'.own-field':'.opponent-field')+' .play-shields');
+   }else if(blocker&&(prev.blocker!==blocker.uid||prev.attacker!==attacker.uid)){
+    kind='block';label='ブロック';target=cardNode(blocker.uid);
+   }else if(!online&&log.slice(prev.logs).some(x=>x.type==='block')){
+    // A completed battle can remove the blocker in the same step.
+    kind='block';label='ブロック';
+   }else if(!online&&log.slice(prev.logs).some(x=>x.type==='trigger')){
+    kind='trigger';label='S・トリガー発動';
    }else if(attacker&&prev.attacker!==attacker.uid){
     kind='attack';target=cardNode(attacker.uid);
     label=game.attack.target==='player'?(players[1-game.active].shields?'シールドへ攻撃':'ダイレクトアタック'):'クリーチャーへ攻撃';

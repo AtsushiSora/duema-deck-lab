@@ -234,3 +234,19 @@ test('an unchanged reply cannot replace a full read on wake',async()=>{
  assert.equal(h.client.getState().connected,false);assert.equal(h.client.getState().room.code,h.room.code);
  empty=false;await h.client.refresh();assert.equal(h.client.getState().connected,true);h.client.dispose();
 });
+
+test('server hint survives suspension and ignores older recovery reads',async()=>{
+ const h=harness();await h.start();await h.hint(4);
+ h.client.setActive(false);h.room={...h.room,revision:2};h.client.setActive(true);await tick();
+ assert.equal(h.client.getState().connected,false);
+ assert.equal(h.client.getState().room.revision,0);
+ h.room={...h.room,revision:4};await h.client.refresh();
+ assert.equal(h.client.getState().room.revision,4);
+ assert.equal(h.client.getState().connected,true);
+ assert.equal(h.posts,0);h.client.dispose();
+});
+test('a playing room cannot silently go back to waiting',async()=>{
+ const h=harness();await h.start();h.room={...h.room,phase:'waiting',revision:1};
+ await h.client.refresh();assert.equal(h.client.getState().connected,false);
+ assert.equal(h.client.getState().room.phase,'playing');h.client.dispose();
+});

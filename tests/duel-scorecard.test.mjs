@@ -61,3 +61,20 @@ test('an overall 98 percent cannot hide a low online result',()=>{
  assert.equal(summary.accuracy,.98);assert.equal(summary.byMode.online.accuracy,.8);
  assert.equal(summary.status,'対戦形式別に要改善');
 });
+
+import {importReviews} from '../dist/duel-accuracy.js';
+import {reviewPanel} from '../dist/master.js';
+test('admin review exchange deduplicates across files, strips private fields and rejects conflicting verdicts',()=>{
+ const r={source:'human',format:'duema-review',formatVersion:1,verdict:'pending',mode:'online',action:'attack',id:'a',notes:'secret'};
+ const imported=importReviews([],JSON.stringify(r)).rows;
+ assert.ok(!JSON.stringify(imported).includes('secret'));
+ assert.match(reviewPanel([]),/未測定/);
+ const bad={...r,verdict:'incorrect',critical:true,qa:'https://dm.takaratomy.co.jp/rule/qa/48752/'};
+ const next=importReviews(imported,[bad,{...r,id:'b',mode:'offline'}].map(x=>JSON.stringify(x)).join('\n'));
+ assert.equal(next.summary.critical,1);assert.equal(next.summary.pending,1);
+ assert.deepEqual(importReviews(next.rows,JSON.stringify(r)).rows,next.rows);
+ assert.match(reviewPanel(next.rows,[{label:'alert',count:7}]),/重大 1件/);
+ for(const row of [{...bad,qa:'https://example.com/'},{...bad,critical:false},{...r,mode:'offline'},{...r,id:'<script>'},{...r,source:'cpu'},{...r,verdict:undefined},[r,r],{}]){
+  assert.throws(()=>importReviews(next.rows,JSON.stringify(row)));
+ }
+});

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {e,setup,give,attack,act} from './target-fixture.mjs';
 import {board,add,restore,has} from './duelist-family-fixture.mjs';
 import {pick} from './target10000-fixture.mjs';
-import {reportDiagnostic} from '../dist/duel-diagnostic.js';
+import {reportDiagnostic,diagnosticCounts} from '../dist/duel-diagnostic.js';
 
 test('phase checkpoints catch a duplicate and a loss before the next turn, ignoring resolving effects',()=>{
  const s=setup(),battle={state:s},inspect=()=>reportDiagnostic(battle,null,[{player:s.active}]);
@@ -61,4 +61,15 @@ test('custom builds distinguish light blockers, early acceleration and cheap pre
   assert.equal(plan.style,expected);assert.deepEqual(inferPlan(rows.reverse(),e.card),plan);
  }
  assert.equal(inferPlan(rest,e.card),null);
+});
+
+test('automatic checks count once per action, including stable final boards',()=>{
+ const s=setup(),battle={state:s},inspect=()=>reportDiagnostic(battle,null,[{player:s.active}]);
+ s.phase='main';assert.equal(inspect(),null);
+ s.players[1].deck.push({...s.players[1].deck[0],uid:'hidden-do-not-log'});s.actions++;
+ assert.equal(inspect(),'extra-card');assert.equal(inspect(),'extra-card');
+ assert.equal(diagnosticCounts().find(x=>x.code==='extra-card').count,1);
+ assert.ok(!JSON.stringify(diagnosticCounts()).includes('hidden-do-not-log'));
+ s.players[1].deck.pop();s.actions++;assert.equal(inspect(),null);
+ s.winner=0;s.players[0].deck.pop();assert.equal(inspect(),'missing-card');
 });

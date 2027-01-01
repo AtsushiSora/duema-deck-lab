@@ -643,7 +643,7 @@ export function createStrategicAI(api){
  function visibleThreat(s,attacking,shields,guards){
   if(api.directAttackProtected(s,1-attacking))return false;
   const ready=s.players[attacking].battle.filter(x=>canHit(s,attacking,x));
-  if(ready.length>12||guards.length>5||shields>10)return null;
+  if(ready.length>12||guards.length>(shields?5:10)||shields>10)return null;
   const routes=visibleFinishRoutes(ready.map(x=>({uid:x.uid,damage:effective(x,s).noShieldBreak?0:damage(effective(x,s)),blockers:api.blockersFor(s,1-attacking,x)})),guards,shields);
   return routes.nodes>=1800?null:routes.winning.size>0;
  }
@@ -833,9 +833,13 @@ export function createStrategicAI(api){
     // should never turn a lone triple break into a pass.
     if(expertSeat(s)===p&&unique.length>1&&c.effect==='kenjiCrymax'&&them.hand.length&&them.shields.length&&
        [...them.mana,...them.grave,...them.battle].some(y=>!y.faceDown&&!y.sealed&&card(y).discardDeploy)&&!lethal)score-=14;
+    // If either order can win, turn on continuous trigger protection
+    // before exposing shields. Never sacrifice the only finishing line.
+    if(them.shields.length&&unique.length>1&&c.g597TriggerLock?.tapped&&!blockers.length){
+     if(!lethal)score+=15;
+     else if(routes.winning.has(a.uid))score+=55;
+    }
     if(!lethal&&them.shields.length){
-     // A ready trigger lock can protect the following, larger break.
-     if(unique.length>1&&c.g597TriggerLock?.tapped&&!blockers.length)score+=15;
      if(posture==='rush'&&damage(c)>0)score+=9;
      if(posture==='guard'&&c.blocker&&them.battle.length&&!c.samuraiEndUntap&&!c.flare)score-=48;
     }

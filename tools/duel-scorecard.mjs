@@ -8,28 +8,8 @@ const ratio=(n,total)=>total? n/total:null;
 const key=m=>JSON.stringify([m.deck,m.rival,m.first,m.seed,m.profile??'normal']);
 const count=x=>Number.isSafeInteger(x)&&x>=0;
 const seat=m=>[0,1].includes(m.first)&&count(m.seed)&&m.deck&&m.rival&&m.deck!==m.rival;
-export function reviews(rows){
- const cases=new Set(),modes={online:0,offline:0},failed={online:0,offline:0};
- let correct=0,incorrect=0,critical=0;
- for(const r of rows){
-  assert.ok(r.source==='human'&&/^[a-z0-9-]{1,48}$/i.test(r.id)&&typeof r.id==='string'&&!cases.has(r.id),'Invalid or duplicate review');
-  cases.add(r.id);
-  if(r.mode!==undefined)assert.ok(Object.hasOwn(modes,r.mode)&&typeof r.mode==='string');
-  if(r.verdict==='pending')continue;
-  assert.ok(/^https:\/\/dm\.takaratomy\.co\.jp\/rule\/qa\/\d+\/$/.test(r.qa)&&typeof r.critical==='boolean','Review needs a ruling and severity');
-  assert.ok(['correct','incorrect'].includes(r.verdict));
-  if(r.mode)modes[r.mode]++;
-  if(r.verdict==='correct'){assert.ok(!r.critical);correct++;}
-  else{incorrect++;if(r.mode)failed[r.mode]++;if(r.critical)critical++;}
- }
- const reviewed=correct+incorrect,pending=cases.size-reviewed;
- const target=1000;
- // A larger group must not mask inaccuracies in the other mode.
- const belowTarget=Object.keys(modes).filter(mode=>failed[mode]*50>modes[mode]);
- return {reviewed,correct,incorrect,pending,critical,accuracy:ratio(correct,reviewed),target,remaining:Math.max(0,target-reviewed),modes,belowTarget,
-  status:!reviewed?'未測定':pending?'照合中':critical||correct/reviewed<.98?'要改善':reviewed<target?'標本不足':!modes.online||!modes.offline||modes.online+modes.offline!==reviewed?'対戦形式の偏りあり':
-   belowTarget.length?'対戦形式別に要改善':'照合した標本で98%以上'};
-}
+import {reviews} from '../dist/duel-accuracy.js';
+export {reviews};
 
 export function scorecard(plan,records,human=[]){
  const expected=new Set(),seen=new Set(),decks=new Set(),played=[new Set(),new Set()],versions={};

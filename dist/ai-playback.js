@@ -111,7 +111,10 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
  const cancelThinking=()=>{thinkingGeneration++;if(!thinking)return;thinking=false;cue=null;chooser?.cancel();cancelChoose();};
  const pace=()=>{
   const normal=AI_SPEEDS[currentSpeed].delay;
-  if(!plan&&!queue.length&&aiTurn())return AI_SPEEDS[thinkSpeed()]?.delay??normal;
+  if(!plan&&!queue.length&&aiTurn()){
+   const wait=AI_SPEEDS[thinkSpeed()]?.delay??normal;
+   return cue?.quietPhase&&!spectator&&currentSpeed!=='slow'?Math.min(450,wait):wait;
+  }
   // Preserve the full pause for card choices, spectators and slow playback.
   return plan?.pass&&!spectator&&currentSpeed!=='slow'?Math.min(normal,450):normal;
  };
@@ -141,6 +144,11 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
     return stalled(s,'操作中にエラーが起きました。ログから不具合報告用の記録を保存できます。','action-error');
    }
    queue=aiResultCues(before,s,{spectator});
+   // The phase name was already announced. Only shorten the repeated
+   // result when there is no effect, decision, or change of player.
+   if(!spectator&&!s.decision&&s.active===a.player&&queue.length===1&&pending.pass&&
+     ((a.kind==='toAttack'&&s.log.at(-1)?.type==='phase')||
+      (a.kind==='skipCharge'&&s.log.at(-1)?.type==='skip')))queue[0].quietPhase=true;
    if(spectator){
     queue=markResults(queue,s.log.slice(before.logIndex),from,movementIndex(s,shieldCards));
     if(queue[0]&&reason)queue[0].reason=reason;

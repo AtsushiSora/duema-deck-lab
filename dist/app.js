@@ -21,7 +21,7 @@ import {matchups,personalBest,recipeComparison} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
 import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.144';
-import {diagnosticText,reportDiagnostic,duelSummary,canReviewLast,manualReviewSample,onlineReview} from './duel-diagnostic.js?v=0.722.138';
+import {diagnosticText,diagnosticCounts,reportDiagnostic,duelSummary,canReviewLast,manualReviewSample,onlineReview} from './duel-diagnostic.js?v=0.722.138';
 import {createSimulationStore} from './simulation-progress.js?v=0.722.144';
 import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.138';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
@@ -251,7 +251,7 @@ function startManagement(metrics){
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
   pending=import('./master.js?v=12').then(({createMaster})=>{
-   masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
+   masterMenu=createMaster({diagnosticCounts,token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
  }

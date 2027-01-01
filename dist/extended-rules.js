@@ -438,6 +438,10 @@ export function createExtendedRules(api){
   cost(effective(y,s))>=min&&/メカ|シノビ/.test(effective(y,s).race||''));}
  // An attack/evolution trigger can impose a summon lock between windows.
  // Check the hand visit and current restrictions again at resolution.
+ // Re-entering the hand creates a new visit. Legacy saves may lack the serial.
+ function ninjaInHand(own,uid,serial){
+  return own.hand.find(x=>x.uid===uid&&(serial===undefined||(x.zoneSerial||0)===serial));
+ }
  function handNinjaStrike(s,p,x){
   const c=card(x);
   return c.ninjaStrike&&!api.handAbilityIgnored(s,x)&&ninjaAllowed(s,p,c)&&canCast(s,p,c,'hand')&&
@@ -651,12 +655,12 @@ export function createExtendedRules(api){
      choice(s,t,'ニンジャ・ストライクで召喚する？',[opt('召喚する',true,30,x.cardId),skip()]);
     break;
    }
-   case 'ninjaDeclare':if(t.remaining.length){const uid=t.remaining[0],x=own.hand.find(x=>x.uid===uid);if(x)choice(s,t,card(x).name+'の使用を宣言する？',[opt('宣言する',true,10,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const uid of t.declared){
-    const x=own.hand.find(x=>x.uid===uid);
+   case 'ninjaDeclare':if(t.remaining.length){const uid=t.remaining[0],x=ninjaInHand(own,uid,t.handVisits?.[uid]);if(x)choice(s,t,card(x).name+'の使用を宣言する？',[opt('宣言する',true,10,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const uid of t.declared){
+    const x=ninjaInHand(own,uid,t.handVisits?.[uid]);
     if(!x)continue;
     const effect=t.g1232HandDefend?.includes(uid)?'g1232HandDefend':'ninjaResolve';
     enqueue(s,t.p,{uid,source:x.cardId,effect:'extended',task:task(effect,t.p,x.cardId,{uid,
-     ...(effect==='g1232HandDefend'||card(x).g2281NinjaK?{serial:x.zoneSerial||0}:{}),...(t.g2281NinjaToken?{g2281NinjaToken:t.g2281NinjaToken}:{})})});
+     serial:x.zoneSerial||0,...(t.g2281NinjaToken?{g2281NinjaToken:t.g2281NinjaToken}:{})})});
    }break;
    case 'g1232HandDefend':{
     const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
@@ -667,7 +671,7 @@ export function createExtendedRules(api){
     break;
    }
    case 'ninjaResolve':{
-    const x=own.hand.find(x=>x.uid===t.uid),used=ninjaUsage2281(s,t);if(!x||!s.attack&&!t.g2281NinjaToken)break;const c=card(x);
+    const x=ninjaInHand(own,t.uid,t.serial),used=ninjaUsage2281(s,t);if(!x||!s.attack&&!t.g2281NinjaToken)break;const c=card(x);
     if(c.g2281NinjaK&&(x.zoneSerial||0)===t.serial&&!used.any&&!api.handAbilityIgnored(s,x)&&canCast(s,t.p,c,'hand')&&api.canExecuteUnpaid(s,t.p,c))choice(s,t,'ニンジャ・K：手札に戻すコスト'+c.g2281NinjaK+'以上のメカかシノビを選ぶ',[...targetOptions(s,t.p,ninjaKDonors2281(s,t.p,c.g2281NinjaK)),skip()]);
     if(!used.strike&&handNinjaStrike(s,t.p,x)){choice(s,t,'ニンジャ・ストライクで召喚する？',[opt('召喚する','strike',30,x.cardId),skip()]);}
     if(c.ninjaChange&&!used.any&&canEnter(s,t.p,c,{origin:'hand',execution:false}))choice(s,t,'ニンジャ・チェンジで入れ替える相手を選ぶ',[...targetOptions(s,t.p,creatures(s,t.p).filter(y=>cost(card(y))>=(typeof c.ninjaChange==='number'?c.ninjaChange:5)&&/メカ|シノビ/.test(card(y).race))),skip()]);break;
@@ -1306,7 +1310,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
    if(x){remove(own.hand,x.uid);clear(x,'battle');enter(s,t.p,x,null,{origin:'hand',execution:false});}
   }break;
-  case 'ninjaResolve':if(value){const x=own.hand.find(x=>x.uid===t.uid);if(!x)break;
+  case 'ninjaResolve':if(value){const x=ninjaInHand(own,t.uid,t.serial);if(!x)break;
    if(card(x).g2281NinjaK){
     if(ninjaUsage2281(s,t).any||(x.zoneSerial||0)!==t.serial)break;
     const donor=ninjaKDonors2281(s,t.p,card(x).g2281NinjaK).find(y=>y.uid===value);
@@ -1316,7 +1320,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     move(s,[{player:t.p,uid:donor.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);
     break;
    }
-   if(value==='strike'){if(!handNinjaStrike(s,t.p,x))break;markNinja2281(s,t,{any:true,strike:true});cast(s,t.p,x.uid,true,null,0,null,'hand','ニンジャ・ストライク');const entered=nowCreature(s,t.p,t.uid);if(entered)entered.uraNinja={turn:s.turn,incarnation:entered.incarnation};for(const y of creatures(s,t.p))if(effective(y,s).ninjaDraw)enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:task('optionalDrawOne',t.p,y.cardId)});}else{markNinja2281(s,t,{...ninjaUsage2281(s,t),any:true});startSwap(s,t,value,false);}}break;
+   if(value==='strike'){if(!handNinjaStrike(s,t.p,x))break;markNinja2281(s,t,{any:true,strike:true});cast(s,t.p,x.uid,true,null,0,null,'hand','ニンジャ・ストライク');const entered=nowCreature(s,t.p,t.uid);if(entered)entered.uraNinja={turn:s.turn,incarnation:entered.incarnation};for(const y of creatures(s,t.p))if(effective(y,s).ninjaDraw)enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:task('optionalDrawOne',t.p,y.cardId)});}else{markNinja2281(s,t,{...ninjaUsage2281(s,t),any:true});startSwap(s,{...t,g486Serial:t.serial},value,false);}}break;
   case 'psychicChange1349':case 'revResolve':if(value)startSwap(s,t,value,true);break;
   case 'darkFight':if(value){const x=nowCreature(s,t.p,t.uid),y=nowCreature(s,1-t.p,value);if(x&&y){(s.darkFights??={})[t.uid+'@'+(x.incarnation||0)]=s.turn;api.battle(s,t.p,x,1-t.p,y,s.attack?.attacker);}}break;
   default:if(!phoenix.chosen(s,t,value)&&!bolshack.chosen(s,t,value)&&!bande.chosen(s,t,value)&&!golgy.chosen(s,t,value)&&!viride.chosen(s,t,value)&&!hachi.chosen(s,t,value)&&!abyss.chosen(s,t,value)&&!redzone.chosen(s,t,value)&&!mado.chosen(s,t,value)&&!girls.chosen(s,t,value)&&!maruru.chosen(s,t,value)&&!grave.chosen(s,t,value)&&!travel.chosen(s,t,value)&&!kenji.chosen(s,t,value)&&!lionel.chosen(s,t,value)&&!samurai.chosen(s,t,value)&&!gachi.chosen(s,t,value)&&!giant.chosen(s,t,value)&&!jaou.chosen(s,t,value)&&!zard.chosen(s,t,value)&&!hunter.chosen(s,t,value)&&!armored.chosen(s,t,value)&&!magic.chosen(s,t,value)&&!mecha.chosen(s,t,value)&&!kiyo.chosen(s,t,value)&&!gran.chosen(s,t,value)&&!gate.chosen(s,t,value)&&!galaxy.chosen(s,t,value)&&!gospel.chosen(s,t,value)&&!starter.chosen(s,t,value))throw Error('未実装の選択です：'+t.op);
@@ -1415,6 +1419,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    const zoneRows=ninjaZoneRows2094(s,p);
    if(!remaining.length&&!zoneRows.length)return false;
    put(s,...zoneRows.map(r=>task('ninjaZoneDeclare2094',p,r.cardId,{...r,...ninjaContext})),...(remaining.length?[task('ninjaDeclare',p,hand.find(x=>x.uid===remaining[0]).cardId,{remaining,declared:[],...ninjaContext,
+    handVisits:Object.fromEntries(hand.filter(x=>remaining.includes(x.uid)).map(x=>[x.uid,x.zoneSerial||0])),
     ...(g1232HandDefend.length?{g1232HandDefend}:{})})]:[]));
    return true;
   },

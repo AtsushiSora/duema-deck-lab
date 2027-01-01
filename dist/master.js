@@ -1,4 +1,5 @@
 // Nothing private is bundled with the client. The Worker authorizes every read and write.
+import {importReviews,reviews} from './duel-accuracy.js';
 const products={S01:'KMC ブラック',S02:'ケース ANS-TC036',S03:'ストレージ HG400',S07:'mini2x マット',S08:'クリアソフト',S09:'マグネットケース',S10:'ストレージ HG800'};
 const sections={overview:'利用者',battles:'対戦',popular:'人気',reach:'集客',shop:'楽天',support:'お問い合わせ',site:'サイト管理'};
 const menuIcons={
@@ -350,6 +351,27 @@ function overview(one,record,rows,modes){
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
   <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${returnReport(rows,one.day)}${comparison}${timeline}</div>`;
 }
+export function reviewPanel(rows,warnings=[]){
+ const result=reviews(rows);
+ const metric=r=>r.reviewed?Math.floor(10000*r.accuracy)/100+'%（'+r.correct+'/'+r.reviewed+'）':'未測定';
+ const modes=['offline','online'].map((mode,i)=>[i?'オンライン':'オフライン',metric(reviews(rows.filter(r=>r.mode===mode)))]);
+ const pending=rows.filter(x=>x.verdict==='pending');
+ return box('実戦の対戦精度 · 目標98%以上',
+  numbers([['照合済みの一致率',metric(result)],['判定',result.status],['未照合',fmt(result.pending,'件')],['不一致',fmt(result.incorrect,'件')+'（重大 '+result.critical+'件）']])+
+  note('照合済み '+fmt(result.reviewed)+' / '+fmt(result.target)+'件以上。両形式で98%以上、重大な不一致と未照合が各0件で達成。')+
+  list(modes,'対戦形式','一致率（件数）')+
+  '<details><summary>実戦記録を照合する</summary>'+
+  note('このタブで読み込んだ操作だけを集計します。自動対戦は含みません。ログアウトや再読み込みで消えるため、終了前に書き出してください。')+
+  '<label>実戦記録（JSON・JSONL）<input type="file" accept=".json,.jsonl"></label><p role="status"></p>'+
+  (pending.length?'<form><label>元の記録と照合する操作<select name="id">'+pending.map(r=>`<option value="${esc(r.id)}">${r.mode==='online'?'オンライン':'オフライン'} · ${esc(r.action)} · ${esc(r.id)}</option>`).join('')+
+   '</select></label><label>判定<select name="verdict" required><option value="">選択してください</option><option value="correct">一致</option><option value="incorrect">不一致</option><option value="critical">重大な不一致</option></select></label>'+
+   '<label>照合した公式Q&amp;AのURL<input type="url" name="qa" required placeholder="https://dm.takaratomy.co.jp/rule/qa/…/"></label><button>判定を反映</button></form>':'')+
+  (rows.length?'<button type="button" data-review-download>記録を書き出す</button>':'')+'</details>'+
+  '<details><summary>このタブの自動検出 · '+fmt(warnings.reduce((n,w)=>n+w.count,0),'件')+'</summary>'+
+  note('端末内の対戦・観戦中の警告です。実戦の一致率には含めません。')+
+  (warnings.length?list(warnings.map(w=>[w.label,fmt(w.count,'件')]),'内容','警告'):'')+'</details>');
+}
+
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
  const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[x.title||name(kind,x.subject),fmt(x.n)])));
@@ -357,6 +379,7 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  if(section==='battles'){
   const total=a.reduce((t,r)=>t+r.today,0);
   return numbers([['今日の終了対戦',fmt(total,'戦')],['ランダム対戦待ち',queue??'取得できません']])+
+   '<div data-duel-review>'+reviewPanel([])+'</div>'+
    box('終了した対戦モード',list(a.map(r=>[labels[r.mode]||r.mode,fmt(r.today)+' / '+fmt(r.n)]),'モード','今日 / 7日間')+
    note('オンラインは部屋を作った側からのみ集計します。'));
  }
@@ -397,10 +420,11 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  return '';
 }
 
-export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=()=>{}}){
+export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,fetcher=fetch,onAccess=()=>{}}){
+ let reviewRows=[];
  let uid='',allowed=false,epoch=0,dialog=null,entry=null,generation=0,lastCheck=0;
  function clear(){
-  allowed=false;epoch++;generation++;
+  reviewRows=[];allowed=false;epoch++;generation++;
   entry?.remove();entry=null;
   dialog?.close();dialog?.remove();dialog=null;
  }
@@ -526,6 +550,47 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
     const names=section==='popular'?await resolveName().catch(()=>null):null;
     if(turn!==generation||!allowed||el!==dialog)return;
     body.innerHTML=reportHTML(section,data,names||((k,x)=>resolveName.basic(k,x)),caption,index);
+    if(section==='battles'){
+     const host=body.querySelector('[data-duel-review]');
+     const valid=()=>turn===generation&&allowed&&dialog===el&&host.isConnected;
+     const paint=(message='',open=false)=>{
+      host.innerHTML=reviewPanel(reviewRows,diagnosticCounts());
+      const details=host.querySelector('details');
+      details.open=open;
+      host.querySelector('[role=status]').textContent=message;
+      const field=host.querySelector('[type=file]');
+      field.onchange=async()=>{
+       const file=field.files[0];if(!file)return;
+       field.disabled=true;
+       try{
+        if(file.size>4000000)throw Error();
+        const text=await file.text();if(!valid())return;
+        reviewRows=importReviews(reviewRows,text).rows;
+        paint('実戦記録を読み込みました。',true);
+       }catch{if(valid())paint('形式、重複、判定と公式Q&AのURLを確認してください（4MBまで）。',true);}
+      };
+      const download=host.querySelector('[data-review-download]');
+      if(download)download.onclick=()=>{
+       if(!valid())return;
+       const a=document.createElement('a');
+       a.href=URL.createObjectURL(new Blob([reviewRows.map(r=>JSON.stringify(r)).join('\n')],{type:'application/x-ndjson'}));
+       a.download='duel-reviews.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+      };
+      const form=host.querySelector('form');
+      if(form)form.onsubmit=e=>{
+       e.preventDefault();e.stopPropagation();if(!valid())return;
+       const {id,qa,verdict}=Object.fromEntries(new FormData(form));
+       const original=reviewRows.find(x=>x.id===id&&x.verdict==='pending');
+       if(!original)return;
+       try{
+        reviewRows=importReviews(reviewRows,JSON.stringify({...original,qa:qa.trim(),
+         verdict:verdict==='critical'?'incorrect':verdict,critical:verdict==='critical'})).rows;
+        paint('判定を反映しました。終了前に記録を書き出してください。',true);
+       }catch{host.querySelector('[role=status]').textContent='公式Q&Aの個別ページのURLを入力してください。';}
+      };
+     };
+     paint();
+    }
     if(section==='reach')bindReach(body,data.sets);
     if(section==='overview'){
      const date=data.sets[0][0].day;
