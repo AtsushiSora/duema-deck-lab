@@ -9,7 +9,7 @@ const destinations={
  g75_Dolzark:'mana'
 };
 const transfers={
- g10_GuignolMill:['grave','hand'],g14_RevZero:['hand','battle'],g26_Deploy:['hand','battle'],
+ g7VolDeath:['hand','battle'],g10_GuignolMill:['grave','hand'],g14_RevZero:['hand','battle'],g26_Deploy:['hand','battle'],
  g29_Arc:['hand','battle'],g2_BossDeploy:['hand','battle'],g50_HandDragon:['hand','battle'],
  g8_ArshuReturn:['mana','hand'],g27_BlueprintPick:['deck','hand'],
  g34_ShieldCardManaDeploy1317:['shields','mana'],g45_DinnerPick:['grave','battle']
@@ -100,7 +100,15 @@ export function batchExpectation(s,a,e){
   const put=move('deck','battle',t.target);
   return ()=>{put();assert.ok(at('battle',t.target).tapped&&!at('battle',t.target).under?.length)};
  }
- if(id&&destinations[op])return departure(s,q,id,destinations[op]);
+ if(id&&destinations[op]){
+  const target=opp.battle.find(x=>x.uid===id);
+  if(target&&e.isCreature(s,target)&&e.power(target,false,s)>=12000&&
+     opp.battle.some(x=>!x.faceDown&&!x.sealed&&e.effectiveCard(x,s).g42Jista)){
+   const life=target.incarnation;
+   return ()=>assert.ok(s.players[q].battle.some(x=>x.uid===id&&x.incarnation===life));
+  }
+  return departure(s,q,id,destinations[op]);
+ }
  if(op==='g26_Deploy'&&id&&at('hand',id)){
   const enter=move('hand','battle',id),replace=move('hand','mana',id),card=at('hand',id).cardId;
   return ()=>{

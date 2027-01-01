@@ -114,10 +114,10 @@ export function canReviewLast(b){
  return !!(b?.beforeLastAction&&!b.spectator&&!b.practice&&row?.manualMana&&row.player===0&&!row.error&&
   row.after===b.state?.actions&&row.number===b.beforeLastAction.actions&&row.after>row.number);
 }
+const counts=s=>s.players.map(p=>Object.fromEntries(['hand','deck','battle','shields','mana','grave'].map(z=>[z,p[z].length])));
 export function manualReviewSample(b,version){
  if(!canReviewLast(b))return null;
  const row=b.recentActions.at(-1);
- const counts=s=>s.players.map(p=>Object.fromEntries(['hand','deck','battle','shields','mana','grave'].map(z=>[z,p[z].length])));
  return {...pendingReview(row,0,'offline',row.action.kind,row.turn,version),before:counts(b.beforeLastAction),after:counts(b.state)};
 }
 export function onlineReview(room,index,version){
@@ -126,4 +126,52 @@ export function onlineReview(room,index,version){
  const shields=event.shields;
  return {...pendingReview(event,0,'online',event.action,event.turn,version),
   shields:Array.isArray(shields)&&shields.length===2&&shields.every(n=>Number.isSafeInteger(n)&&n>=0)?[shields[p],shields[1-p]]:null};
+}
+
+// Keep only the counts for entries that are still in the in-memory action log.
+// No new fields on saved games. Generate review IDs only when exporting.
+const snapshots=new WeakMap();
+export function rememberManualCounts(b){
+ if(!canReviewLast(b))return;
+ const row=b.recentActions.at(-1);
+ snapshots.set(row,{before:counts(b.beforeLastAction),after:counts(b.state)});
+}
+export function manualSamples(b,version){
+ if(!b||b.practice||b.spectator)return [];
+ return (b.recentActions||[]).filter(row=>snapshots.has(row)&&!row.error&&row.player===0&&row.manualMana)
+  .map(row=>({...pendingReview(row,0,'offline',row.action.kind,row.turn,version),...snapshots.get(row)}));
+}
+
+// Polling replaces the event objects. Carry IDs across the common suffix/prefix
+// of the server's sliding window, only for the same seat in the same session.
+export function linkReviewEvents(old,room){
+ if(!old?.code||old.code!==room?.code||old.seat!==room.seat||room.revision<old.revision)return;
+ const prev=old.events||[],next=room.events||[];
+ if(!prev.some(x=>reviewIds.has(x)))return;
+ const signatures=rows=>rows.map(x=>JSON.stringify([x.player,x.turn,x.action,x.text,x.shields,x.cardId]));
+ const a=signatures(prev),b=signatures(next);
+ for(let n=Math.min(a.length,b.length);n>0;n--){
+  if(!b.slice(0,n).every((v,i)=>a[a.length-n+i]===v))continue;
+  for(let i=0;i<n;i++){
+   const ids=reviewIds.get(prev[a.length-n+i]);
+   if(ids)reviewIds.set(next[i],ids);
+  }
+  break;
+ }
+}
+export function onlineSamples(room,version){
+ return (room?.events||[]).map((_,i)=>onlineReview(room,i,version)).filter(Boolean);
+}
+
+// Suggest a card only when the precise instance is still publicly visible.
+export function publicReportCard(b){
+ const a=b?.recentActions?.at(-1)?.action;
+ if(a?.uid==null)return null;
+ for(const p of b.state.players){
+  for(const zone of ['battle','mana','grave']){
+   const x=p[zone]?.find(c=>c.uid===a.uid&&!c.sealed&&!c.hidden&&!c.faceDown);
+   if(x)return x.cardId;
+  }
+ }
+ return null;
 }

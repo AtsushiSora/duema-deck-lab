@@ -31,7 +31,7 @@ export function updateOnlineFeedback(before,room,current=null){
    }
   }
  });
- const explained=items.findLastIndex(x=>x.explanation);return items.length?{items,index:explained>=0?explained:items.length-1}:current;
+ const explained=items.findLastIndex(x=>x.explanation);return items.length?{items,index:explained>=0?explained:items.length-1,...(Number.isSafeInteger(room.revision)?{revision:room.revision}:{})}:current;
 }
 
 export function onlineFeedbackHTML(feedback,seat,transport=''){

@@ -643,8 +643,11 @@ export function createStrategicAI(api){
  function visibleThreat(s,attacking,shields,guards){
   if(api.directAttackProtected(s,1-attacking))return false;
   const ready=s.players[attacking].battle.filter(x=>canHit(s,attacking,x));
-  if(ready.length>12||guards.length>(shields?5:10)||shields>10)return null;
-  const routes=visibleFinishRoutes(ready.map(x=>({uid:x.uid,damage:effective(x,s).noShieldBreak?0:damage(effective(x,s)),blockers:api.blockersFor(s,1-attacking,x)})),guards,shields);
+  if(ready.length>12||shields>10)return null;
+  const hits=ready.map(x=>({uid:x.uid,damage:effective(x,s).noShieldBreak?0:damage(effective(x,s)),blockers:api.blockersFor(s,1-attacking,x)}));
+  const eligible=guards.filter(id=>hits.some(a=>a.blockers.includes(id)));
+  if(eligible.length>(shields?5:10))return null;
+  const routes=visibleFinishRoutes(hits,eligible,shields);
   return routes.nodes>=1800?null:routes.winning.size>0;
  }
  function defenseChoice(s,rows,p){
@@ -835,7 +838,7 @@ export function createStrategicAI(api){
        [...them.mana,...them.grave,...them.battle].some(y=>!y.faceDown&&!y.sealed&&card(y).discardDeploy)&&!lethal)score-=14;
     // If either order can win, turn on continuous trigger protection
     // before exposing shields. Never sacrifice the only finishing line.
-    if(them.shields.length&&unique.length>1&&c.g597TriggerLock?.tapped&&!blockers.length){
+    if(them.shields.length&&unique.length>1&&c.g597TriggerLock?.tapped&&!lanes.get(a.uid).blockers.length){
      if(!lethal)score+=15;
      else if(routes.winning.has(a.uid))score+=55;
     }
@@ -1113,7 +1116,16 @@ export function createStrategicAI(api){
    const spare=n<2&&supply.length===1&&ramp?.c.effect==='ramp1'&&ramp.c.cost===2&&
     !hand.some(x=>x.uid!==a.uid&&x.c.effect==='ramp1')&&hand.some(x=>x.uid!==a.uid&&
      api.colors(x.c).length===1&&api.colors(x.c)[0]===supply[0]&&hand.some(y=>x.uid!==y.uid&&y.id===x.id));
-   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0)-(losesSecond?10:0)-(spare?14:0);
+   // A duplicate can pay the same mana without sacrificing our last
+   // castable blocker. Require an actual legal color and a visible threat.
+   const reserve=ramp&&supply.length===1&&own.shields.length<=1&&
+    body(ramp.c)&&ramp.c.blocker&&!ramp.c.evolution&&ramp.c.cost<=n+1&&
+    root.players[1-p].battle.some(x=>!x.faceDown&&!x.sealed&&isCreature(root,x)&&!effective(x,root).noPlayerAttack)&&
+    !own.battle.some(x=>!x.tapped&&!x.sealed&&!x.faceDown&&effective(x,root).blocker)&&
+    !hand.some(x=>x.uid!==a.uid&&x.c.blocker&&x.c.cost<=n+1)&&
+    hand.some(x=>x.id!==ramp.id&&api.colors(x.c).length===1&&api.colors(x.c)[0]===supply[0]&&
+     hand.some(y=>y.uid!==x.uid&&y.id===x.id));
+   return (reserve?-18:0)+(funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0)-(losesSecond?10:0)-(spare?14:0);
   };
  }
  function analyze(s){

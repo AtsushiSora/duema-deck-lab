@@ -93,3 +93,13 @@ test('block and trigger highlights show once and never name hidden cards',()=>{
  root.ownerDocument.documentElement.dataset.motion='light';g.log.push({type:'block'});run();
  sync(root,key,null);assert.deepEqual(seen,['ブロック','S・トリガー発動']);
 });
+
+test('only a contiguous online revision can flash a new public effect, once',()=>{
+ const g=start(),seen=[],sync=createMatchEffects();
+ const root={querySelector(){},querySelectorAll(){return []},ownerDocument:{documentElement:{dataset:{motion:'reduced'}},
+  body:{append:node=>seen.push(node.textContent)},createElement:()=>({dataset:{},setAttribute(){},remove(){}})}};
+ const run=(revision,event)=>sync(root,'room',g,{online:true,revision,event});
+ run(3);run(4,{action:'block'});run(4,{action:'block'});run(6,{signal:'trigger'});
+ run(7,{signal:'trigger'});sync(root,'room',null);
+ assert.deepEqual(seen,['ブロック','S・トリガー発動']);
+});

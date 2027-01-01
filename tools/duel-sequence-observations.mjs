@@ -71,7 +71,11 @@ export function sequenceExpectation(s,a,e){
  }
  if(op==='g34_TargetDestination467'&&v==='deckTop'&&at('battle',t.target.uid)){
   const key=t.target.uid;
-  return ()=>assert.ok(!at('battle',key)&&s.players[p].deck[0]?.uid===key);
+  const leave=departure(s,p,key,'deck');
+  return ()=>{
+   leave();
+   if(!at('battle',key))assert.equal(s.players[p].deck[0]?.uid,key);
+  };
  }
  if(op==='g34_Choose'&&v===0&&t.source==='dm26rp1-007'&&!t.modes[0].defs.length){
   const deck=unchanged(own,'deck');
@@ -160,7 +164,7 @@ export function sequenceExpectation(s,a,e){
    assert.ok(!at('deck',key));
    if(!spell)return assert.ok(at('battle',key));
    logged(op==='g37Hogan'?'trigger':'gaiaSummon',card.cardId);
-   assert.ok(s.extSpells?.some(x=>x.inst.uid===key)||at('grave',key));
+   if(!s.extSpells?.some(x=>x.inst.uid===key))assert.ok(at(e.card(card).normalCharger?'mana':'grave',key));
   };
  }
  if((op==='g37Watergate'||(op==='g54_Search'&&t.top))&&id){
@@ -437,6 +441,14 @@ export function sequenceExpectation(s,a,e){
  if(op==='g34_Choose'){
   const def=t.modes?.[v]?.defs?.[0];
   if(def?.op==='Custom'&&def.name==='opponentExtreme'){
+   if(!opp.battle.some(x=>e.isCreature(s,x))){
+    const field=unchanged(opp,'battle'),spell=t.uid;
+    return ()=>{
+     field();
+     assert.ok(!s.extTasks?.some(x=>x.uid===spell&&x.name==='opponentExtreme'));
+     assert.ok(at('grave',spell)||events('spell').some(x=>x.cardId===t.source));
+    };
+   }
    const {name,to,extreme}=def;
    return ()=>follow('g34_Custom',{name,to,extreme,chooser:q});
   }

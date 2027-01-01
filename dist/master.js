@@ -351,21 +351,43 @@ function overview(one,record,rows,modes){
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
   <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${returnReport(rows,one.day)}${comparison}${timeline}</div>`;
 }
+function reviewEvidence(row){
+ const parts=[row.turn?'ターン '+row.turn:'',row.version?'v'+row.version:''];
+ if(row.shields)parts.push('シールド 自分 / 相手 '+row.shields.join(' / '));
+ if(row.before&&row.after)for(const [i,label] of ['自分','相手'].entries()){
+  const diff=Object.entries({hand:'手札',deck:'山札',battle:'場',mana:'マナ',shields:'シールド',grave:'墓地'})
+   .filter(([z])=>row.before[i][z]!==row.after[i][z])
+   .map(([z,name])=>name+row.before[i][z]+'→'+row.after[i][z]);
+  parts.push(label+' '+(diff.join('、')||'枚数変化なし'));
+ }
+ return parts.filter(Boolean).join(' · ')||'詳細なし';
+}
 export function reviewPanel(rows,warnings=[]){
  const result=reviews(rows);
  const metric=r=>r.reviewed?Math.floor(10000*r.accuracy)/100+'%（'+r.correct+'/'+r.reviewed+'）':'未測定';
  const modes=['offline','online'].map((mode,i)=>[i?'オンライン':'オフライン',metric(reviews(rows.filter(r=>r.mode===mode)))]);
  const pending=rows.filter(x=>x.verdict==='pending');
+ const issues=rows.filter(x=>x.verdict==='incorrect');
+ const versions=[...new Set(rows.map(x=>x.version).filter(Boolean))].sort((a,b)=>b.localeCompare(a,'en',{numeric:true}));
+ const compare=versions.map(v=>{
+  const group=reviews(rows.filter(r=>r.version===v));
+  return ['v'+v,metric(group)+' · 未照合 '+group.pending+'件'];
+ });
  return box('実戦の対戦精度 · 目標98%以上',
   numbers([['照合済みの一致率',metric(result)],['判定',result.status],['未照合',fmt(result.pending,'件')],['不一致',fmt(result.incorrect,'件')+'（重大 '+result.critical+'件）']])+
   note('照合済み '+fmt(result.reviewed)+' / '+fmt(result.target)+'件以上。両形式で98%以上、重大な不一致と未照合が各0件で達成。')+
   list(modes,'対戦形式','一致率（件数）')+
+  note('目標の照合件数まであと '+fmt(result.remaining,'件')+'。判定には元の操作記録と公式Q&Aが必要です。')+
+  (compare.length?'<details class="duel-versions"><summary>更新前後の比較</summary>'+list(compare,'アプリの版','一致率・未照合')+'</details>':'')+
   '<details><summary>実戦記録を照合する</summary>'+
   note('このタブで読み込んだ操作だけを集計します。自動対戦は含みません。ログアウトや再読み込みで消えるため、終了前に書き出してください。')+
   '<label>実戦記録（JSON・JSONL）<input type="file" accept=".json,.jsonl"></label><p role="status"></p>'+
   (pending.length?'<form><label>元の記録と照合する操作<select name="id">'+pending.map(r=>`<option value="${esc(r.id)}">${r.mode==='online'?'オンライン':'オフライン'} · ${esc(r.action)} · ${esc(r.id)}</option>`).join('')+
-   '</select></label><label>判定<select name="verdict" required><option value="">選択してください</option><option value="correct">一致</option><option value="incorrect">不一致</option><option value="critical">重大な不一致</option></select></label>'+
+   '</select></label><p data-review-facts>'+esc(reviewEvidence(pending[0]))+'</p><label>判定<select name="verdict" required><option value="">選択してください</option><option value="correct">一致</option><option value="incorrect">不一致</option><option value="critical">重大な不一致</option></select></label>'+
    '<label>照合した公式Q&amp;AのURL<input type="url" name="qa" required placeholder="https://dm.takaratomy.co.jp/rule/qa/…/"></label><button>判定を反映</button></form>':'')+
+  (issues.length?'<details><summary>調査中 '+issues.filter(r=>r.resolution!=='resolved').length+'件 ・ 修正済み '+issues.filter(r=>r.resolution==='resolved').length+'件</summary>'+
+   note('修正後の再現確認が済んだら変更します。当時の一致率は変わりません。状態は書き出した記録に保存されます。')+
+   issues.map(r=>'<label>'+esc(r.id)+' · '+esc(r.action)+(r.critical?'（重大）':'')+'<select data-case="'+esc(r.id)+'"><option value="investigating">調査中</option><option value="resolved" '+(r.resolution==='resolved'?'selected':'')+'>修正済み</option></select></label>').join('')+'</details>':'')+
   (rows.length?'<button type="button" data-review-download>記録を書き出す</button>':'')+'</details>'+
   '<details><summary>このタブの自動検出 · '+fmt(warnings.reduce((n,w)=>n+w.count,0),'件')+'</summary>'+
   note('端末内の対戦・観戦中の警告です。実戦の一致率には含めません。')+
@@ -555,7 +577,7 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
      const valid=()=>turn===generation&&allowed&&dialog===el&&host.isConnected;
      const paint=(message='',open=false)=>{
       host.innerHTML=reviewPanel(reviewRows,diagnosticCounts());
-      const details=host.querySelector('details');
+      const details=host.querySelector('details:not(.duel-versions)');
       details.open=open;
       host.querySelector('[role=status]').textContent=message;
       const field=host.querySelector('[type=file]');
@@ -569,6 +591,15 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
         paint('実戦記録を読み込みました。',true);
        }catch{if(valid())paint('形式、重複、判定と公式Q&AのURLを確認してください（4MBまで）。',true);}
       };
+      for(const select of host.querySelectorAll('[data-case]'))select.onchange=()=>{
+       if(!valid())return;
+       const row=reviewRows.find(r=>r.id===select.dataset.case&&r.verdict==='incorrect');
+       if(!row||!['investigating','resolved'].includes(select.value))return;
+       row.resolution=select.value;
+       const fixed=reviewRows.filter(r=>r.verdict==='incorrect'&&r.resolution==='resolved').length;
+       select.closest('details').querySelector('summary').textContent='調査中 '+(reviewRows.filter(r=>r.verdict==='incorrect').length-fixed)+'件 ・ 修正済み '+fixed+'件';
+       host.querySelector('[role=status]').textContent='状態を変更しました。終了前に記録を書き出してください。';
+      };
       const download=host.querySelector('[data-review-download]');
       if(download)download.onclick=()=>{
        if(!valid())return;
@@ -577,6 +608,10 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
        a.download='duel-reviews.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
       };
       const form=host.querySelector('form');
+      if(form)form.elements.namedItem('id').onchange=e=>{
+       const row=reviewRows.find(x=>x.id===e.target.value);
+       if(valid()&&row)form.querySelector('[data-review-facts]').textContent=reviewEvidence(row);
+      };
       if(form)form.onsubmit=e=>{
        e.preventDefault();e.stopPropagation();if(!valid())return;
        const {id,qa,verdict}=Object.fromEntries(new FormData(form));

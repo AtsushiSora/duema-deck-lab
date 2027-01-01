@@ -618,7 +618,7 @@ function zoneSelection({s,e,t,op,p,q,v,id,next,at,logged,moved}){
 }
 
 function battleTarget({s,a,e,t,op,p,q,v,id,events,next,at,logged,moved}){
- if(op==='g15_PeaceElement'&&id&&s.g26Extreme?.[q]){
+ if(op==='g15_PeaceElement'&&id&&(s.g26Extreme?.[q]||at('battle',id,q)?.g19Protected)){
   const target=at('battle',id,q);
   if(target&&e.isCreature(s,target)){
    const serial=target.incarnation;
@@ -925,6 +925,7 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
  if(op==='g25_PegUse'&&id){
   assert.ok(t.selected.includes(id)&&at('mana',id));
   const rest=t.selected.filter(uid=>uid!==id);
+  const chosen=at('mana',id),wasTapped=chosen.tapped;
   return ()=>{
    if(next()?.op==='g25_PegEnter'){
     assert.equal(next().target,id);
@@ -933,7 +934,17 @@ function summon({s,a,e,t,op,p,v,id,events,next,at,logged,moved,top}){
     return;
    }
    if(next()?.op==='g25_PegBase')return false;
-   moved('mana','battle',id);
+   if(logged('entryReplace',chosen.cardId)&&at('mana',id)){
+    assert.equal(at('mana',id).tapped,wasTapped);
+    assert.ok(!at('battle',id));
+   }else moved('mana','battle',id);
+   if(next()?.op==='g15_SmaxKeep'){
+    const choices=s.decision.choices.map(x=>x.value);
+    assert.ok(choices.includes(id)&&choices.length>=2);
+    assert.ok(choices.every(key=>at('battle',key)));
+    for(const key of rest)assert.ok(at('mana',key));
+    return;
+   }
    if(rest.length)assert.deepEqual(next()?.selected,rest);
   };
  }

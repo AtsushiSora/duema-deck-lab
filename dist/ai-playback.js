@@ -3,26 +3,36 @@ import {externalFactInput2742} from './external-facts2742.js';
 import {displayTurn} from './turn-count.js';
 import {shieldCards} from './shield-state.js';
 import {gameFinished,card,getLegalActions,chooseAI,step} from './engine.js';
-import {createAIDecision} from './ai-decision.js?v=0.722.144';
+import {createAIDecision} from './ai-decision.js?v=0.722.145';
 
 export const AI_SPEEDS={slow:{label:'ゆっくり',delay:3000},normal:{label:'標準',delay:2000},fast:{label:'速い',delay:700},fastest:{label:'最速',delay:200}};
 export const aiSpeedLabel=speed=>(AI_SPEEDS[speed]||AI_SPEEDS.normal).label;
-const visible=x=>!x.faceDown&&!x.hidden;
+const visible=x=>!x.faceDown&&!x.hidden&&!x.sealed;
 const rows=(p,player)=>['battle','mana','grave','extra'].flatMap(zone=>(p[zone]||[]).filter(visible).map(x=>({player,zone,uid:x.uid,cardId:x.cardId}))).concat((p.shields||[]).flatMap(shieldCards).filter(x=>x.faceUp).map(x=>({player,zone:'shields',uid:x.uid,cardId:x.cardId})));
 // Only public identities and counts enter presentation snapshots. Draws stay anonymous.
 export function aiPublicSnapshot(s){return {actions:s.actions,turn:s.turn,round:displayTurn(s),logIndex:s.log.length,players:s.players.map((p,player)=>({cards:rows(p,player),deck:p.deck.length,hand:p.hand.length,mana:p.mana.length,grave:p.grave.length,shields:p.shields.length,battle:p.battle.length}))};}
 const cueKeys=(snapshot,id)=>snapshot.players.flatMap(p=>p.cards.filter(x=>x.cardId===id&&x.zone==='battle').map(x=>`creature:${x.player}:${x.uid}`));
 export function aiActionCue(s,a,{spectator=false}={}){
- const actor=a.player??1,other=1-actor,subject=spectator?'CPU '+(actor+1):'相手',snapshot=aiPublicSnapshot(s),source=snapshot.players.flatMap(p=>p.cards).find(x=>x.uid===a.uid),cardId=source?.cardId||null,keys=cardId?cueKeys(snapshot,cardId):[];
+ const actor=a.player??1,other=1-actor,subject=spectator?'CPU '+(actor+1):'相手',snapshot=aiPublicSnapshot(s),source=snapshot.players.flatMap(p=>p.cards).find(x=>x.uid===a.uid),cardId=source?.cardId||null,keys=source?.zone==='battle'?['creature:'+source.player+':'+source.uid]:[];
  let text=subject+'が能力の選択を行います',zones=[];
  if(a.kind==='charge'){text=subject+'がカードをマナに置きます';zones=[actor+':mana'];}
  else if(a.kind==='galaxyShield'){text=subject+'がギャラクシールドで表向きのシールドに置きます';zones=[actor+':shields'];}
  else if(a.kind==='pandora'){text=subject+'がパンドラ・シフトで超次元ゾーンへ置きます';zones=[actor+':extra'];}
  else if(a.kind==='play')text=source?`${subject}が「${card(cardId).name}」を使います`:subject+'がカードを使います';
+ else if(['block','guardman'].includes(a.kind)&&source){
+  text=subject+'が「'+card(cardId).name+'」で'+(a.kind==='block'?'ブロックします':'攻撃を引き受けます');
+  const enemy=s.players[other].battle.find(x=>x.uid===s.attack?.attacker&&visible(x));
+  if(enemy)keys.push('creature:'+other+':'+enemy.uid);
+ }
+ else if(a.kind==='effect'&&Array.isArray(a.targets)){
+  const targets=a.targets.flatMap(t=>snapshot.players[t?.player]?.cards.filter(x=>x.zone==='battle'&&x.uid===t.uid)??[]);
+  for(const x of targets)keys.push('creature:'+x.player+':'+x.uid);
+  if(targets.length)text=subject+'が「'+card(targets[0].cardId).name+'」'+(targets.length>1?'ほか'+(targets.length-1)+'体':'')+'を選択';
+ }
  else if(a.kind==='attack'){
   text=`${subject}の「${source?card(cardId).name:'クリーチャー'}」が攻撃します`;
   if(a.target==='player'){if(a.shield)keys.push(`shield:${other}:${a.shield}`);else keys.push('player:'+other);text+=' → '+(spectator?'CPU '+(other+1):'あなた')+(s.players[other].shields.length?'のシールド':'へダイレクトアタック');}
-  else {const target=s.players[other].battle.find(x=>x.uid===a.target);if(target){keys.push(`creature:${other}:${target.uid}`);text+=` → 「${card(target).name}」`;}}
+  else {const target=s.players[other].battle.find(x=>x.uid===a.target&&visible(x));if(target){keys.push(`creature:${other}:${target.uid}`);text+=` → 「${card(target).name}」`;}}
  }
  else if(a.kind==='skipCharge')text=subject+'がマナに置かずに進みます';
  else if(a.kind==='toAttack')text=subject+'が攻撃のステップに進みます';
@@ -34,6 +44,12 @@ export function aiActionCue(s,a,{spectator=false}={}){
  const defense=['block','guardman'].includes(a.kind)&&s.attack&&actor===1-s.active&&s.players[actor].battle.some(x=>x.uid===a.uid&&visible(x))?{kind:a.kind,player:actor,uid:a.uid,attacker:s.attack.attacker,actions:s.actions}:null;
  const cue={label:subject+'の行動',text,cardId,keys,zones,turn:s.turn,round:displayTurn(s),stage:'before',...(defense?{attackDefense:defense}:{})};
  return spectator?beforeMove(s,a,cue,card):cue;
+}
+function resultKeys(before,after,id,player){
+ const keys=cueKeys(after,id).filter(k=>k.startsWith('creature:'+player+':'));
+ const previous=new Set(cueKeys(before,id));
+ const added=keys.filter(k=>!previous.has(k));
+ return added.length?added:keys.length===1?keys:[];
 }
 export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
  const after=aiPublicSnapshot(s),publicIds=new Set([...before.players,...after.players].flatMap(p=>p.cards.map(x=>x.cardId)));
@@ -58,7 +74,7 @@ export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
   // Never attach a private card thumbnail, even if a log contains its internal ID.
   const zoneMap={draw:['deck','hand'],charge:['mana'],ramp:['mana'],break:['shields'],shieldAdd:['shields'],exLifeAdd:['shields'],leave:['battle','grave'],play:['battle'],search:['hand']};
   const zones=zoneMap[e.type]?.map(z=>`${e.player}:${z}`)||changes;
-  return {label:spectator?'CPU '+(e.player+1)+'の行動の結果':e.player===1?'相手の行動の結果':'あなたの場の変化',text,cardId,keys:cardId?cueKeys(after,cardId):[],zones,turn:e.turn,round:displayTurn(e),stage:'result'};
+  return {label:spectator?'CPU '+(e.player+1)+'の行動の結果':e.player===1?'相手の行動の結果':'あなたの場の変化',text,cardId,keys:cardId?resultKeys(before,after,cardId,e.player):[],zones,turn:e.turn,round:displayTurn(e),stage:'result'};
  });
 }
 

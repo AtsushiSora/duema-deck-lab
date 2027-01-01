@@ -413,6 +413,10 @@ export function followupExpectation(s,a,e){
    const field=same('battle');
    return ()=>{field();assert.ok(!has('gaiaSummon',p)&&!has('play',p));};
   }
+  if(op==='g38_Party'&&!t.selected.length){
+   const field=ids(zone('battle',q));
+   return ()=>{assert.deepEqual(ids(zone('battle',q)),field);assert.notEqual(next()?.op,'g38_PartySend');};
+  }
   if(op==='g38_Party')return ()=>assert.deepEqual(follow('g38_PartySend',q).selected,t.selected);
   if(op==='g50_HadoukSuper')return ()=>assert.ok(follow('g50_OrderBottom').ids.length);
   if(op==='g50_Egg'){

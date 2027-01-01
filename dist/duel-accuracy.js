@@ -41,18 +41,34 @@ function breakdown(rows,label){
  }));
 }
 
+// Only retain numerical evidence. Never import raw boards, notes or identities.
+function evidence(s){
+ const out={},count=n=>Number.isSafeInteger(n)&&n>=0&&n<=10000;
+ if(count(s.turn)&&s.turn)out.turn=s.turn;
+ const pair=(x,f)=>Array.isArray(x)&&x.length===2&&x.every(f);
+ if(s.mode==='online'&&pair(s.shields,count))out.shields=[...s.shields];
+ const zones=['hand','deck','battle','shields','mana','grave'];
+ if(s.mode==='offline'&&[s.before,s.after].every(arr=>pair(arr,p=>zones.every(k=>count(p?.[k]))))){
+  for(const key of ['before','after'])out[key]=s[key].map(p=>Object.fromEntries(zones.map(z=>[z,p[z]])));
+ }
+ return out;
+}
 export function adjudicate(samples,decisions){
  const cases=new Map(),used=new Set();
  for(const s of samples){
   check(s.format==='duema-review'&&s.formatVersion===1&&s.source==='human'&&s.verdict==='pending'&&['online','offline'].includes(s.mode),'Expected an ungraded sample');
   check(!cases.has(s.id),'Repeated sample');
   const version=typeof s.version==='string'&&/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(s.version)?s.version:null;
-  cases.set(s.id,{id:s.id,mode:s.mode,source:'human',verdict:'pending',version,
+  cases.set(s.id,{id:s.id,mode:s.mode,source:'human',verdict:'pending',version,...evidence(s),
    action:kinds.has(s.action)?s.action:'other'});
  }
- for(const {id,verdict,qa,critical} of decisions){
+ for(const {id,verdict,qa,critical,resolution} of decisions){
   check(cases.has(id)&&!used.has(id)&&['correct','incorrect'].includes(verdict),'Missing, duplicate or invalid decision');
   used.add(id);Object.assign(cases.get(id),{verdict,qa,critical});
+  if(resolution!==undefined){
+   check(verdict==='incorrect'&&['investigating','resolved'].includes(resolution));
+   cases.get(id).resolution=resolution;
+  }
  }
  const rows=[...cases.values()];
  const summary=reviews(rows);
@@ -78,7 +94,10 @@ export function importReviews(previous,text){
   const old=byId.get(r.id);
   if(old){
    check(old.mode===r.mode&&(!r.action||!old.action||r.action===old.action)&&(!old.version||!r.version||old.version===r.version));
+   const prev=evidence(old),next=evidence(r);
+   for(const key of Object.keys(next))if(key in prev)check(JSON.stringify(prev[key])===JSON.stringify(next[key]));
    if(r.verdict==='pending')continue;
+   if(old.resolution==='resolved'&&r.resolution==='investigating')throw Error('Conflicting status');
    check(old.verdict==='pending'||(old.verdict===r.verdict&&old.qa===r.qa&&old.critical===r.critical));
   }
   byId.set(r.id,{...old,...r});

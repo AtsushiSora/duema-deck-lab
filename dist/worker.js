@@ -1,6 +1,6 @@
-import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.144';
-import {simulationSlot} from './simulation-progress.js?v=0.722.144';
-import {simulationBatch} from './simulation-batch.js?v=0.722.144';
+import {setCards,runGame,runSummary,aggregate} from './engine.js?v=0.722.145';
+import {simulationSlot} from './simulation-progress.js?v=0.722.145';
+import {simulationBatch} from './simulation-batch.js?v=0.722.145';
 
 function play(data,index){
  const opponent=data.opponents[Math.floor(index/data.count)];

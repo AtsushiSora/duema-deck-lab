@@ -517,6 +517,8 @@ export function zoneExpectation(s,a,e){
    const bounce=s.players[1-p].battle.some(c=>!c.sealed&&!c.faceDown&&e.card(c).g1112UnpaidBounce);
    if(!at(from,id)||from===to)return;
    const picked=[...t.selected,id];
+   const graveInstead=from==='grave'&&to==='mana'&&s.active===p&&s.players[1-p].battle.some(x=>
+    !x.sealed&&!x.faceDown&&e.isCreature(s,x)&&e.effectiveCard(x,s).ningyo);
    const wasTapped=at(from,id).tapped;
    const life=at(from,id).incarnation||0,serial=at(from,id).zoneSerial||0;
    return ()=>{
@@ -542,6 +544,10 @@ export function zoneExpectation(s,a,e){
       assert.deepEqual(pending.selected,picked);
       assert.ok(picked.includes(pending.target)&&at(from,id));
      }else assert.equal(pending.uid??pending.target,id);
+    }else if(graveInstead){
+     assert.ok(!at('mana',id));
+     assert.equal(at('grave',id)?.zoneSerial,serial+1);
+     assert.equal(s.players[p].grave.at(-1).uid,id);
     }else if(from==='grave'&&to==='battle'&&at('grave',id)?.incarnation===life+1){
      // A revived creature can be destroyed immediately by a continuous power reduction.
      const returned=at('grave',id);
@@ -618,6 +624,13 @@ export function zoneExpectation(s,a,e){
   }
   if(transfers.has(op)){
    const [from,to,opponent]=transfers.get(op),who=opponent?1-p:p;
+   if(op==='g12ManaLook'&&at('deck',id)&&s.players.some(side=>side.battle.some(x=>!x.faceDown&&!x.sealed&&e.effectiveCard(x,s).deckRedirect))){
+    const rest=t.uids.filter(x=>x!==id);
+    return ()=>{
+     moved('deck','grave',id);
+     if(rest.length)assert.deepEqual(next()?.uids,rest);
+    };
+   }
    if(at(from,id,who))return ()=>{
     if(op==='g28_PizzaPick'&&next()?.op==='g28_Deploy')return assert.ok(next().uid===id&&next().origin===from&&at(from,id,who));
     if(op==='g28_ManaDeploy'&&at('hand',id,who))return assert.ok(!at(from,id,who)&&logged('enter',a.cardId)&&logged('leave',a.cardId));

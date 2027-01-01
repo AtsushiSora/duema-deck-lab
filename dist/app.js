@@ -2,9 +2,9 @@ import {localReview} from './duel-review.js?v=0.722.143';
 import {bindDuelBoard,bindDuelOnline,duelPrefs,duelSettings,storeDuelPref,practicePicker,rememberPractice,rewindPractice,modeHeadline,unlockDuelSound,observeDuelFeedback} from './battle-enhancements.js?v=0.722.143';
 import {attackOverlayHTML} from './manual-ui.js';
 import {selectionProgressModel} from './selection-progress.js';
-import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
+import {createMatchEffects} from './duel-presentation.js?v=0.722.145';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
-import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
+import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.145';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
 import {homeNotice,tracking,streakGroup} from './insights.js?v=8';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
@@ -13,16 +13,16 @@ import {honorBadge,honorSyncHTML} from './honor-ui.js';
 import {equipHonor,equippedHonor,unlockHonors,findHonor} from './honor-book.js';
 import {collectionHTML} from './honor-ui.js';
 import {loadCareer,storeCareer,rememberDeck,arrangeDecks,moveDeck,commonPairs,winLine,cpuRank,rankedOpponent,recordCareer,careerMatch,careerSummary,sampleHand,boardCounts} from './lab-career.js?v=0.722.128';
-import {libraryStyles,libraryCategories,librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches,rememberOpponent,recentOpponents,sortLibrary,conquestStatus,conquestProgress} from './deck-library.js?v=0.722.144';
-import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest,streakReport} from './endurance.js?v=0.722.144';
+import {libraryStyles,libraryCategories,librarySources,libraryIndex,libraryProfile,libraryScore,libraryMatches,rememberOpponent,recentOpponents,sortLibrary,conquestStatus,conquestProgress} from './deck-library.js?v=0.722.145';
+import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest,streakReport} from './endurance.js?v=0.722.145';
 import {arenaController} from './arena-client.js';
 import {bindOnlineClocks,arenaPanel,arenaBanner,arenaTools,arenaPerson,arenaReport} from './arena-ui.js';
 import {matchups,personalBest,recipeComparison} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
-import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.144';
-import {diagnosticText,diagnosticCounts,reportDiagnostic,duelSummary,canReviewLast,manualReviewSample,onlineReview} from './duel-diagnostic.js?v=0.722.138';
-import {createSimulationStore} from './simulation-progress.js?v=0.722.144';
+import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.145';
+import {diagnosticText,diagnosticCounts,reportDiagnostic,duelSummary,canReviewLast,manualReviewSample,onlineReview,publicReportCard,rememberManualCounts,manualSamples,onlineSamples,linkReviewEvents} from './duel-diagnostic.js?v=0.722.145';
+import {createSimulationStore} from './simulation-progress.js?v=0.722.145';
 import {fit,changedRows,pairedRuns,describeStats} from './guide-lab.js?v=0.722.138';
 import {MANA_ORIENTATIONS,readManaOrientation,saveManaOrientation,applyManaOrientation,manaOrientationSettingsHTML} from './battle-mana-orientation.js?v=0.722.90';
 import {battleGuideSettingsHTML} from './battle-guide-settings.js';
@@ -48,10 +48,10 @@ import {cardPrinting,cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDec
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
 import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.139';
-import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.144';
+import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,analyzeStrongestTarget,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.145';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch,simulationPlan} from './recent-match.js?v=0.722.105-short';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.144';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.145';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.128';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -68,8 +68,8 @@ import {TOURNAMENT_SIZES,selectTournamentParticipants,createLocalTournament,vali
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.144';
-import {createCardArt} from './card-art.js?v=0.722.144';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.145';
+import {createCardArt} from './card-art.js?v=0.722.145';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterCleared,characterEraCleared,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterCoverId,characterChallengeHTML} from './character-challenge.js';
 import {resolveHeroDecks,resolveRivalDecks,challengeOptions,recordHeroResult} from './hero-challenge.js';
@@ -77,7 +77,7 @@ import {recordManualVictory,recordManualResult,manualResultSummary,isOpponentDef
 import {shortEvent,deckNameForDisplay} from './tournament-deck-names.js';
 import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?v=0.722.120';
 import {shieldCards} from './shield-state.js';
-import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.144';
+import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.145';
 import {createOnlineClient} from './online.js';
 import {inviteRoom,friendNote,lobbyShortcut,onlineScreenHTML,queueStatus,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=reach3';
 import {createAccountClient} from './account.js';
@@ -86,10 +86,10 @@ import {mergeAccountSnapshot} from './account-data.js';
 import {preferredHandFace,handCardModel} from './hand-ui.js?v=0.722.139';
 import {bindFittedBoard,pageWindow} from './board-fit.js';
 import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} from './battle-visuals.js?v=0.722.42';
-import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.144';
+import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createDeckValidator,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.145';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.144';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.145';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {findMatchingDeck,prepareDeckCopy} from './deck-copy.js';
@@ -250,7 +250,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=12').then(({createMaster})=>{
+  pending=import('./master.js?v=13').then(({createMaster})=>{
    masterMenu=createMaster({diagnosticCounts,token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -566,6 +566,8 @@ function shell(html){
   matchEffects(root,remote?onlineState.room?.code:battle,currentGame,{
    avatars:()=>remote?roomAvatars(onlineState.room,activeProfile()):battle?.spectator?null:[activeProfile(),{icon:'king'}],
    online:remote,revision:remote?onlineState.room?.revision:0,seat:mySeat,lookup:battleCard,
+   event:remote&&onlineState.feedback?.revision===onlineState.room?.revision?
+    onlineState.feedback?.items?.findLast(x=>x.action):null,
    streak:!remote&&!!battle?.enduranceResult?.record,skip:restoringPage||!!(!remote&&battle?.practiceScenario)
   });
  }
@@ -1507,7 +1509,7 @@ function runStrongestBuilder(job){
   else if(data.type==='done'){if(!!data.build?.expert!==job.expert||!validStrongestBuild(data.build,job.target,job.learning)){receive({type:'error',message:'構築したデッキの対応状況を確認できませんでした'});return;}strongestWorker?.terminate();strongestWorker=null;job.status='done';saved.strongestCPUBuilds=[data.build,...(saved.strongestCPUBuilds||[]).filter(x=>x.key!==job.key||!!x.expert!==job.expert)].slice(0,6);persist();render();}
   else if(data.type==='error'){strongestWorker?.terminate();strongestWorker=null;job.status='error';job.error=data.message||'構築できませんでした。再構築してください。';render();}
  };
- try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.144',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
+ try{if(typeof Worker==='undefined'){receive({type:'done',build:buildStrongestCPU(job.target,seeds,battleCards,{expert:job.expert,learning:job.learning,previousBuild:job.previousBuild})});return;}const worker=strongestWorker=new Worker(new URL('./strongest-cpu-worker.js?v=0.722.145',import.meta.url),{type:'module'});worker.onmessage=({data})=>receive(data);worker.onerror=()=>receive({type:'error',message:'構築処理を読み込めませんでした。再構築してください。'});worker.postMessage({target:job.target,seeds,cards:battleCards,expert:job.expert,learning:job.learning,previousBuild:job.previousBuild});}catch(e){receive({type:'error',message:e.message});}
 }
 function startStrongestBattle(){
  const d=myDeck(),build=d&&strongestBuildFor(d);if(!d||!build||validateDeck(d).length){toast('デッキの内容を確認してから、専用対策デッキを構築してください');render();return;}
@@ -1985,7 +1987,7 @@ function advanceLocalTournament(){
  const t=activeTournament();if(!t||t.champion||tournamentWorker)return;const observed=tournamentSpectatorCheckpoint();if(observed){startTournamentSpectatorMatch(t.id,observed.matchId);return;}if(tournamentCheckpoint()){startTournamentHumanMatch();return;}
  const round=currentTournamentRound(t),jobs=round.filter(m=>m.winner===null&&!m.players.includes('human')).map(m=>({...m,decks:m.players.map(id=>t.players.find(p=>p.id===id).deck)}));
  if(!jobs.length){startTournamentHumanMatch();return;}
- const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.144',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
+ const owner=t.id,instance=new Worker(new URL('./tournament-worker.js?v=0.722.145',import.meta.url),{type:'module'});tournamentWorker=instance;view='tournament';render();
  const fail=message=>{if(tournamentWorker!==instance)return;stopTournamentWorker();toast('CPU対戦を進められませんでした：'+message);};
  instance.onmessage=({data})=>{if(tournamentWorker!==instance||activeTournament()?.id!==owner)return;
   if(data.type==='result'){try{const current=activeTournament(),m=current.rounds.flat().find(m=>m.id===data.matchId);if(!m||!([0,1].includes(data.winner)||data.winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(data.outcome?.kind)))throw Error('対戦結果を確認してください');saved.localTournament=recordTournamentMatch(current,m.id,data.winner===null?null:m.players[data.winner],data.reason,data.outcome);persist();if(view==='tournament')render();}catch(e){fail(e.message);}}
@@ -2108,7 +2110,7 @@ function runSimulationWorker(){
  refreshSimulationUI();
  try{
   const lanes=simulationLanes(r.total-r.completed,globalThis.navigator);
-  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.144',import.meta.url),{type:'module'}),lanes,aggregate);
+  const instance=simulationPool(()=>new Worker(new URL('./worker.js?v=0.722.145',import.meta.url),{type:'module'}),lanes,aggregate);
   worker=instance;
   instance.onmessage=({data})=>{
    if(worker!==instance||running!==r)return;
@@ -2242,13 +2244,17 @@ function showManualStatus(player,uid){
  const choice=!battle.spectator&&boardChoice(s,manualUI,player,'battle',uid),attack=!battle.spectator&&!player&&controls.actions.some(a=>a.player===0&&a.kind==='attack'&&a.uid===uid);
  showDialog('カードの状態',creatureStatusHTML(s,player,uid,{art})+graveSummonStatusHTML(s,player,uid)+(hyper?`<p class="small mt16">${esc(hyper.reason)}</p>`:''),`${rinne?rinneActionHTML(rinne,controls.context):''}${stay?`<button class="btn primary" data-action="battle-step" data-index="${stay.id}">ステイ・バーストを使う</button>`:''}${!battle.spectator&&player===0&&hyper?.action?`<button class="btn primary" data-action="battle-step" data-index="${hyper.action.id}">${hyper.need===2?'OVERハイパー化する':'ハイパー化する'}</button>`:''}${choice||attack?`<button class="btn primary" data-action="manual-creature" data-player="${player}" data-uid="${esc(uid)}">${choice?'このカードを選ぶ':'攻撃先を選ぶ'}</button>`:''}${m.id?`<button class="btn" data-action="card-detail" data-id="${esc(m.id)}" data-art-id="${esc(artId)}">能力を見る</button><button class="btn" data-action="battle-report-card" data-id="${esc(m.id)}" data-art-id="${esc(artId)}">不具合を記録</button>`:''}<button class="btn" data-action="close-dialog">盤面に戻る</button>`);
 }
+function exportSamples(rows){
+ if(!rows.length)return toast('保存できる操作はありません');
+ download('duema-reviews-'+rows[0].id+'.jsonl',rows.map(r=>JSON.stringify(r)).join('\n'));
+}
 function currentDiagnostic(){
  return reportDiagnostic(battle,aiPlaybackBattle===battle?aiPlayback?.snapshot():null);
 }
 function showBattleReport(artId){
  if(!battle)return;const s=battle.state,last=battle.recentActions?.at(-1);
  const issue=currentDiagnostic();
- showDialog('不具合報告用に保存',`${issue?`<p class="notice" role="status">${esc(diagnosticText[issue])} 記録に含めます。</p>`:''}<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${canTransferReport()?`<label class="lab-board-report"><input type="checkbox" id="lab-include-board"> 盤面の枚数をフォームに添付する<small>${esc(boardCounts(battle))}</small></label>`:''}${reportFormEntry('note',reportCardId?card(reportCardId):null,artId)}<details class="mt16"><summary>個人情報を含まない検証用の集計</summary><p class="small">直近60操作までの種類別件数・異常の種類・アプリの版だけを端末に保存します。メモ・カード名・デッキ・アカウント情報は含みません。自動送信はありません。</p><button class="btn" data-action="save-duel-summary">同意して集計だけを保存</button>${canReviewLast(battle)?'<p class="small">直前の自分の操作を照合する場合は、操作の種類・ターン・前後の各ゾーンの枚数・版・無作為な照合番号を別ファイルに保存できます。送信はしません。</p><button class="btn" data-action="save-duel-review">同意して直前の操作を保存</button>':''}</details><details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
+ showDialog('不具合報告用に保存',`${issue?`<p class="notice" role="status">${esc(diagnosticText[issue])} 記録に含めます。</p>`:''}<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${canTransferReport()?`<label class="lab-board-report"><input type="checkbox" id="lab-include-board"> 盤面の枚数をフォームに添付する<small>${esc(boardCounts(battle))}</small></label>`:''}${reportFormEntry('note',reportCardId?card(reportCardId):null,artId)}<details class="mt16"><summary>個人情報を含まない検証用の集計</summary><p class="small">直近60操作までの種類別件数・異常の種類・アプリの版だけを端末に保存します。メモ・カード名・デッキ・アカウント情報は含みません。自動送信はありません。</p><button class="btn" data-action="save-duel-summary">同意して集計だけを保存</button>${canReviewLast(battle)?'<p class="small">直前の自分の操作を照合する場合は、操作の種類・ターン・前後の各ゾーンの枚数・版・無作為な照合番号を別ファイルに保存できます。送信はしません。</p><button class="btn" data-action="save-duel-review">同意して直前の操作を保存</button>':''}${!battle.spectator&&!battle.practice?'<p class="small">直近60操作のうち、この画面で確定した自分の操作の種類・ターン・前後の枚数・版・照合番号のみ。自動送信なし。</p><button class="btn" data-action="save-duel-batch">同意して自分の操作をまとめて保存</button>':''}</details><details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
 }
 function saveBattleReport(){
  if(!battle)return;const report=createBattleReport(battle,{appVersion:APP_VERSION,engineVersion:ENGINE_VERSION,rules:RULE_VERSION,aiVersion:AI_VERSION,note:$('#battle-report-note')?.value||'',viewport:{width:window.innerWidth,height:window.innerHeight}});
@@ -2524,7 +2530,7 @@ async function humanAction(i,confirmed=false,number=undefined,officialQrReading=
  if(!confirmed&&manualChoiceNeedsReview(s,a,legal)){manualUI.choiceReview=prepareManualChoiceReview(s,a);closeDialog();render();return;}
  if(!confirmed&&confirmEndTurn(s,a,legal)){manualUI.confirm=a.id;manualUI.endReviewToken=globalThis.crypto.randomUUID();manualUI.mobilePanel='actions';render();return;}
  if(battle.practice&&s.decision?.type!=='manaPayment'){battleUndo.push(clone(s));battleUndo=battleUndo.slice(-20);}
- const playback=ensureAIPlayback(),before=playback.capture();playback.reset();sampleHand(battle,a);recordBattleAction(battle,a,{manualMana:true,...(officialQrReading?{officialQrReading}:{})},step);playback.recordHuman(before);selectedHand=null;manualUI={...newBattleUI(),zoom:manualUI.zoom,zoomOpen:manualUI.zoomOpen,zoomScroll:manualUI.zoomScroll,aiSpeed:manualUI.aiSpeed,fast:manualUI.fast,logOpen:manualUI.logOpen,logFilter:manualUI.logFilter,logLimit:manualUI.logLimit,choiceOrigin:manualUI.choiceOrigin,choiceContext:manualUI.choiceContext};closeDialog();render();scheduleAI();
+ const playback=ensureAIPlayback(),before=playback.capture();playback.reset();sampleHand(battle,a);recordBattleAction(battle,a,{manualMana:true,...(officialQrReading?{officialQrReading}:{})},step);rememberManualCounts(battle);playback.recordHuman(before);selectedHand=null;manualUI={...newBattleUI(),zoom:manualUI.zoom,zoomOpen:manualUI.zoomOpen,zoomScroll:manualUI.zoomScroll,aiSpeed:manualUI.aiSpeed,fast:manualUI.fast,logOpen:manualUI.logOpen,logFilter:manualUI.logFilter,logLimit:manualUI.logLimit,choiceOrigin:manualUI.choiceOrigin,choiceContext:manualUI.choiceContext};closeDialog();render();scheduleAI();
 }
 function showManualShields(player,page=0){if(!battle)return;const model=manualShieldModel(battle.state,manualUI,player);if(!model)return;const pane=pageWindow(model.actions,page,8);showDialog(`${player?'相手':'自分'}のシールド · ${model.groups.length}つ`,`<p class="small mb16">緑色の番号を選べます。複数のシールドは下の操作から選びます。</p><div class="shield-picker-grid">${model.groups.map(g=>`<article><button class="shield-picker-tile ${g.action?'is-target':''}" ${g.action?`data-action="battle-step" data-index="${g.action.id}"`:'disabled'} aria-label="シールド${g.number}${g.action?'を選ぶ':''}"><strong>${g.number}</strong>${g.count>1?`<span>${g.count}枚の束</span>`:''}${g.ex?'<span>EXライフ</span>':''}</button>${g.faceUp.map(c=>`<button class="shield-picker-face" data-action="card-detail" data-id="${esc(c.id)}">${esc(c.name)}</button>`).join('')}</article>`).join('')||'<p class="small">シールドはありません。</p>'}</div>${pane.items.length?`<h3 class="mt24">選べる操作</h3><div class="shield-picker-actions mt16">${pane.items.map(a=>`<button class="btn" data-action="battle-step" data-index="${a.id}">${esc(a.label)}</button>`).join('')}</div>`:''}`,`${pane.pages>1?`<button class="btn" data-action="manual-shields" data-player="${player}" data-page="${pane.index-1}" ${pane.index===0?'disabled':''}>前へ</button><span>${pane.index+1} / ${pane.pages}</span><button class="btn" data-action="manual-shields" data-player="${player}" data-page="${pane.index+1}" ${pane.index+1>=pane.pages?'disabled':''}>次へ</button>`:''}<button class="btn primary" data-action="close-dialog">盤面に戻る</button>`);}
 function showManualField(player,page=0){if(!battle||![0,1].includes(player))return;const s=battle.state,m=manualModel(s,manualUI),pane=pageWindow(s.players[player].battle,page,manualUI.choicePageSize||4);showDialog(`${player?'相手':'自分'}の場 · ${s.players[player].battle.length}体`,`<div class="manual-field-list">${pane.items.map(x=>{const c=card(x),selectable=boardChoice(s,manualUI,player,'battle',x.uid)||(m.human&&!player&&m.actions.some(a=>a.kind==='attack'&&a.uid===x.uid));return `<article>${art(c.id)}<div class="grow"><strong>${esc(c.name)}</strong><small>${x.g2694NameIgnored?'名前指定で無視中':x.sealed?'封印 '+(s.players[player].seals||[]).filter(y=>y.sealOf===x.uid).length+'枚':c.type==='gear'?'クロスギア · '+(x.crossedTo?'装備：'+esc(card(s.players[player].battle.find(y=>y.uid===x.crossedTo.uid))?.name||''):'未クロス'):c.type==='seed'?'タマシード':c.type==='artifact'?'アーティファクト':c.type==='field'?'フィールド':'パワー '+esc(power(x,false,s))} · ${x.tapped?'タップ中':'アンタップ'}${attackLocked(s,player,x)?' · 攻撃不可':''}</small></div><button class="btn sm" data-action="${selectable?'manual-creature':'manual-status'}" data-player="${player}" data-uid="${esc(x.uid)}">${selectable?'選ぶ':'状態'}</button>${selectable?`<button class="btn sm" data-action="manual-status" data-player="${player}" data-uid="${esc(x.uid)}">状態</button>`:''}<button class="btn sm" data-action="card-detail" data-id="${esc(c.id)}">能力</button>${x.under?.length?`<button class="btn sm" data-action="evolution-stack" data-player="${player}" data-uid="${esc(x.uid)}">${sourceCardLabel(x,isEvolution(x))}</button>`:''}</article>`;}).join('')||'<p class="small">クリーチャーはいません。</p>'}</div>`,`<button class="btn" data-action="manual-field" data-player="${player}" data-page="${pane.index-1}" ${pane.index===0?'disabled':''}>前へ</button><span>${pane.index+1} / ${pane.pages}</span><button class="btn" data-action="manual-field" data-player="${player}" data-page="${pane.index+1}" ${pane.index+1>=pane.pages?'disabled':''}>次へ</button><button class="btn primary" data-action="close-dialog">盤面に戻る</button>`);}
@@ -3308,9 +3314,12 @@ function previewOnlineReport(el){
   <p>${esc(draft.problem).replaceAll('\n','<br>')}</p>
   <p class="small">上記の公開情報だけを使います。フォームで不具合の内容を追記してください。ここでは送信されません。</p>
 
-  ${r.events[Number(el.dataset.id)].player===r.seat&&r.events[Number(el.dataset.id)].action?'<details><summary>照合用の記録を保存</summary><p class="small">操作の種類・ターン・シールド枚数・版・無作為な照合番号だけを端末に保存します。自動送信はありません。</p><button class="btn" id="online-save-review">同意して操作を保存</button></details>':''}
+  ${r.events[Number(el.dataset.id)].player===r.seat&&r.events[Number(el.dataset.id)].action?'<details><summary>照合用の記録を保存</summary><p class="small">操作の種類・ターン・シールド枚数・版・無作為な照合番号だけを端末に保存します。自動送信はありません。</p><button class="btn" id="online-save-review">同意して操作を保存</button><button class="btn" id="online-save-batch">同意してログ内の自分の操作をまとめて保存</button></details>':''}
   <p id="online-report-status" role="status"></p>${canTransferReport()?'<button class="btn primary" id="online-report-transfer">報告フォームに引き継ぐ</button>':'<p>上記をコピーしてフォームに貼り付けてください。</p>'+cardReportLink(c,draft.number)}`);
  const saveReview=$('#online-save-review'),reviewUser=accountState.user?.uid;
+ if(saveReview)$('#online-save-batch').onclick=()=>{
+  if(dialog.open&&view==='online'&&onlineState.room?.code===r.code&&onlineState.room.seat===r.seat&&accountState.user?.uid===reviewUser)exportSamples(onlineSamples(r,APP_VERSION));
+ };
  if(saveReview)saveReview.onclick=()=>{
   if(!dialog.open||view!=='online'||onlineState.room?.code!==r.code||onlineState.room?.seat!==r.seat||accountState.user?.uid!==reviewUser)return;
   const sample=onlineReview(r,Number(el.dataset.id),APP_VERSION);
@@ -3367,7 +3376,7 @@ function usesDedicatedRoomServer(){
 }
 async function initOnline(){arena?.visibility();await initAccount();if(usesDedicatedRoomServer())return;ensureOnlineClient().setActive(view==='online'&&!arena?.state.open);}
 function ensureOnlineClient(){
- if(!onlineClient)onlineClient=createOnlineClient({getNickname:currentNickname,onNickname:rememberNickname,getAvatar:activeProfile,onUsage:d=>arenaUsage(appLocalStorage(),d),onLobby:checkOnlineLobby,friendSource:friendEdition?()=>({metadata,edition:JSON.parse(friendEdition.textContent)}):null,onCatalogue:cards=>{validateFriendDeck=createDeckValidator(cards);},getToken:()=>accountClient.getIdToken(),watchRoom:(code,onUpdate,onError)=>accountClient.watchOnlineRoom(code,onUpdate,onError),onChange:state=>{const old=onlineState.room;if(state.error&&!onlineState.error)insightCount?.('error','online');onlineState=state;
+ if(!onlineClient)onlineClient=createOnlineClient({getNickname:currentNickname,onNickname:rememberNickname,getAvatar:activeProfile,onUsage:d=>arenaUsage(appLocalStorage(),d),onLobby:checkOnlineLobby,friendSource:friendEdition?()=>({metadata,edition:JSON.parse(friendEdition.textContent)}):null,onCatalogue:cards=>{validateFriendDeck=createDeckValidator(cards);},getToken:()=>accountClient.getIdToken(),watchRoom:(code,onUpdate,onError)=>accountClient.watchOnlineRoom(code,onUpdate,onError),onChange:state=>{const old=onlineState.room;if(state.error&&!onlineState.error)insightCount?.('error','online');linkReviewEvents(old,state.room);onlineState=state;
  if((old?.code!==state.room?.code||state.room?.phase!=='waiting')&&$('#dialog [data-room-qr]')){
   if(dialog.open)closeDialog();
   $('#dialog [data-room-qr]')?.remove();
@@ -4169,8 +4178,11 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-extra-methods')showManualMethods('extra',Number(el.dataset.page)||0);
  else if(action==='manual-target-list')showManualMethods('attack',Number(el.dataset.page)||0);
  else if(action==='manual-status')showManualStatus(Number(el.dataset.player),el.dataset.uid);
- else if(action==='battle-report'){reportCardId=null;showBattleReport();}
+ else if(action==='battle-report'){
+  reportCardId=publicReportCard(battle);showBattleReport();
+ }
  else if(action==='save-battle-report')saveBattleReport();
+ else if(action==='save-duel-batch'&&battle&&view==='manual'&&dialog.open)exportSamples(manualSamples(battle,APP_VERSION));
  else if(action==='save-duel-review'&&battle&&view==='manual'&&dialog.open){
   const sample=manualReviewSample(battle,APP_VERSION);
   if(sample)download('duema-review-'+sample.id+'.json',JSON.stringify(sample,null,2));

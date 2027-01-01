@@ -127,10 +127,26 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
     throw Object.assign(Error('参加したルームを再確認しています。'),{missingReply:true});
    const previous=state.room,same=!!room&&previous?.code===room.code;
    // A higher revision alone cannot confirm a move if its public board was truncated.
-   if(room?.phase==='playing'&&(room.game?.players!=null||same&&previous.game?.players)){
+   if((room?.phase==='playing'||room?.phase==='finished')&&(room.game?.players!=null||same&&previous.game?.players)){
     const players=room.game?.players;
-    if(!Array.isArray(players)||players.length!==2||!players.every(p=>Array.isArray(p?.battle)&&
-      ['handCount','deckCount','shieldCount'].every(k=>Number.isSafeInteger(p[k])&&p[k]>=0)))
+    const visible=new Set();
+    const valid=(p,i)=>{
+     if(!Array.isArray(p?.battle)||!['handCount','deckCount','shieldCount'].every(k=>Number.isSafeInteger(p[k])&&p[k]>=0))return false;
+     // Counts and arrays must come from the same snapshot, including at
+     // match end. A concealed hand never contains public card instances.
+     if((p.hand!==undefined||same&&previous.game?.players?.[i]?.hand)&&
+        (!Array.isArray(p.hand)||p.hand.length!==(room.seat===i?p.handCount:0)))return false;
+     if((p.shieldGroups!==undefined||same&&previous.game?.players?.[i]?.shieldGroups)&&
+        (!Array.isArray(p.shieldGroups)||p.shieldGroups.length!==p.shieldCount))return false;
+     for(const x of p.battle){
+      if(!x)return false;
+      if(x.uid==null||x.hidden||x.faceDown||x.sealed)continue;
+      if(visible.has(x.uid))return false;
+      visible.add(x.uid);
+     }
+     return true;
+    };
+    if(!Array.isArray(players)||players.length!==2||!players.every(valid))
      throw Object.assign(Error('盤面の情報が不足しています。再取得します。'),{missingReply:true});
    }
    if(same&&[0,1].includes(previous.seat)&&room.seat!==previous.seat)
@@ -214,6 +230,11 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
  const mutation=async(op,body={})=>{
   const generation=epoch,who=identity;
   if(!who||suspended&&state.room?.phase==='playing'||state.busy||submitting?.epoch===generation)return null;
+  if(unconfirmedOp&&Number.isSafeInteger(body.revision)){
+   // A tap on an unconfirmed board can request reconciliation only.
+   if(!reading&&state.retry?.automatic!==false)await refresh();
+   return null;
+  }
   const ticket={epoch:generation};
   submitting=ticket;
   try{

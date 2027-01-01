@@ -47,7 +47,7 @@ export function createMatchEffects(){
  let owner=null,last=null,layer=null,timer,remoteCode=null;
  const started=new WeakSet();
  function clear(){clearTimeout(timer);layer?.remove();layer=null;}
- return function sync(root,key,game,{online=false,revision=0,seat=0,lookup,avatars,streak=false,skip=false}={}){
+ return function sync(root,key,game,{online=false,revision=0,event=null,seat=0,lookup,avatars,streak=false,skip=false}={}){
   if(!game||!key){clear();owner=last=null;return;}
   const fresh=owner!==key,step=online?revision:game.actions;
   if(!fresh&&last.step===step){if(skip)clear();return;}
@@ -78,7 +78,9 @@ export function createMatchEffects(){
   else if(fresh&&!seen&&game.turn===1&&(online?revision<=2:step===0)){
    kind='opening';label=game.first===seat?'先攻　 VS　 後攻':'後攻　 VS　 先攻';
   }else if(prev){
-   const broken=!online&&log.slice(prev.logs).some(x=>x.type==='break');
+   // Never replay a stale public event on reconnect or after a skipped revision.
+   const changed=online&&step===prev.step+1?event:null;
+   const broken=online?changed?.signal==='break':log.slice(prev.logs).some(x=>x.type==='break');
    const lost=players.findIndex((p,i)=>p.shields<prev.players[i].shields);
    if(lost>=0){
     const delta=prev.players[lost].shields-players[lost].shields;
@@ -86,10 +88,10 @@ export function createMatchEffects(){
     target=root.querySelector((lost===seat?'.own-field':'.opponent-field')+' .play-shields');
    }else if(blocker&&(prev.blocker!==blocker.uid||prev.attacker!==attacker.uid)){
     kind='block';label='ブロック';target=cardNode(blocker.uid);
-   }else if(!online&&log.slice(prev.logs).some(x=>x.type==='block')){
+   }else if(changed?.action==='block'||!online&&log.slice(prev.logs).some(x=>x.type==='block')){
     // A completed battle can remove the blocker in the same step.
     kind='block';label='ブロック';
-   }else if(!online&&log.slice(prev.logs).some(x=>x.type==='trigger')){
+   }else if(changed?.signal==='trigger'||!online&&log.slice(prev.logs).some(x=>x.type==='trigger')){
     kind='trigger';label='S・トリガー発動';
    }else if(attacker&&prev.attacker!==attacker.uid){
     kind='attack';target=cardNode(attacker.uid);

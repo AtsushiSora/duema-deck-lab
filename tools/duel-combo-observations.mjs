@@ -205,6 +205,16 @@ export function comboExpectation(s,a,e){
   return ()=>moved('grave','hand',id);
  }
  if(op==='g35_Custom'&&t.name==='ppEnd'&&v===true){
+  if(own.deck.length===2){
+   const top=ids(own.deck);
+   return ()=>{
+    assert.equal(s.players[p].deck.length,0);
+    for(const uid of top)assert.ok(at('mana',uid));
+    assert.equal(s.winner,q);
+    assert.ok(events().some(x=>x.type==='finish'&&x.player===q));
+    assert.equal(s.decision,null);
+   };
+  }
   return ()=>{assert.equal(next()?.op,'g34_Select');assert.equal(next().origin,'mana');assert.equal(next().to,'hand');};
  }
  if(op==='g34_HandCycle460'&&id&&t.to==='deck'){

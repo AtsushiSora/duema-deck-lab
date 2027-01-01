@@ -250,3 +250,21 @@ test('a playing room cannot silently go back to waiting',async()=>{
  await h.client.refresh();assert.equal(h.client.getState().connected,false);
  assert.equal(h.client.getState().room.phase,'playing');h.client.dispose();
 });
+
+test('wake with mixed hand, field or shield revisions retains the last complete position',async()=>{
+ const h=harness(),own={handCount:1,deckCount:26,shieldCount:1,shieldGroups:[{}],battle:[{uid:'a'}],hand:[{}]};
+ const rival={...own,hand:[],battle:[{uid:'b'}]};
+ h.room={...h.room,game:{players:[own,rival]}};await h.start();
+ for(const [i,delta] of [[0,{hand:[]}],[1,{hand:[{}]}],[0,{shieldGroups:[]}],[1,{battle:[{uid:'a'}]}]]){
+  const players=[own,rival];players[i]={...players[i],...delta};
+  h.room={...h.room,revision:1,game:{players}};await h.client.refresh();
+  assert.equal(h.client.getState().room.revision,0);assert.equal(h.client.getState().connected,false);
+ }
+ h.room={...h.room,game:{players:[own,rival]}};await h.client.refresh();
+ assert.ok(h.client.getState().connected);assert.equal(h.posts,0);h.client.dispose();
+});
+test('a second tap during an ambiguous move performs only a reconciliation read even at unchanged revision',async()=>{
+ const h=harness({fetcher:(h,_,opt)=>{if(opt.method==='POST')throw TypeError('lost');return reply(h.room);}});
+ await h.start();await h.client.move(0);await h.client.move(0);assert.equal(h.posts,1);assert.equal(h.reads,2);
+ h.room={...h.room,revision:1};await h.client.refresh();assert.equal(h.client.getState().room.revision,1);h.client.dispose();
+});

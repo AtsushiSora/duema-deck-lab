@@ -285,7 +285,8 @@ export function resolutionExpectation(s,a,e){
    const pending=s.extTasks?.find(x=>x.op==='g19BeforeCommit');
    if(!pending)return broken();
    assert.equal(pending.defender,q);assert.deepEqual(pending.uids,a.shields);
-   assert.ok(a.shields.every(x=>at('shields',x,q))&&next().op==='g19Shield');
+   assert.ok(a.shields.every(x=>at('shields',x,q))&&['g19Shield','g9Kaku'].includes(next().op));
+   if(next().op==='g9Kaku')assert.equal(next().source,pending.source);
   };
  }
  if(multi.has(op)&&Array.isArray(t.selected)&&v!=null){
@@ -399,6 +400,10 @@ export function resolutionExpectation(s,a,e){
     assert.deepEqual(snapshot(),skipped);
     assert.equal(s.players[p].drawsThisTurn,draws);
     assert.equal(s.players[p].deck.length,0);
+   }
+   if(s.winner===p&&id&&e.card(at('battle',id)).g42Eleven){
+    assert.ok(s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&e.isCreature(s,x)&&e.effectiveCard(x,s).civilizations.includes('水')).length>=11);
+    assert.equal(s.decision,null);return;
    }
    if(remaining>0){
     assert.equal(next().op,op);
