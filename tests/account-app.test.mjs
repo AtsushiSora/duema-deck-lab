@@ -219,7 +219,7 @@ test('home offers Google registration directly, only after auth resolves, withou
  assert.match(h.root.innerHTML,/<h2 id="registration-title">いつものデッキでオンライン対戦<\/h2>/);
  assert.match(h.root.innerHTML,/友達を招待して遊べるほか、ランダム対戦もできます。/);
  assert.match(h.root.innerHTML,/保存したデッキは、別の端末でも取り込めます/);
- assert.match(h.root.innerHTML,/プレイ時間はログイン中に自動/);
+ assert.doesNotMatch(h.root.innerHTML.match(/<section class="home-registration"[\s\S]*?<\/section>/)[0],/プレイ時間/);
  await h.click('account-login');
  assert.equal(h.read('view'),'home');
  assert.equal(h.read('accountState.phase'),'signed-in');
