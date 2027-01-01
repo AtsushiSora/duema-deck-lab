@@ -157,3 +157,26 @@ body.home-screen{background:#000;color:#f8efcf;color-scheme:dark}
 .growth-results>*{flex:1;text-align:center;line-height:2;border-radius:6px;background:#392a3e;color:#ffbfae;font-size:12px}
 .growth-results b{background:#133f3b;color:#9ceecd}
 .circuit-score:has([data-action="share-best"]){flex-wrap:wrap;gap:10px}
+
+.home-registration{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,36%);gap:12px 24px;align-items:center;
+ margin:14px 0 16px;padding:18px 20px;border:1px solid #659d92;border-radius:14px;
+ background:linear-gradient(115deg,#0c3c36,#091e2c 85%);overflow-wrap:anywhere
+}
+.home-registration h2{margin:0 0 5px;color:#ffedba;font-size:clamp(16px,2vw,20px);line-height:1.45;text-wrap:balance}
+.home-registration p{margin:0;color:#e2f2ed;font-size:max(13px,.95rem);line-height:1.6}
+.registration-start button{
+ display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:10px;
+ border:1px solid #d6e0df;border-radius:10px;background:white;color:#142532;font:inherit;font-size:max(14px,1rem);font-weight:700;
+ white-space:normal;line-height:1.45;cursor:pointer
+}
+.registration-start svg{flex:none}
+.registration-start button:hover{background:#edf9f6}
+.registration-start button:focus-visible{outline:3px solid #ffc967;outline-offset:3px}
+.registration-start button:disabled{opacity:.75;cursor:wait}
+.registration-start small{display:block;margin-top:6px;text-align:center;font-size:max(11px,.82rem);color:#c6dfda;line-height:1.45;text-wrap:balance}
+.home-registration .account-login-recovery,.home-registration [role=alert]{grid-column:1/-1;margin:0}
+.home-registration [role=alert]{color:#ffd1b8}
+@media(max-width:700px){
+ .home-registration{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px}
+}

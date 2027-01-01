@@ -81,7 +81,7 @@ import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapsh
 import {createOnlineClient} from './online.js';
 import {inviteRoom,friendNote,lobbyShortcut,onlineScreenHTML,queueStatus,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=reach3';
 import {createAccountClient} from './account.js';
-import {accountScreenHTML} from './account-ui.js';
+import {accountScreenHTML,homeAccountInvite} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
 import {preferredHandFace,handCardModel} from './hand-ui.js?v=0.722.139';
 import {bindFittedBoard,pageWindow} from './board-fit.js';
@@ -752,7 +752,7 @@ function homeContinuations(resume,draft,cup){
  const primary=entries.shift();
  return `<section class="home-continue" aria-label="続きから遊ぶ">${primary}${entries.length?`<details data-fold="more-resume"><summary>ほかの続き・前回の設定（${entries.length}）</summary>${entries.join('')}</details>`:''}</section>`;
 }
-function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${playShelf()}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
+function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${showGuestDuel(accountState)?homeAccountInvite(accountState):''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${playShelf()}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
 let offlineCategory='environment',offlineEvent='',book={},bookError='',enduranceBusy=false;
 try{book=readBook(appLocalStorage());}catch{bookError='連勝チャレンジの記録が読み込めません。端末の保存設定を確認してください。';}
 function chooseOfflineDeck(d){
@@ -3467,11 +3467,14 @@ async function transferHonors(source){
 async function initAccount(){
  if(!accountClient)accountClient=createAccountClient({registry,onChange:state=>{
   const wasGuest=showGuestDuel(accountState);
+  if(view==='home'&&accountState.busy==='login'&&state.user?.uid)toast('ログインしました。デッキは「アカウント」から保存できます。');
   if(state.phase==='signed-in'&&state.user?.uid&&!guestIntroDone){
    guestIntroDone=true;
    try{appLocalStorage()?.setItem(guestIntroKey,'1');}catch{/* Keep hidden for this session. */}
   }
   const guestDuelChanged=wasGuest!==showGuestDuel(state);
+  const loginChanged=view==='home'&&!guestIntroDone&&
+   (accountState.phase!==state.phase||accountState.busy!==state.busy||accountState.error!==state.error);
   if(accountState.user?.uid!==state.user?.uid){
    playtime?.flush();onlineActionScope=null;
    nicknameRequested=null;
@@ -3487,7 +3490,7 @@ async function initAccount(){
   if(view==='online')renderOnline();
   if(view==='account')renderAccount();
   else if(guestDuelChanged&&view==='manual'&&battle?.trial)renderManual();
-  else if(['decks','deck','editor'].includes(view)||(guestDuelChanged&&['home','duel'].includes(view)))render();
+  else if(loginChanged||['decks','deck','editor'].includes(view)||(guestDuelChanged&&['home','duel'].includes(view)))render();
   else{
    const label=$('[data-account-label]');
    if(label)label.textContent=currentNickname()||'アカウント';

@@ -10,7 +10,7 @@ import * as opponentProgress from '../dist/opponent-progress.js';
 import * as updates from '../dist/app-updates.js';
 import {createCardArt} from '../dist/card-art.js';
 import {createCardDetailsLoader} from '../dist/card-details-loader.js';
-import test from'node:test';import assert from'node:assert/strict';import vm from'node:vm';import fs from'node:fs';import{e,PRESETS,data,details,snapshot}from'./target-fixture.mjs';import*as info from'../dist/card-info.js';import*as manual from'../dist/manual-ui.js';import*as environment from'../dist/environment.js';import*as starter from'../dist/starter25.js';import{createCatalogue}from'../dist/catalogue.js';import{prepareDeckCopy}from'../dist/deck-copy.js';import{createAccountClient}from'../dist/account.js';import{accountScreenHTML}from'../dist/account-ui.js';import{makeAccountSnapshot,encodeAccountSnapshot,mergeAccountSnapshot}from'../dist/account-data.js';
+import test from'node:test';import assert from'node:assert/strict';import vm from'node:vm';import fs from'node:fs';import{e,PRESETS,data,details,snapshot}from'./target-fixture.mjs';import*as info from'../dist/card-info.js';import*as manual from'../dist/manual-ui.js';import*as environment from'../dist/environment.js';import*as starter from'../dist/starter25.js';import{createCatalogue}from'../dist/catalogue.js';import{prepareDeckCopy}from'../dist/deck-copy.js';import{createAccountClient}from'../dist/account.js';import{accountScreenHTML,homeAccountInvite}from'../dist/account-ui.js';import{makeAccountSnapshot,encodeAccountSnapshot,mergeAccountSnapshot}from'../dist/account-data.js';
 const source=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href)),tick=()=>new Promise(r=>setImmediate(r));
 const config={schemaVersion:1,firebase:{projectId:'duema-example',apiKey:'AIza'+'x'.repeat(35),appId:'1:12345:web:abc123',authDomain:'duema-example.firebaseapp.com'}};
 function harness({configured=true,remote=null,loginPending=false,introDone=false}={}){const root={innerHTML:''},dialog={innerHTML:'',open:false,addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},listeners={},errors=[],writes=[],remoteWrites=[],toast={textContent:'',classList:{add(){},remove(){}}},registry=createCatalogue(snapshot,data.cards,details),saved={decks:[{...structuredClone(PRESETS[0]),id:'existing',name:'端末のデッキ',category:'自分'}],friends:[],history:[{id:'history-to-keep',stats:{total:1}}],selected:'existing'};let notify,client,authUid=null,cloud=remote,completeLogin;const loginWait=new Promise(r=>completeLogin=r);
@@ -20,7 +20,7 @@ function harness({configured=true,remote=null,loginPending=false,introDone=false
   set disabled(value){dialog.innerHTML=dialog.innerHTML.replace(/(data-action="review-deck-deletion")( disabled)?/,'$1'+(value?' disabled':''));},
   set textContent(value){dialog.innerHTML=dialog.innerHTML.replace(/(data-action="review-deck-deletion"[^>]*>)[^<]*/,'$1'+value);}
  };
- const ctx=vm.createContext({parseList,parseCandidates,...appFeatures,...characterRoster,...extraCharacters,...championLibrary,...opponentProgress,...updates,createCardArt,createCardDetailsLoader:opts=>createCardDetailsLoader({...opts,fetcher:async()=>({ok:true,json:async()=>structuredClone(details)})}),...e,...info,...manual,...environment,...starter,createAccountClient:factory,accountScreenHTML,mergeAccountSnapshot,battleCard:e.card,createCatalogue,prepareDeckCopy,PRESETS,fixtureRegistry:registry,fixtureData:data,fixtureSaved:saved,console:{error:e=>errors.push(e)},structuredClone,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,URLSearchParams,Intl,Date,fetch:async url=>({ok:true,json:async()=>structuredClone(url.startsWith('cards.json')?data:url.startsWith('catalogue.json')?snapshot:details)}),localStorage:{getItem:k=>introDone&&k==='duema-deck-lab-guest-intro-done'?'1':null,setItem:(key,v)=>writes.push({key,value:JSON.parse(v)})},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:q=>q==='#app'?root:q==='#dialog'?dialog:q==='#toast'?toast:q==='#review-deck-deletion'&&dialog.innerHTML.includes('id="review-deck-deletion"')?reviewButton:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(k,f)=>listeners[k]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',reload(){}},sessionStorage:{getItem:()=>null},history:{replaceState(){}}});vm.runInContext(source,ctx);vm.runInContext('registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);saved=fixtureSaved;view="decks";render();',ctx);
+ const ctx=vm.createContext({parseList,parseCandidates,...appFeatures,...characterRoster,...extraCharacters,...championLibrary,...opponentProgress,...updates,createCardArt,createCardDetailsLoader:opts=>createCardDetailsLoader({...opts,fetcher:async()=>({ok:true,json:async()=>structuredClone(details)})}),...e,...info,...manual,...environment,...starter,createAccountClient:factory,accountScreenHTML,homeAccountInvite,mergeAccountSnapshot,battleCard:e.card,createCatalogue,prepareDeckCopy,PRESETS,fixtureRegistry:registry,fixtureData:data,fixtureSaved:saved,console:{error:e=>errors.push(e)},structuredClone,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,URLSearchParams,Intl,Date,fetch:async url=>({ok:true,json:async()=>structuredClone(url.startsWith('cards.json')?data:url.startsWith('catalogue.json')?snapshot:details)}),localStorage:{getItem:k=>introDone&&k==='duema-deck-lab-guest-intro-done'?'1':null,setItem:(key,v)=>writes.push({key,value:JSON.parse(v)})},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:q=>q==='#app'?root:q==='#dialog'?dialog:q==='#toast'?toast:q==='#review-deck-deletion'&&dialog.innerHTML.includes('id="review-deck-deletion"')?reviewButton:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(k,f)=>listeners[k]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',reload(){}},sessionStorage:{getItem:()=>null},history:{replaceState(){}}});vm.runInContext(source,ctx);vm.runInContext('registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);saved=fixtureSaved;view="decks";render();',ctx);
  const read=c=>vm.runInContext(c,ctx),click=async(action,extra={})=>{if(await routeToAction({action,extra,getHTML:()=>dialog.open?dialog.innerHTML:root.innerHTML,fire:(action,extra)=>listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}})}))return;const html=dialog.open?dialog.innerHTML:root.innerHTML,buttons=[...html.matchAll(/<button\b([^>]*)>/g)].map(m=>m[1]);assert.ok(buttons.some(a=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`visible enabled ${action}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});await tick();assert.deepEqual(errors,[]);};return{root,dialog,read,click,checkDeck:(id,checked)=>listeners.change({target:{checked,dataset:{deleteDeckId:id}}}),change:(id,value)=>listeners.change({target:{id,value,dataset:{}}}),writes,remoteWrites,registry,setPendingUser:uid=>authUid=uid,completeLogin,async bootAccount(){vm.runInContext("location.search='?view=account'",ctx);await read('boot()');await tick();assert.doesNotMatch(root.innerHTML,/読み込みできませんでした/);},client:()=>client,switchUser:async uid=>{authUid=uid;await notify(uid?{uid,name:'別のアカウント',email:'other@example.com'}:null);},remote:()=>cloud};
 }
 test('guest prompts disappear on registration and stay hidden after sign-out and reload',async()=>{
@@ -30,8 +30,9 @@ test('guest prompts disappear on registration and stay hidden after sign-out and
  await h.read('initAccount()');
  await tick();
  assert.match(h.root.innerHTML,/quick-duel/);
+ assert.match(h.root.innerHTML,/home-registration/);
  await h.switchUser('signed-in');
- assert.doesNotMatch(h.root.innerHTML,/quick-duel|すぐにCPU対戦/);
+ assert.doesNotMatch(h.root.innerHTML,/quick-duel|すぐにCPU対戦|home-registration/);
  assert.match(h.root.innerHTML,/対戦する/);
  h.read("view='duel';render()");
  assert.doesNotMatch(h.root.innerHTML,/quick-duel/);
@@ -44,7 +45,7 @@ test('guest prompts disappear on registration and stay hidden after sign-out and
  const next=harness({introDone:true});
  next.read("view='home';render()");
  await next.read('initAccount()');await tick();
- assert.doesNotMatch(next.root.innerHTML,/quick-duel/);
+ assert.doesNotMatch(next.root.innerHTML,/quick-duel|home-registration/);
  assert.match(next.root.innerHTML,/対戦する/);
 });
 test('guest guidance follows authentication during a trial without ending the game',async()=>{
@@ -206,4 +207,38 @@ test('Kizuna exclusion prevents editor additions and JSON imports while keeping 
  assert.throws(()=>h.read("parseDeckText('40 キズナ・チャージャー')"),/採用できません/);
  h.read("edit.cards=[{id:'dm23bd4-010',count:1}];updateQuantity('dm23bd4-010',-1)");assert.equal(h.read('edit.cards.length'),0);
  assert.equal(h.read("parseOCR('4 キズナ・チャージャー').some(r=>r.id==='dm23bd4-010')"),false);
+});
+
+test('home offers Google registration directly, only after auth resolves, without saving local decks',async()=>{
+ const h=harness();
+ h.read("view='home';career.games=[{winner:0}];render()");
+ assert.doesNotMatch(h.root.innerHTML,/home-registration/);
+ await h.read('initAccount()');await tick();
+ assert.doesNotMatch(h.root.innerHTML,/quick-duel/);
+ assert.match(h.root.innerHTML,/Googleで無料登録・ログイン/);
+ assert.match(h.root.innerHTML,/保存したデッキは、別の端末でも取り込めます/);
+ assert.match(h.root.innerHTML,/プレイ時間はログイン中に自動/);
+ await h.click('account-login');
+ assert.equal(h.read('view'),'home');
+ assert.equal(h.read('accountState.phase'),'signed-in');
+ assert.doesNotMatch(h.root.innerHTML,/home-registration/);
+ assert.equal(h.remoteWrites.length,0);
+ await h.switchUser(null);
+ assert.doesNotMatch(h.root.innerHTML,/home-registration/);
+});
+test('home sign-in allows cancellation and retry, and stays hidden without a configured provider',async()=>{
+ const unconfigured=harness({configured:false});
+ unconfigured.read("view='home';render()");
+ await unconfigured.read('initAccount()');await tick();
+ assert.doesNotMatch(unconfigured.root.innerHTML,/home-registration/);
+ const h=harness({loginPending:true});
+ h.read("view='home';render()");
+ await h.read('initAccount()');await tick();
+ const attempt=h.click('account-login');await tick();
+ assert.match(h.root.innerHTML,/data-action="account-login" disabled/);
+ await h.click('account-cancel-login');
+ assert.match(h.root.innerHTML,/Googleで無料登録・ログイン/);
+ h.completeLogin();await attempt;
+ assert.equal(h.read('accountState.phase'),'signed-out');
+ assert.equal(h.writes.filter(w=>w.key==='duema-deck-lab-guest-intro-done').length,0);
 });
