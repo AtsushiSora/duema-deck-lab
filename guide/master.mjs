@@ -103,11 +103,15 @@ async function record(db,d){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor'].includes(k))||
+   ('visitor' in d&&(!d.first||!['new','returning'].includes(d.visitor)))||
    ('first' in d&&d.first!==true)||('firstSource' in d&&(d.firstSource!==true||d.source==='internal'))||
    ('post' in d&&(d.source!=='x'||!d.post||!validPost(d.post))))return deny(400);
-  const writes=[add('page',subject),add('source',d.source)];
-  if(d.first)writes.push(add('unique','site'));
+  // A first view can be a restored tab or an internal navigation across midnight.
+  // Count that day's entry without attributing it to an external referrer.
+  const source=d.first&&d.source==='internal'?'continued':d.source;
+  const writes=[add('page',subject),add('source',source)];
+  if(d.first)writes.push(add('unique',d.visitor??'site'));
   if(d.firstSource)writes.push(add('audience',d.source));
   if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
   if(d.source==='x'){

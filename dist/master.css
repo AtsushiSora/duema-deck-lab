@@ -103,6 +103,8 @@ dialog.ml-dialog{
 .ml-dialog [data-uniques] small{color:#bfe4dd;font-weight:500;margin:0}
 .ml-dialog [data-uniques] strong{display:flex;align-items:baseline;gap:3px;color:#95f6d5;font-size:2.2em;line-height:1.1;font-variant-numeric:tabular-nums}
 .ml-dialog [data-uniques] strong small{font-size:.5em}
+.ml-dialog .ml-audience{flex-basis:100%;display:flex;gap:4px 16px;flex-wrap:wrap;color:#d2e7ea;font-size:.92em}
+.ml-dialog .ml-audience b{color:#f5fffd;font-variant-numeric:tabular-nums}
 .ml-dialog .ml-pair{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}
 .ml-dialog .ml-pair h3{font-size:1em;color:#dcfff5;margin-bottom:7px}
 .ml-dialog .ml-pair svg{width:17px;height:17px;color:#8df0ce}
@@ -134,7 +136,11 @@ dialog.ml-dialog{
 .ml-dialog [data-traffic] td:last-child,.ml-dialog [data-traffic] thead th:last-child{background:#72f0bf0b}
 .ml-dialog [data-traffic] [scope=col]:last-child{border-radius:9px 9px 0 0}
 .ml-dialog [data-traffic] time{display:inline-block;margin-left:5px}
-.ml-dialog [data-traffic][aria-busy=true] :is(table,details,.ml-note,.ml-share){visibility:hidden}
+.ml-dialog [data-traffic] [data-cloud]{border-block:1px solid #375564;margin-block:6px}
+.ml-dialog [data-cloud] summary{color:#b7d7fa}
+.ml-dialog .ml-warning{border-left:3px solid #edbb64;background:#ffbc4114;color:#ffdfab;padding:9px 12px;font-size:.92em}
+.ml-dialog .ml-warning p{margin:5px 0 0;color:inherit}
+.ml-dialog [data-cloud-report]{color:#c6dbea;font-size:.94em;padding-bottom:6px}
 @media(max-width:775px){
  dialog.ml-dialog{width:min(96vw,550px);max-width:96vw;padding:0 12px 14px;font-size:14px}
  .ml-dialog .ml-overview{grid-template-columns:1fr;gap:10px}
@@ -174,6 +180,7 @@ dialog.ml-dialog{
 .ml-dialog .ml-source-2{background:#8bbaff}
 .ml-dialog .ml-source-3{background:#d0acf5}
 .ml-dialog .ml-source-4{background:#fff}
+.ml-dialog .ml-source-5{background:#ff9e94}
 @media(min-width:776px){
  .ml-dialog .ml-overview section{padding:13px}
  .ml-dialog .ml-overview section:last-child{padding-bottom:5px}

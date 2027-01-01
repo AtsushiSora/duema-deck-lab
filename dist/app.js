@@ -6,7 +6,7 @@ import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
-import {homeNotice,tracking,streakGroup} from './insights.js?v=6';
+import {homeNotice,tracking,streakGroup} from './insights.js?v=7';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -249,7 +249,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=8').then(({createMaster})=>{
+  pending=import('./master.js?v=9').then(({createMaster})=>{
    masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});

@@ -26,6 +26,10 @@ export async function expire(db){
 const dailyTraffic=`WITH totals AS (
     SELECT day,
      sum(n) FILTER(WHERE kind='unique') AS uniques,
+     sum(n) FILTER(WHERE kind='unique' AND subject='new') AS firstCount,
+     sum(n) FILTER(WHERE kind='unique' AND subject='returning') AS repeatCount,
+     sum(n) FILTER(WHERE kind='unique' AND subject='site') AS legacyCount,
+     sum(n) FILTER(WHERE kind='source' AND subject='continued') AS continued,
      sum(n) FILTER(WHERE kind='audience') AS known,
      sum(n) FILTER(WHERE kind='audience' AND subject='x') AS xUsers,
      sum(n) FILTER(WHERE kind='audience' AND subject='google') AS googleUsers,
@@ -41,7 +45,11 @@ const dailyTraffic=`WITH totals AS (
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
     FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart') GROUP BY day
-   ) SELECT day,uniques,views,
+   ) SELECT day,uniques,views,classified,
+    CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(firstCount,0) END AS newUsers,
+    CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(repeatCount,0) END AS returningUsers,
+    CASE WHEN uniques IS NOT NULL THEN coalesce(legacyCount,0) END AS unclassifiedUsers,
+    CASE WHEN classified=views THEN coalesce(continued,0) END AS continued,
     CASE WHEN known>0 THEN coalesce(xUsers,0) END AS xUsers,
     CASE WHEN known>0 THEN coalesce(googleUsers,0) END AS googleUsers,
     CASE WHEN known>0 THEN coalesce(bingUsers,0) END AS bingUsers,

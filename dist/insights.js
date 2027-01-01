@@ -21,7 +21,13 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
    state.started=true;
   }else{
    if(previous!==day){
-    try{storage.setItem(countedDay,day);data.first=true}catch{}
+    try{
+     storage.setItem(countedDay,day);
+     data.first=true;
+     if(previous==null)data.visitor='new';
+     else if(/^\d{4}-\d{2}-\d{2}$/.test(previous)&&previous<day&&
+       new Date(previous).toISOString().slice(0,10)===previous)data.visitor='returning';
+    }catch{/* Storage unavailable or an unreadable prior date. */}
    }
    if(data.source!=='internal'&&!state.seen.includes(data.source)){
     state.seen.push(data.source);
@@ -36,7 +42,9 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
    const result=await send(data);
    if(result?.ok!==false)return;
   }catch{/* A later visit can retry failed marks. */}
-  if(data.first&&storage.getItem(countedDay)===day)storage.removeItem(countedDay);
+  if(data.first&&storage.getItem(countedDay)===day){
+   if(previous==null)storage.removeItem(countedDay);else storage.setItem(countedDay,previous);
+  }
   if(storage.getItem(channels)===after){
    if(before===null)storage.removeItem(channels);else storage.setItem(channels,before);
   }
@@ -83,7 +91,7 @@ export function tracking(guide=false,allowed){
 function post(url,data){
  return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',keepalive:true,signal:AbortSignal.timeout(8000),body:JSON.stringify(data)});
 }
-// Only a category leaves the browser. Internal links count towards page views only.
+// Only a category leaves the browser. The server distinguishes a new day's first internal view.
 export function visitSource(referrer){
  try{
   const host=new URL(referrer).hostname.toLowerCase().replace(/\.$/,'');

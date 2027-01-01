@@ -142,55 +142,102 @@ function bindReach(body,[,dates,rows,posts]){
 const trafficMetrics=[['uniques','利用者数（推定）'],['visits','訪問回数'],['views','ページ閲覧数'],['xVisits','X経由の訪問'],['google','Google検索'],['bing','Bing検索'],['direct','直接・参照元不明']];
 function trafficShare(row,date){
  if(!row||!row.visits||![row.google,row.bing,row.direct].every(Number.isSafeInteger))return '';
- const x=row.xVisits??0,rest=row.visits-row.google-row.bing-row.direct-x;
+ const x=row.xVisits??0,continued=row.continued??0,rest=row.visits-row.google-row.bing-row.direct-x-continued;
  if(rest<0)return '';
- const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest],['X',x]];
+ const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest],['X',x],['継続',continued]];
  const bars=sources.map(([,n],i)=>n?`<i class="ml-source-${i}" style="flex:${n}"></i>`:'').join('');
  const legend=sources.map(([label,n],i)=>n?`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b></span>`:'').join('');
  return `<div class="ml-share"><h4>${esc(date.slice(5).replace('-','/'))} の訪問元</h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
 }
-export function trafficHTML(rows,today,selected=today,source='local',local=rows){
- const previous=offsetDay(selected,-1),start=offsetDay(today,-59),live=selected===today;
+function comparison(rows,today,selected,metrics,title){
+ const previous=offsetDay(selected,-1),live=selected===today;
  const col=(label,date)=>`<th scope="col">${label}<time datetime="${date}">${Number(date.slice(5,7))}/${Number(date.slice(8))}</time></th>`;
  const data=new Map(rows.map(r=>[r.day,r]));
- // A Cloudflare row may be absent even though first-party counts are available.
- const localByDay=new Map(local.map(r=>[r.day,r]));
+
  const cell=(key,date)=>{
   const people=key==='uniques'||key.endsWith('Users');
-  const n=(people?localByDay:data).get(date)?.[key];
+  const n=data.get(date)?.[key];
   return `<td>${n==null?'<span aria-label="未計測">—</span>':fmt(n,people?'人':'回')}</td>`;
  };
- const table=`<table aria-label="前日とのアクセス比較"><thead><tr><th scope="col">項目</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
- <tbody>${[...trafficMetrics.slice(0,3),['xUsers','X経由の利用者'],...trafficMetrics.slice(3)].map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
- const caption=source==='cloud'?'Cloudflare Web Analytics':source==='error'?'Cloudflare取得失敗・サイト内集計を表示':'サイト内集計';
+ return `<table aria-label="${title}"><thead><tr><th scope="col">項目</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
+ <tbody>${metrics.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>`;
+
+}
+export function trafficWarnings(row){
+ if(!row)return [];
+ const {uniques,visits,views,classified,newUsers,returningUsers,unclassifiedUsers,xUsers,xVisits}=row;
+ const issues=[];
+ const exceeds=(a,b)=>Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&a>b;
+ if(exceeds(uniques,visits))issues.push('利用者数が訪問回数を上回っています。');
+ if(exceeds(visits,views))issues.push('訪問回数がページ閲覧数を上回っています。');
+ if(exceeds(uniques,views)&&visits==null)issues.push('利用者数がページ閲覧数を上回っています。');
+ if(classified!=null&&views!=null&&classified!==views)issues.push('参照元の記録数とページ閲覧数が一致しません。');
+ if([newUsers,returningUsers,unclassifiedUsers,uniques].every(Number.isSafeInteger)&&
+    newUsers+returningUsers+unclassifiedUsers!==uniques)issues.push('新規・リピーター・未分類の合計が利用者数と一致しません。');
+ if(exceeds(xUsers,xVisits))issues.push('X経由の利用者数がX経由の訪問回数を上回っています。');
+ const sources=[row.google,row.bing,row.direct,xVisits,row.continued];
+ if(exceeds(sources.reduce((n,v)=>n+(v??0),0),visits))issues.push('流入元の合計が訪問回数を上回っています。');
+ return issues;
+}
+function trafficAlerts(rows,selected){
+ const notices=[selected,offsetDay(selected,-1)].map(day=>{
+  const issues=trafficWarnings(rows.find(r=>r.day===day));
+  return issues.length?`<p>${esc(day.slice(5).replace('-','/'))}　${esc(issues.join(''))}</p>`:'';
+ }).join('');
+ return notices?`<div class="ml-warning" role="status"><b>サイト内集計の要確認項目</b>${notices}</div>`:'';
+}
+export function cloudTrafficHTML(rows,today,selected=today,local=[]){
+ const differences=[];
+ for(const day of [selected,offsetDay(selected,-1)]){
+  const site=local.find(r=>r.day===day),cloud=rows.find(r=>r.day===day);
+  const large=trafficMetrics.slice(1,3).filter(([key])=>{
+   const a=site?.[key],b=cloud?.[key];
+   return Number.isSafeInteger(a)&&Number.isSafeInteger(b)&&Math.abs(a-b)>=5&&Math.max(a,b)>=2*Math.min(a,b);
+  });
+  if(large.length)differences.push(day.slice(5).replace('-','/')+' '+large.map(([,label])=>label).join('・'));
+ }
+ return comparison(rows,today,selected,trafficMetrics.slice(1),'Cloudflareの前日比較')+
+  (differences.length?note('サイト内集計との差が大きい項目　'+differences.join('、')):'')+
+  note('参考値です。サイト内集計とは計測方法や反映時刻が異なります。Xは参照元で判定します。データのない日は — で表示します。');
+}
+export function trafficHTML(rows,today,selected=today,webAnalytics=false){
+ const start=offsetDay(today,-59),live=selected===today;
+ const breakdown=[['newUsers','新規'],['returningUsers','リピーター']];
+ if(rows.some(r=>(r.day===selected||r.day===offsetDay(selected,-1))&&r.unclassifiedUsers>0))breakdown.push(['unclassifiedUsers','未分類']);
+ const table=comparison(rows,today,selected,[trafficMetrics[0],...breakdown,...trafficMetrics.slice(1,3),
+  ['xUsers','X経由の利用者'],...trafficMetrics.slice(3)],'前日とのアクセス比較');
+ const row=rows.find(r=>r.day===selected);
  return `<div class="ml-dates">
   <button data-offset="-1" aria-label="前の日へ" ${selected===start?'disabled':''}>‹</button>
   <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
-  </div><div class="ml-traffic-meta"><span>${caption}</span>${live?'':'<button data-today>今日へ</button>'}</div>
-  ${table}${trafficShare(data.get(selected),selected)}${note('利用者数はサイト内集計による推定です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
+  </div><div class="ml-traffic-meta"><span>サイト内集計 · 日本時間</span>${live?'':'<button data-today>今日へ</button>'}</div>
+  ${trafficAlerts(rows,selected)}${table}${trafficShare(row,selected)}${note('利用者数はサイト内集計による推定です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
   <details><summary>流入元別の利用者数（推定）</summary>
-   <table><thead><tr><th>流入元</th>${col(live?'昨日':'前日',previous)}${col(live?'今日':'選択日',selected)}</tr></thead>
-   <tbody>${channels.map(([key,label])=>`<tr><th scope="row">${label}</th>${cell(key,previous)}${cell(key,selected)}</tr>`).join('')}</tbody></table>
+   ${comparison(rows,today,selected,channels,'流入元別の利用者数')}
    ${note('各流入元で1日1回。同じ人が複数の経路で訪れると重複します。Xの投稿別の効果は「集客」で確認できます。')}
   </details>
+  ${webAnalytics?'<details data-cloud><summary>Cloudflare Web Analytics（参考）</summary><div data-cloud-report></div></details>':''}
   <details class="ml-definitions"><summary>集計の見方</summary>
    <h4>利用者数（推定）</h4>
    ${note('対戦アプリと紹介サイトを合わせ、同じブラウザを日本時間で1日1回数えます。端末やブラウザを変えたり、保存データを消したりすると、同じ人でも別に数えます。')}
+   ${note('新規はこのブラウザに過去の利用記録がない人、リピーターは前日以前の記録がある人です。同日中の再訪では人数は増えません。分類開始前や旧版で数えた人は未分類です。')}
    <h4>訪問回数</h4>
-   ${note(source==='cloud'?'X経由の訪問はCloudflareが参照元を判別できた回数です。X経由の利用者と「集客」では専用リンクも含めてサイト内で集計するため、人数の方が多くなることがあります。':'X経由の訪問には専用リンクからの訪問も含みます。')}
-   ${note('検索や外部リンク、ブックマークなどからサイトに来た回数です。同じ人の再訪も含みます。サイト内でのページ移動は含みません。')}
+   ${note('X経由の訪問には専用リンクからの訪問も含みます。')}
+   ${note('検索や外部リンク、ブックマークなどからサイトに来た回数です。同じ人の再訪も含みます。その日最初の表示がサイト内の移動や再読み込みなら「継続」として1回数えます。同日中のサイト内移動は閲覧だけに含みます。')}
    <h4>ページ閲覧数</h4>
    ${note('ページが表示された合計回数です。サイト内の移動や再読み込みも含みます。1回の訪問で3ページを開くと3回です。')}
    <h4>登録アカウント数</h4>
    ${note('Firebaseで最後に確認した登録総数からマスター1件を除いた数です。手動で更新するため、日付を切り替えても変わりません。')}
-   ${note(source==='cloud'?'マスターと確認したブラウザは次のページ読み込みから集計を停止します。過去の集計や判定前のアクセスは含まれます。データがない日や取得できない日は — で表示します。':'マスターや集計を停止したブラウザを除くサイト内の記録です。')}</details>`;
+   ${note('マスターや集計を停止したブラウザを除くサイト内の記録です。')}</details>`;
 }
 function uniqueSummary(rows,today,date=today){
- const n=rows.find(r=>r.day===date)?.uniques;
+ const row=rows.find(r=>r.day===date),n=row?.uniques;
+ const breakdown=row?.newUsers==null?'':`<div class="ml-audience"><span>新規 <b>${fmt(row.newUsers,'人')}</b></span>
+  <span>リピーター <b>${fmt(row.returningUsers,'人')}</b></span>${row.unclassifiedUsers?`<span>未分類 ${fmt(row.unclassifiedUsers,'人')}</span>`:''}</div>`;
  const label=date===today?'今日':date.slice(5).replace('-','/');
  return `<h3>利用者数（推定）<small>${label}</small></h3>
-  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>`;
+  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>${breakdown}`;
 }
 function visitSummary(rows,today,date=today){
  const visits=rows.find(r=>r.day===date)?.visits;
@@ -246,10 +293,10 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
   box('レジェンド撃破率',list(b.map(x=>[name('legend',x.subject),pct(x.wins,x.games)+'（'+x.wins+'/'+x.games+'）']),'対戦相手','勝利 / 挑戦'))+
   box('連勝チャレンジ終了時の記録',list(a.filter(x=>x.kind==='streak').sort((x,y)=>parseInt(x.subject)-parseInt(y.subject)).map(x=>[x.subject+'勝',fmt(x.n)])));
  if(section==='reach'){
-  const sources={x:'X（旧Twitter）',direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト'};
+  const sources={x:'X（旧Twitter）',direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト',continued:'当日最初のサイト内表示'};
   const referrals=a.filter(x=>x.kind==='source'&&x.subject!=='internal');
   return xPanel(b?.[0]?.day,c,d)+box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
-   note('サイト内集計。サイト内の移動を除き、同じ人の再訪も数えます。'))+
+   note('サイト内集計。同日のサイト内移動は除き、日をまたいだ最初の表示や外部からの再訪は含みます。'))+
    box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','ページ閲覧数'));
  }
  if(section==='shop')return box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
@@ -337,34 +384,38 @@ export function createMaster({token,waiting,resolveName,fetcher=fetch,onAccess=(
    more.setAttribute('aria-expanded',String(open));
   }
   let current='overview',page=0;
-  let selected='',trafficRequest=0;
+  let selected='';
   function bindTraffic(data,turn){
    const panel=body.querySelector('[data-traffic]'),visits=body.querySelector('[data-visits]'),today=data.sets[0][0].day;
    const unique=body.querySelector('[data-uniques]'),local=data.sets[1]||[];
    const start=offsetDay(today,-59);
    if(!selected||selected<start||selected>today)selected=today;
-   async function show(date,focus=''){
+   function show(date,focus=''){
     if(!date||date<start||date>today){panel.querySelector('input').value=selected;return}
     selected=date;
     unique.innerHTML=uniqueSummary(local,today,date);
-    const request=++trafficRequest;
-    const renderTraffic=(rows,source)=>{
-     if(request!==trafficRequest||turn!==generation||el!==dialog||!allowed)return;
-     const panelHadFocus=panel.contains(document.activeElement);
-     panel.removeAttribute('aria-busy');
-     visits.innerHTML=visitSummary(rows,today,date);
-     panel.innerHTML=trafficHTML(rows,today,date,source,local);
-     if(focus&&panelHadFocus)(panel.querySelector(focus+':not(:disabled)')||panel.querySelector('input')).focus({preventScroll:true});
-    };
-    if(!data.webAnalytics){renderTraffic(local,'local');return}
-    visits.innerHTML=visitSummary([],today,date);
-    panel.setAttribute('aria-busy','true');
-    const caption=panel.querySelector('.ml-traffic-meta span');
-    if(caption)caption.textContent='アクセスを取得中…';
-    try{
-     const result=await call({action:'traffic',date});
-     renderTraffic(result.rows,'cloud');
-    }catch{renderTraffic(local,'error')}
+    visits.innerHTML=visitSummary(local,today,date);
+    const panelHadFocus=panel.contains(document.activeElement);
+    const expanded=panel.querySelector('[data-cloud]')?.open;
+    panel.innerHTML=trafficHTML(local,today,date,data.webAnalytics);
+    const cloud=panel.querySelector('[data-cloud]');
+    if(cloud){
+     const report=cloud.querySelector('[data-cloud-report]');
+     const active=()=>turn===generation&&dialog===el&&allowed&&panel.contains(cloud);
+     cloud.ontoggle=async()=>{
+      if(!cloud.open||!active()||report.hasAttribute('aria-busy')||report.querySelector('table'))return;
+      report.setAttribute('aria-busy','true');
+      report.textContent='参考値を取得中…';
+      try{
+       const result=await call({action:'traffic',date});
+       if(active())report.innerHTML=cloudTrafficHTML(result.rows,today,date,local);
+      }catch{
+       if(active())report.textContent='参考値を取得できませんでした。閉じて開き直すと再試行できます。';
+      }finally{report.removeAttribute('aria-busy')}
+     };
+     if(expanded)cloud.open=true;
+    }
+    if(focus&&panelHadFocus)(panel.querySelector(focus+':not(:disabled)')||panel.querySelector('input')).focus({preventScroll:true});
    }
    panel.onchange=e=>{if(e.target.matches('input[type=date]'))void show(e.target.value,'input')};
    panel.onclick=e=>{
