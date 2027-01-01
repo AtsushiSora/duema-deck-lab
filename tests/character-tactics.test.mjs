@@ -62,3 +62,17 @@ test('crowded defenses allow only a verified unblocked direct finish outside the
  assert.equal(visibleFinishRoutes(attacks,many,1).winning.size,0);
  assert.equal(visibleFinishRoutes(attacks,many,0,{protectedPlayer:true}).winning.size,0);
 });
+
+test('no shields against six blockers requires a distinct legal blocker for every attack',()=>{
+ const guards=['a','b','c','d','e','f'];
+ const lanes=Array.from({length:6},(_,uid)=>({uid,damage:1,blockers:guards}));
+ const routes=(a,opts)=>visibleFinishRoutes(a,guards,0,opts).winning.size;
+ assert.equal(routes(lanes),0);
+ assert.equal(routes([...lanes,{...lanes[0],uid:6}]),7);
+ lanes[1].blockers=['a'];
+ assert.equal(routes(lanes),0); // move the first assignment off a
+ lanes[2].blockers=['a'];
+ assert.equal(routes(lanes),6);
+ assert.equal(routes(lanes,{maxNodes:1}),0);
+ assert.equal(routes(lanes,{protectedPlayer:true}),0);
+});

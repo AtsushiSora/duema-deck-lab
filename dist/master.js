@@ -174,6 +174,7 @@ export function trafficWarnings(row){
  if(classified!=null&&views!=null&&classified!==views)issues.push('参照元の記録数とページ閲覧数が一致しません。');
  if([newUsers,returningUsers,unclassifiedUsers,uniques].every(Number.isSafeInteger)&&
     newUsers+returningUsers+unclassifiedUsers!==uniques)issues.push('新規・リピーター・未分類の合計が利用者数と一致しません。');
+ if(exceeds(row.firstPlays,row.entrants??0))issues.push('初日の対戦開始人数に対応する新規記録が不足しています。');
  if(exceeds(xUsers,xVisits))issues.push('X経由の利用者数がX経由の訪問回数を上回っています。');
  const sources=[row.google,row.bing,row.direct,xVisits,row.continued];
  if(exceeds(sources.reduce((n,v)=>n+(v??0),0),visits))issues.push('流入元の合計が訪問回数を上回っています。');
@@ -237,7 +238,8 @@ function uniqueSummary(rows,today,date=today){
   <span>リピーター <b>${fmt(row.returningUsers,'人')}</b></span>${row.unclassifiedUsers?`<span>未分類 ${fmt(row.unclassifiedUsers,'人')}</span>`:''}</div>`;
  const label=date===today?'今日':date.slice(5).replace('-','/');
  return `<h3>利用者数（推定）<small>${label}</small></h3>
-  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>${breakdown}`;
+  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>${breakdown}
+  ${n==null?'':`<small>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}</small>`}`;
 }
 function visitSummary(rows,today,date=today){
  const visits=rows.find(r=>r.day===date)?.visits;
@@ -246,7 +248,33 @@ function visitSummary(rows,today,date=today){
   <strong>${visits==null?'—':fmt(visits)+'<small>回</small>'}</strong>
   <span>のべ・再訪を含む</span>`;
 }
-function overview(one,record,rows){
+export function weekReport(rows,today,modes=[]){
+ const from=offsetDay(today,-7),until=offsetDay(today,-1);
+ const days=rows.filter(r=>r.day>=from&&r.day<=until);
+ const known=days.filter(r=>r.uniques!=null);
+ const total=(set,k)=>set.reduce((sum,r)=>sum+(r[k]??0),0);
+ const avg=known.length?fmt(Math.round(10*total(known,'uniques')/known.length)/10,'人'):'—';
+ const classified=total(days,'newUsers')+total(days,'returningUsers');
+ const entrants=total(days,'entrants'),starts=total(days,'firstPlays');
+ const issues=days.filter(r=>trafficWarnings(r).length);
+ const date=d=>d.slice(5).replace('-','/');
+ const trend=days.filter(r=>r.entrants>0).reverse().map(r=>[date(r.day),fmt(r.firstPlays,'人')+' / '+fmt(r.entrants,'人')]);
+ const valid=days.every(r=>(r.firstPlays??0)<=(r.entrants??0));
+ return box('昨日までの7日間',note(date(from)+' 〜 '+date(until)+'　人数の記録 '+known.length+' / 7日')+
+  numbers([['1日平均 / 目標100人',avg],['100人達成',known.length?fmt(known.filter(r=>r.uniques>=100).length,'日'):'—'],
+   ['リピーター率',pct(total(days,'returningUsers'),classified)],['初日の対戦開始率',valid?pct(starts,entrants):'要確認']])+
+  (issues.length?note('集計を確認してください　'+issues.map(r=>date(r.day)).join('、')):'')+
+  `<details><summary>対戦開始と人気モードの内訳</summary>
+   ${numbers([['新規の割合',pct(total(days,'newUsers'),classified)],['未分類（延べ）',known.length?fmt(total(days,'unclassifiedUsers'),'人'):'—']])}
+   ${note('平均は記録のある日が対象です。新規とリピーターの割合は日ごとの人数を合計し、未分類を除いて計算します。')}
+   <h4>初日に対戦を開始した人数 / 計測対象の新規</h4>
+   ${entrants?note(fmt(starts,'人')+' / '+fmt(entrants,'人')):''}
+   ${list(trend,'日付','開始 / 新規')}
+   ${note('新しい集計に対応したブラウザで、初めて訪れた日（日本時間）にCPU戦またはオンライン戦を始めた人を1回だけ数えます。練習や観戦は除きます。')}
+   <h4>人気の対戦モード</h4>${list(modes.map(r=>[labels[r.mode]||r.mode,fmt(r.n,'戦')]),'モード','終了した対戦')}
+  </details>`);
+}
+function overview(one,record,rows,modes){
  // The private setting stores the full Firebase count, including the single master.
  const total=record.total,known=Number.isSafeInteger(total)&&total>=0;
  const members=known?fmt(Math.max(0,total-1)):'—';
@@ -276,12 +304,12 @@ function overview(one,record,rows){
   '<h4>ページ閲覧数・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
-  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${timeline}</div>`;
+  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${timeline}</div>`;
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
  const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[name(kind,x.subject),fmt(x.n)])));
- if(section==='overview')return overview(one,v,b);
+ if(section==='overview')return overview(one,v,b,c);
  if(section==='battles'){
   const total=a.reduce((t,r)=>t+r.today,0);
   return numbers([['今日の終了対戦',fmt(total,'戦')],['ランダム対戦待ち',queue??'取得できません']])+

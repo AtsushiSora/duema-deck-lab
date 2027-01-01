@@ -8,13 +8,13 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
  const clear=()=>{cancel(handle);handle=null;};
  function schedule(){
   clear();
-  if(!identity||!visible()||!state.open&&!state.data?.waiting)return;
+  if(!identity||!visible()||!state.open&&!state.data?.waiting&&!uncertain)return;
   // A waiting ticket expires in about 90s. Recheck quickly after a
   // transient loss, but never accelerate rate-limited responses.
   const delay=state.error?Math.min(state.data?.waiting&&transient?15000:60000,5000*2**failures):state.data?.waiting?5000:30000;
   const generation=request,account=epoch;
   handle=timer(()=>{
-   if(generation===request&&account===epoch&&visible()&&(state.open||state.data?.waiting))void update('status',{},true);
+   if(generation===request&&account===epoch&&visible()&&(state.open||state.data?.waiting||uncertain))void update('status',{},true);
   },delay);
  }
  function reset(uid){
@@ -26,6 +26,8 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
  async function update(task='status',args={},silent=false){
   if(!identity||state.busy||silent&&polling)return null;
   // Do not submit a stale invitation or dismiss a replacement ticket.
+  if(['join','decline'].includes(task)&&!state.data?.invitations?.some(x=>x.key===args.ticket)&&
+    !(task==='join'&&state.data?.rooms?.some(x=>x.key===args.ticket)))return null;
   if(task==='cancel'&&(!state.data?.waiting?.key||args.ticket!==state.data.waiting.key))return null;
   if(['host','random','ranked','invite','join','rematch'].includes(task)&&
      (state.data?.waiting||state.data?.current))return null;
@@ -128,6 +130,6 @@ export function arenaController({send,refresh,notify,visible,timer=setTimeout,ca
   entered(){state.invited=false;polling=0;clear();request++;state.busy=false;state.data=null;state.open=false;state.error='';emit();},
   visibility(){clear();nextFull=0;
    if(!visible()&&polling){request++;polling=0;}
-   if(identity&&visible()&&(state.open||state.data?.waiting))void update('status',{},true);}
+   if(identity&&visible()&&(state.open||state.data?.waiting||uncertain))void update('status',{},true);}
  };
 }

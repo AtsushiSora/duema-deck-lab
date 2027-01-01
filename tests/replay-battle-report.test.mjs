@@ -38,7 +38,7 @@ for(const shako of [false,true])test('report reproduces the last draw with Shako
  assert.equal(replayLastAction(report).status,'state-mismatch');
 });
 
-import {triage} from '../tools/duel-report-triage.mjs';
+import {triage,loadReports} from '../tools/duel-report-triage.mjs';
 test('local triage distinguishes repeats, failures and summaries without publishing report fields',()=>{
  const original=report(),bad=structuredClone(original);
  bad.state.turn++;
@@ -51,4 +51,16 @@ test('local triage distinguishes repeats, failures and summaries without publish
  assert.deepEqual(result.diagnostics,{'repeated-choice':1});
  assert.deepEqual(result.review.map(r=>r.index),[3,4,5,6]);
  assert.doesNotMatch(JSON.stringify(result),/非公開|秘密|seed|accuracy|cardId/);
+});
+
+import {readdirSync} from 'node:fs';
+import {join} from 'node:path';
+// Opt-in local regression corpus. Never include notes, deck names or paths in test output.
+const corpus=process.env.DECKLAB_REPORT_DIR;
+test('operator supplied battle reports still replay against their recorded state',{skip:!corpus},()=>{
+ const files=readdirSync(corpus,{withFileTypes:true}).filter(f=>f.isFile()&&f.name.endsWith('.json')).sort((a,b)=>a.name.localeCompare(b.name));
+ assert.ok(files.length,'No local battle reports');
+ const result=triage(loadReports(files.map(f=>join(corpus,f.name))));
+ assert.deepEqual(result.review,[]);
+ assert.equal(result.checked+result.duplicates,files.length);
 });

@@ -32,6 +32,8 @@ export function targetChoiceNeedsReview(action,progress,{decision=false,target=f
   // One forced target. Keep the player's initial tap and all reviews for
   // optional paths, payments, multiple selections and attack declarations.
   if(action?.kind==='extended'&&ids?.length===1)return false;
+  // Some decisions send a single physical UID instead of a list.
+  if(['extended','effect'].includes(action?.kind)&&!ids?.length&&typeof action.target==='string'&&action.target&&action.target!=='player')return false;
  }
  if(progress?.optional)return false;
  if(progress?.autoCommit&&Number.isFinite(progress.max))return progress.remaining===1;

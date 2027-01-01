@@ -3,7 +3,7 @@ import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.j
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
 import {heroCardRole} from './hero-draw.js?v=0.722.138';
-import {visibleFinishRoutes} from './attack-plan.js?v=0.722.144';
+import {visibleFinishRoutes} from './attack-plan.js?v=0.722.184';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.

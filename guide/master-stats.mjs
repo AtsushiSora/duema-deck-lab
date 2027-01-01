@@ -26,7 +26,9 @@ export async function expire(db){
 const dailyTraffic=`WITH totals AS (
     SELECT day,
      sum(n) FILTER(WHERE kind='unique') AS uniques,
-     sum(n) FILTER(WHERE kind='unique' AND subject='new') AS firstCount,
+     sum(n) FILTER(WHERE kind='unique' AND subject IN ('new','entrant')) AS firstCount,
+     sum(n) FILTER(WHERE kind='unique' AND subject='entrant') AS entrants,
+     sum(n) FILTER(WHERE kind='debut') AS firstPlays,
      sum(n) FILTER(WHERE kind='unique' AND subject='returning') AS repeatCount,
      sum(n) FILTER(WHERE kind='unique' AND subject='site') AS legacyCount,
      sum(n) FILTER(WHERE kind='source' AND subject='continued') AS continued,
@@ -44,8 +46,9 @@ const dailyTraffic=`WITH totals AS (
      sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
-    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart') GROUP BY day
-   ) SELECT day,uniques,views,classified,
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart','debut') GROUP BY day
+   ) SELECT day,uniques,views,classified,entrants,
+    CASE WHEN entrants IS NOT NULL THEN coalesce(firstPlays,0) ELSE firstPlays END AS firstPlays,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(firstCount,0) END AS newUsers,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(repeatCount,0) END AS returningUsers,
     CASE WHEN uniques IS NOT NULL THEN coalesce(legacyCount,0) END AS unclassifiedUsers,
@@ -66,7 +69,9 @@ export const reports={
  overview:[
   `SELECT ${day} AS day`,
   // Legacy page and Google counts don't establish visits or the other sources.
-  dailyTraffic
+  dailyTraffic,
+  `SELECT subject AS mode,sum(n) AS n FROM master_counts WHERE kind='battle'
+   AND day>=${since(8)} AND day<${day} GROUP BY subject ORDER BY n DESC,subject LIMIT 3`
  ],
  battles:[
   `SELECT subject AS mode,sum(n) AS n,sum(CASE WHEN day=${day} THEN n ELSE 0 END) AS today

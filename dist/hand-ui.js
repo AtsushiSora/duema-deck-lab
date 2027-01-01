@@ -50,11 +50,11 @@ export function preferredHandFace(s,uid,legal=getLegalActions(s)){
 }
 export function handShelfHTML(s,ui,{art}){
  const legal=getLegalActions(s),hand=s.players[0].hand;
- return `<section class="hand-shelf" aria-label="自分の手札"><div class="hand-shelf-head"><strong>手札 <b>${s.players[0].hand.length}</b></strong><small>左右にスワイプ · タップで拡大</small></div><div class="hand-shelf-row"><div class="hand-shelf-cards" data-tabletop-scroll="hand" role="group" aria-label="自分の手札。左右にスワイプしてカードを選択">${hand.map(x=>{const m=handCardModel(s,x.uid,preferredHandFace(s,x.uid,legal),legal),selected=ui.hand===x.uid;
+ return `<section class="hand-shelf" aria-label="自分の手札"><div class="hand-shelf-head"><strong>手札 <b>${s.players[0].hand.length}</b></strong><small>左右にスワイプ · タップで拡大</small></div><div class="hand-shelf-row"><div class="hand-shelf-cards" data-tabletop-scroll="hand" role="group" aria-label="自分の手札。左右にスワイプしてカードを選択">${hand.map((x,index)=>{const m=handCardModel(s,x.uid,preferredHandFace(s,x.uid,legal),legal),selected=ui.hand===x.uid;
  const quick=m.human&&!s.decision&&!ui.beginnerPractice&&!ui.spectator&&!ui.choiceReview&&!ui.attackChoice&&ui.confirm==null&&!selected?quickHandMove(s.phase,legal,x.uid,m.card):null;
  return handTile({classes:`hand-shelf-card ${m.canUse?'can-use':''} ${selected?'is-selected':''}`,name:m.card.name,uid:x.uid,quick,prompt:ui.nextActionPrompt,
   inspect:`data-action="hand-card" data-uid="${esc(x.uid)}" data-focus-key="shelf-${esc(x.uid)}" aria-pressed="${selected}" aria-label="${esc(m.card.name)}を拡大${m.canUse?'・'+(s.phase==='charge'?'マナに置けます':'使用可能'):''}"`,
-  body:`<span class="hand-shelf-art">${art(m.card.id,{artId:m.inst.artId})}</span><span class="hand-shelf-cost">${m.faces.filter(f=>f.type!=='cell').map(f=>esc(f.cost)).join(' / ')}</span>${!m.canUse&&(m.human||!ui.tabletop||ui.guide)?availabilityBadge(m.status):''}<strong>${esc(m.card.name)}</strong>`,
+  body:`<span class="hand-shelf-art">${art(m.card.id,{artId:m.inst.artId,handPriority:index<5})}</span><span class="hand-shelf-cost">${m.faces.filter(f=>f.type!=='cell').map(f=>esc(f.cost)).join(' / ')}</span>${!m.canUse&&(m.human||!ui.tabletop||ui.guide)?availabilityBadge(m.status):''}<strong>${esc(m.card.name)}</strong>`,
   badge:operationBadge({selected,available:m.canUse,kind:s.decision?'target':s.phase==='charge'?'charge':m.faceActions.some(a=>a.kind==='play'&&playFaces(card(a.cardId))[a.face||0]?.type==='creature')?'summon':'use'})});}).join('')||'<p class="hand-shelf-empty">手札はありません</p>'}</div></div></section>`;
 }
 export function handInspectorHTML(s,ui,{art,displayCard=card}){

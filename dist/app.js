@@ -6,7 +6,7 @@ import {createMatchEffects} from './duel-presentation.js?v=0.722.143';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.144';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
-import {homeNotice,tracking,streakGroup} from './insights.js?v=7';
+import {homeNotice,tracking,streakGroup} from './insights.js?v=8';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -17,7 +17,7 @@ import {libraryStyles,libraryCategories,librarySources,libraryIndex,libraryProfi
 import {readBook,saveBook,startRun,finishRun,updateRun,nextOpponent,deckBest,streakReport} from './endurance.js?v=0.722.144';
 import {arenaController} from './arena-client.js';
 import {bindOnlineClocks,arenaPanel,arenaBanner,arenaTools,arenaPerson,arenaReport} from './arena-ui.js';
-import {matchups} from './lab-career.js';
+import {matchups,personalBest,recipeComparison} from './lab-career.js';
 import {deckAdvice,swapDeck} from './deck-advice.js';
 import {adviceHTML,comparisonHTML} from './deck-advice-ui.js?v=0.722.125';
 import {simulationPool,simulationLanes} from './simulation-batch.js?v=0.722.144';
@@ -79,7 +79,7 @@ import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?
 import {shieldCards} from './shield-state.js';
 import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.144';
 import {createOnlineClient} from './online.js';
-import {inviteRoom,friendNote,onlineScreenHTML,queueStatus,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=reach3';
+import {inviteRoom,friendNote,lobbyShortcut,onlineScreenHTML,queueStatus,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=reach3';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
@@ -219,6 +219,7 @@ function startManagement(metrics){
  let opening=false;
  trackPlayableStart=()=>{
   if(!started){opening=true;return}
+  insightCount?.('debut');
   insightCount?.('xStart');
  };
  function firstView(){
@@ -249,7 +250,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=9').then(({createMaster})=>{
+  pending=import('./master.js?v=10').then(({createMaster})=>{
    masterMenu=createMaster({token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -1372,30 +1373,36 @@ function progressPanel(){
  ${retry?`<details><summary>${esc(deckTitle(mine))}で苦手な相手に再挑戦</summary><p>${esc(retry.opponent.name)}戦 ・ ${retry.m.wins}勝${retry.m.losses}敗</p><p>${retry.tip}</p><button class="btn" data-action="practice-weak" data-id="${esc(retry.opponent.id)}">この相手と練習する</button></details>`:''}
  ${trend.length?`<details><summary>デッキ別の成長記録</summary><p class="small">端末に残る手動CPU戦のうち、勝敗がついた試合を集計。編集前も含め、右端が最新です。</p><ul>${trend.join('')}</ul></details>`:''}</section>`;
 }
+function compareRecipes(d,previous){
+ const result=recipeComparison(career.games,d.id,deckSignature(previous),deckSignature(d));
+ return '変更前 '+result.before+' → 現在 '+result.after+
+  (result.delta===null?'':'（'+(result.delta>0?'+':'')+result.delta+'ポイント）');
+}
 function careerHTML(){
  const rows=career.games,r=careerSummary(rows);
- const latest=rows.slice(0,5);
+ const latest=rows.slice(0,5),{best,fastest}=personalBest(rows);
  const stat=line=>{
   const [percent,record]=line.split('（');
   return record?`<b>${percent}</b><small>${record.slice(0,-1)}</small>`:'<b>—</b><small>記録なし</small>';
  };
  const versions=saved.decks.flatMap(d=>{
-  const prev=deckRevisions(saved,'mine',d.id)[0]?.deck;
+  if(!rows.some(g=>g.deck===d.id))return [];
+  const current=deckSignature(d);
+  const prev=deckRevisions(saved,'mine',d.id).find(r=>deckSignature(r.deck)!==current)?.deck;
   if(!prev)return [];
-  const score=deck=>rows.filter(x=>x.deck===d.id&&x.recipe===deckSignature(deck));
-  const before=score(prev),now=score(d);
-  if(!before.length&&!now.length)return [];
-  return [`<p>${esc(deckTitle(d))}　変更前 ${winLine(before)} → 現在 ${winLine(now)}</p>`];
+  return [`<p>${esc(deckTitle(d))}　${compareRecipes(d,prev)}</p>`];
  });
  return `<section class="lab-panel"><div class="lab-row"><strong>手動CPU戦の傾向</strong><span>${cpuRank(career.points).name} · ${career.points} pt</span></div>
  <p>この端末で記録した直近${rows.length}戦（最大200戦）。勝率は勝敗がついた試合で計算します。</p>
  ${rows.length?`<div class="lab-stats"><div>先攻${stat(r.first)}</div><div>後攻${stat(r.second)}</div><div>平均決着<b>${r.average}</b><small>ターン</small></div></div>
+ ${best?`<p>最高 ${best}連勝${fastest?`　最短勝利 ${fastest.turn}ターン（対 ${esc(fastest.opponent)}）`:''}</p>`:''}
  <details><summary>苦手な相手・マナと手札</summary><p>敗戦のある相手を負けた割合が高い順に表示。対戦数が少ない場合は参考値です。</p>
  ${r.rivals.map((x,i)=>`<p>${i+1}. ${esc(x.name)}　勝率 ${x.score}</p>`).join('')||'<p>まだ敗戦はありません。</p>'}
  <p>3ターン目までにマナを置かなかった試合　${r.early}</p><p>マナを置く前に手札が1枚以下　${r.low}</p>
  <p>マナを置く場面を記録できた試合が対象です。意図的な見送りも含まれます。</p></details>
- <details><summary>直近の対戦の見どころ</summary>${latest.map(x=>`<div class="lab-line"><b>${smallAvatar(x.avatar)}${x.winner===0?'勝利':x.winner===1?'敗北':'引き分け'}　対 ${esc(x.opponent)}</b> · ${x.turn}ターン</div>${(Array.isArray(x.highlights)?x.highlights:[]).map(y=>`<p>T${esc(y?.turn)}　${esc(y?.text)}</p>`).join('')}`).join('')}</details>
- <details><summary>デッキ変更前後の勝率</summary>${versions.join('')||'<p>デッキを編集して対戦すると、保存履歴の直前の構成と比較できます。</p>'}</details>`:'<p>CPUと対戦すると、先攻・後攻別の勝率や決着ターンを表示します。</p>'}</section>`;
+ <details><summary>直近の対戦の見どころ</summary>${latest.map(x=>`<div class="lab-line"><b>${smallAvatar(x.avatar)}${x.winner===0?'勝利':x.winner===1?'敗北':'引き分け'}　対 ${esc(x.opponent)}</b> · ${esc(x.turn)}ターン</div>
+ ${[0,1].includes(x.first)?`<p>${x.first===0?'先攻':'後攻'}${Number.isInteger(x.shields)?'　残りシールド '+x.shields+'枚':''}${Number.isInteger(x.handLeft)?'　手札 '+x.handLeft+'枚':''}${x.early?'　序盤にマナを見送り':''}</p>`:''}${(Array.isArray(x.highlights)?x.highlights:[]).map(y=>`<p>T${esc(y?.turn)}　${esc(y?.text)}</p>`).join('')}`).join('')}</details>
+ <details><summary>デッキ変更前後の勝率</summary><p>カード構成が異なる直近の履歴と比較します。対戦相手や先攻・後攻の違いも含む参考値です。</p>${versions.join('')||'<p>デッキを編集して対戦すると、保存履歴の直前の構成と比較できます。</p>'}</details>`:'<p>CPUと対戦すると、先攻・後攻別の勝率や決着ターンを表示します。</p>'}</section>`;
 }
 
 function renderDuelHub(){
@@ -2743,10 +2750,19 @@ function showDeckHistory(role,id){
  showDialog('デッキの保存履歴',`<h3>${esc(d.name)}</h3><p class="small mt8">以前の構成を最大${DECK_HISTORY_LIMIT}件、この端末に保存します。戻す前の構成も履歴に残ります。</p><div class="deck-revision-list mt16">${rows.map(r=>`<button class="deck-revision-entry" data-action="deck-revision-preview" data-revision="${esc(r.id)}"><strong>${esc(r.deck.name)}</strong><small>${esc(date(r.savedAt))}の構成 · ${sum(r.deck)}枚 · ${r.deck.cards.length}種類</small><span>内容を確認 ›</span></button>`).join('')||'<p class="small">まだ保存履歴はありません。構成を変更して保存すると、変更前のデッキがここに残ります。</p>'}</div>`,`<button class="btn primary" data-action="close-dialog">閉じる</button>`);
 }
 function deckRevisionContext(revisionId){const c=deckHistoryContext;if(!c)return null;const current=historyDeck(c.role,c.id),revision=deckRevisions(saved,c.role,c.id).find(r=>r.id===revisionId);return current&&revision?{...c,current,revision}:null;}
+function revisionMatch(c){
+ if(!c||c.role!=='mine'||edit||updateResumeRecovery||battle&&!gameFinished(battle.state))return;
+ const previous=deckFromRevision(c.current,c.revision);
+ if(!deckCardChanges(c.current,previous).length||matchBlockReason(c.current,[previous]))return;
+ previous.id='history-'+c.revision.id;
+ previous.name=previous.name+'（変更前）';
+ delete previous.templateId;delete previous.tournament;
+ return previous;
+}
 function showDeckRevision(revisionId){
  const c=deckRevisionContext(revisionId);if(!c){toast('保存履歴が見つかりません');return;}
  const editing=view==='editor'&&edit?.id===c.id&&editRole===c.role,base=editing?edit:c.current,previous=deckFromRevision(base,c.revision),errors=registrationErrors(previous),changes=deckCardChanges(base,previous);
- showDialog('以前のデッキを確認',`<h3>${esc(previous.name)}</h3><p class="small mt8">${esc(date(c.revision.savedAt))} · ${sum(previous)}枚 · ${formatLabel(deckFormat(previous))}</p>${c.role==='mine'?`<p class="small">手動CPU戦の勝率　現在 ${winLine(career.games.filter(g=>g.deck===c.id&&g.recipe===deckSignature(c.current)))} ／ この履歴 ${winLine(career.games.filter(g=>g.deck===c.id&&g.recipe===deckSignature(previous)))}</p>`:''}<div class="deck-revision-changes mt16"><strong>${editing?'編集中の構成':'いまの構成'}との差</strong>${changes.map(r=>`<p><span class="${r.count>0?'green':'red'}">${r.count>0?'+':''}${r.count}枚</span> ${esc(card(r.id)?.name||r.id)}${r.zone?'（'+EXTRA_DECK_ZONES[r.zone+'Cards'].label+'）':''}</p>`).join('')||'<p class="small">カードと枚数の変更はありません。</p>'}</div><p class="small mt16">${editing?'編集中の内容をこの構成に置き換えます。登録済みのデッキは、保存するまで変わりません。':errors.length?esc(errors[0])+'。編集画面で調整してから保存できます。':'この構成に戻すと、いまの構成を履歴に残して保存します。'}</p><div class="deck-revision-cards mt16">${previous.cards.map(r=>`<div class="deck-detail-row">${previewArt(r.id,{artId:deckCardArt(previous,r.id)})}<span class="grow">${esc(card(r.id)?.name||r.id)}</span><b>${r.count}枚</b></div>`).join('')}</div>${extraDeckHTML(previous)}`,`<button class="btn" data-action="deck-history-back">履歴に戻る</button><button class="btn primary" data-action="deck-revision-apply" data-revision="${esc(revisionId)}">${editing||errors.length?'この構成で編集':'この構成に戻す'}</button>`);
+ showDialog('以前のデッキを確認',`<h3>${esc(previous.name)}</h3><p class="small mt8">${esc(date(c.revision.savedAt))} · ${sum(previous)}枚 · ${formatLabel(deckFormat(previous))}</p>${c.role==='mine'?`<p class="small">手動CPU戦の勝率　${compareRecipes(c.current,previous)}</p>${revisionMatch(c)?`<button class="btn full mt8" data-action="deck-revision-battle" data-revision="${esc(revisionId)}">今のデッキでこの構成と対戦</button>`:''}`:''}<div class="deck-revision-changes mt16"><strong>${editing?'編集中の構成':'いまの構成'}との差</strong>${changes.map(r=>`<p><span class="${r.count>0?'green':'red'}">${r.count>0?'+':''}${r.count}枚</span> ${esc(card(r.id)?.name||r.id)}${r.zone?'（'+EXTRA_DECK_ZONES[r.zone+'Cards'].label+'）':''}</p>`).join('')||'<p class="small">カードと枚数の変更はありません。</p>'}</div><p class="small mt16">${editing?'編集中の内容をこの構成に置き換えます。登録済みのデッキは、保存するまで変わりません。':errors.length?esc(errors[0])+'。編集画面で調整してから保存できます。':'この構成に戻すと、いまの構成を履歴に残して保存します。'}</p><div class="deck-revision-cards mt16">${previous.cards.map(r=>`<div class="deck-detail-row">${previewArt(r.id,{artId:deckCardArt(previous,r.id)})}<span class="grow">${esc(card(r.id)?.name||r.id)}</span><b>${r.count}枚</b></div>`).join('')}</div>${extraDeckHTML(previous)}`,`<button class="btn" data-action="deck-history-back">履歴に戻る</button><button class="btn primary" data-action="deck-revision-apply" data-revision="${esc(revisionId)}">${editing||errors.length?'この構成で編集':'この構成に戻す'}</button>`);
 }
 function applyDeckRevision(revisionId){
  const c=deckRevisionContext(revisionId);if(!c){toast('保存履歴が見つかりません');return;}
@@ -2949,7 +2965,13 @@ function updateArenaBanner(){
 }
 function updateOnlineQueue(){
  const note=$('#friend-note');
- if(note)note.textContent=friendNote(arena?.state);
+ const hasCode=!!$('#online-code')?.value;
+ if(note&&!hasCode)note.textContent=friendNote(arena?.state);
+ const slot=$('#online-shortcut');
+ if(slot){
+  const hint=hasCode||onlineState.busy||onlineState.error?'':lobbyShortcut(arena?.state,onlineDeck(),saved.decks,d=>!validateFriendDeck(d).length,Date.now(),onlineActionScope?.token);
+  if(slot.innerHTML!==hint)slot.innerHTML=hint;
+ }
  const label=$('#online-queue');
  if(!label)return false;
  const html=queueStatus(arena?.state,onlineDeck());
@@ -3004,12 +3026,25 @@ function showMatchDeck(deck,note){
  }).join('');
  showDialog(deck.name,'<p>'+esc(note)+'</p>'+lists);
 }
-async function arenaAction(action,arg){
+async function arenaAction(action,arg,shownDeck=''){
  if(action==='ranked'||action==='tab'&&arg==='rank')return;
  if(!onlineClient||!accountState.user?.uid)return;
  const hub=arenaSession(),s=hub.state,room=onlineState.room,who=accountState.user.uid;
  let deck=onlineDeck(),changeDeck=false;
  if(s.busy)return;
+ if(action==='quick-join'||action==='switch-format'){
+  if(view!=='online'||room||onlineState.busy||onlineState.error||s.open||s.error||s.data?.current||s.data?.waiting||!arg||$('#online-code')?.value)return;
+  if(!s.checkedAt||Date.now()-s.checkedAt>90000){await checkOnlineLobby();toast('待ち状況を更新しました。内容をご確認ください。');return;}
+  if(action==='switch-format'){
+   const next=saved.decks.find(d=>d.id===arg&&!validateFriendDeck(d).length);
+   if(!next||!s.data?.counts?.some(x=>x.mode==='random'&&x.format===deckFormat(next)))return;
+   const picker=$('#online-deck');if(!picker)return;
+   picker.value=arg;picker.dispatchEvent(new Event('change',{bubbles:true}));picker.focus();return;
+  }
+  const invitation=s.data?.invitations?.find(x=>x.key===arg);
+  if(!invitation||s.data.invitations.length!==1||(invitation.reuseDeck?shownDeck!=='':!deck||deck.id!==shownDeck||deckFormat(deck)!==invitation.format))return;
+  onlineClient.setActive(false);s.open=true;s.tab='friends';action='join';
+ }
  if(action==='recruit'){
   const wait=s.data?.waiting;
   if(view!=='online'||!wait||s.error||s.data.current||wait.mode!=='random'||!arg||arg!==wait.key)return;
@@ -3544,7 +3579,7 @@ document.addEventListener('click',async event=>{
   if(action.endsWith('-end')&&(manualUI.confirm==null||el.dataset.review!==undefined&&el.dataset.review!==manualUI.endReviewToken))return;
   if(action.endsWith('-attack')&&(!manualUI.attackChoice||el.dataset.review!==undefined&&el.dataset.review!==manualUI.attackReviewToken))return;
  }
- if(['online-random','online-rematch','online-create','online-join','online-cancel','online-move','online-primary','online-number-submit','online-pay-mana','online-confirm-move','online-condition-update'].includes(action)&&!onlineActionContextMatches(el))return;
+ if(['arena-quick-join','arena-switch-format','online-random','online-rematch','online-create','online-join','online-cancel','online-move','online-primary','online-number-submit','online-pay-mana','online-confirm-move','online-condition-update'].includes(action)&&!onlineActionContextMatches(el))return;
  const d=allDecks().find(x=>x.id===id),r=saved.history.find(x=>x.id===id),a=Number(el.dataset.index);
  try{
  if(el.classList?.contains('site-back')&&goOneBack())return;
@@ -3619,7 +3654,7 @@ document.addEventListener('click',async event=>{
  else if(action==='library-history')showDialog('更新履歴',libraryHistory());
  else if(action.startsWith('library-'))await libraryAction(action,id);
  else if(action.startsWith('offline-')||action.startsWith('endurance-'))await offlineAction(action,id);
- else if(action.startsWith('arena-'))await arenaAction(action.slice(6),el.dataset.arg||'');
+ else if(action.startsWith('arena-'))await arenaAction(action.slice(6),el.dataset.arg||'',el.dataset.id||'');
  else if(action==='close-dialog')closeDialog();
  else if(action==='install-help')showDialog('ホーム画面に追加','<p>iPhoneではSafariの共有メニューから「ホーム画面に追加」を選びます。AndroidではChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</p><p class="small">追加前に「デッキ管理」でバックアップを保存してください。アプリを開いたときに保存内容が別になる場合があります。対戦には通信環境を用意してください。</p><p><a href="https://support.apple.com/ja-jp/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">iPhoneの手順</a>　<a href="https://support.google.com/chrome/answer/6204307?co=GENIE.Platform%3DAndroid&amp;hl=ja" target="_blank" rel="noopener">Androidの手順</a></p>');
  else if(action==='deck-backup')backupDecks();
@@ -3956,6 +3991,11 @@ document.addEventListener('click',async event=>{
  else if(action==='save-deck')saveDeck();
  else if(action==='deck-history')showDeckHistory(el.dataset.role||'mine',id);
  else if(action==='deck-history-back'){if(deckHistoryContext)showDeckHistory(deckHistoryContext.role,deckHistoryContext.id);}
+ else if(action==='deck-revision-battle'){
+  const c=deckRevisionContext(el.dataset.revision),opponent=revisionMatch(c);
+  if(!dialog.open||!opponent){toast('対戦中の試合やデッキの構成を確認してください');return;}
+  closeDialog();beginManualBattle(clone(c.current),opponent);
+ }
  else if(action==='deck-revision-preview')showDeckRevision(el.dataset.revision);
  else if(action==='deck-revision-apply')applyDeckRevision(el.dataset.revision);
  else if(action==='use-deck'){saved.selected=id;selectedFormat=deckFormat(d);comparisonId=null;persist();view='duel';render();window.scrollTo(0,0);}
@@ -4293,7 +4333,7 @@ document.addEventListener('input',event=>{const e=event.target;
   $('#dialog .avatar-preview .avatar-crop')?.style.setProperty('--'+key,profileDraft[key]+'%');
   return;
  }
- if(e.id==='online-code'){onlineCode=e.value;return;}if(e.id==='online-number'){onlineNumberDraft={context:onlineNumberContext(),value:e.value};return;}if(e.dataset?.issueField){updateScreenshotIssueField(e);return;}if(searchInputIds.has(e.id)){if(!event.isComposing&&!composingSearchInputs.has(e))applySearchInput(e);return;}if(e.id==='deck-tags'&&edit){edit.tags=normalizeDeckTags(e.value);clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}if(e.id==='deck-name'&&edit){edit.name=e.value;const label=$('[data-draft-status]');if(label)label.textContent='下書きを保存中…';clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}});
+ if(e.id==='online-code'){onlineCode=e.value;updateOnlineQueue();return;}if(e.id==='online-number'){onlineNumberDraft={context:onlineNumberContext(),value:e.value};return;}if(e.dataset?.issueField){updateScreenshotIssueField(e);return;}if(searchInputIds.has(e.id)){if(!event.isComposing&&!composingSearchInputs.has(e))applySearchInput(e);return;}if(e.id==='deck-tags'&&edit){edit.tags=normalizeDeckTags(e.value);clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}if(e.id==='deck-name'&&edit){edit.name=e.value;const label=$('[data-draft-status]');if(label)label.textContent='下書きを保存中…';clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}});
 document.addEventListener('keydown',event=>{
  if(event.target?.id==='online-code'&&event.key==='Enter'&&!event.isComposing&&view==='online'){
   event.preventDefault();

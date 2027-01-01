@@ -32,7 +32,13 @@ export function comboExpectation(s,a,e){
  if(op==='g34_SelfManaEvolution1701'&&id&&at(t.origin,id)&&at('battle',t.uid)){
   assert.equal(at(t.origin,id).zoneSerial||0,v.serial);
   const printed=at(t.origin,id).cardId;
+  const castle=s.players[q].shields.some(x=>x.faceUp&&x.cardId==='dm26rp1-047');
   return ()=>{
+   if(castle&&t.origin==='grave'&&events().some(x=>x.type==='entryReplace'&&x.player===p&&x.cardId===printed)){
+    moved('grave','mana',id);assert.equal(at('mana',id).cardId,printed);
+    assert.ok(!at('battle',id)&&at('battle',t.uid)?.cardId===t.source);
+    return;
+   }
    if(pendingEntry(s,p,id,printed,t.origin,t.uid)){
     assert.ok(at('battle',t.uid));
     return;
@@ -314,7 +320,8 @@ export function comboExpectation(s,a,e){
   const stays=(s.extLimits||[]).some(x=>x.kind==='g627Stay'&&!x.destroyOnly&&x.ref.uid===id&&
    x.ref.incarnation===(attacker.incarnation||0)&&x.spellCost===undefined);
   const engels=e.card(attacker).g34Role==='engels'&&s.g34ShieldLeftTurn!==s.turn;
-  if(stays||engels||protectedFromLeaving(s,p,attacker,e)||(shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
+  const hyper=own.shields.length>=7&&own.battle.some(x=>x.hyperActive&&!x.sealed&&!x.faceDown&&x.cardId==='dm24rp2-S02');
+  if(stays||engels||hyper||protectedFromLeaving(s,p,attacker,e)||(shield&&at('shields',shield))||(base.length&&e.card(attacker).gNeo)||
      /パワーが０より大きければ、離れるかわりにとどまる/.test(e.card(attacker).text)&&e.power(attacker,true,s)>0){
    // A partial departure cannot pay for a complete swap.
    return ()=>{

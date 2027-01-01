@@ -122,3 +122,21 @@ export function boardCounts(battle){
   return who+' '+['battle','mana','shields','hand','grave','deck'].map((key,j)=>['場','マナ','盾','手札','墓地','山札'][j]+(p[key]?.length??0)).join(' ');
  }).join(' ／ ');
 }
+
+// Newest first. A draw ends a winning run, but is excluded from win rates.
+export function personalBest(rows){
+ let streak=0,best=0,fastest=null;
+ for(const row of rows){
+  if(row.winner!==0){streak=0;continue;}
+  best=Math.max(best,++streak);
+  if(Number.isSafeInteger(row.turn)&&row.turn>0&&(!fastest||row.turn<fastest.turn))fastest=row;
+ }
+ return {best,fastest};
+}
+export function recipeComparison(rows,id,previous,current){
+ const decided=recipe=>rows.filter(r=>r.deck===id&&r.recipe===recipe&&[0,1].includes(r.winner));
+ const before=decided(previous),after=decided(current);
+ const rate=list=>list.filter(g=>g.winner===0).length/list.length;
+ const delta=before.length&&after.length&&previous!==current?Math.round(100*(rate(after)-rate(before))):null;
+ return {before:winLine(before),after:winLine(after),delta};
+}

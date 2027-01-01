@@ -168,7 +168,9 @@ export function followupExpectation(s,a,e){
   return ()=>{
    assert.ok(has('revolutionZero',p,source));
    assert.ok(!s.g10RevDeclarations?.some(x=>x.uid===t.uid));
-   if(!has('play',p,source))held();
+   if(has('gaiaSummon',p,source)){
+    assert.ok(!at('hand',t.uid)&&own(t.uid)?.cardId===source);
+   }else if(!has('play',p,source))held();
   };
  }
  if(op==='g12Loss'&&v?.kind==='diehard'&&own(id)){
@@ -270,6 +272,11 @@ export function followupExpectation(s,a,e){
     assert.ok(has('play',p,source)&&has('turn',q));assert.ok(own(id)?.tapped);return;
    }
    if(s.turn!==turn||!at('battle',id,who))return false;
+   if(op==='g5TapThree'&&next().op===op){
+    assert.deepEqual(follow(op).uids,[...t.uids,id]);
+    assert.equal(at('battle',id,who).tapped,false);
+    return;
+   }
    if(op==='g19Untap'&&next().op===op&&next().selected?.length)return false;
    assert.equal(at('battle',id,who).tapped,op!=='g19Untap');
    if(op==='g37Yobirin')assert.ok(has('play',p));
@@ -325,8 +332,16 @@ export function followupExpectation(s,a,e){
   assert.ok(has('trial',p)&&has('reveal'));
  };
  if(op==='g45_ManaSpell'&&v&&at('mana',id)){
-  const cast=move('mana','grave',id);
-  return ()=>{if(!has('gaiaSummon',p))return false;cast();};
+  const cast=move('mana','grave',id),spell=at('mana',id).cardId;
+  return ()=>{
+   if(!has('gaiaSummon',p))return false;
+   if(next().op==='g45_BruceRevive'){
+    assert.equal(next().uid,id);assert.equal(next().source,spell);
+    assert.ok(!at('mana',id)&&!at('grave',id)&&s.extSpells.some(x=>x.caster===p&&x.inst.uid===id&&x.inst.cardId===spell));
+    return;
+   }
+   cast();
+  };
  }
  if(op==='g45_WozNext'&&v&&at('grave',id)){
   const cast=move('grave','deck',id);
@@ -758,7 +773,14 @@ export function followupExpectation(s,a,e){
   const pick=draw(1);
   return ()=>{if(next().op!=='discard')return false;pick();assert.equal(next().p,p);assert.equal(next().n,1);};
  }
- const redirectMana=watch(q,c=>c.deckRedirect||c.ningyo);
+ const redirectMana=watch(q,c=>c.deckRedirect||s.active===p&&c.ningyo);
+ if(!redirectMana&&op==='g2_ChooseMana'&&t.fire&&t.uids.includes(id)&&at('deck',id)){
+  const put=move('deck','mana',id),remaining=t.uids.filter(k=>k!==id);
+  return ()=>{
+   if(next().op!=='g2_ChooseHand')return false;
+   put();assert.deepEqual(follow('g2_ChooseHand').uids,remaining);
+  };
+ }
  if(redirectMana&&(op==='g2_ChooseMana'||op==='g35_Custom'&&t.name==='majin'&&v?.to==='mana')&&at('deck',id))
   return move('deck','grave',id);
  if(op==='g35_Custom'&&t.name==='ppEnd'&&v&&watch(q,c=>c.g44Apul)){

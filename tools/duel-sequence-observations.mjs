@@ -392,6 +392,13 @@ export function sequenceExpectation(s,a,e){
  if(op==='g37GalaxyMax'&&v==='bounce')return ()=>follow('g34_Target',{to:'hand'});
  if(op==='g25_Heart'&&v===null){
   const uids=[...t.uids];
+  if(uids.length===1&&own.deck[0]?.uid===uids[0]){
+   const order=own.deck.map(x=>x.uid);
+   return ()=>{
+    assert.deepEqual(own.deck.map(x=>x.uid),[...order.slice(1),order[0]]);
+    assert.ok(!own.g25Protected?.includes(order[0]));
+   };
+  }
   return ()=>{
    follow('g25_Order',{uids,protected:uids});
    assert.ok(uids.every(x=>at('deck',x)));

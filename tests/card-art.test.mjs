@@ -31,3 +31,10 @@ test('failed art is retried after two minutes and the failure cache is bounded',
  for(let i=0;i<512;i++)fail(base+'cardimage/'+i+'.jpg');
  assert.ok(art.sources(card).includes(url));
 });
+
+test('only visible hand requests opt into high priority, hidden cards stay private',()=>{
+ const art=createCardArt();
+ assert.match(art.html(card,{handPriority:true}),/loading="eager" fetchpriority="high"/);
+ assert.doesNotMatch(art.html(card),/fetchpriority="high"/);
+ assert.equal(art.html({...card,faceDown:true},{handPriority:true}),'');
+});

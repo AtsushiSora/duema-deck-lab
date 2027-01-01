@@ -39,10 +39,15 @@ export function localReview(b,round,finished,power,effectiveCard){
   history.push({at:s.actions,shields,round,swing,peak:higher(prior?.peak,fieldPeak(s,0,power,effectiveCard))});
  }
  if(!finished)return;
- const {peak,swing}=history.at(-1);
+ const last=history.at(-1);
+ // Reopening a result or changing the layout should not rescan a long log.
+ if(last.finalState===s&&last.logLength===s.log.length)return last.result;
+ const {peak,swing}=last;
  const uses=new Map();
  for(const e of s.log)if(e.player===0&&e.cardId&&['play','grSummon','gaiaSummon','trigger','attack','block'].includes(e.type))
   uses.set(e.cardId,(uses.get(e.cardId)||0)+1);
  const star=[...uses].sort((a,b)=>b[1]-a[1])[0];
- return {stats:{...countMoves(s.log,0),peak},swing,star:star?{id:star[0],count:star[1]}:null};
+ last.finalState=s;last.logLength=s.log.length;
+ last.result={stats:{...countMoves(s.log,0),peak},swing,star:star?{id:star[0],count:star[1]}:null};
+ return last.result;
 }

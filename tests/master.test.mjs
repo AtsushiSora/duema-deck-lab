@@ -301,7 +301,7 @@ test('対戦アプリと紹介サイトは日別の集計フラグを共有し�
  const create=guide=>counter(storage,send,guide,()=>'',undefined,()=>time);
  await Promise.all([create(true)('page','guide'),create(false)('page','app')]);
  assert.equal(store.get('decklab.insights.day'),'2026-12-31');
- assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2026-12-31',seen:['direct']});
+ assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2026-12-31',seen:['direct'],entrant:true});
  time++;
  await create(true)('page','card');
  await create(false)('page','app');
@@ -493,4 +493,30 @@ test('人数・訪問・閲覧や内訳の異常は日付とともに示し、�
   {uniques:3,newUsers:1,returningUsers:1,unclassifiedUsers:0},{visits:1,google:1,bing:1}]){
   assert.equal(trafficWarnings(row).length,1);
  }
+});
+
+test('初日のみ紹介サイトからの対戦開始を1件計上し、7日集計は今日と欠測を除く',async()=>{
+ const e=env(),store=new Map(),sent=[];
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ let time=Date.parse('2027-01-01T14:00Z'),fail=true;
+ const create=guide=>counter(storage,async d=>{
+  sent.push(d);
+  if(d.kind==='debut'&&fail){fail=false;return {ok:false}}
+  return call(e,d,'insights');
+ },guide,()=>'',undefined,()=>time);
+ const app=create(false),guide=create(true);
+ await app('debut');await guide('page','guide');await guide('debut');await app('page','app');
+ await app('debut');await app('debut');await app('debut');
+ const row=(await dashboard(e.ACTIVITY,'overview',0)).sets[1][0];
+ assert.deepEqual([row.newUsers,row.entrants,row.firstPlays],[1,1,1]);
+ time+=86400000;await app('page','app');await app('debut');
+ assert.equal(sent.filter(d=>d.kind==='debut').length,2);
+ assert.equal((await call(e,{kind:'debut',subject:'start',uid:'x'},'insights')).status,400);
+ assert.equal((await call(e,{kind:'page',subject:'app',source:'direct',first:true,visitor:'returning',funnel:true},'insights')).status,400);
+ const {weekReport}=await import('../dist/master.js');
+ const sample={day:'2027-01-01',uniques:100,newUsers:60,returningUsers:40,entrants:50,firstPlays:25};
+ const html=weekReport([sample,{day:'2027-01-02',uniques:800},{day:'2026-12-25',uniques:1000}],'2027-01-02',[{mode:'cpu',n:9}]);
+ for(const word of ['60%','40%','50%','100人','1 / 7日','CPU戦','9戦'])assert.ok(html.includes(word));
+ assert.doesNotMatch(weekReport([],'2027-01-02'),/0%|NaN/);
+ assert.match(weekReport([{...sample,firstPlays:51}],'2027-01-02'),/要確認/);
 });

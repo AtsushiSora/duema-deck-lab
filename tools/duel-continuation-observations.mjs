@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pendingEntry} from './duel-resolution-observations.mjs';
+import {pendingEntry,protectedFromLeaving} from './duel-resolution-observations.mjs';
 
 const ids=rows=>rows.map(x=>x.uid);
 // One selection can drain several queues before the next decision. Snapshot
@@ -25,6 +25,116 @@ export function continuationExpectation(s,a,e){
   assert.equal(s.attack?.attacker,attacker);
   assert.equal(s.decision?.type,'block');
  };
+ if(op==='g35_Custom'&&source==='dm26rp3-S002'&&t.name==='chief'&&v===0){
+  return ()=>{
+   const n=follow();
+   assert.deepEqual([n.op,n.p,n.source,n.uid,n.origin,n.n,n.deploy],['g34_Select',p,source,t.uid,'hand',1,true]);
+   assert.deepEqual(n.filter,{race:'ジョーカーズ',max:5});
+  };
+ }
+ if(op==='g35_Custom'&&source==='dm24ex4-012'&&t.name==='terminal'&&v===null&&zone('deck').length>1&&s.phase==='start'&&s.active===p&&s.turn>1){
+  const top=zone('deck')[0].uid;
+  return ()=>{
+   assert.equal(events('draw').length,1);
+   assert.ok(at('hand',top)&&!at('deck',top));
+  };
+ }
+ if(op==='g24_GraveHand'&&source==='dmrp06-s06'&&live('dmrp22-042')&&at('grave',v)){
+  const before=ids(zone('grave'));
+  return ()=>{
+   assert.deepEqual(ids(zone('grave')).slice(0,-1),before);
+   assert.equal(zone('grave').at(-1)?.cardId,source);
+   assert.ok(!at('hand',v));
+  };
+ }
+ if(op==='g19BojiMill'&&source==='dm23rp3-S06'&&v===null&&attacker){
+  const deck=ids(zone('deck')),grave=ids(zone('grave'));
+  return ()=>{
+   block();assert.deepEqual(ids(zone('deck')),deck);assert.deepEqual(ids(zone('grave')),grave);
+  };
+ }
+ if(op==='g11_SSDTarget'&&source==='dmrp07-m01'&&at('battle',v,q)&&zone('deck',q).length>=3){
+  const top=ids(zone('deck',q).slice(0,3)),card=at('battle',v,q).cardId;
+  return ()=>{
+   const moved=zone('deck',q)[3];
+   assert.deepEqual(ids(zone('deck',q).slice(0,3)),top);
+   assert.ok(!at('battle',v,q)&&moved?.uid===v&&moved.cardId===card&&moved.g11Sideways);
+  };
+ }
+ if(op==='g14_Breaker'&&source==='dm24rp2-S01'&&v==='normal'&&s.attack?.target==='player'&&zone('shields',q).length===3){
+  const shields=ids(zone('shields',q));
+  return ()=>{
+   assert.equal(events('break').length,1);
+   assert.equal(zone('shields',q).length,0);
+   for(const k of shields)assert.ok(at('hand',k,q));
+  };
+ }
+ // Preserve both the physical target and the reason an ordinary move is replaced.
+ const target=at('battle',v?.uid??v,q);
+ if(target&&!target.sealed&&!target.faceDown){
+  const {uid,incarnation,cardId}=target;
+  const protectedChoice=op==='g17_Bounce'&&protectedFromLeaving(s,q,target,e)||
+   op==='g34_Target'&&t.to==='hand'&&cardId==='dm23rp4-OR1'&&s.g34ShieldLeftTurn!==turn||
+   op==='destroyPower'&&s.extLimits?.some(x=>x.kind==='g627Stay'&&x.ref.uid===uid&&x.ref.incarnation===incarnation&&x.spellCost===undefined);
+  if(protectedChoice)return ()=>{
+   const kept=at('battle',uid,q);
+   assert.ok(kept&&kept.cardId===cardId&&kept.incarnation===incarnation);
+   if(op==='g17_Bounce')assert.equal(follow().op,'g17_Lock');
+  };
+  if(op==='g40_SonkunTarget'&&cardId==='dm22rp1-012'&&zone('battle',q).filter(x=>{
+   if(x.sealed||x.faceDown)return false;
+   const card=e.effectiveCard(x,s);
+   return ['creature','seed'].includes(card.type)&&card.civilizations?.includes('水');
+  }).length>=3){
+   const bounce=transfer('battle','hand',uid,q);
+   return ()=>{
+    bounce();assert.ok(!at('grave',uid,q));
+    assert.ok(events('leave').some(x=>x.player===q&&x.cardId===cardId&&!x.destroyed));
+   };
+  }
+ }
+ if(op==='g34_Break278'&&at('shields',v,q)?.faceUp&&at('shields',v,q).cardId==='dm26rp1-047'){
+  const replace=transfer('shields','grave',v,q);
+  return ()=>{replace();assert.ok(!at('hand',v,q));};
+ }
+ if(op==='g34_Choose'&&source==='dmr23-024'&&v===0&&zone('battle',q).length===1){
+  // The top card stays when protected. The eligible cards below it return individually.
+  const [top]=zone('battle',q),below=top.under||[];
+  if(top.cardId==='dm23rp4-S02'&&below.length<8&&!top.faceDown&&!top.sealed&&below.every(x=>!x.under?.length)){
+   const returned=below.filter(x=>e.card(x).cost<=5),kept=below.filter(x=>e.card(x).cost>5);
+   return ()=>{
+    const actual=at('battle',top.uid,q);
+    assert.ok(actual&&actual.cardId===top.cardId);
+    assert.deepEqual(ids(actual.under||[]),ids(kept));
+    for(const x of returned)assert.equal(at('hand',x.uid,q)?.cardId,x.cardId);
+    assert.equal(at('grave',t.uid)?.cardId,source);
+   };
+  }
+ }
+ if(op==='g34_Choose'&&source==='dm26rp4-S011'&&v===2&&!zone('grave').some(x=>e.card(x).type==='creature'&&e.card(x).cost<=zone('mana').length)){
+  const grave=ids(zone('grave')),field=ids(zone('battle'));
+  return ()=>{
+   if(follow().op==='g34_Choose')return false;
+   assert.deepEqual(ids(zone('battle')),field);
+   assert.deepEqual(ids(zone('grave')),[...grave,t.uid]);
+  };
+ }
+ if(op==='g34_Select'&&t.deploy&&t.origin==='mana'&&at('mana',v?.uid)?.cardId==='dm26rp4-006'&&live('dm22rp2-016')&&s.active===p&&zone('deck').length>2){
+  const ramp=ids(zone('deck').slice(0,2)),destroy=transfer('mana','grave',v.uid);
+  return ()=>{
+   if(!events('leave').some(x=>x.player===p&&x.cardId==='dm26rp4-006'&&x.destroyed))return false;
+   destroy();
+   for(const k of ramp)assert.ok(at('mana',k)?.tapped);
+  };
+ }
+ if(op==='g34_Select'&&source==='dm24ex4-012'&&v?.uid&&t.origin==='hand'&&t.selected?.length&&s.players[p].entryLimitThisTurn&&s.players[p].enteredThisTurn===0){
+  const [first,...held]=[...t.selected,v.uid],put=transfer('hand','battle',first);
+  return ()=>{
+   if(follow().op==='g34_Select'&&follow().uid===t.uid)return false;
+   put();assert.equal(s.players[p].enteredThisTurn,1);
+   for(const k of held)assert.ok(at('hand',k)&&!at('battle',k));
+  };
+ }
  const entered=s.players[p]?.enteredThisTurn;
  if(op==='g159C_JBig'&&t.entries?.[v]?.borrowedFrom==='dmrp06-s01'){
   const copy=t.entries[v].source,top=ids(zone('deck').slice(0,3));
@@ -150,7 +260,7 @@ export function continuationExpectation(s,a,e){
    assert.deepEqual(ids(zone('deck')),deck);assert.equal(zone('grave').length,0);
   };
  }
- if(op==='g34_GoldShield2688'&&v?.refs?.length===1&&at('shields',v.refs[0].uid,q)){
+ if(op==='g34_GoldShield2688'&&!t.selected?.length&&v?.refs?.length===1&&at('shields',v.refs[0].uid,q)){
   const [{uid,serial}]=v.refs;
   return ()=>{
    const n=follow();if(n.op!=='g34_NightmareOrder1651')return false;

@@ -40,3 +40,20 @@ test('a copied entry checks the identity and order of the revealed cards',()=>{
  s.decision={task:{uid,source,name:'slotPick',ids:s.players[0].deck.slice(0,3).map(x=>x.uid)}};
  assert.notEqual(verify(),false);s.decision.task.ids.reverse();assert.throws(verify);
 });
+
+test('a castle leaving the shields cannot be mistaken for an ordinary break',()=>{
+ const s=setup(),[x]=give(s,1,'shields',['dm26rp1-047']);
+ x.faceUp=true;
+ const verify=check(s,{op:'g34_Break278',source:'dmd15-007'},x.uid);
+ s.players[1].shields=[];s.players[1].hand.push(x);assert.throws(verify);
+ s.players[1].grave.push(s.players[1].hand.pop());assert.notEqual(verify(),false);
+});
+test('mass return under a protected Complex distinguishes eligible physical copies',()=>{
+ const s=setup(),[top]=give(s,1,'battle',['dm23rp4-S02']);
+ const [cheap,heavy]=give(s,1,'hand',['dm01-100','dm23ex1-003']);
+ top.under=s.players[1].hand.splice(0);
+ const [spell]=give(s,0,'grave',['dmr23-024']);
+ const verify=check(s,{op:'g34_Choose',source:spell.cardId,uid:spell.uid},0);
+ s.players[1].hand=[heavy];top.under=[cheap];assert.throws(verify);
+ s.players[1].hand=[cheap];top.under=[heavy];assert.notEqual(verify(),false);
+});

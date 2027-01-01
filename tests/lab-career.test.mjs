@@ -59,3 +59,17 @@ test('dual-civilization CPU seeks missing colors and refills a depleted hand',()
  const p={heroId:'lab-surf',mana:3,hand:[],manaCards:[],battle:[]};
  assert.ok(legendDrawBonus(candidate,p)>legendDrawBonus(candidate,{...p,manaCards:candidate.faces}));
 });
+
+import {personalBest,recipeComparison} from '../dist/lab-career.js';
+test('recipe rates isolate each deck, skip draws and withhold deltas for missing matches',()=>{
+ const games=[0,1,0,null].map((winner,i)=>({...row,winner,recipe:i<2?'old':'now'}));
+ games.push({...row,deck:'other',winner:1,recipe:'now'});
+ assert.deepEqual(recipeComparison(games,'mine','old','now'),{before:'50%（1勝1敗）',after:'100%（1勝0敗）',delta:50});
+ assert.equal(recipeComparison(games,'mine','missing','now').delta,null);
+ assert.equal(recipeComparison(games,'mine','now','now').delta,null);
+});
+test('best streak resets on a draw and fastest excludes losses and unrecorded turns',()=>{
+ const games=[0,0,null,0,1].map((winner,i)=>({...row,turn:5-i,winner}));
+ assert.deepEqual(personalBest(games),{best:2,fastest:games[3]});
+ assert.deepEqual(personalBest([{...row,turn:0}]),{best:1,fastest:null});
+});

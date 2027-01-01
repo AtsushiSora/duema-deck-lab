@@ -15,7 +15,7 @@ import * as updates from '../dist/app-updates.js';
 import {createCardArt} from '../dist/card-art.js';
 import test from'node:test';import assert from'node:assert/strict';import vm from'node:vm';import fs from'node:fs';import{e,PRESETS,data,details,snapshot}from'./target-fixture.mjs';import*as info from'../dist/card-info.js';import*as manual from'../dist/manual-ui.js';import*as environment from'../dist/environment.js';import*as starter from'../dist/starter25.js';import{createCatalogue}from'../dist/catalogue.js';import{prepareDeckCopy}from'../dist/deck-copy.js';import{createAccountClient}from'../dist/account.js';import{accountScreenHTML}from'../dist/account-ui.js';import{mergeAccountSnapshot}from'../dist/account-data.js';import{createOnlineClient}from'../dist/online.js';import{onlineScreenHTML,onlinePrimaryAction,onlinePendingMove}from'../dist/online-ui.js';import{createDuelService,DuelError,openRoom,sealRoom}from'../server/duel-core.mjs';import{createDuelHandler}from'../server/duel-handler.mjs';import{randomBytes}from'node:crypto';import{bindFittedBoard}from'../dist/board-fit.js';
 const source=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href)),tick=()=>new Promise(r=>setImmediate(r));
-import {setup as arenaFixture,deck as arenaDeck} from './arena-fixture.mjs';
+import {setup as arenaFixture,deck as arenaDeck,player as arenaPlayer} from './arena-fixture.mjs';
 function harness({arena,origin='https://duema-deck-lab.netlify.app',roomCode=()=> '1122334455667788',live=false}={}){const liveWatches=new Set();const dialogEvents={},key=randomBytes(32).toString('base64'),root={innerHTML:''},dialog={innerHTML:'',open:false,addEventListener:(name,fn)=>dialogEvents[name]=fn,showModal(){this.open=true;},close(){this.open=false;}},listeners={},errors=[],writes=[],copied=[],nodes={},classes=new Set(),registry=createCatalogue(snapshot,data.cards,details),local={decks:[{...structuredClone(PRESETS[0]),id:'mine',name:'自分の40枚'}],friends:[],history:[{id:'existing-result'}],selected:'mine'},rooms=new Map(),sessions=new Map();let version=0,watch,activeIdentity='u1';
  // Model native input replacement when the real application replaces its root HTML.
  let rendered='';Object.defineProperty(root,'innerHTML',{get:()=>rendered,set:value=>{rendered=value;const field=value.match(/id="online-number"[^>]*value="([^"]*)"/);if(field)nodes['#online-number']={value:field[1]};else delete nodes['#online-number'];const code=value.match(/id="online-code"[^>]*value="([^"]*)"/);if(code)nodes['#online-code']={value:code[1]};else delete nodes['#online-code'];}});
@@ -675,7 +675,7 @@ async function toggleOperationGuide2879(h){
  assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
 }
 
-test('a rematch confirms the deck, gets a fresh code and keeps only public counts for review',async()=>{
+test('one rematch tap opens exactly one fresh room and keeps only public counts for review',async()=>{
  let code=0;
  const h=harness({roomCode:()=>String(++code).padStart(16,'0')});
  try{
@@ -687,10 +687,8 @@ test('a rematch confirms the deck, gets a fresh code and keeps only public count
   assert(board.every(row=>row.length===4&&row.every(n=>Number.isSafeInteger(n)&&n>=0)));
   assert.match(h.root.innerHTML,/終了時の盤面を振り返る/);
   await h.click('online-rematch');
-  assert.equal(h.read('onlineState.room.code'),first);
-  assert.match(h.dialog.innerHTML,/新しいルーム/);
-  const rematch=h.dialog.innerHTML.match(/data-rematch="([^"]+)"/)[1];
-  await h.click('online-create',{rematch});
+  assert.equal(code,2);
+  assert.equal(h.read('onlineState.room.seat'),0);
   assert.equal(h.read('onlineState.room.phase'),'waiting');
   assert.notEqual(h.read('onlineState.room.code'),first);
   assert.deepEqual(h.copied,['https://duema-deck-lab.netlify.app/?view=online&room='+h.read('onlineState.room.code')]);
@@ -962,4 +960,28 @@ test('queue protects the submitted build and leaves an editor draft intact on ar
   assert.equal(h.read('onlineState.room.code'),code);
   assert.equal(h.writes.findLast(x=>x.key==='duema.editorDraft.v1').value.deck.name,'編集中の名前');
  }finally{h.read('onlineClient.dispose()');}
+});
+
+test('lobby shortcut accepts a current friend ticket and never joins with a replaced deck',async()=>{
+ const {arena,call,lobby,match,game}=arenaFixture(),code=await match();
+ await game(1,code,'resign',{revision:(await game(1,code)).revision});
+ await call(1,'request',{code});
+ const peer=(await lobby(2,'friends')).incoming[0].id;
+ await call(2,'accept',{peer});
+ await call(2,'invite',{peer,deck:arenaDeck});
+ const h=harness({arena:(request,who)=>arena(request,who.uid==='u1'?arenaPlayer(1):who),origin:'https://duema-deck-lab.com'});
+ try{
+  await h.login();
+  await h.read('checkOnlineLobby()');
+  h.read('renderOnline()');
+  const arg=h.read('arena.state.data.invitations[0].key'),id=h.read('onlineDeck().id');
+  assert.match(h.root.innerHTML,/arena-quick-join/);
+  const context=h.read('onlineActionScope.token');
+  await h.dispatch('arena-quick-join',{arg,id,context:'expired'});
+  await h.dispatch('arena-quick-join',{arg,id:'stale',context});
+  assert.equal((await lobby(1)).invitations.length,1);
+  await h.click('arena-quick-join',{arg,id,context});
+  assert.equal(h.read('onlineState.room.phase'),'playing');
+  assert.equal(h.read('onlineState.room.code'),(await lobby(2)).current);
+ }finally{h.read('onlineClient.dispose()')}
 });

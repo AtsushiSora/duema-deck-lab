@@ -22,7 +22,7 @@ export * from '../dist/release-notes.js';
 export * from '../dist/log-card-links.js';
 export * from '../dist/strongest-cpu.js';
 export * from '../dist/deck-format.js';
-export {friendNote,queueStatus,onlineDialogContent,onlineBoardAttack,onlineChoiceNeedsReview} from '../dist/online-ui.js';
+export {inviteRoom,friendNote,lobbyShortcut,queueStatus,onlineDialogContent,onlineBoardAttack,onlineChoiceNeedsReview} from '../dist/online-ui.js';
 export * from '../dist/tabletop-view.js';
 export * from '../dist/card-printings.js';
 export * from '../dist/card-printing-ui.js';

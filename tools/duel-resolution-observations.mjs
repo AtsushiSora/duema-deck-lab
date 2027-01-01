@@ -963,7 +963,13 @@ export function resolutionExpectation(s,a,e){
   return ()=>{
    if(next().op==='revResolve'||next().op==='g14_DashResolve')return assert.equal(next().uid,card);
    assert.ok(s.effectSerial>serial&&at(origin,card));
-   if(op==='revDeclare')assert.ok(s.attack?.attacker===t.attacker&&s.decision?.type==='block');
+   if(op==='revDeclare'){
+    assert.equal(s.attack?.attacker,t.attacker);
+    if(next().op==='g34_Custom'&&next().name==='souzanStop'){
+     assert.equal(next().p,q);assert.equal(at('battle',next().uid,q)?.cardId,'dm26ex4-010');
+     assert.equal(s.attack.stage,'effects');
+    }else assert.equal(s.decision?.type,'block');
+   }
   };
  }
  let path=transfers.get(op);
@@ -989,6 +995,7 @@ export function resolutionExpectation(s,a,e){
   if(op==='deployEvolve'){
    const cardId=at(from,id,who).cardId;
    return ()=>{
+    if(pendingEntry(s,who,id,cardId,from,a.baseUid))return;
     // A non-summon from mana may be redirected back into mana (QA 48488).
     // A no-op or another copy of the same card must not pass this check.
     const replaced=events('entryReplace').some(x=>x.cardId===cardId&&x.player===who);

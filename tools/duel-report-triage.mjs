@@ -43,7 +43,7 @@ export function triage(reports){
  }
  return {total,duplicates,checked,statuses,diagnostics,review};
 }
-function* load(paths){
+export function* loadReports(paths){
  for(const path of paths){
   try{
    const stat=statSync(path);
@@ -55,5 +55,5 @@ function* load(paths){
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.argv.length<3)throw Error('Specify local report files');
  setCards(JSON.parse(readFileSync(new URL('../dist/cards.json',import.meta.url))).cards);
- console.log(JSON.stringify(triage(load(process.argv.slice(2))),null,2));
+ console.log(JSON.stringify(triage(loadReports(process.argv.slice(2))),null,2));
 }

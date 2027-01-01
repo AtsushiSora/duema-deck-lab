@@ -122,3 +122,30 @@ test('an unreadable rematch response requires a status check before another invi
  await c.reply({waiting:{mode:'rematch',key:'pending'}});await retry;
  assert.equal(c.hub.state.data.waiting.key,'pending');
 });
+
+import {lobbyShortcut} from '../dist/online-ui.js';
+test('single invitation and same-deck rematch have a short path, never use an expired or wrong-format ticket',()=>{
+ const deck={id:'a'},other={id:'b',name:'B',format:'advance'};
+ const invite={key:'k',name:'<peer>',format:'original'};
+ const q={data:{invitations:[invite]},checkedAt:10};
+ const html=()=>lobbyShortcut(q,deck,[deck,other],()=>true,20);
+ assert.match(html(),/arena-quick-join.*&lt;peer&gt;さんの招待に参加/);
+ invite.format='advance';assert.equal(html(),'');
+ invite.reuseDeck=true;assert.match(html(),/前のデッキで再戦/);
+ q.data.invitations.push(invite);assert.equal(html(),'');
+ q.data.invitations=[];q.data.counts=[{mode:'random',format:'advance'}];
+ assert.match(html(),/arena-switch-format/);assert.doesNotMatch(html(),/online-random/);
+ assert.equal(lobbyShortcut(q,deck,[other],()=>true,90011),'');
+ q.data.counts.push({mode:'random',format:'original'});assert.equal(html(),'');
+});
+test('reconnect reconciles an unconfirmed rematch without repeating the mutation',async()=>{
+ const c=client();
+ const op=c.hub.update('rematch',{code:'ABCD001122334455'});
+ c.visible(false);c.requests.shift().reject(Error('offline'));await op;
+ assert.equal(c.timers.size,0);
+ c.visible(true);c.visible(true);
+ assert.deepEqual(c.requests.map(x=>x.task),['status']);
+ await c.reply({waiting:{mode:'rematch',key:'k'}});
+ assert.equal(c.hub.state.data.waiting.key,'k');
+ await c.hub.update('join',{ticket:'expired'});assert.equal(c.requests.length,0);
+});

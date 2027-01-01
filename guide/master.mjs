@@ -96,6 +96,11 @@ const fixed={
 async function record(db,d){
  const {kind,subject}=d;
  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+ if(kind==='debut'){
+  if(!shape(d,'kind subject')||subject!=='start')return deny(400);
+  await add('debut','start').run();
+  return reply({ok:true});
+ }
  if(kind==='xStart'){
   if(!shape(d,'kind subject')||!subject||!(subject==='untagged'||validPost(subject)))return deny(400);
   await add('xStart',subject).run();
@@ -103,7 +108,8 @@ async function record(db,d){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel'].includes(k))||
+   ('funnel' in d&&(d.funnel!==true||d.visitor!=='new'))||
    ('visitor' in d&&(!d.first||!['new','returning'].includes(d.visitor)))||
    ('first' in d&&d.first!==true)||('firstSource' in d&&(d.firstSource!==true||d.source==='internal'))||
    ('post' in d&&(d.source!=='x'||!d.post||!validPost(d.post))))return deny(400);
@@ -111,7 +117,7 @@ async function record(db,d){
   // Count that day's entry without attributing it to an external referrer.
   const source=d.first&&d.source==='internal'?'continued':d.source;
   const writes=[add('page',subject),add('source',source)];
-  if(d.first)writes.push(add('unique',d.visitor??'site'));
+  if(d.first)writes.push(add('unique',d.funnel?'entrant':d.visitor??'site'));
   if(d.firstSource)writes.push(add('audience',d.source));
   if(d.source==='google')writes.push(add('google',subject==='app'?'app':'guide'));
   if(d.source==='x'){

@@ -60,7 +60,7 @@ for(const file of files){
   if(file.endsWith('.html')){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src)
-      .replace('</head>',activityId?privacyHead+'<script type="module" src="/guide-activity.js?v=reach10"></script></head>':'</head>')
+      .replace('</head>',activityId?privacyHead+'<script type="module" src="/guide-activity.js?v=reach11"></script></head>':'</head>')
       .replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
       .replace('"@type":"WebSite"','"@type":"CollectionPage"')

@@ -34,3 +34,13 @@ test('one mandatory extended target keeps the tap but skips extra review',()=>{
  assert.equal(needsReview136({kind:'extended',targetUids:['a','b']},null,ctx),true);
  assert.equal(needsReview136({kind:'attack',targetUids:['a']},null,ctx),true);
 });
+
+test('a forced scalar card target needs one tap, never skip other reviews',()=>{
+ const ctx={decision:true,target:true,onlyAction:true};
+ const a={kind:'extended',target:'1-4'};
+ assert.equal(needsReview136(a,null,ctx),false);
+ assert.equal(needsReview136({...a,kind:'attack'},null,ctx),true);
+ assert.equal(needsReview136({...a,target:'player'},null,ctx),true);
+ assert.equal(needsReview136(a,null,{...ctx,onlyAction:false}),true);
+ assert.equal(needsReview136(a,{autoCommit:true,remaining:1,max:2},ctx),true);
+});

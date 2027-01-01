@@ -13,9 +13,13 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
  }
  async function record(data){
   if(!enabled())return;
-  const day=today(),state=read(day),start=data.kind==='xStart';
+  const day=today(),state=read(day),start=data.kind!=='page';
   const previous=storage.getItem(countedDay);
-  if(start){
+  if(data.kind==='debut'){
+   if(guide||previous!==day||!state.entrant||state.played)return;
+   state.played=true;
+   data.subject='start';
+  }else if(start){
    if(guide||!state.seen.includes('x')||state.started)return;
    data.subject=postCode(state.post)||'untagged';
    state.started=true;
@@ -24,7 +28,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
     try{
      storage.setItem(countedDay,day);
      data.first=true;
-     if(previous==null)data.visitor='new';
+     if(previous==null){data.visitor='new';state.entrant=true;data.funnel=true;}
      else if(/^\d{4}-\d{2}-\d{2}$/.test(previous)&&previous<day&&
        new Date(previous).toISOString().slice(0,10)===previous)data.visitor='returning';
     }catch{/* Storage unavailable or an unreadable prior date. */}
@@ -37,7 +41,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   }
   const before=storage.getItem(channels),after=JSON.stringify(state);
   try{if(after!==before)storage.setItem(channels,after)}
-  catch{if(start)return;delete data.firstSource}
+  catch{if(start)return;delete data.firstSource;delete data.funnel}
   try{
    const result=await send(data);
    if(result?.ok!==false)return;
@@ -52,7 +56,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
  return (kind,subject)=>{
   try{
    if(!enabled())return;
-   if(kind==='page'||kind==='xStart'){
+   if(kind==='page'||kind==='xStart'||kind==='debut'){
     const data={kind,subject};
     if(kind==='page'){
      const params=new URLSearchParams(search()),post=postCode(params.get('dlx'));

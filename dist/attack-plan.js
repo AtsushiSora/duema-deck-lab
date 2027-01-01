@@ -12,6 +12,27 @@ export function visibleFinishRoutes(attackers,blockers,shields,{protectedPlayer=
  // Even on a crowded board, an unblockable direct hit needs no search.
  if(attackers.length>12||blockers.length>10||shields===0&&blockers.length>5){
   if(shields===0)for(const a of attackers)if(!blockers.some(b=>a.blockers.includes(b)))winning.add(a.uid);
+  // With no shields every attacker must be paired with a distinct defender.
+  // Look for an augmenting path per attacker. Exhaustion is never a finish.
+  if(shields===0&&!winning.size&&attackers.length<=12&&blockers.length<=10){
+   const assigned=new Map(),guards=new Set(blockers);
+   const pair=(a,seen)=>{
+    for(const b of a.blockers){
+     if(!guards.has(b)||seen.has(b))continue;
+     if(nodes>=maxNodes)return null;
+     nodes++;seen.add(b);
+     const free=!assigned.has(b)||pair(assigned.get(b),seen);
+     if(free===null)return null;
+     if(free){assigned.set(b,a);return true;}
+    }
+    return false;
+   };
+   for(const a of attackers){
+    const matched=pair(a,new Set());
+    if(matched===null)break;
+    if(!matched){for(const x of attackers)winning.add(x.uid);break;}
+   }
+  }
   return {winning,nodes};
  }
  // A player hit must remain after the last shield. When even the best
