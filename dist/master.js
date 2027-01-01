@@ -37,10 +37,10 @@ function form(name,v={}){
  }).join('');
  return `<details><summary>${notice?'掲載内容を編集':name==='members'?'登録数を編集':'集計値を入力・更新'}</summary><form data-save="${name}" data-rev="${v.revision||0}">${name==='members'?'<a href="https://console.firebase.google.com/project/duema-deck-lab/authentication/users" target="_blank" rel="noopener noreferrer">Firebaseで総数を確認 ↗</a>':''}${html}<button type="submit">${notice?'掲載設定を保存':'集計値を保存'}</button></form></details>`;
 }
-function chart(rows,end){
+function chart(rows,end,goal=0){
  const map=new Map(rows.map(r=>[r.day,r.n]));
- const max=Math.max(1,...map.values());
- return '<div class="ml-chart">'+Array.from({length:14},(_,i)=>{
+ const max=Math.max(1,goal,...map.values());
+ return '<div class="ml-chart">'+(goal?'<i aria-hidden="true" class="ml-target" style="bottom:calc(1.5em + '+52*goal/max+'px)"></i>':'')+Array.from({length:14},(_,i)=>{
   const date=new Date(Date.parse(end)-(13-i)*86400000).toISOString().slice(0,10),n=map.get(date);
   return `<div title="${date}　${fmt(n)}" aria-label="${date}　${fmt(n)}" role="img"><small>${n??'–'}</small><i style="height:${n?Math.max(3,52*n/max):0}px"></i><small>${date.slice(-2)}</small></div>`;
  }).join('')+'</div>';
@@ -100,11 +100,14 @@ export function xStats(rows,posts,today,end,span){
  const table=(key,lines)=>`<table><thead><tr><th>${key}</th><th>利用者</th><th>訪問</th><th>対戦開始</th></tr></thead><tbody>${lines.join('')}</tbody></table>`;
  const line=(name,n,v,b)=>`<tr><th scope="row">${esc(name)}</th>${[[n,'人'],[v,'回'],[b,'人']].map(([x,u])=>'<td>'+(x==null?'—':fmt(x,u))+'</td>').join('')}</tr>`;
  const breakdown=Array.from(byPost).sort((a,b)=>b[1].users-a[1].users||b[1].visits-a[1].visits)
-  .map(([id,r])=>line(id==='untagged'?'番号なし':id,r.users,r.visits,r.starts));
+  .map(([id,r])=>line((id==='untagged'?'番号なし':id)+' ・ '+(r.starts<=r.users?pct(r.starts,r.users):'要確認'),r.users,r.visits,r.starts));
  const history=new Map(rows.map(r=>[r.day,r]));
  const dates=Array.from({length:span===1?7:span},(_,i)=>offsetDay(end,-i)).filter(d=>d>=offsetDay(today,-59));
  const daily=dates.map(d=>{const r=history.get(d);return line(stamp(d),r?.xUsers,r?.xVisits,r?.starts)});
- return view+'<h4>投稿別の効果</h4>'+(breakdown.length?table('投稿番号',breakdown):note(measured.length?'この期間に記録されたX経由の訪問はありません。':'この期間には計測データがありません。'))+
+ const leaders=Array.from(byPost).filter(([id,v])=>id!=='untagged'&&v.users>=5&&v.starts<=v.users)
+  .sort((a,b)=>b[1].starts/b[1].users-a[1].starts/a[1].users||b[1].users-a[1].users);
+ const trend=leaders.length&&posts.length<=1500?note('対戦開始率の上位（延べ5人以上）　'+leaders.slice(0,3).map(([id,v])=>id+' '+pct(v.starts,v.users)).join(' ／ ')):note('投稿の比較には番号ごとに延べ5人以上の記録が必要です。');
+ return view+'<h4>投稿別の効果</h4>'+trend+(breakdown.length?table('投稿番号・開始率',breakdown):note(measured.length?'この期間に記録されたX経由の訪問はありません。':'この期間には計測データがありません。'))+
   (posts.length>1500?note('投稿別は最新1,500件の日別記録まで表示しています。'):'')+
   '<details><summary>日別の推移（'+dates.length+'日分）</summary>'+table('日付',daily)+'</details>';
 }
@@ -281,6 +284,31 @@ export function weekReport(rows,today,modes=[]){
    <h4>人気の対戦モード</h4>${list(modes.map(r=>[labels[r.mode]||r.mode,fmt(r.n,'戦')]),'モード','終了した対戦')}
   </details>`);
 }
+// Denominators use the first-visit day. Never divide today's returns by today's new users.
+export function returnReport(rows,today){
+ const byDay=new Map(rows.map(r=>[r.day,r]));
+ function windowRate(key,delay=0){
+  let n=0,base=0,seen=0;
+  for(let i=1;i<=7;i++){
+   const end=offsetDay(today,-i),from=byDay.get(offsetDay(end,-delay)),to=byDay.get(end);
+   if(!from?.cohort||!to||to.views==null)continue;
+   const eligible=key==='finishes'?from.firstPlays:from.cohort;
+   if(eligible==null||key==='finishes'&&from.entrants!==from.cohort)continue;
+   if((to[key]||0)>eligible)return '要確認';
+   base+=eligible;n+=to[key]||0;seen++;
+  }
+  return base&&seen?pct(n,base)+'（'+n+' / '+base+'）':'—';
+ }
+ return box('初日の行動と再訪・推定',numbers([['初日登録率',windowRate('registrations')],['初回対戦完了率',windowRate('finishes')],['翌日再訪率',windowRate('dayOne',1)],['7日後再訪率',windowRate('daySeven',7)]])+
+  note('昨日までの7日間に判定できた分。新規ブラウザに対する初日のGoogle新規登録と、指定日ちょうどの再訪です。初回対戦は初日に開始し、同じ画面を読み直さず当日中に決着した割合。分母がない期間は — です。'));
+}
+function shopPages(rows,name){
+ const label=r=>r.title||name('card',r.subject);
+ const ranking=(title,filter)=>box(title,list(rows.filter(r=>r.clicks>0&&filter(r)).slice(0,8).map(r=>[label(r),fmt(r.clicks)+' / '+fmt(r.views)+' ・ '+(r.clicks<=r.views?pct(r.clicks,r.views):'要確認')]),'紹介ページ','楽天移動 / 閲覧 ・ 率'));
+ const low=rows.filter(r=>r.views>=10&&!r.clicks).sort((a,b)=>b.views-a.views);
+ return ranking('楽天へ移動したカード・7日間',r=>!r.title)+ranking('楽天へ移動したデッキ・7日間',r=>r.title&&!r.subject.startsWith('guides-'))+
+ box('購入先を要確認・7日間',list(low.slice(0,5).map(r=>[label(r),fmt(r.views,'回')]),'10閲覧以上・移動なし','閲覧数')+note('リンク先・絵柄・在庫表示を確認する候補です。'));
+}
 function overview(one,record,rows,modes){
  // The private setting stores the full Firebase count, including the single master.
  const total=record.total,known=Number.isSafeInteger(total)&&total>=0;
@@ -314,13 +342,13 @@ function overview(one,record,rows,modes){
   return [channels[i],count(true)+' / '+count(false)];
  }),'訪問元','昨日までの7日 / その前の7日')+note('記録のある日だけを合計します。未計測の日は0回に含めません。'));
  const timeline=box('日別の推移',
-  '<h4>利用者数（推定）・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day)+
+  '<h4>利用者数（推定）・直近14日間（点線は100人）</h4>'+chart(rows.map(r=>({day:r.day,n:r.uniques})),one.day,100)+
   '<h4>ページ閲覧数</h4>'+
   numbers([['今日',sum(1)],['直近7日',sum(7)],['直近30日',sum(30)]])+
   '<h4>ページ閲覧数・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
  return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
-  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${comparison}${timeline}</div>`;
+  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${returnReport(rows,one.day)}${comparison}${timeline}</div>`;
 }
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
@@ -339,7 +367,7 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
  if(section==='reach'){
   const sources={x:'X（旧Twitter）',direct:'直接・参照元不明',google:'Google検索',bing:'Bing検索',other:'その他のサイト',continued:'当日最初のサイト内表示'};
   const referrals=a.filter(x=>x.kind==='source'&&x.subject!=='internal');
-  return xPanel(b?.[0]?.day,c,d)+box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
+  return xPanel(b?.[0]?.day,c,d)+box('検索から開かれたページ・7日間',list((sets[4]||[]).map(r=>[r.title||name('card',r.subject),fmt(r.n,'回')]),'Google・Bing','流入'))+box('訪問元・7日間',list(referrals.map(x=>[sources[x.subject]||x.subject,fmt(x.n,'回')]),'参照元','訪問回数')+
    note('サイト内集計。同日のサイト内移動は除き、日をまたいだ最初の表示や外部からの再訪は含みます。'))+
    box('閲覧されたページ・7日間',list(a.filter(x=>x.kind==='page').map(x=>[labels[x.subject]||x.subject,fmt(x.n,'回')]),'ページ','ページ閲覧数'));
  }
@@ -352,7 +380,7 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
    note('新しい計測を開始した後の閲覧が対象です。1ページ表示につき各移動先を1回まで数えます。リンクの操作を集計し、購入や対戦開始は含みません。'))+
    box('楽天に移動したページ・7日間',list(paths,'ページの種類','クリックあり / 閲覧 ・ 割合')+
     note('クリックがあったページ表示を数えます。売上や購入者の特定はできません。'))+
-   box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[Object.hasOwn(products,x.subject)?products[x.subject]:name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
+   shopPages(sets[4]||[],name)+box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[Object.hasOwn(products,x.subject)?products[x.subject]:name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
   box('楽天レポート · decklab',note(v.since?v.since+' 〜 '+v.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+
   numbers([['クリック',fmt(v.clicks)],['注文',fmt(v.orders)],['購入率',pct(v.orders,v.clicks)],['売上',fmt(v.sales,'円')],['報酬',fmt(v.rewards,'円')]])+form('sales',v));
  }

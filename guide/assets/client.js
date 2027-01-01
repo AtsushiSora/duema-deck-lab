@@ -434,6 +434,9 @@ if(picker){
     if(!alternatives.hidden){
       const title=document.createElement('summary'),list=document.createElement('div');
       title.textContent=(fallback?'別の絵柄・収録番号を探す':'同じカードの価格を比較')+'（'+offers.length+'件）';
+      if(!fallback&&first?.quote?.price&&q?.price>first.quote.price){
+        title.textContent+=' ・ '+yen(q.price-first.quote.price)+'安い別版あり（送料別）';
+      }
       for(const {id,number,quote} of offers){
         const button=document.createElement('button');
         button.type='button';button.className='sub';
@@ -810,3 +813,6 @@ if(news){
   window.addEventListener('pageshow',syncNews);
   window.addEventListener('storage',ev=>{if(ev.key===key)syncNews()});
 }
+
+const story=document.querySelector('.share-story');
+if(story)import('./post-draft.js').then(m=>m.prepareStory(story)).catch(()=>{story.querySelector('.share-tools').hidden=true});

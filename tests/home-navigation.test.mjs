@@ -1011,3 +1011,21 @@ test('大会デッキの追加案内は初回表示せず、一覧を確認す�
  assert.match(h.read("eventUpdate()"),/大会デッキを\d+件追加/);
  assert.equal(h.read("eventUpdate(true);eventUpdate()"),'');
 });
+
+test('初回保存はログイン後の読み込みが完了し、保存先が空の場合にだけ案内する',()=>{
+ const h=harness();
+ h.read("view='home';accountState={phase:'signed-in',user:{uid:'one'},loaded:false,cloud:null};render()");
+ assert.doesNotMatch(h.root.innerHTML,/初めての保存/);
+ h.read('accountState.loaded=true;render()');
+ assert.match(h.root.innerHTML,/初めての保存/);
+ h.read('accountState.cloud={snapshot:{decks:[]}};render()');
+ assert.doesNotMatch(h.root.innerHTML,/初めての保存/);
+});
+test('番外戦の抽選から未クリアの編を外す',()=>{
+ const h=harness();
+ h.read("const episode=CHARACTER_ERAS[0];characterDecks=[episode.bosses[0],CHARACTER_ERAS[1].bosses[0]].map(id=>({id,hero:{id}}));characterAvailable=()=>true");
+ assert.equal(h.read('legendRematchPool().length'),0);
+ h.read('saved.heroProgress=Object.fromEntries([...episode.normal,...episode.bosses].map(id=>[id,{wins:1}]))');
+ assert.equal(h.read('legendRematchPool().length'),1);
+ assert.equal(h.read('legendRematchPool()[0].hero.id'),h.read('episode.bosses[0]'));
+});

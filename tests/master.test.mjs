@@ -89,7 +89,7 @@ test('管理者の7項目は旧ブラウザ履歴と非公開の識別子を使�
   if(section==='overview')assert.deepEqual(Object.keys(data.sets[0][0]),['day']);
   if(section==='battles')assert.deepEqual(data.sets,[[]]);
   if(section==='reach'){
-   assert.deepEqual(data.sets.map(a=>a.length),[0,1,0,0]);
+   assert.deepEqual(data.sets.map(a=>a.length),[0,1,0,0,0]);
    assert.match(html,/Xからの利用状況/);
   }
  }
@@ -301,7 +301,7 @@ test('対戦アプリと紹介サイトは日別の集計フラグを共有し�
  const create=guide=>counter(storage,send,guide,()=>'',undefined,()=>time);
  await Promise.all([create(true)('page','guide'),create(false)('page','app')]);
  assert.equal(store.get('decklab.insights.day'),'2026-12-31');
- assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2026-12-31',seen:['direct'],entrant:true});
+ assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2026-12-31',seen:['direct'],entrant:true,cohort:true});
  time++;
  await create(true)('page','card');
  await create(false)('page','app');
@@ -309,6 +309,7 @@ test('対戦アプリと紹介サイトは日別の集計フラグを共有し�
  assert.deepEqual(JSON.parse(store.get('decklab.insights.sources')),{day:'2027-01-01',seen:['direct']});
  assert.deepEqual(events.map(x=>!!x.first),[true,false,true,false]);
  assert.deepEqual(events.map(x=>x.visitor),['new',undefined,'returning',undefined]);
+ assert.deepEqual(events.map(x=>x.followup),['first',undefined,'d1',undefined]);
  assert.doesNotMatch(JSON.stringify(events),/browser|2026|2027|"uid"/);
 });
 test('除外中は日付を消費せず、通信失敗は再試行し、書き込み不能なら人数に加算しない',async()=>{
@@ -589,4 +590,47 @@ test('楽天の移動元はページの種類だけを受け付け、前日比�
  assert.match(reportHTML('shop',report),/カード詳細.*1回 \/ 1回 ・ 100%/);
  db.sql.exec("INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'unique','returning',4)");
  assert.match(reportHTML('overview',await dashboard(db,'overview',0)),/前日比 -3人　前週同曜日比 —/);
+});
+
+test('初日登録、同じ初戦の完了と7日後の再訪は一度だけ。非公開の試合キーは送らない',async()=>{
+ const sent=[],values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)};
+ let now=Date.parse('2027-01-01T02:00Z');
+ const track=counter(storage,d=>sent.push(d),false,()=>'',()=>true,()=>now);
+ await track('page','app');
+ await track('debut','private-room');
+ await track('milestone','finish','other-room');
+ await track('debut','other-room');
+ for(let i=0;i<2;i++){
+  await track('milestone','finish','private-room');
+  await track('milestone','registration');
+ }
+ now+=7*86400000;
+ await track('page','app');await track('page','app');
+ assert.deepEqual(sent.map(d=>d.followup||d.subject),['first','start','finish','registration','d7','app']);
+ assert.doesNotMatch(JSON.stringify(sent),/room|2027-01-01/);
+ assert.doesNotMatch(JSON.stringify([...values.values()]),/room/);
+});
+test('検索からの流入と楽天移動をページ別に集計し、未登録の記事や個人情報を拒否',async()=>{
+ const e=env();
+ for(const d of [{kind:'page',subject:'card',card:'dm01-101',source:'google',guide:true},
+  {kind:'guideExit',subject:'shop',area:'card',context:'dm01-101'}]){
+  assert.equal((await call(e,d,'insights')).status,200);
+ }
+ for(const d of [{kind:'milestone',subject:'registration',email:'test@example.org'},
+  {kind:'guideExit',subject:'shop',area:'decks',context:'my-deck'},
+  {kind:'page',subject:'card',guide:true,source:'direct',card:'a@b.test'},
+  {kind:'page',subject:'app',source:'internal',followup:'d7'}]){
+  assert.equal((await call(e,d,'insights')).status,400);
+ }
+ const shop=await dashboard(e.ACTIVITY,'shop',0);
+ assert.equal(shop.sets[4][0].views,1);assert.equal(shop.sets[4][0].clicks,1);
+ assert.equal((await dashboard(e.ACTIVITY,'reach',0)).sets[4][0].subject,'dm01-101');
+ assert.match(reportHTML('shop',shop),/100%/);
+});
+test('再訪率の分母に同じ日の新規を使わず、当日途中の数は除外',async()=>{
+ const {returnReport}=await import('../dist/master.js');
+ const out=returnReport([{day:'2027-01-01',cohort:8},{day:'2027-01-07',cohort:4},
+  {day:'2027-01-08',views:20,dayOne:1,daySeven:3,cohort:2,entrants:2,firstPlays:1,finishes:1},
+  {day:'2027-01-09',views:333,dayOne:333}],'2027-01-09');
+ assert.match(out,/25%/);assert.match(out,/37.5%/);assert.doesNotMatch(out,/要確認/);
 });

@@ -72,6 +72,9 @@ export async function manage(db,d,env={},topics={}){
   if(d.section==='popular')for(const row of report.sets[0]){
    if(['recipe','supply'].includes(row.kind)&&Object.hasOwn(topics,row.subject))row.title=topics[row.subject];
   }
+  if(['shop','reach'].includes(d.section))for(const row of report.sets[4]||[]){
+   if(Object.hasOwn(topics,row.subject))row.title=topics[row.subject];
+  }
   return reply(report);
  }
  if(shape(d,'action date')&&d.action==='traffic'&&date(d.date)&&env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT){
@@ -100,6 +103,12 @@ const fixed={
 async function record(db,d,topics){
  const {kind,subject}=d;
  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+ const cardId=value=>typeof value==='string'&&/^[a-z0-9_-]{1,64}$/i.test(value);
+ if(kind==='milestone'){
+  if(!shape(d,'kind subject')||!['registration','finish'].includes(subject))return deny(400);
+  await add(kind,subject).run();
+  return reply({ok:true});
+ }
  if(kind==='debut'){
   if(!shape(d,'kind subject')||subject!=='start')return deny(400);
   await add('debut','start').run();
@@ -112,8 +121,10 @@ async function record(db,d,topics){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic','card','followup'].includes(k))||
    ('guide' in d&&(subject==='app'||d.guide!==true))||
+   ('followup' in d&&!(d.followup==='first'?d.funnel===true:['d1','d7'].includes(d.followup)&&d.visitor==='returning'))||
+   ('card' in d&&(!d.guide||subject!=='card'||!cardId(d.card)))||
    ('topic' in d&&(!d.guide||!safe(d.topic,64)||!Object.hasOwn(topics,d.topic)||
      subject!==(d.topic.startsWith('guides-')?'products':'decks')))||
    ('funnel' in d&&(d.funnel!==true||d.visitor!=='new'))||
@@ -124,6 +135,12 @@ async function record(db,d,topics){
   // Count that day's entry without attributing it to an external referrer.
   const source=d.first&&d.source==='internal'?'continued':d.source;
   const writes=[add('page',subject),add('source',source)];
+  if(d.followup)writes.push(add('followup',d.followup));
+  if(d.card||d.topic){
+   const id=d.card||d.topic;
+   writes.push(add('entryView',id));
+   if(['google','bing'].includes(d.source))writes.push(add('searchEntry',id));
+  }
   if(d.guide)writes.push(add('guideView',subject));
   if(d.topic)writes.push(add(subject==='products'?'supply':'recipe',d.topic));
   if(d.first)writes.push(add('unique',d.funnel?'entrant':d.visitor??'site'));
@@ -136,9 +153,15 @@ async function record(db,d,topics){
   await db.batch(writes);
   return reply({ok:true});
  }
- if(kind==='guideExit'&&shape(d,'kind subject area')){
+ if(kind==='guideExit'&&(shape(d,'kind subject area')||shape(d,'kind subject area context'))){
   if(!fixed.guideExit.includes(subject)||!fixed.page.includes(d.area)||d.area==='app')return deny(400);
-  await db.batch([add(kind,subject),add(subject==='shop'?'shopFrom':'appFrom',d.area)]);
+  const writes=[add(kind,subject),add(subject==='shop'?'shopFrom':'appFrom',d.area)];
+  if('context' in d){
+   if(d.area==='card'?!cardId(d.context):!safe(d.context,64)||!Object.hasOwn(topics,d.context)||
+       d.area!==(d.context.startsWith('guides-')?'products':'decks'))return deny(400);
+   if(subject==='shop')writes.push(add('entryShop',d.context));
+  }
+  await db.batch(writes);
   return reply({ok:true});
  }
  if(!shape(d,'kind subject')||!safe(kind,12)||!safe(subject,64)||

@@ -10,7 +10,7 @@ import {paths} from './layout.mjs';
 import {pageSize,defaultCatalog} from './assets/catalog.js';
 import {cardPath} from './assets/shared.js';
 
-export const assets=[...Object.values(previews).map(([file])=>file),'card-report.js','returning.js','reading.js','cover-decks.png','cover-guides.png','cover-cards.png','options.js','collection.js','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','dragon.svg','dragon-archive.png','dragon-booster.png','dragon-favorite.png','dragon-search.png','dragon-trophy.png','share.jpg','shared.js','shopping.js','style.css'];
+export const assets=[...Object.values(previews).map(([file])=>file),'card-report.js','post-draft.js','returning.js','reading.js','cover-decks.png','cover-guides.png','cover-cards.png','options.js','collection.js','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','dragon.svg','dragon-archive.png','dragon-booster.png','dragon-favorite.png','dragon-search.png','dragon-trophy.png','share.jpg','shared.js','shopping.js','style.css'];
 // Group by the default display order, before filtering, so the initial list needs one request.
 export function photoPages(cards){
   if(!cards.some(c=>c.photos?.length))return [];
@@ -29,7 +29,7 @@ export function photoPages(cards){
   return pages;
 }
 export function checkFiles(directory,cards){
-  const pages=[...Object.values(paths),...metaPages,'/decks/practice/',...practiceRows.map(d=>'/decks/practice/'+d.id+'/'),...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
+  const pages=[...Object.values(paths),...metaPages,'/decks/collections/','/decks/practice/',...practiceRows.map(d=>'/decks/practice/'+d.id+'/'),...winnersForPages.filter(d=>d.result==='優勝').map(d=>winnerPath(d.id)),...archivePages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
   const files=[...assets,'cards.json','cards.json.gz','photo-links.json',...photoPages(cards).map(p=>p.file),'guide-prices.json','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')];
   const missing=new Set(files);
   function walk(prefix){

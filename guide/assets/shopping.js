@@ -153,17 +153,19 @@ export function initFavoriteList(cards,root,refreshResults){
     const drops=document.getElementById('favorite-drops');
     drops.hidden=true;
     if(document.getElementById('my-list').hidden)return;
-    const pins=favoritePrints(),recent=recentPrints(),links=[];
+    const pins=favoritePrints(),recent=recentPrints(),links=[];let lower=0;
     for(const key of savedIds()){
       const card=byId.get(key);
       if(!card)continue;
       const id=resultPrinting(card,[],pins.get(key)||recent.get(key));
       const quote=quoteFor(id,card.products?.[id]);
       if(!quote?.drop&&!quote?.rise)continue;
+      if(quote.drop)lower++;
       links.push(`<a href="${cardPath(key)}?print=${encodeURIComponent(id)}">${e(card.name)}（${e(numberFor(card,id))}）</a>${quoteNote(quote)}`);
     }
     drops.hidden=!links.length;
-    drops.querySelector('summary').textContent='お気に入りの価格変動（'+links.length+'件）';
+
+    drops.querySelector('summary').textContent='お気に入りの価格変動（'+links.length+'件）'+(lower?' ・ 値下がり '+lower+'件':'');
     drops.querySelector('div').innerHTML=links.join('');
     let rows;
     try{rows=personalRows(cards)}catch{rows=[];notify('購入リストを読み込めませんでした。')}
@@ -305,8 +307,11 @@ export async function startList(root){
     filter.checked=onlyMissing??(follow&&rows.some(r=>owned[r.id]>=r.need));
     const group=find('[data-group]'),bulk=find('[data-bulk]');
     group.checked=byShop;
-    group.onchange=()=>{byShop=group.checked;refreshPrices()};
+    group.onchange=()=>{byShop=group.checked;refreshPrices();if(!byShop)update(false)};
     find('.freight').after(offers);
+    const supplies=document.createElement('details');
+    supplies.innerHTML='<summary>カードと一緒に用意するもの</summary><p>予備を含めた枚数で<a href="/guides/sleeves/">スリーブ</a>を選び、重ねた厚みに合う<a href="/guides/deck-cases/">ケース</a>を確認できます。</p>';
+    offers.after(supplies);
     const exact=find('[data-exact]'),unit=find('[data-unit]'),budget=find('[data-budget]');
     exact.checked=settings.exact;unit.value=settings.unit??'';budget.value=settings.budget??'';
     function saveSettings(){
@@ -397,6 +402,13 @@ export async function startList(root){
       const current=shortages(rows,owned);
       if(follow&&!stockError&&!current.some(r=>r.have))find('[data-stock-note]').textContent='所持一覧に該当するカードがありません。手持ちの枚数を下で入力できます。';
       const todo=current.filter(r=>r.missing);
+      // Preserve the indexed input bindings. Move completed rows only after editing.
+      if(!byShop&&!Array.from(boxes).some(box=>box.contains(document.activeElement))){
+        const missingIds=new Set(todo.map(r=>r.id));
+        const priority=Array.from(boxes).sort((a,b)=>Number(missingIds.has(b.dataset.id))-Number(missingIds.has(a.dataset.id)));
+        const order=root.querySelectorAll('.buy-row');
+        if(priority.some((box,i)=>order[i]!==box))root.append(...priority);
+      }
       const left=todo.reduce((n,r)=>n+r.missing,0);
       const types=new Set(todo.map(r=>r.card.id)).size;
       find('h2').textContent=left?'全'+total+'枚中、不足 '+types+'種類・'+left+'枚':'全'+total+'枚がそろいました';

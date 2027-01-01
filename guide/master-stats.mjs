@@ -29,6 +29,11 @@ const dailyTraffic=`WITH totals AS (
      sum(n) FILTER(WHERE kind='unique' AND subject IN ('new','entrant')) AS firstCount,
      sum(n) FILTER(WHERE kind='unique' AND subject='entrant') AS entrants,
      sum(n) FILTER(WHERE kind='debut') AS firstPlays,
+     sum(n) FILTER(WHERE kind='followup' AND subject='first') AS cohort,
+     sum(n) FILTER(WHERE kind='followup' AND subject='d1') AS dayOne,
+     sum(n) FILTER(WHERE kind='followup' AND subject='d7') AS daySeven,
+     sum(n) FILTER(WHERE kind='milestone' AND subject='finish') AS finishes,
+     sum(n) FILTER(WHERE kind='milestone' AND subject='registration') AS registrations,
      sum(n) FILTER(WHERE kind='unique' AND subject='returning') AS repeatCount,
      sum(n) FILTER(WHERE kind='unique' AND subject='site') AS legacyCount,
      sum(n) FILTER(WHERE kind='source' AND subject='continued') AS continued,
@@ -46,8 +51,8 @@ const dailyTraffic=`WITH totals AS (
      sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
-    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart','debut') GROUP BY day
-   ) SELECT day,uniques,views,classified,entrants,
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart','debut','followup','milestone') GROUP BY day
+   ) SELECT day,uniques,views,classified,entrants,cohort,dayOne,daySeven,finishes,registrations,
     CASE WHEN entrants IS NOT NULL THEN coalesce(firstPlays,0) ELSE firstPlays END AS firstPlays,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(firstCount,0) END AS newUsers,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(repeatCount,0) END AS returningUsers,
@@ -93,7 +98,9 @@ export const reports={
     sum(CASE WHEN kind='xUser' THEN n ELSE 0 END) AS users,
     sum(CASE WHEN kind='xStart' THEN n ELSE 0 END) AS starts
    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('xVisit','xUser','xStart')
-   GROUP BY day,subject ORDER BY day DESC,visits DESC,subject LIMIT 1501`
+   GROUP BY day,subject ORDER BY day DESC,visits DESC,subject LIMIT 1501`,
+  `SELECT subject,sum(n) AS n FROM master_counts WHERE day BETWEEN ${since(7)} AND ${day} AND kind='searchEntry'
+   GROUP BY subject ORDER BY n DESC,subject LIMIT 10`
  ],
  shop:[
   `SELECT subject,sum(n) AS n FROM master_counts WHERE day>=${since(7)} AND kind='item' GROUP BY subject ORDER BY n DESC LIMIT 20`,
@@ -106,7 +113,14 @@ export const reports={
     coalesce(sum(n) FILTER(WHERE kind='shopFrom'),0) AS clicks,
     coalesce(sum(n) FILTER(WHERE kind='appFrom'),0) AS games
    FROM master_counts WHERE day>=${since(7)} AND kind IN ('guideView','shopFrom','appFrom')
-   GROUP BY subject HAVING views>0 ORDER BY clicks DESC,views DESC,subject`
+   GROUP BY subject HAVING views>0 ORDER BY clicks DESC,views DESC,subject`,
+  `WITH summary AS (SELECT subject,sum(n) FILTER(WHERE kind='entryView') AS views,
+     coalesce(sum(n) FILTER(WHERE kind='entryShop'),0) AS clicks
+    FROM master_counts WHERE day BETWEEN ${since(7)} AND ${day} AND kind IN ('entryView','entryShop')
+    GROUP BY subject HAVING views>0),
+   ranked AS (SELECT *,row_number() OVER(PARTITION BY subject LIKE 'decks-%' OR subject LIKE 'meta-%' OR subject LIKE 'winners-%' OR subject LIKE 'practice-%' ORDER BY clicks DESC,views DESC,subject) AS pos,
+    row_number() OVER(ORDER BY clicks,views DESC,subject) AS low FROM summary)
+   SELECT * FROM ranked WHERE pos<=20 OR low<=10 ORDER BY clicks DESC,views DESC,subject`
  ],
  support:[
   `SELECT id,datetime(created,'+9 hours') AS created,category,card,detail,status FROM master_inbox WHERE created>=datetime('now','-90 days') ORDER BY created DESC,id DESC LIMIT 51 OFFSET ?`,

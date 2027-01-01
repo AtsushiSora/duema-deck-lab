@@ -57,7 +57,7 @@ function topicTag(path,html){
  const match=path.match(/^\/(decks|guides)\/(?:(meta|winners|practice)\/)?([a-z0-9_-]+)\/$/i);
  if(!match)return '';
  const [,area,series,slug]=match;
- if(!series&&!(area==='guides'?['sleeves','deck-cases','storage','playmats']:['beginner','budget','starter','dm24-sd2']).includes(slug))return '';
+ if(!series&&!(area==='guides'?['sleeves','deck-cases','storage','playmats']:['beginner','budget','starter','dm24-sd2','collections']).includes(slug))return '';
  const key=[series||area,slug].join('-');
  const title=html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1].replace(/<[^>]*>/g,'').trim().replaceAll('&amp;','&');
  assert(title&&key.length<=64&&!Object.hasOwn(topics,key),key);

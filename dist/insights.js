@@ -2,6 +2,9 @@ import {excluded,postCode} from './growth.js?v=reach6';
 // Day flags are shared by the guide and app. No account or browser identifier.
 const countedDay='decklab.insights.day',channels='decklab.insights.sources';
 export function counter(storage,send,guide=false,referrer=()=>document.referrer,allowed=()=>!excluded(storage),now=Date.now,search=()=>globalThis.location?.search||''){
+ // Match tokens stay in memory. No game, room or account key is sent.
+ let openingGame;
+ const cohortKey='decklab.insights.cohort';
  const enabled=()=>allowed()&&storage.getItem('decklab.activity.v1')!=='null';
  const today=()=>new Date(now()+32400000).toISOString().slice(0,10);
  function read(day){
@@ -11,13 +14,18 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   }catch{}
   return {day,seen:[]};
  }
- async function record(data){
+ async function record(data,game){
   if(!enabled())return;
   const day=today(),state=read(day),start=data.kind!=='page';
   const previous=storage.getItem(countedDay);
-  if(data.kind==='debut'){
+  if(data.kind==='milestone'){
+   if(guide||previous!==day||!state.entrant||!state.cohort)return;
+   if(data.subject==='registration'&&!state.registered)state.registered=true;
+   else if(data.subject==='finish'&&state.played&&!state.finished&&game&&game===openingGame)state.finished=true;
+   else return;
+  }else if(data.kind==='debut'){
    if(guide||previous!==day||!state.entrant||state.played)return;
-   state.played=true;
+   state.played=true;openingGame=game;
    data.subject='start';
   }else if(start){
    if(guide||!state.seen.includes('x')||state.started)return;
@@ -28,9 +36,15 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
     try{
      storage.setItem(countedDay,day);
      data.first=true;
-     if(previous==null){data.visitor='new';state.entrant=true;data.funnel=true;}
+     if(previous==null){data.visitor='new';state.entrant=true;data.funnel=true;
+      storage.setItem(cohortKey,day);state.cohort=true;data.followup='first';}
      else if(/^\d{4}-\d{2}-\d{2}$/.test(previous)&&previous<day&&
-       new Date(previous).toISOString().slice(0,10)===previous)data.visitor='returning';
+       new Date(previous).toISOString().slice(0,10)===previous){
+       data.visitor='returning';
+       const age=(Date.parse(day)-Date.parse(storage.getItem(cohortKey)))/86400000;
+       if(age===1||age===7)data.followup='d'+age;
+       if(age>7)storage.removeItem(cohortKey);
+     }
     }catch{/* Storage unavailable or an unreadable prior date. */}
    }
    if(data.source!=='internal'&&!state.seen.includes(data.source)){
@@ -41,7 +55,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   }
   const before=storage.getItem(channels),after=JSON.stringify(state);
   try{if(after!==before)storage.setItem(channels,after)}
-  catch{if(start)return;delete data.firstSource;delete data.funnel}
+  catch{if(start)return;delete data.firstSource;delete data.funnel;delete data.followup}
   try{
    const result=await send(data);
    if(result?.ok!==false)return;
@@ -56,12 +70,14 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
  return (kind,subject,topic,area)=>{
   try{
    if(!enabled())return;
-   if(kind==='page'||kind==='xStart'||kind==='debut'){
-    const data={kind,subject};
+   if(kind==='page'||kind==='xStart'||kind==='debut'||kind==='milestone'){
+    const game=kind==='debut'?subject:kind==='milestone'?topic:null;
+    const data={kind,subject:kind==='debut'?'start':subject};
     if(kind==='page'){
      if(guide&&topic!==undefined){
       data.guide=true;
       if(topic)data.topic=topic;
+      if(subject==='card'&&area)data.card=area;
      }
      const params=new URLSearchParams(search()),post=postCode(params.get('dlx'));
      data.source=visitSource(referrer());
@@ -70,11 +86,11 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
     }
     // Background requests only. Resolve the first X arrival before an immediate quick game.
     const locks=globalThis.navigator?.locks;
-    return (locks?.request?locks.request(countedDay,()=>record(data)):record(data)).catch(()=>{});
+    return (locks?.request?locks.request(countedDay,()=>record(data,game)):record(data,game)).catch(()=>{});
    }
    if(!['battle','card','search','item','deck','victory','loss','streak','error','guideExit'].includes(kind)||
      typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
-   const extra=guide&&kind==='guideExit'&&area?{area}:{};
+   const extra=guide&&kind==='guideExit'&&area?{area,...(topic?{context:topic}:{})}:{};
    return Promise.resolve(send({kind,subject,...extra})).catch(()=>{});
   }catch{/* Counters must never interrupt navigation or play. */}
  };
@@ -119,11 +135,11 @@ export function setupGuide(){
  const card=document.querySelector('.name-row .bookmark[data-card]')?.dataset.card;
  const category=location.pathname.split('/')[1];
  const area=card?'card':['guide','cards','decks'].includes(category)?category:category==='guides'?'products':'other';
+ const article=document.querySelector('meta[name="guide-topic"]')?.content||'';
  function visible(){
   if(document.visibilityState!=='visible')return;
   document.removeEventListener('visibilitychange',visible);
-  const topic=document.querySelector('meta[name="guide-topic"]')?.content||'';
-  count('page',area,topic);
+  count('page',area,article,card);
   if(card)count('card',card);
  }
  document.addEventListener('visibilitychange',visible);visible();
@@ -131,7 +147,7 @@ export function setupGuide(){
  function exit(kind){
   if(exits.has(kind))return;
   exits.add(kind);
-  count('guideExit',kind,undefined,area);
+  count('guideExit',kind,card||article,area);
  }
  function activate(event){
   // Red buttons may delegate to a signed image. Count the trusted gesture only.

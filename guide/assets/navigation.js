@@ -99,7 +99,7 @@ export function showPhotos(root){
       observer.unobserve(target);
       mount(target);
     }
-  });
+  },{rootMargin:navigator.connection?.saveData?'0px':'110px 0px'});
   observers.set(root,observer);
   for(const slot of slots)observer.observe(slot);
 }

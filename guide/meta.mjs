@@ -127,6 +127,7 @@ export function renderMeta(week,decks,byID,render,bridge=()=>""){
        <aside class="counter-note"><h2>${e(d.name)}の対策</h2><p>${e(d.counter)}</p><p><b>狙いどころ</b>　${e(d.weak)}</p><a class="btn" href="${origin}/#versus=${game}">このデッキを相手に練習 →</a><small>使用中のデッキで先攻。使えない場合は火のデッキで始まります。</small></aside>
        ${slug==='jokers'?`<section><h2>赤零ジョーカーズ（赤ゼロ）の回し方と対策</h2>
        <p><b>使うとき</b>　「Jの旅路」に革命チェンジする攻撃役を先に決めます。マナを置く前に、交代先と攻撃に使うカードが両方手札に残るかを確認しましょう。</p>
+       <p><b>とこしえの超人と5000VTの使い分け</b>　<a href="/cards/dmrp17-025/">とこしえの超人</a>は手札以外から出す動きへの備えです。すでに小型が並んだら<a href="/cards/dm23ex1-003/">飛翔龍 5000VT</a>の召喚コストを計算し、先に盤面を戻せるか確認しましょう。</p>
        <p><b>対戦するとき</b>　革命チェンジは手札から出るので、手札以外からの登場を止めるだけでは防げません。攻撃される前に攻撃役を除去するか、交代先を手札に残させない動きが有効です。</p>
        <p><a href="/cards/dm26rp3-013/">《にやにYAH》</a>がシールドから出ると後続をタップされることも。最初にどのクリーチャーで攻撃するかを考えてからシールドを狙いましょう。</p></section>`:''}
        ${practiceDecision(slug)}

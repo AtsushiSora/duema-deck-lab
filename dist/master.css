@@ -210,3 +210,7 @@ dialog.ml-dialog{
  .ml-dialog .ml-x dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-dialog .ml-x dl div:last-child{grid-column:1/-1}
 }
+.ml-dialog .ml-chart{position:relative}
+.ml-dialog .ml-chart:has(.ml-target){min-height:calc(52px + 3em)}
+.ml-dialog .ml-chart:has(.ml-target) div{grid-template-rows:auto auto 1.5em}
+.ml-dialog .ml-chart>.ml-target{position:absolute;width:100%;border-top:1px dashed #ffdf94;pointer-events:none}

@@ -299,14 +299,14 @@ const digest=`<section class="digest"><h2>大会結果と出典</h2>
 </section>`;
 render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp,
   `<a class="release-strip" data-edition-key="pack-${e(release.id)}" href="${paths[21]}"><span>新弾特集</span><b>${e(release.name)}</b><small>収録カードを見る ›</small></a>`,
-  weeklyShelf(week,weeklyRows(week,metaDecks),byID,3))+digest+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
+  weeklyShelf(week,weeklyRows(week,metaDecks),byID,3))+digest+'<a class="archive-entry" href="/decks/collections/">大会優勝・新弾採用デッキ <span>目的別の8特集 →</span></a>'+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+supplyShelf()+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));
 function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
-render('/cards/','デュエマのカード一覧・収録番号検索',`デュエル・マスターズのカード${count}種類をカード名や収録番号で検索。文明・種族・コスト・能力で絞り込み、絵柄違いや大会での採用例を確認できます。`,
+render('/cards/','デュエマ カード検索｜カード一覧・収録番号・採用デッキ',`デュエマのカード${count}種類から名前・収録番号・能力で検索。絵柄や再録版を見比べ、カードの使い方、相性のよいカード、大会での採用枚数を確認できます。`,
   `<div class="catalog-title"><h1>カード一覧</h1><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
   <form id="filters" class="box"><div>${search}</div><div class="order-row">
@@ -406,6 +406,8 @@ const transfer=deckActions(registry,byID,byPrinting);
 import {offlineDecks as matchLibrary} from '../dist/offline-decks.js';
 const practiceDecks=practiceLibrary(matchLibrary,byID,byPrinting,transfer,render);
 winnerPages(records,byID,byPrinting,transfer,render);
+import {collections} from './explore.mjs';
+collections(records,matchLibrary,byID,byPrinting,render);
 import {trialBuilder} from '../dist/card-trial.js';
 const trialFor=trialBuilder(registry);
 function trialLink(id){
@@ -528,11 +530,11 @@ function detail(c){
   const detailTopic=lessons[id]?.[2]||(first||practice?'採用デッキ':partner?'相性のよいカード':(rows||citations)?'大会採用例':'収録番号');
   const ident=(c.number||id).toUpperCase();
   const illustrated=versions.filter(p=>cardImages.has(p)).length;
-  const topics='使い方・'+detailTopic+(illustrated>1?'・絵柄比較':matched[id]?'・価格の確認':'');
+  const topics='使い方・'+detailTopic+(partner&&lessons[id]?'・相性':'')+(illustrated>1?'・絵柄比較':matched[id]?'・価格の確認':'');
   const focus=lessons[id]?lessons[id][0].replace(/([^？])$/,'$1。')+lessons[id][1].split('。')[0]+'。':
     example?example+'採用。':practice?practice.name+'で'+practice.count+'枚採用。':together||adoption||keywordNote;
   const intent=versions.length>1?'収録番号'+versions.length+'種類の'+(illustrated>1?'絵柄と':'')+'購入先を比較。':'収録番号は'+ident+'。';
-  const description=name+'（'+stats+'）。'+focus+intent+'使い方と、楽天市場で価格・在庫を確認する方法を紹介します。';
+  const description=name+'（'+stats+'）。'+focus+(partner&&!focus.includes(byID.get(partner).name)?'《'+byID.get(partner).name+'》との組み合わせも紹介。':'')+intent+'使い方と購入先を確認できます。';
   render(cardPath(id),name+(prints.length?'':'（'+ident+'）')+'｜'+topics,
     description,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
@@ -728,7 +730,7 @@ const deckDirectory=directory([
   ...[17,18].map(id=>({label:id===17?'初心者向け':'低予算デッキ',name:starterRecipes[id].name,rows:starterRecipes[id].cards,url:paths[id]+'#starter-recipe',more:paths[id],description:id===17?'墓地を使って展開':'進化元から侵略',level:'入門'}))
 ],transfer,id=>byID.get(byPrinting.get(id)||id));
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+deckDirectory+'<a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
+  '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+deckDirectory+'<a class="archive-entry" href="/decks/collections/">大会優勝・新弾採用デッキ <span>目的別の8特集 →</span></a><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+'<a class="archive-entry" href="/decks/free-play/">無料で対戦・練習する <span>一人回し・CPU戦・デッキ診断 →</span></a>'+grid([14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const retail=`<section class="digest retail"><h2>カードも一緒にそろえる</h2>
   <div><a href="${paths[21]}"><small>パックの中身を確認</small><strong>${e(release.name)} 新弾特集 →</strong></a>
     <p>狙いが特定の1枚なら、単品の値段と比べてから。BOXでも欲しいカードが出るとは限りません。</p>

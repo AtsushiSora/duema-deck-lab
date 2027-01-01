@@ -200,6 +200,27 @@ async function check(width){
   assert.equal(new URL(await p.locator('.print-choice a').first().getAttribute('href'),origin).searchParams.get('pair'),'dm25rp4-050,dm26rp4-T010');
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
+  await p.goto(origin+'/decks/collections/');
+  assert.equal(await p.locator('.explore h3').count(),8);
+  assert.ok(await p.locator('.explore a[href^="/decks/practice/"]').count()>1);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  const winner=await p.locator('.explore a[href^="/decks/winners/"]').first().getAttribute('href');
+  for(const path of [winner,'/cards/dm26rp4/']){
+    await p.goto(origin+path);
+    await p.locator('.share-story summary').click();
+    await p.locator('[data-post-copy]').waitFor();
+    const intent=new URL(await p.locator('.share-story a').first().getAttribute('href'));
+    const destination=new URL(intent.searchParams.get('url'));
+    assert.equal(destination.pathname,path);
+    assert.match(destination.searchParams.get('dlx'),/^\d{8}-deck-[0-9a-f]{8}$/);
+    const download=p.waitForEvent('download');
+    await p.locator('[data-post-image]').click();
+    const image=await download;
+    assert.equal(readFileSync(await image.path()).readUInt32BE(16),1200);
+    await image.delete();
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  }
+  assert.deepEqual(errors,[]);
   console.log(width,'guide, edition comparison, shortage list, original links, sold-out and image failure OK');
  }finally{await context.close()}
 }
