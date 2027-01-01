@@ -12,7 +12,8 @@ export function homeAccountInvite(state){
  if(state.phase!=='signed-out'||state.user)return '';
  const pending=state.busy==='login';
  return `<section class="home-registration" aria-labelledby="registration-title">
-  <div><h2 id="registration-title">スマホでもPCでも、いつものデッキで</h2>
+  <div><h2 id="registration-title">いつものデッキでオンライン対戦</h2>
+   <p>友達を招待して遊べるほか、ランダム対戦もできます。</p>
    <p>アカウントに保存したデッキは、別の端末でも取り込めます。プレイ時間はログイン中に自動で同期されます。</p>
   </div>
   <div class="registration-start">
