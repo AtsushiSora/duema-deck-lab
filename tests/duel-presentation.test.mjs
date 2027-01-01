@@ -54,3 +54,29 @@ test('dismissed optional actions stay out of the way but never suppress a mandat
  assert.equal(step(closed,1,{actions:[{kind:'toAttack',id:0}]}).open,true);
  assert.equal(step(closed,1,{},'next-turn').open,true);
 });
+
+test('attack, multiple shields and finish are public, once per transition, without resizing the field',()=>{
+ const sync=createMatchEffects(),g=start(),seen=[],hits=[],key={};
+ const root={querySelector:s=>({animate:()=>hits.push(s)}),querySelectorAll:()=>[{dataset:{uid:'5'},animate:()=>hits.push('card')}],
+  ownerDocument:{documentElement:{dataset:{motion:'full'}},body:{append:node=>seen.push(node.textContent)},createElement:()=>({dataset:{},setAttribute(){},remove(){}})}};
+ const run=()=>sync(root,key,g,{lookup:()=>({type:'creature',cost:2})});
+ g.actions=1;run();g.players[0].battle.push({uid:5});g.actions++;run();
+ g.attack={attacker:5,target:'player'};g.actions++;run();g.actions++;run();
+ g.players[1].shields=[];g.log.push({type:'break'});g.actions++;run();
+ g.attack=null;g.actions++;run();g.attack={attacker:5,target:'player'};g.actions++;run();
+ g.winner=0;g.actions++;run();g.actions++;run();sync(root,key,null);
+ assert.deepEqual(seen,['シールドへ攻撃','シールドブレイク ×2','ダイレクトアタック']);
+ assert.deepEqual(hits,['card','card','.opponent-field .play-shields','card','.finish-panel']);
+});
+
+test('online effects ignore hidden attackers and never infer breaks from hidden logs',()=>{
+ const g=start(),observed=[],key='test-room',sync=createMatchEffects();
+ const root={querySelector(){},querySelectorAll(){return []},ownerDocument:{documentElement:{dataset:{motion:'reduced'}},
+  body:{append:node=>observed.push(node.textContent)},createElement:()=>({dataset:{},setAttribute(){},remove(){}})}};
+ const run=revision=>sync(root,key,g,{online:true,revision,seat:1});
+ g.players[0].battle=[{uid:7,hidden:true}];run(3);
+ g.attack={attacker:7,target:'player'};run(4);assert.deepEqual(observed,[]);
+ g.players[0].battle[0].hidden=false;run(5);run(5);
+ g.players[1].shields=[];g.log.push({type:'break'});run(6);run(6);
+ sync(root,key,null);assert.deepEqual(observed,['シールドへ攻撃','シールド減少 ×2']);
+});

@@ -504,7 +504,7 @@ export function followupExpectation(s,a,e){
 
  // Destruction is redirected by the target's own text. A leave lock takes
  // precedence over selecting the destination, even in a batch.
- const leave=(i,k,to)=>{
+ const leave=(i,k,to,destroy=true)=>{
   const x=at('battle',k,i);
   if(!x)return;
   const c=e.effectiveCard(x,s);
@@ -513,7 +513,7 @@ export function followupExpectation(s,a,e){
    return keep('battle',k,i);
   if(live(x)&&!x.exLifeShieldUid&&!(c.gNeo&&x.under?.length)){
    if(c.g34Omega)to='hand';
-   else if(to==='grave'){
+   else if(to==='grave'&&destroy){
     if(c.caddy||c.destroyToMana||c.death==='mana')to='mana';
     if(c.death==='hand')to='hand';
    }
@@ -537,7 +537,8 @@ export function followupExpectation(s,a,e){
   const c=e.effectiveCard(enemy(id),s);
   if(c.g34Omega||c.death==='hand')return leave(q,id,'grave');
  }
- if(op==='g2_DamdTo'&&v==='grave')return leave(q,t.target,v);
+ // Dead Damned moves the target directly, without destroying it.
+ if(op==='g2_DamdTo'&&v==='grave')return leave(q,t.target,v,false);
  if(op==='g34_Custom'&&t.name==='opponentExtreme'&&own(id))return leave(p,id,t.to);
  if(op==='g34_EachPlayer459'&&v?.uid&&t.index===1&&t.to==='grave')
   return all([...t.selected,v].map(r=>leave(r.p,r.uid,t.to)));

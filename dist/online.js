@@ -88,7 +88,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
    if(data.room&&data.room.schemaVersion!==1)throw Object.assign(Error('アプリを再読込してください。'),{code:'room/schema'});
    if(body?.meter&&data.usage&&account===identity){try{onUsage?.(data.usage);}catch{}}
-   if(cached&&data.unchanged===true&&!data.room){
+   if(data.unchanged===true&&!data.room){
+    if(!cached)throw Object.assign(Error('盤面を再取得しています。'),{missingReply:true});
     if(data.revision!=null&&data.revision!==cached.revision)
      throw Object.assign(Error('盤面を再確認しています。'),{missingReply:true});
     return cached;
@@ -118,7 +119,16 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    // Treat ambiguous replies like a lost response; never retry the mutation.
    if(body&&Number.isSafeInteger(body.revision)&&(!room||room.code!==body.code||!Number.isSafeInteger(room.revision)||room.revision<=body.revision))
     throw Object.assign(Error('操作後の盤面を確認できません。'),{missingReply:true});
+   if(body?.op==='join'&&(!room||room.code!==body.code))
+    throw Object.assign(Error('参加したルームを再確認しています。'),{missingReply:true});
    const previous=state.room,same=!!room&&previous?.code===room.code;
+   // A higher revision alone cannot confirm a move if its public board was truncated.
+   if(room?.phase==='playing'&&(room.game?.players!=null||same&&previous.game?.players)){
+    const players=room.game?.players;
+    if(!Array.isArray(players)||players.length!==2||!players.every(p=>Array.isArray(p?.battle)&&
+      ['handCount','deckCount','shieldCount'].every(k=>Number.isSafeInteger(p[k])&&p[k]>=0)))
+     throw Object.assign(Error('盤面の情報が不足しています。再取得します。'),{missingReply:true});
+   }
    if(same&&[0,1].includes(previous.seat)&&room.seat!==previous.seat)
     throw Object.assign(Error('対戦席を再確認しています。'),{missingReply:true});
    if(!body&&room&&live?.code===room.code&&live.revision>room.revision){

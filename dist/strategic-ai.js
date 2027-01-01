@@ -117,6 +117,25 @@ export function deckTactic(known){
  strategies.set(known,tactic);
  return tactic;
 }
+// Unlisted builds: infer a plan from the owner's starting list, never from
+// the shuffled pile. Prefer registered recipes and leave mixed lists neutral.
+export function inferPlan(rows,lookup){
+ if(!Array.isArray(rows)||rows.reduce((n,r)=>n+r.count,0)!==40)return null;
+ const cards=rows.map(({id,count})=>({id,count,c:lookup(id)}))
+  .filter(r=>r.c&&r.count>0).sort((a,b)=>b.count-a.count||(a.id<b.id?-1:a.id>b.id?1:0));
+ const copies=group=>group.reduce((n,r)=>n+r.count,0);
+ const bodies=cards.filter(r=>r.c.type==='creature'&&!r.c.evolution);
+ const gate=cards.find(r=>r.c.effect==='heavensGate'&&r.count>=2);
+ const guards=bodies.filter(r=>r.c.blocker&&r.c.civ?.includes('光')&&r.c.cost>=5);
+ if(gate&&copies(guards)>=6)return {style:'guard',setup:guards[0].id,payoff:gate.id,partner:guards[0].id};
+ const ramps=cards.filter(r=>r.c.effect==='ramp1'&&r.c.cost<=3);
+ const heavy=bodies.filter(r=>r.c.cost>=6);
+ if(copies(ramps)>=4&&copies(heavy)>=6)return {style:'ramp',setup:ramps[0].id,payoff:heavy[0].id,partner:ramps[1]?.id};
+ const fast=bodies.filter(r=>r.c.cost<=2&&!r.c.noPlayerAttack&&!r.c.blocker);
+ const pressure=bodies.filter(r=>r.c.cost>=3&&r.c.cost<=5&&r.c.speedAttacker);
+ if(copies(fast)>=12&&copies(pressure)>=4)return {style:'rush',setup:fast[0].id,payoff:pressure[0].id,partner:fast[1]?.id};
+ return null;
+}
 export function tacticalKeep(plan,hand,board,mana){
  const weights=new Map();
  if(!plan)return weights;
@@ -138,6 +157,13 @@ export function tacticalKeep(plan,hand,board,mana){
 
 export function createStrategicAI(api){
  const {card,faces,effective,power,isCreature,legal,step,rank:baseRank,observe,mark}=api;
+ const inferred=new WeakMap();
+ function gamePlan(rows){
+  const known=deckTactic(rows);
+  if(known||!Array.isArray(rows))return known;
+  if(!inferred.has(rows))inferred.set(rows,inferPlan(rows,card));
+  return inferred.get(rows);
+ }
  const cap=n=>Math.min(20,Number(n)||0);
  const body=c=>c.type==='creature';
  const damage=c=>c.breaker==='∞'?20:Number(c.breaker??1)+(Number(c.extraBreak)||0);
@@ -182,7 +208,7 @@ export function createStrategicAI(api){
    for(const k of ['enteredThisTurn','drawsThisTurn','blockerEnteredTurn','creatureLeftTurn','brokenThisTurn','spellsThisTurn','g26FirstEventTurn'])if(original[k]!==undefined)player[k]=original[k];
    if(original.g1219SeedEntries?.turn===out.turn)player.g1219SeedEntries=structuredClone(original.g1219SeedEntries);
    if(i===p){
-    player.tactic=hero(s,p)?null:deckTactic(x.knownDeck);
+    player.tactic=hero(s,p)?null:gamePlan(x.knownDeck);
     const pool=ownSample(x,player.shields.flatMap(y=>[y,...y.shieldStack||[]]).filter(y=>y.faceUp));if(x.deckTop){const j=pool.indexOf(x.deckTop.cardId);if(j>=0)pool.splice(j,1);}
     player.deck=player.deck.map((y,j)=>({...y,cardId:pool[j]||y.cardId}));
     if(x.deckTop&&player.deck.length)player.deck[0]=structuredClone(x.deckTop);
@@ -213,7 +239,7 @@ export function createStrategicAI(api){
  function comboPlan(s,p){
   const keep=new Map(),own=s.players[p];let equity=0;
   if(hero(s,p)||!own)return {keep,equity};
-  const plan=own.tactic||deckTactic(own.knownDeck);
+  const plan=own.tactic||gamePlan(own.knownDeck);
   if(plan){
    for(const [uid,weight] of tacticalKeep(plan,own.hand,own.battle,own.mana.length))keep.set(uid,weight);
    const live=own.battle.filter(x=>!x.sealed&&!x.faceDown);
@@ -771,7 +797,7 @@ export function createStrategicAI(api){
   // A ready New World can cast the known extra-turn spell at this turn's end.
   // Do not give away shield cards before that line; a visible win still comes first.
   if(!hero(s,p)&&!lethal&&worldPayoff(s,p)){const end=rows.find(r=>r.a.kind==='endTurn');if(end)return end.a;}
-  const posture=hero(s,p)?null:deckTactic(s.players[p].knownDeck)?.style;
+  const posture=hero(s,p)?null:gamePlan(s.players[p].knownDeck)?.style;
   const defensiveHero=['hakuoh','kira'].includes(hero(s,p))||['gate','gods'].includes(legendProfile(hero(s,p))?.style);
   const reserve=new Set();let counterView=null,counterGuards=[];
   if(!lethal&&them.battle.length>(me.shields.length?1:0)&&
@@ -881,7 +907,9 @@ export function createStrategicAI(api){
   try{step(next,advanceAction);}catch{return null;}
   if(gameOutcome(next))return gameOutcome(next)==='win'&&next.winner===p?advanceRow.a:null;
   if(next.decision||next.active!==p||next.phase!=='attack'||api.directAttackProtected(next,1-p))return null;
-  if(next.players[1-p].shields.length){
+  // A blocker can cover at most one lane in the visible model. At zero shields,
+  // two stoppable attackers can still finish through a single available blocker.
+  {
    const attacks=new Map(),guards=new Set();
    for(const {a,value} of rank(next)){
     if(a.kind!=='attack'||a.target!=='player'||value<=-1000||attacks.has(a.uid))continue;
@@ -893,9 +921,6 @@ export function createStrategicAI(api){
    const routes=visibleFinishRoutes([...attacks.values()],[...guards],next.players[1-p].shields.length);
    return routes.winning.size?advanceRow.a:null;
   }
-  const direct=rank(next).some(r=>r.a.kind==='attack'&&r.a.target==='player'&&r.value>-1000&&
-   !api.blockersFor(next,1-p,next.players[p].battle.find(x=>x.uid===r.a.uid)).length);
-  return direct?advanceRow.a:null;
  }
  // Use only revealed cards to evaluate early pressure. A field setting up
  // extra turns needs a shorter clock than a board of small attackers.
@@ -1078,7 +1103,13 @@ export function createStrategicAI(api){
     line.gate&&
     line.targets.some(y=>y.uid===a.uid)&&hand.some(y=>y.uid!==line.uid&&
      !line.targets.some(z=>z.uid===y.uid)&&api.colors(y.c).length===1&&api.colors(y.c)[0]===supply[0]));
-   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0)-(losesSecond?10:0);
+   // A spare of the same untapped color funds next turn without spending
+   // the last early accelerator. Do not assume what the next draw will be.
+   const ramp=hand.find(x=>x.uid===a.uid);
+   const spare=n<2&&supply.length===1&&ramp?.c.effect==='ramp1'&&ramp.c.cost===2&&
+    !hand.some(x=>x.uid!==a.uid&&x.c.effect==='ramp1')&&hand.some(x=>x.uid!==a.uid&&
+     api.colors(x.c).length===1&&api.colors(x.c)[0]===supply[0]&&hand.some(y=>x.uid!==y.uid&&y.id===x.id));
+   return (funds?10:0)+(starts?8:0)-(breaksPair?6:0)-(spendSetup?12:0)-(losesSecond?10:0)-(spare?14:0);
   };
  }
  function analyze(s){

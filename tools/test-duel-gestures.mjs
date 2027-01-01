@@ -37,13 +37,16 @@ try{
    `});
   });
   await page.goto(origin);
-  await page.waitForFunction(()=>window.testDuel&&document.querySelector('[data-action="quick-play"]'));
+  // The guest shortcut depends on account state. Only the board modules need to be ready.
+  await page.waitForFunction(()=>window.testDuel&&document.querySelector('.dashboard-grid'),null,{timeout:30000});
   const run=mode=>page.evaluate(m=>window.testDuel(m),mode);
   await run('start');
   const tile=page.locator('.duel-swipe:visible').first();
   await tile.waitFor();
   const box=await tile.boundingBox();
   console.log(width,'hand',box.width,box.height);
+  const [minWidth,minHeight]=width===375?[70,98]:[90,155];
+  assert.ok(box.width>=minWidth&&box.height>=minHeight,'hand size at '+width+'px');
   const mouse=page.mouse;
   const before=await run('read');
   await mouse.move(box.x+19,box.y+20);await mouse.down();await mouse.move(box.x+58,box.y+10,{steps:5});await mouse.up();

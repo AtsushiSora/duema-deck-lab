@@ -8,7 +8,7 @@ export const diagnosticText=Object.freeze({
  'repeated-choice':'同じ選択が繰り返されました。',
  'invalid-choice':'CPUの選択を確認できませんでした。',
  'processing-limit':'対戦の処理上限に達しました。',
- 'missing-card':'ターン開始時にカード枚数が合いません。',
+ 'missing-card':'盤面のカード枚数が合いません。',
  'pending-effect':'処理を終えていない効果が残っています。',
  'duplicate-card':'同じカードが複数の場所にあります。',
  'no-actions':'対戦中に選べる操作がなくなりました。',
@@ -40,22 +40,25 @@ export function reportDiagnostic(battle,playback,actions){
  return null;
 }
 
-// Check conservation only between stable turn boundaries. During a selection,
+// Check conservation between stable phase boundaries. During a selection,
 // spells and face-down cards can legally be held outside ordinary zones.
 const turns=new WeakMap();
 function inspectTurn(battle){
  const s=battle.state;
  if(s.outcome?.cause==='processing-limit')return 'processing-limit';
- if(gameOutcome(s)||s.phase!=='charge'||s.attack||s.decision)return null;
+ if(gameOutcome(s)||!['charge','main','attack'].includes(s.phase)||s.attack||s.decision)return null;
+ // Triggers may hold a card outside a zone. Only a new turn requires empty queues.
+ const pending=!!(s.extTasks?.length||s.pendingEffects?.length);
+ if(s.phase!=='charge'&&(pending||s.resolvingSpell||s.triggers?.entries?.length||s.extSpells?.length||s.lossEvent))return null;
  const last=turns.get(battle);
- if(last?.state===s&&last.turn===s.turn&&last.actions===s.actions)return last.issue;
+ if(last?.state===s&&last.turn===s.turn&&last.phase===s.phase&&last.actions===s.actions)return last.issue;
  try{
   const ids=physicalCards(s).map(x=>x.uid),set=new Set(ids);
   const previous=last?.state===s?last.initial:null;
   const issue=ids.some(x=>x==null)?'invalid-state':set.size!==ids.length?'duplicate-card':
-   s.extTasks?.length||s.pendingEffects?.length?'pending-effect':
+   pending?'pending-effect':
    previous?.some(uid=>!set.has(uid))?'missing-card':null;
-  turns.set(battle,{state:s,turn:s.turn,actions:s.actions,initial:previous??(issue?null:ids),issue});
+  turns.set(battle,{state:s,turn:s.turn,phase:s.phase,actions:s.actions,initial:previous??(issue?null:ids),issue});
   return issue;
  }catch{return 'invalid-state';}
 }

@@ -25,6 +25,80 @@ export function continuationExpectation(s,a,e){
   assert.equal(s.attack?.attacker,attacker);
   assert.equal(s.decision?.type,'block');
  };
+ // Selecting a NEO creature is distinct from choosing its evolution base.
+ if(op==='g29_LandPick'&&t.ids?.includes(v)&&at('deck',v)&&e.card(at('deck',v)).neoEvolution){
+  const before=ids(zone('deck'));
+  return ()=>{
+   if(follow().op!=='g29_Deploy')return false;
+   const n=follow();
+   assert.deepEqual([n.p,n.source,n.uid,n.origin,n.land],[p,source,v,'deck',true]);
+   assert.deepEqual(ids(zone('deck')),before);
+   assert.deepEqual(s.extTasks.find(x=>x.op==='g29_Order'&&x.source===source)?.ids,t.ids.filter(k=>k!==v));
+  };
+ }
+ if(op==='g29_Deploy'&&t.land&&t.origin==='deck'&&at('deck',t.uid)&&at('battle',v)){
+  const deploy=transfer('deck','battle',t.uid),base=at('battle',v).cardId;
+  return ()=>{
+   if(follow().op!=='g29_Order')return false;
+   deploy();assert.ok(!at('battle',v));
+   assert.ok(at('battle',t.uid).under?.some(x=>x.uid===v&&x.cardId===base));
+   assert.deepEqual(follow().ids,t.ids.filter(k=>k!==t.uid));
+  };
+ }
+ if(op==='g29_Order'&&t.ids.length===2&&t.ids.includes(v)&&s.extTasks?.[0]?.op==='finishSpell'&&s.extTasks[0].uid===t.uid){
+  const rest=t.ids.find(k=>k!==v);
+  return ()=>{
+   if(zone('deck').at(-1)?.uid!==t.uid)return false;
+   assert.deepEqual(ids(zone('deck').slice(-3)),[v,rest,t.uid]);
+   assert.equal(at('deck',t.uid).cardId,source);
+  };
+ }
+ if(op==='g34_GoldShield2688'&&t.selected?.length===1&&v?.refs){
+  const selected=[...t.selected,v],keys=selected.flatMap(x=>x.refs.map(r=>r.uid));
+  if(keys.length===2&&keys.every(k=>at('shields',k,q))){
+   const cards=keys.map(k=>at('shields',k,q).cardId);
+   return ()=>{
+    const n=follow();
+    if(n.op!=='g34_NightmareOrder1651')return false;
+    assert.equal(n.owner,q);assert.deepEqual(n.selected,selected);
+    assert.ok(n.refs.length&&n.refs.every(r=>r.p===q&&keys.includes(r.uid)));
+    keys.forEach((k,i)=>{
+     assert.ok(!at('shields',k,q));
+     const zoneName=n.refs.some(r=>r.uid===k)?'g34Holding':'grave';
+     assert.equal(at(zoneName,k,q)?.cardId,cards[i]);
+    });
+   };
+  }
+ }
+ if(op==='g35_Custom'&&t.name==='alternative'&&v===null&&at('hand',t.uid)){
+  const card=at('hand',t.uid).cardId;
+  return ()=>pendingEntry(s,p,t.uid,card,'hand');
+ }
+ if(op==='g41_Charge'&&Array.isArray(v)&&v.length===1&&v[0]==='水'){
+  const targets=zone('battle',q).filter(x=>!x.sealed&&e.isCreature(s,x));
+  if(targets.length&&targets.every(x=>x.justDiverActive)){
+   const field=ids(zone('battle',q)),hand=ids(zone('hand',q)),mana=ids(zone('mana',q));
+   const giant=s.pendingEffects?.length===1&&s.pendingEffects[0].effect==='entry'&&s.pendingEffects[0].source==='dmrp13-km3';
+   return ()=>{
+    assert.notEqual(follow().op,'g41_Water');
+    assert.deepEqual(ids(zone('battle',q)),field);
+    if(giant){
+     assert.deepEqual(ids(zone('hand',q)),[]);
+     assert.deepEqual(ids(zone('mana',q)),[...mana,...hand]);
+    }else assert.deepEqual(ids(zone('hand',q)),hand);
+   };
+  }
+ }
+ if(op==='g41_Charge'&&v===null&&s.active===q&&s.phase==='attack'&&zone('deck').length>1){
+  const [first,...rest]=ids(zone('deck')),hand=ids(zone('hand')),shields=ids(zone('shields'));
+  return ()=>{
+   if(s.turn===turn)return false;
+   assert.equal(s.turn,turn+1);assert.equal(s.active,p);
+   assert.deepEqual(ids(zone('deck')),rest);assert.deepEqual(ids(zone('hand')),[...hand,first]);
+   assert.deepEqual(ids(zone('shields')),shields);
+   assert.deepEqual(s.log.slice(start).map(x=>x.type),['turn','draw']);
+  };
+ }
  if(op==='g35_Custom'&&source==='dm26rp3-S002'&&t.name==='chief'&&v===0){
   return ()=>{
    const n=follow();
@@ -199,7 +273,11 @@ export function continuationExpectation(s,a,e){
   const moved=transfer('hand','grave',v),card=at('hand',v)?.cardId;
   return ()=>{
    if(s.decision?.type!=='entryOrder')return false;
-   moved();assert.equal(s.decision.player,p);
+   moved();
+   // The next simultaneous entry belongs to the active player first.
+   const entries=s.triggers.entries,first=entries.some(x=>x.player===s.active)?s.active:1-s.active;
+   assert.equal(s.decision.player,first);
+   assert.ok(entries.filter(x=>x.player===first).length>1);
    assert.ok(events('discard').some(x=>x.cardId===card&&x.player===p));
   };
  }
@@ -306,6 +384,11 @@ export function continuationExpectation(s,a,e){
   const take=transfer('battle','hand',v),put=transfer('hand','battle',t.uid);
   return ()=>{
    if(s.decision?.type!=='block')return false;
+   if(events('swapFailed').some(x=>x.cardId===source&&x.player===p)){
+    block();assert.ok(at('battle',v)&&at('hand',t.uid));
+    assert.ok(!events('effect').some(x=>x.cardId===source&&x.attackContinues===attacker));
+    return;
+   }
    block();take();put();assert.ok(events('effect').some(x=>x.cardId===source&&x.attackContinues===attacker));
   };
  }

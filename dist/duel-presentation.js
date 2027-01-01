@@ -57,39 +57,55 @@ export function createMatchEffects(){
   else if(typeof key==='object')started.add(key);
   const players=game.players.map(p=>({shields:p.shieldCount??p.shields?.length??0,field:(p.battle||[]).map(x=>x.uid)}));
   const log=online?[]:game.log||[];
-  owner=key;last={step,players,logs:log.length};clear();
+  const attacker=game.attack&&game.players[game.active]?.battle?.find(x=>
+   x.uid===game.attack.attacker&&!x.hidden&&!x.faceDown&&!x.sealed);
+  const ended=[0,1].includes(game.winner)||!!game.outcome;
+  owner=key;last={step,players,logs:log.length,attacker:attacker?.uid,ended};clear();
   const doc=root.ownerDocument;
   if(skip||!doc||!doc.createElement||doc.hidden||!doc.body?.append||prev&&step<prev.step)return;
   const motion=doc.documentElement?.dataset?.motion;
   const reduce=doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   if(motion==='light'||motion==='system'&&reduce)return;
+  const short=motion==='reduced'||reduce;
+  const cardNode=uid=>[...root.querySelectorAll('.play-creature [data-uid]')].find(el=>el.dataset.uid===String(uid));
+  if(ended&&prev&&!prev.ended&&!short)root.querySelector('.finish-panel')?.animate?.(
+   [{filter:'brightness(1.45)',transform:'translateY(5px)'},{filter:'brightness(1)',transform:'translateY(0)'}],{duration:380,easing:'ease-out'});
   let kind='',label='',target;
   if(streak&&!fresh){kind='record';label='自己ベスト更新';}
-  else if([0,1].includes(game.winner)||game.outcome)return;
+  else if(ended)return;
   else if(fresh&&!seen&&game.turn===1&&(online?revision<=2:step===0)){
    kind='opening';label=game.first===seat?'先攻　 VS　 後攻':'後攻　 VS　 先攻';
   }else if(prev){
    const broken=!online&&log.slice(prev.logs).some(x=>x.type==='break');
    const lost=players.findIndex((p,i)=>p.shields<prev.players[i].shields);
    if(lost>=0){
-    kind='shield';label=broken?'シールドブレイク':'シールド減少';
+    const delta=prev.players[lost].shields-players[lost].shields;
+    kind='shield';label=(broken?'シールドブレイク':'シールド減少')+(delta>1?' ×'+delta:'');
     target=root.querySelector((lost===seat?'.own-field':'.opponent-field')+' .play-shields');
+   }else if(attacker&&prev.attacker!==attacker.uid){
+    kind='attack';target=cardNode(attacker.uid);
+    label=game.attack.target==='player'?(players[1-game.active].shields?'シールドへ攻撃':'ダイレクトアタック'):'クリーチャーへ攻撃';
    }else{
+    let entrant;
     for(const [i,p] of game.players.entries()){
      const boss=p.battle?.find(x=>{
       if(x.hidden||x.faceDown||x.sealed||prev.players[i].field.includes(x.uid))return false;
       const c=online?x:lookup?.(x.cardId);
-      return c?.type==='creature'&&Number(c.cost)>=7;
+      if(c?.type!=='creature')return false;
+      entrant??=x;
+      return Number(c.cost)>=7;
      });
      if(!boss)continue;
      kind='summon';label='切り札登場';
-     target=[...root.querySelectorAll('.play-creature [data-uid]')].find(el=>el.dataset.uid===String(boss.uid));
+     target=cardNode(boss.uid);
      break;
     }
+    // A quiet highlight keeps routine entries clear of the decision controls.
+    if(!kind&&entrant&&!short)cardNode(entrant.uid)?.animate?.(
+     [{filter:'brightness(1.45)'},{filter:'brightness(1)'}],{duration:300});
    }
   }
   if(!kind)return;
-  const short=motion==='reduced'||reduce;
   if(target&&!short)target.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:420});
   layer=doc.createElement('div');layer.className='duel-flash';layer.dataset.event=kind;
   layer.setAttribute('aria-hidden','true');

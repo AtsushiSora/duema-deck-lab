@@ -105,3 +105,13 @@ test('growing a stack beneath the same creature is progress, not a cycle',()=>{
  for(let i=0;i<40;i++)clock.next();
  assert.equal(stack.length,20);clock.dispose();
 });
+
+test('only a forced pass gets shorter when there is a block decision',()=>{
+ for(const [mode,watch,optional,expected] of [['normal',false,false,450],['normal',true,false,2000],['slow',false,false,3000],['normal',false,true,2000],['fastest',false,false,200]]){
+  const s=setup();s.decision={type:'block',player:1};
+  const a={kind:'noBlock',player:1},moves=optional?[a,{kind:'block',player:1}]:[a];
+  let delay=0;
+  const p=createAIPlayback({getState:()=>s,spectator:watch,choose:()=>a,legal:()=>moves,speed:mode,timer:(_,ms)=>{delay=ms;return 1},cancelTimer:()=>{}});
+  p.start();assert.equal(delay,expected);p.dispose();
+ }
+});

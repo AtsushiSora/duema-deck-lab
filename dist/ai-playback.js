@@ -116,7 +116,15 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
   return plan?.pass&&!spectator&&currentSpeed!=='slow'?Math.min(normal,450):normal;
  };
  const schedule=()=>{clear();if(!active()||isBlocked()||paused||thinking||!snapshot().hasNext)return;const token=generation;handle=timer(()=>{handle=null;if(token!==generation||!active()||isBlocked()||paused)return;advance();},pace());};
- const announce=(s,a)=>{if(!a||!spectator&&a.player!==1)return false;plan={state:s,signature:JSON.stringify(a),actions:s.actions,pass:!s.decision&&['toAttack','skipCharge','endTurn'].includes(a.kind)};cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
+ const announce=(s,a)=>{
+  if(!a||!spectator&&a.player!==1)return false;
+  const moves=legal(s),signature=JSON.stringify(a);
+  if(!moves.some(x=>JSON.stringify(x)===signature))return false;
+  const forcedPass=moves.length===1&&(
+   s.decision?.type==='block'&&a.kind==='noBlock'||
+   s.decision?.type==='dddSummon'&&a.kind==='skipDDDSummon');
+  plan={state:s,signature,actions:s.actions,pass:forcedPass||(!s.decision&&['toAttack','skipCharge','endTurn'].includes(a.kind))};
+  cue=aiActionCue(s,a,{spectator});position=0;total=0;return true;};
  function advance(){
   clear();if(!active()||isBlocked()||thinking)return false;
   const s=getState();
@@ -169,8 +177,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
      thinking=false;cue=null;
      if(!active()||isBlocked())return;
      if(stale())return;
-     if(!a||!legal(s).some(x=>(spectator||x.player===1)&&JSON.stringify(x)===JSON.stringify(a)))return stalled(s,retry);
-     announce(s,a);
+     if(!announce(s,a))return stalled(s,retry);
      notify();schedule();
     }).catch(()=>{
      if(token!==thinkingGeneration)return;
@@ -179,7 +186,7 @@ export function createAIPlayback({getState,isActive=()=>true,isBlocked=()=>false
     });return true;
    }
    // The synchronous fallback must reject stale choices just like the worker.
-   if(!result||!legal(s).some(x=>JSON.stringify(x)===JSON.stringify(result))||!announce(s,result))return stalled(s,retry);
+   if(!announce(s,result))return stalled(s,retry);
   }else return false;
   notify();schedule();return true;
  }

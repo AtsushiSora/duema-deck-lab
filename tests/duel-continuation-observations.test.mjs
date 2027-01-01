@@ -57,3 +57,28 @@ test('mass return under a protected Complex distinguishes eligible physical copi
  s.players[1].hand=[heavy];top.under=[cheap];assert.throws(verify);
  s.players[1].hand=[cheap];top.under=[heavy];assert.notEqual(verify(),false);
 });
+
+test('declared swap fails under replacement only if both original cards stay put',()=>{
+ const s=setup(),[field]=give(s,0,'battle',['dm26rp1-S011']),[incoming]=give(s,0,'hand',['dm23rp2-OR01']);
+ s.attack={attacker:'other'};
+ const verify=check(s,{op:'ninjaResolve',source:incoming.cardId,uid:incoming.uid},field.uid);
+ s.decision={type:'block'};s.log.push({type:'swapFailed',player:0,cardId:incoming.cardId});
+ assert.notEqual(verify(),false);
+ s.players[0].hand.pop();assert.throws(verify);
+});
+test('discard does not hand priority to the discarding seat when the active player has entries',()=>{
+ const s=setup(),[card]=give(s,0,'hand',['dm25rp4-004']);
+ s.active=1;s.triggers={entries:[{player:0},{player:1},{player:1}]};
+ const verify=check(s,{op:'discard',n:1},card.uid);
+ s.players[0].grave.push(s.players[0].hand.pop());s.log.push({type:'discard',cardId:card.cardId,player:0});
+ s.decision={type:'entryOrder',player:0};assert.throws(verify);
+ s.decision.player=1;assert.notEqual(verify(),false);
+});
+test('NEO base selection keeps the revealed cards in place with exactly the remaining order task',()=>{
+ const s=setup(),cards=give(s,0,'deck',['dm25rp3-S06','dm01-075','dm01-083']),ids=cards.map(x=>x.uid);
+ const source='dm25rp2-011',verify=check(s,{op:'g29_LandPick',source,ids},ids[0]);
+ s.decision={task:{op:'g29_Deploy',p:0,land:true,origin:'deck',uid:ids[0],source}};
+ s.extTasks=[{op:'g29_Order',source,ids:ids.slice(1)}];
+ assert.notEqual(verify(),false);
+ s.extTasks[0].ids.reverse();assert.throws(verify);
+});

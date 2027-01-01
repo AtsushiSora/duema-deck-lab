@@ -206,3 +206,31 @@ test('a newer revision during token refresh cancels the old tap before transmiss
   assert.equal(c.getState().connected,true);
  }finally{release('token');c.dispose();}
 });
+
+test('partial move acknowledgement keeps the visible board locked until the full read, without another POST',async()=>{
+ const h=harness(),player={battle:[],handCount:4,shieldCount:5,deckCount:30};
+ h.room={...h.room,game:{players:[player,player]}};
+ await h.start();
+ h.room={...h.room,revision:1,game:{players:[player]}};
+ await h.client.move(1);
+ const current=()=>h.client.getState();
+ assert.equal(current().room.revision,0);assert.equal(current().connected,false);
+ assert.ok(current().retry.automatic);
+ h.room={...h.room,game:{players:[player,{...player,deckCount:-1}]}};
+ await h.client.refresh();assert.equal(current().room.revision,0);
+ h.room={...h.room,game:{players:[player,player]}};
+ await h.client.refresh();assert.equal(current().room.revision,1);assert.ok(current().connected);
+ assert.equal(h.posts,1);h.client.dispose();
+});
+test('a join response for a different room is never displayed',async()=>{
+ const h=harness();await h.start();
+ assert.equal(await h.client.join('BBBBBBBBBBBBBBBB',{}),null);
+ assert.equal(h.client.getState().connected,false);assert.equal(h.posts,1);h.client.dispose();
+});
+test('an unchanged reply cannot replace a full read on wake',async()=>{
+ let empty=false;
+ const h=harness({fetcher:h=>empty?Response.json({room:null,unchanged:true},{headers:{'X-Duema-Rules':ONLINE_COMPATIBILITY.rulesHash}}):reply(h.room)});
+ await h.start();h.client.setActive(false);empty=true;h.client.setActive(true);await tick();
+ assert.equal(h.client.getState().connected,false);assert.equal(h.client.getState().room.code,h.room.code);
+ empty=false;await h.client.refresh();assert.equal(h.client.getState().connected,true);h.client.dispose();
+});
