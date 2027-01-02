@@ -700,29 +700,8 @@ function keepCareer(next){
  if(storeCareer(appLocalStorage(),next))return true;
  toast('この端末に保存できないため、今回の変更は画面を閉じるまで有効です');
 }
-function recentBattle(id){
- if(view!=='home'||dialog.open||edit||updateResumeRecovery||onlineState.room?.phase==='playing'||
-    battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'))return toast('進行中の対戦や編集を先に終えてください');
- const deck=saved.decks.find(d=>d.id===id);
- if(!deck||!career.recent.includes(id))return;
- const options=[...BEGINNER_DECKS,...deckGroups().environment].filter(d=>sameDeckFormat(deck,d));
- const rival=options.find(d=>deckSignature(d)!==deckSignature(deck)&&!matchBlockReason(deck,[d]));
- if(!rival){toast('対戦できる相手を確認してください');return;}
- beginManualBattle(clone(deck),clone(rival),{select:true});
-}
 function firstDeckSave(state){
  return state.phase==='signed-in'&&state.loaded&&!state.busy&&!state.error&&!state.cloud&&saved.decks.length>0;
-}
-function playShelf(){
- const recent=career.recent.map(id=>saved.decks.find(d=>d.id===id)).filter(Boolean);
- if(!recent.length)return '';
- const choice=d=>`<div class="recent-choice"><button data-action="view-deck" data-id="${esc(d.id)}"${deckMat(d)}>${esc(deckTitle(d))} ›</button><button class="lab-primary" data-action="recent-battle" data-id="${esc(d.id)}" aria-label="${esc(deckTitle(d))}でCPU対戦">CPU対戦</button></div>`;
- const quick=!book.run&&(!battle||gameFinished(battle.state)&&battle.state.phase!=='rematch');
- const rest=quick?recent.slice(1):recent;
- return `<div class="lab-strip" role="group" aria-label="最近使ったデッキ">
-  ${quick?choice(recent[0]):''}
-  ${rest.length?`<details><summary>最近使ったデッキ</summary>${rest.map(choice).join('')}</details>`:''}
- </div>`;
 }
 function canReplayCPU(last){
  return last&&!last.error&&last.setup.mode==='manual'&&!edit&&!updateResumeRecovery&&
@@ -773,7 +752,7 @@ function homeContinuations(resume,draft,cup){
  const primary=entries.shift();
  return `<section class="home-continue" aria-label="続きから遊ぶ">${primary}${entries.length?`<details data-fold="more-resume"><summary>ほかの続き・前回の設定（${entries.length}）</summary>${entries.join('')}</details>`:''}</section>`;
 }
-function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${showGuestDuel(accountState)?homeAccountInvite(accountState):''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${homeInstall.banner()}${playShelf()}${firstDeckSave(accountState)?'<button class="btn full mt8" data-action="account-save">初めての保存　この端末のデッキをアカウントへ ›</button>':''}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
+function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${showGuestDuel(accountState)?homeAccountInvite(accountState):''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${firstDeckSave(accountState)?'<button class="btn full mt8" data-action="account-save">初めての保存　この端末のデッキをアカウントへ ›</button>':''}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeInstall.banner()}${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
 let offlineCategory='environment',offlineEvent='',book={},bookError='',enduranceBusy=false;
 try{book=readBook(appLocalStorage());}catch{bookError='連勝チャレンジの記録が読み込めません。端末の保存設定を確認してください。';}
 function chooseOfflineDeck(d){
@@ -3702,7 +3681,6 @@ document.addEventListener('click',async event=>{
   if(!folders[id])delete folders[id];
   keepCareer({...career,folders});folderFilter='';renderDecks();organizeDecks();
  }
- else if(action==='recent-battle')recentBattle(id);
  else if(action==='lab-again')labAgain();
  else if(action==='library-history')showDialog('更新履歴',libraryHistory());
  else if(action.startsWith('library-'))await libraryAction(action,id);

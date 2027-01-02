@@ -72,7 +72,8 @@ test('home help follows the live counts and reports include only card informatio
  for(const base of ['https://duema-deck-lab.com','']){
    if(!base)h.read("location.origin='https://duema-deck-lab.com';renderHome()");
    const html=h.root.innerHTML;
-   assert(html.indexOf('home-help')>html.indexOf('dashboard-foot'));
+   const counts=html.indexOf('class="dashboard-foot"'), install=html.indexOf('class="home-install"');
+   assert(counts>=0 && counts<install && install<html.indexOf('class="home-help"'));
    for(const path of ['about','terms','privacy','faq','contact'])assert(html.includes('href="'+base+'/'+path+'/"'));
    assert(html.includes('href="'+base+'/contact/#card-report?version='+updates.APP_VERSION+'"'));
    const link=h.read(`cardReportLink({id:'dm01-100',name:'火 & 光',log:'PRIVATE'},'dm24sd1-012')`);
@@ -680,7 +681,7 @@ test('CPU rank entry uses a valid opponent, records a result once and keeps the 
  assert.equal(h.read('career.points'),25);assert.equal(h.read('career.games.length'),1);
  assert.doesNotMatch(h.root.innerHTML,/初勝利|称号コレクション/);
  h.read("view='account';render()");assert.match(h.root.innerHTML,/初勝利/);
- h.read("view='home';render()");assert.match(h.root.innerHTML,/最近使ったデッキ/);
+ h.read("view='home';render()");assert.doesNotMatch(h.root.innerHTML,/最近使ったデッキ|recent-battle/);
  assert.doesNotMatch(h.root.innerHTML,/lab-new|journey-home|arena-peek|人数を見る|data-view="endurance"/);
  h.read("career.recent=[];saved.lastMatch=null;render()");
  assert.doesNotMatch(h.root.innerHTML,/lab-strip|journey-home/);
@@ -993,15 +994,18 @@ test('continue is scoped to a live run or incomplete legend series',()=>{
  assert.doesNotMatch(h.read('progressPanel()'),/勝舞編の続きへ/);
 });
 
-test('最近使ったマイデッキから選んだデッキでCPU戦を開始し、古いリンクは無視する',async()=>{
+test('ホームは最近のデッキとCPU対戦のショートカットを表示せず、履歴とデッキ管理を維持する',async()=>{
  const h=harness();
- h.read("renderManual=()=>{};career.recent=['own'];view='home';render()");
- assert.match(h.root.innerHTML,/recent-battle/);
- h.read("recentBattle('missing')");
- assert.equal(h.read('view'),'home');
- await h.click('recent-battle',{id:'own'});
- assert.equal(h.read('view'),'manual');
- assert.equal(h.read('battle.decks[0].id'),'own');
+ h.read("saved.decks[0].name='バイケン';saved.decks.push({...structuredClone(PRESETS[1]),id:'two'});view='home'");
+ for(const ids of [['own'],['own','two']]){
+  h.read(`career.recent=${JSON.stringify(ids)};render()`);
+  assert.doesNotMatch(h.root.innerHTML,/lab-strip|recent-choice|recent-battle|最近使ったデッキ|バイケン/);
+  assert.equal(h.read('JSON.stringify(career.recent)'),JSON.stringify(ids));
+  assert.match(h.root.innerHTML,/data-view="duel"/);
+  assert.match(h.root.innerHTML,/dashboard-foot/);
+ }
+ await h.click('nav',{view:'decks'});
+ assert.match(h.root.innerHTML,/バイケン/);
 });
 
 test('大会デッキの追加案内は初回表示せず、一覧を確認すると消える',()=>{
