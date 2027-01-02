@@ -254,7 +254,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=15').then(({createMaster})=>{
+  pending=import('./master.js?v=16').then(({createMaster})=>{
    masterMenu=createMaster({diagnosticCounts,token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -282,7 +282,7 @@ function showReleaseNotes(){showDialog('今回の更新内容',`<span class="bad
 function rememberMatchSetup(deck,opponent,options={}){const next=lastMatchSetup({deck,opponent,mode,first,count,practice,allOpp,...options});if(next){saved.lastMatch=next;persist();}}
 function showLastMatch(){
  const last=resolveLastMatch(saved,validateDeck);if(!last){toast('前回使った自分のデッキがありません。デッキを選び直してください');return;}
- showDialog('前回の条件で対戦',`<div class="stack"><h3>${esc({manual:'CPUと対戦',spectate:'CPU同士を観戦',auto:'自動シミュレーション'}[last.setup.mode])}</h3><p>自分：${esc(deckTitle(last.deck))}<br>相手：${esc(last.setup.allOpp?'登録した相手すべて':deckTitle(last.opponent)||'未選択')}</p><p class="small">先攻・後攻：${esc({random:last.setup.mode==='auto'?'交互に入れ替え':'ランダム',first:'先攻',second:'後攻'}[last.setup.first])}${last.setup.mode==='auto'?' · '+fmt(last.setup.count)+'戦'+(last.setup.allOpp?'ずつ':''):''}</p><p class="small">デッキは現在の保存内容を使います。削除された相手は前回の構成を使います。次の画面で変更できます。</p>${battle?.state.winner===null?'<p class="notice">中断中の対戦があります。条件を呼び出しても、今の対戦は残ります。</p>':''}${last.error?`<p class="notice">${esc(last.error)}。対戦準備画面で選び直せます。</p>`:''}</div>`,`<button class="btn" data-action="close-dialog">閉じる</button><button class="btn" data-action="prepare-last-match">対戦準備へ</button>${last.setup.mode==='manual'&&!last.error&&(!battle||gameFinished(battle.state))?'<button class="btn primary" data-action="lab-again">すぐ対戦</button>':''}`);
+ showDialog('前回の条件で対戦',`<div class="stack"><h3>${esc({manual:'CPUと対戦',spectate:'CPU同士を観戦',auto:'自動シミュレーション'}[last.setup.mode])}</h3><p>自分：${esc(deckTitle(last.deck))}<br>相手：${esc(last.setup.allOpp?'登録した相手すべて':deckTitle(last.opponent)||'未選択')}</p><p class="small">先攻・後攻：${esc({random:last.setup.mode==='auto'?'交互に入れ替え':'ランダム',first:'先攻',second:'後攻'}[last.setup.first])}${last.setup.mode==='auto'?' · '+fmt(last.setup.count)+'戦'+(last.setup.allOpp?'ずつ':''):''}</p><p class="small">デッキは現在の保存内容を使います。削除された相手は前回の構成を使います。次の画面で変更できます。</p>${battle?.state.winner===null?'<p class="notice">中断中の対戦があります。条件を呼び出しても、今の対戦は残ります。</p>':''}${last.error?`<p class="notice">${esc(last.error)}。対戦準備画面で選び直せます。</p>`:''}</div>`,`<button class="btn" data-action="close-dialog">閉じる</button><button class="btn" data-action="prepare-last-match">対戦準備へ</button>${canReplayCPU(last)?'<button class="btn primary" data-action="lab-again">すぐ対戦</button>':''}`);
 }
 function prepareLastMatch(){
  const last=resolveLastMatch(saved,validateDeck);if(!last){toast('前回の条件を読み込めませんでした');return;}
@@ -723,9 +723,13 @@ function playShelf(){
   ${rest.length?`<details><summary>最近使ったデッキ</summary>${rest.map(choice).join('')}</details>`:''}
  </div>`;
 }
+function canReplayCPU(last){
+ return last&&!last.error&&last.setup.mode==='manual'&&!edit&&!updateResumeRecovery&&
+  onlineState.room?.phase!=='playing'&&(!battle||gameFinished(battle.state)&&battle.state.phase!=='rematch');
+}
 function labAgain(){
  const last=resolveLastMatch(saved,validateDeck);
- if(view!=='home'||!last||last.error||last.setup.mode!=='manual'||battle&&!gameFinished(battle.state))return toast('対戦条件を確認してください');
+ if(view!=='home'||!canReplayCPU(last))return toast('対戦条件を確認してください');
  closeDialog();beginManualBattle(last.deck,last.opponent,{select:true,practice:last.setup.practice,firstPlayer:last.setup.first==='random'?randomSeed()%2:Number(last.setup.first==='second')});
 }
 function instantMatch(deck=BEGINNER_DECKS[0],rival=BEGINNER_DECKS[1]){
@@ -754,12 +758,15 @@ function quickEntry(standaloneLesson=false){
  ${standaloneLesson?'':'<button type="button" data-action="nav" data-view="beginner">遊び方</button>'}</div>${standaloneLesson?'':'<p class="small guest-steps">まず1枚をマナへ → カードを使う → 攻撃してシールドを割ろう</p>'}`;
 }
 function homeContinuations(resume,draft,cup){
+ const last=!resume&&!draft&&!book.run&&(!cup||cup.champion)&&saved.lastMatch?.mode==='manual'&&resolveLastMatch(saved,validateDeck);
+ const replay=canReplayCPU(last);
+ const turn=resume&&Number.isSafeInteger(battle.state.turn)?battle.state.turn+'ターン目 · ':'';
  const entries=[
-  resume?`<button class="resume-entry" data-action="nav" data-view="manual"${deckMat(battle.decks[0])}><span>${icon('play',20)}</span><span><strong>${battle.state.phase==='rematch'?'再試合へ':'中断した対戦を再開'}</strong><small>${esc(deckTitle(battle.decks[0]))} vs ${esc(deckTitle(battle.decks[1]))}</small></span>${icon('chevron',16)}</button>`:'',
+  resume?`<button class="resume-entry" data-action="nav" data-view="manual"${deckMat(battle.decks[0])}><span>${icon('play',20)}</span><span><strong>${battle.state.phase==='rematch'?'再試合へ':battle.spectator?'中断した観戦を再開':'中断した対戦を再開'}</strong><small>${turn}${esc(deckTitle(battle.decks[0]))} vs ${esc(deckTitle(battle.decks[1]))}</small></span>${icon('chevron',16)}</button>`:'',
   !resume&&book.run?`<button class="resume-entry" data-action="nav" data-view="endurance"><span>${icon('play',20)}</span><span><strong>連勝チャレンジの続き</strong><small>${book.run.wins}連勝 ・ ${book.run.checkpoint?'中断した試合へ':'次の対戦へ'}</small></span>${icon('chevron',16)}</button>`:'',
   cup&&!cup.champion?`<button class="resume-entry" data-action="tournament-open"><span>${icon('battle',20)}</span><span><strong>トーナメントの続きから</strong><small>${cup.size}デッキ · ${cup.mode==='cpu'?'すべてCPU':'自分も参加'}</small></span>${icon('chevron',16)}</button>`:'',
   draft?`<button class="resume-entry" data-action="resume-editor-draft"><span>${icon('edit',20)}</span><span><strong>編集中のデッキを再開</strong><small>${esc(draft.deck.name)} · ${sum(draft.deck)}枚</small></span>${icon('chevron',16)}</button>`:'',
-  saved.lastMatch?`<div class="last-match-entry"><button class="resume-entry" data-action="last-match"><span>${icon('refresh',20)}</span><span><strong>前回の条件で対戦</strong><small>デッキ・相手・対戦方法を呼び出す</small></span></button><button class="last-match-delete" type="button" data-action="delete-last-match" aria-label="前回の対戦条件を削除" title="前回の対戦条件を削除">${icon('close',20)}</button></div>`:''
+  saved.lastMatch?`<div class="last-match-entry${replay?' quick-replay':''}">${replay?`<button class="resume-entry" data-action="lab-again"${deckMat(last.deck)}><span>${icon('play',20)}</span><span><strong>前回の相手とすぐ対戦</strong><small>${{first:'先攻',second:'後攻',random:'先攻ランダム'}[last.setup.first]} · ${esc(deckTitle(last.deck))} vs ${esc(deckTitle(last.opponent))}</small></span></button><button class="last-match-options" data-action="last-match" aria-label="前回の対戦条件を確認・変更" title="対戦条件を確認・変更">${icon('settings',20)}</button>`:`<button class="resume-entry" data-action="last-match"><span>${icon('refresh',20)}</span><span><strong>前回の条件で対戦</strong><small>デッキ・相手・対戦方法を呼び出す</small></span></button>`}<button class="last-match-delete" type="button" data-action="delete-last-match" aria-label="前回の対戦条件を削除" title="前回の対戦条件を削除">${icon('close',20)}</button></div>`:''
  ].filter(Boolean);
  if(!entries.length)return '';
  const primary=entries.shift();

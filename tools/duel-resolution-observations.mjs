@@ -982,6 +982,14 @@ export function resolutionExpectation(s,a,e){
  if(path&&typeof id==='string'){
   const from=zones[path[0]],to=zones[path[1]],who=owner(from,id);
   if(who===undefined)return;
+  const shield=op==='judgeBreak'&&at('shields',id,who);
+  if(shield?.faceUp&&e.card(shield).gCastle&&!shield.shieldStack?.length){
+   const grave=moved('shields','grave',[id],who),remaining=s.judge.remaining;
+   return ()=>{
+    grave();assert.ok(!at('hand',id,who));
+    if(remaining>1&&s.players[who].shields.length)assert.equal(s.judge.remaining,remaining-1);
+   };
+  }
   if(op==='allowLeave'){
    const row=s.leaving?.rows.find(x=>x.uid===id&&x.player===who);
    if(row?.to)return departure(s,who,id,row.to);

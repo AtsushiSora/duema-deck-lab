@@ -730,3 +730,28 @@ test('人気の上位5件はそのまま表示し、6位以降も開いて確認
  assert.match(html,/Card5[\s\S]*<summary>6位以降を見る<\/summary>[\s\S]*Card6[\s\S]*Card8/);
  assert.doesNotMatch(reportHTML('popular',{sets:[a.slice(0,5),[]]}),/6位以降/);
 });
+
+test('直接・不明は全体の上位に隠れた入口と自動の可能性も日別に表示する',async()=>{
+ const db=makeDB();await setup(db);
+ for(let i=0;i<6;i++)db.sql.exec(`INSERT INTO master_counts VALUES(date('now','+9 hours'),'flow','12O0card:top${i}',12)`);
+ db.sql.exec(`INSERT INTO master_counts VALUES
+  (date('now','+9 hours'),'flow','03D1card:rare',3),
+  (date('now','+9 hours'),'flow','04D0card:rare',2),
+  (date('now','+9 hours'),'flow','04I0card:',42)`);
+ const [[{day}],,,flow]=(await dashboard(db,'overview',0)).sets;
+ assert.equal(flow.filter(r=>r.grouping==='entry').length,5);
+ assert.deepEqual(flow.filter(r=>r.grouping==='directEntry').map(r=>[r.label,r.direct,r.flaggedDirect]),[['rare',5,3]]);
+ assert.match(trafficHTML([],day,day,false,flow,()=>'<rare>'),/直接・参照元不明の入口.*&lt;rare&gt;.*<td>5<\/td><td>3<\/td>/s);
+});
+test('初訪問日を選ぶと、その日の新規を分母に再訪率を出し、未到来・未計測とゼロを分ける',()=>{
+ const day='2026-12-30',today='2027-01-06';
+ const first={day,cohort:10,entrants:10,views:24,firstPlays:5,finishes:3,registrations:2};
+ const rows=[first,{day:'2026-12-31',views:12,dayOne:4,cohort:20},{day:today,views:6,daySeven:1}];
+ const report=(data,date=today)=>trafficHTML(data,date,day);
+ const html=report(rows);
+ for(const part of ['50%（5 / 10）','60%（3 / 5）','20%（2 / 10）','40%（4 / 10）','10%（1 / 10） 途中'])assert.ok(html.includes(part),part);
+ assert.match(report([first],day),/翌日再訪率<\/dt><dd>集計待ち/);
+ assert.match(report([first]),/翌日再訪率<\/dt><dd>—/);
+ assert.match(report([first,{day:'2026-12-31',views:1}]),/翌日再訪率<\/dt><dd>0%/);
+ assert.match(report([first,{day:'2026-12-31',views:12,dayOne:11}]),/翌日再訪率<\/dt><dd>要確認/);
+});

@@ -218,12 +218,33 @@ function flowMetrics(records){
  const total=key=>records.find(r=>r.grouping===key)?.views??(app?0:null);
  return {players:total('player'),signups:total('signup'),games:total('battle'),app};
 }
-function flowReport(records,row={},name){
+// All outcomes use the selected first-visit cohort, never the total of later days.
+function dailyOutcomes(rows,today,row){
+ if(!row?.cohort)return '';
+ function rate(key,delay=0,base=row.cohort){
+  const date=offsetDay(row.day,delay);
+  if(date>today)return '集計待ち';
+  const target=rows.find(r=>r.day===date);
+  if(!target?.views||base==null)return '—';
+  const n=target[key]??0;
+  if(n>base)return '要確認';
+  if(!base)return '—';
+  return pct(n,base)+'（'+fmt(n)+' / '+fmt(base)+'）'+(date===today?' 途中':'');
+ }
+ const starts=row.entrants===row.cohort;
+ return '<h4>この日に初めて訪れた人の行動</h4>'+
+  numbers([['初日の対戦開始率',starts?rate('firstPlays'):'—'],
+   ['初回対戦完了率',starts&&row.firstPlays<=row.cohort?rate('finishes',0,row.firstPlays):'—'],
+   ['初日登録率',rate('registrations')],['翌日再訪率',rate('dayOne',1)],['7日後再訪率',rate('daySeven',7)]])+
+  note('対象は初訪問を計測できたブラウザ '+fmt(row.cohort,'人')+'。初回対戦完了率は初日に対戦を始めた人が分母です。再訪は指定日ちょうどの利用を数えます。');
+}
+function flowReport(records,row={},name,outcomes=''){
  const group=key=>records.filter(r=>r.grouping===key);
  const hours=group('hour').sort((a,b)=>a.label.localeCompare(b.label));
  const pages=group('page').sort((a,b)=>b.views-a.views);
  const areas=group('area').sort((a,b)=>b.visits-a.visits);
  const entries=group('entry').sort((a,b)=>b.visits-a.visits);
+ const directEntries=group('directEntry').sort((a,b)=>b.direct-a.direct||b.visits-a.visits);
  const sum=key=>hours.reduce((n,r)=>n+r[key],0);
  const measured=sum('visits'),views=sum('views');
  const {players,signups,games,app}=flowMetrics(records);
@@ -251,9 +272,12 @@ function flowReport(records,row={},name){
    ${measured?lines('入口',areas.filter(r=>r.visits).map(r=>[labels[r.area],r.visits,r.direct]),['訪問','直接・不明'])+
     (entries.length?lines('上位5件',entries.map(r=>[entryTitle(r),r.visits,r.direct]),['訪問','直接・不明']):'')+
     note('各訪問で最初に表示したページです。日付をまたいだ継続も含みます。上位5件はカード・記事が対象です。'):note(hours.length?'計測範囲内に訪問はありません。':'入口は未計測です。'+bound)}
+   ${directEntries.length?'<h4>直接・参照元不明の入口</h4>'+lines('上位5件',directEntries.map(r=>[entryTitle(r),r.direct,r.flaggedDirect]),['訪問','自動の可能性'])+
+    note('カード・記事への直接・参照元不明の訪問だけを集計。共有リンクやアプリからの訪問も含まれるため、URLの直接入力とは限りません。'):''}
    ${pages.length?'<details><summary>ページ別の全閲覧（移動を含む）</summary>'+lines('ページ',pages.map(r=>[labels[r.label],r.views]),['閲覧'])+'</details>':''}
   </div></details>
   <details data-actions><summary>${icon('play')}対戦と登録の内訳</summary><div class="ml-flow">
+   ${outcomes}
    <h4>対戦を始めた人数（推定）</h4>
    ${numbers([['対戦開始',fmt(players,'人')],['初日の開始',fmt(row.firstPlays,'人')],['終了試合',fmt(games,'戦')]])}
    ${note('CPU戦とオンライン戦を合わせ、1ブラウザにつき1日1回。練習・観戦・自動対戦は除きます。初日の開始は新規利用者のみです。')}
@@ -298,7 +322,7 @@ export function trafficHTML(rows,today,selected=today,webAnalytics=false,flow=[]
    <section class="ml-breakdown">
     ${share||'<h4>訪問元の内訳</h4>'+note(row?.visits===0?'訪問はありません。':'訪問元は未計測です。')}
     <details data-compare><summary>${icon('chart')}前日との比較</summary>${table}</details>
-    ${flowReport(records,row,name)}
+    ${flowReport(records,row,name,dailyOutcomes(rows,today,row))}
     <details data-referrers><summary>${icon('people')}訪問元別の利用者数</summary>
      ${comparison(rows,today,selected,channels,'流入元別の利用者数')}
      ${note('各流入元で1日1回。同じ人が複数の経路で訪れると重複します。Xの投稿別の効果は「集客」で確認できます。')}

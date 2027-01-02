@@ -25,6 +25,13 @@ export function chainExpectation(s,a,e){
    assert.equal(at(to,x,i)?.cardId,card.cardId,op+' destination '+x);
   };
  };
+ // When the creature itself is redirected the selected evolution bases never leave the grave.
+ const redirectedToMana=(x,from,cardId)=>{
+  if(!events().some(r=>r.type==='entryReplace'&&r.player===p&&r.cardId===cardId&&r.text.endsWith('マナへ')))return false;
+  assert.equal(at('mana',x)?.cardId,cardId);
+  assert.ok(!at('battle',x)&&(from==='mana'||!at(from,x)));
+  return true;
+ };
  const origin=d.playAction?.origin??'hand';
  if(op==='evolve'&&at(origin,a.uid)&&(origin==='mana'||(a.baseUid&&at('grave',a.baseUid)&&e.card(at(origin,a.uid)).meteorDoom))){
   if(a.baseUid&&at('grave',a.baseUid))return ()=>{
@@ -67,8 +74,13 @@ export function chainExpectation(s,a,e){
    };
   }
   if(v===false&&['hand','mana'].includes(t.args?.[5])&&at(t.args[5],t.uid)){
-   const enter=move(t.args[5],'battle',t.uid);
+   const from=t.args[5],cardId=at(from,t.uid).cardId,enter=move(from,'battle',t.uid);
+   const pp=enemy.battle.some(x=>!x.sealed&&!x.faceDown&&e.card(x).g35Role==='pp')&&e.card(cardId).cost>own.mana.length;
    return ()=>{
+    if(pp&&redirectedToMana(t.uid,from,cardId)){
+     for(const x of selected)assert.ok(at('grave',x));
+     return;
+    }
     enter();assert.deepEqual(ids(at('battle',t.uid).under),selected);
     for(const x of selected)assert.ok(!at('grave',x));
    };
@@ -76,9 +88,19 @@ export function chainExpectation(s,a,e){
  }
  if(op==='g20Deploy'&&v===false&&at('g20Holding',t.uid)){
   const enter=move('g20Holding','battle',t.uid);
-  const remaining=ids(own.g20Holding).filter(x=>x!==t.uid);
+  const rest=own.g20Holding.filter(x=>x.uid!==t.uid);
+  const remaining=ids(rest),automatic=rest.map(x=>[x.uid,x.cardId]);
   return ()=>{
-   enter();assert.deepEqual(ids(own.g20Holding??[]),remaining);
+   enter();
+   // Gate can immediately deploy the next non-evolution and stop for trigger ordering.
+   if(remaining.length&&!own.g20Holding?.length&&s.decision?.type==='effectOrder'){
+    for(const [uid,cardId] of automatic){
+     assert.equal(at('battle',uid)?.cardId,cardId);
+     assert.ok(!e.card(cardId).evolution);
+    }
+    return;
+   }
+   assert.deepEqual(ids(own.g20Holding??[]),remaining);
    if(remaining.length)follow(op,{uid:remaining[0],p});
   };
  }
@@ -138,15 +160,15 @@ export function chainExpectation(s,a,e){
  }
  if(op==='g34_Choose'&&t.modes?.[v]?.defs?.[0]?.op==='CountPower561'&&t.modes[v].defs[0].zone==='grave'&&t.modeSelections?.length===1&&t.modeSelections[0]===v){
   const change=t.modes[v].defs[0].amount*own.grave.length;
-  const targets=enemy.battle.filter(x=>e.isCreature(s,x)).map(x=>({uid:x.uid,before:e.power(x,false,s),shield:x.exLifeShieldUid}));
+  const targets=enemy.battle.filter(x=>e.isCreature(s,x)).map(x=>({uid:x.uid,before:e.power(x,false,s),dest:e.card(x).death==='mana'?'mana':'grave',shield:x.exLifeShieldUid}));
   if(targets.length)return ()=>{
    for(const x of targets){
     const current=at('battle',x.uid,q);
     if(x.before+2*change<=0){
-     assert.ok(!current&&at('grave',x.uid,q));
+     assert.ok(!current&&at(x.dest,x.uid,q));
      if(x.shield){
       assert.ok(!at('shields',x.shield,q)&&at('grave',x.shield,q));
-      assert.ok(enemy.grave.indexOf(at('grave',x.shield,q))<enemy.grave.indexOf(at('grave',x.uid,q)));
+      if(x.dest==='grave')assert.ok(enemy.grave.indexOf(at('grave',x.shield,q))<enemy.grave.indexOf(at('grave',x.uid,q)));
      }
     }else assert.equal(e.power(current,false,s),x.before+2*change);
    }
@@ -313,6 +335,10 @@ export function chainExpectation(s,a,e){
    assert.deepEqual(ids(at('battle',t.uid).under??[]),base);
    assert.ok(at('grave',id));follow('g24_Minus',{amount:9000,p});
   };
+ }
+ if(op==='g24_DoomRevive'&&at('grave',id)&&enemy.shields.some(x=>x.faceUp&&e.card(x).g26Hustle)){
+  const cardId=at('grave',id).cardId;
+  return ()=>assert.ok(redirectedToMana(id,'grave',cardId));
  }
  if(['g1_KiinaryRevive','g24_DoomRevive'].includes(op)&&at('grave',id))return move('grave','battle',id);
  if(op==='g19SheketAttack'&&at('battle',id,q))return departure(s,q,id,'shields');

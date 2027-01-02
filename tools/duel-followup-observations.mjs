@@ -267,6 +267,8 @@ export function followupExpectation(s,a,e){
  if(inList(op,'g9Hime g37Yobirin g19Untap g5TapThree')&&v){
   const who=op==='g5TapThree'?q:p,x=at('battle',id,who);
   if(!x||x.tapped!==(op==='g19Untap'))return;
+  const spell=op==='g37Yobirin'&&e.playFaces(e.card(source))[1];
+  const prohibited=spell&&!e.canCastSpell(s,p,spell,'battle');
   return ()=>{
    if(op==='g37Yobirin'&&s.turn!==turn){
     assert.ok(has('play',p,source)&&has('turn',q));assert.ok(own(id)?.tapped);return;
@@ -279,7 +281,10 @@ export function followupExpectation(s,a,e){
    }
    if(op==='g19Untap'&&next().op===op&&next().selected?.length)return false;
    assert.equal(at('battle',id,who).tapped,op!=='g19Untap');
-   if(op==='g37Yobirin')assert.ok(has('play',p));
+   if(op==='g37Yobirin'){
+    if(prohibited){assert.ok(!has('play',p,source)&&at('battle',t.uid)?.cardId===source);}
+    else assert.ok(has('play',p,source));
+   }
   };
  }
  if(op==='g7Select'&&v&&at('deck',id)){

@@ -70,7 +70,7 @@ export async function manage(db,d,env={},topics={}){
   const report=await dashboard(db,d.section,d.page);
   if(d.section==='overview')report.webAnalytics=!!(env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT);
   if(d.section==='overview')for(const row of report.sets[3]){
-   if(row.grouping==='entry'&&row.area!=='card'&&Object.hasOwn(topics,row.label))row.title=topics[row.label];
+   if(['entry','directEntry'].includes(row.grouping)&&row.area!=='card'&&Object.hasOwn(topics,row.label))row.title=topics[row.label];
   }
   if(d.section==='popular')for(const row of report.sets[0]){
    if(['recipe','supply'].includes(row.kind)&&Object.hasOwn(topics,row.subject))row.title=topics[row.subject];

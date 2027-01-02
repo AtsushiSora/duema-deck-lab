@@ -28,19 +28,23 @@ const ids=s=>engine.physicalCards(s).map(c=>c.uid).sort();
 const audit=process.argv.includes('--audit');
 const exercise=audit?(await import('./duel-field-sweep.mjs')).exercise:null;
 let completed=0,actions=0,resumes=0,checked=0,missing=0,differences=0;
-const gap=Math.floor((decks.length-1)/2);
+// Vary both opponent and deal for independent follow-up checks. Preserve the original run by default.
+const series=Number(process.env.DUEL_SERIES??0);
+assert.ok(Number.isSafeInteger(series)&&series>=0&&series<decks.length-1,'DUEL_SERIES must be a valid rotation');
+const gap=1+(Math.floor((decks.length-1)/2)-1+series)%(decks.length-1);
+const baseSeed=980100+series*decks.length;
 for(const [i,d] of decks.entries()){
  // Each deck gets a different opponent on the play and on the draw.
- const pair=[d,decks[(i+gap)%decks.length]],seed=980100+i;
+ const pair=[d,decks[(i+gap)%decks.length]],seed=baseSeed+i;
  if(audit){
   const row=exercise({left:pair[0],right:pair[1],seed,first:0},{audit:true});
-  if(row.error){console.error({seed,error:row.error});process.exitCode=1;continue;}
+  if(row.error){console.error({pair:pair.map(d=>d.id),seed,error:row.error});process.exitCode=1;continue;}
   const {covered,missing:unknown,differences:errors}=row.checks;
   const unchecked=Object.values(unknown).reduce((n,k)=>n+k,0);
   assert.equal(covered+unchecked+errors.length,row.moves);
   completed++;actions+=row.moves;resumes+=Number(row.resumed);
   checked+=covered;missing+=unchecked;differences+=errors.length;
-  if(unchecked||errors.length){console.error({seed,unknown,errors});process.exitCode=1;}
+  if(unchecked||errors.length){console.error({pair:pair.map(d=>d.id),seed,unknown,errors});process.exitCode=1;}
   continue;
  }
  const battle={state:engine.createGame(pair,{seed,first:0})};
@@ -74,5 +78,5 @@ for(const [i,d] of decks.entries()){
  }
 }
 console.log(JSON.stringify({engine:engine.ENGINE_VERSION,ai:engine.AI_VERSION,tournament:tournament.length,
- offline:offlineDecks.length,scheduled:decks.length,completed,actions,resumes,
+ offline:offlineDecks.length,series,gap,baseSeed,scheduled:decks.length,completed,actions,resumes,
  ...(audit?{checked,missing,differences}:{common:common.map(([id,lists])=>({id,lists,played:played.has(id)}))})},null,2));

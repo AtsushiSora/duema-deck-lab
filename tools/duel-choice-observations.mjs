@@ -1360,6 +1360,14 @@ function transferChoice({s,e,t,op,p,q,v,id,next,at,logged,moved,events}){
     assert.equal(next().target,id);
    };
   }
+  if(op==='g27_Shield'&&who!==p&&s.g26Extreme?.[who]&&e.isCreature(s,original)){
+   const ref=[original.cardId,original.incarnation,original.zoneSerial];
+   return ()=>{
+    const stayed=at('battle',id,who);
+    assert.deepEqual([stayed?.cardId,stayed?.incarnation,stayed?.zoneSerial],ref);
+    assert.ok(!at('shields',id,who));
+   };
+  }
   if(origin==='battle'&&original.g26Stay!==undefined){
    const serial=original.incarnation;
    return ()=>assert.equal(at('battle',id,who)?.incarnation,serial);

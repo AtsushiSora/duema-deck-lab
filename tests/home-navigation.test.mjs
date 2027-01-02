@@ -1029,3 +1029,23 @@ test('番外戦の抽選から未クリアの編を外す',()=>{
  assert.equal(h.read('legendRematchPool().length'),1);
  assert.equal(h.read('legendRematchPool()[0].hero.id'),h.read('episode.bosses[0]'));
 });
+
+test('home offers a direct CPU rematch only for valid idle play and guards stale taps',async()=>{
+ const h=harness();
+ h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'cpu',name:'CPU<1>'}];mode='manual';first='second';rememberMatchSetup(saved.decks[0],saved.friends[0]);render();renderManual=()=>{}");
+ assert.match(h.root.innerHTML,/data-action="lab-again"/);
+ assert.match(h.root.innerHTML,/後攻 · .*CPU&lt;1&gt;/);
+ assert.match(h.root.innerHTML,/data-action="last-match"/);
+ h.read("onlineState.room={phase:'playing'}");
+ await h.click('lab-again');
+ assert.ok(!h.read('battle'));
+ h.read("onlineState.room=null;render()");
+ await h.click('lab-again');
+ assert.equal(h.read('battle.state.first'),1);
+ h.read("view='home';battle.spectator=true;render()");
+ assert.match(h.root.innerHTML,/中断した観戦を再開/);
+ assert.match(h.root.innerHTML,/1ターン目/);
+ assert.doesNotMatch(h.root.innerHTML,/data-action="lab-again"/);
+ h.read("battle=null;saved.lastMatch.deckId='deleted';render()");
+ assert.doesNotMatch(h.root.innerHTML,/data-action="lab-again"/);
+});

@@ -79,7 +79,9 @@ const dailyFlow=`WITH flow AS (
  FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind='flow'
 ), ranked AS (
  SELECT day,area,label,sum(n) AS visits,sum(iif(channel='D',n,0)) AS direct,
-  row_number() OVER(PARTITION BY day ORDER BY sum(n) DESC,area,label) AS pos
+  row_number() OVER(PARTITION BY day ORDER BY sum(n) DESC,area,label) AS pos,
+  sum(iif(channel='D' AND flag='1',n,0)) AS flaggedDirect,
+  row_number() OVER(PARTITION BY day ORDER BY sum(iif(channel='D',n,0)) DESC,sum(n) DESC,area,label) AS directPos
  FROM flow WHERE channel!='I' AND label!='' GROUP BY day,area,label
 )
 SELECT day,'hour' AS grouping,hour AS label,'' AS area,sum(n) AS views,
@@ -90,6 +92,7 @@ SELECT day,'hour' AS grouping,hour AS label,'' AS area,sum(n) AS views,
 UNION ALL SELECT day,'area','',area,sum(n),sum(iif(channel!='I',n,0)),sum(iif(channel='D',n,0)),NULL,NULL
  FROM flow GROUP BY day,area
 UNION ALL SELECT day,'entry',label,area,NULL,visits,direct,NULL,NULL FROM ranked WHERE pos<=5
+UNION ALL SELECT day,'directEntry',label,area,NULL,visits,direct,NULL,flaggedDirect FROM ranked WHERE directPos<=5 AND direct>0
 UNION ALL SELECT day,kind,iif(kind='page',subject,''),'',sum(n),NULL,NULL,NULL,NULL
  FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','battle','player','signup')
  GROUP BY day,kind,iif(kind='page',subject,'')`;

@@ -165,7 +165,7 @@ export function comboExpectation(s,a,e){
   const selected=[...t.selected,id];
   assert.ok(at('battle',id,v.p)&&!t.selected.includes(id));
   return ()=>{
-   if(next()?.op===op&&next().source===t.source)assert.deepEqual(next().selected,selected);
+   if(next()?.op===op&&next().source===t.source&&next().uid===t.uid)assert.deepEqual(next().selected,selected);
    else for(const uid of selected)assert.ok(s.extLimits.some(l=>l.kind==='g567PlayerStop'&&l.ref.uid===uid&&l.expires===t.g567PlayerStop));
   };
  }
@@ -284,6 +284,7 @@ export function comboExpectation(s,a,e){
  if(['ninjaDeclare','revDeclare'].includes(op)&&v===true){
   const uid=t.remaining[0],declared=[...t.declared,uid];
   if(!at('hand',uid))return;
+  const waiting=(s.pendingEffects||[]).map(x=>x.effectId),handSerial=at('hand',uid).zoneSerial;
   const resolve=op==='ninjaDeclare'?'ninjaResolve':'revResolve';
   // Declaration is allowed even when a restriction prevents entering later.
   const blocked=op==='revDeclare'&&declared.length===1&&t.remaining.length===1&&
@@ -295,6 +296,14 @@ export function comboExpectation(s,a,e){
     assert.deepEqual(next().remaining,t.remaining.slice(1));
    }else if(next()?.op===resolve)assert.ok(declared.includes(next().uid));
    else if(s.decision?.type==='effectOrder'||next()?.op?.endsWith('Declare')){
+    if(blocked&&s.decision.type==='effectOrder'&&s.decision.player===q&&!s.pendingEffects.some(x=>x.task?.op===resolve&&x.task.uid===uid)){
+     // The active player's blocked swap resolves before the opponent's queued effects.
+     assert.equal(s.effectSerial,serial+1);
+     assert.deepEqual(s.pendingEffects.map(x=>x.effectId),waiting);
+     assert.ok(at('hand',uid)&&!at('battle',uid));
+     assert.equal(at('hand',uid).zoneSerial,handSerial);
+     assert.equal(s.attack.attacker,t.attacker);return;
+    }
     if(blocked&&next()?.op==='ninjaDeclare'&&!s.pendingEffects.some(x=>x.task?.op===resolve&&x.task.uid===uid)){
      assert.ok(s.effectSerial>serial&&at('hand',uid)&&!at('battle',uid));
      assert.equal(s.attack.attacker,t.attacker);assert.equal(next().p,q);

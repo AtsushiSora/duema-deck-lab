@@ -3,7 +3,7 @@ import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.j
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
 import {heroCardRole} from './hero-draw.js?v=0.722.138';
-import {visibleFinishRoutes} from './attack-plan.js?v=0.722.184';
+import {visibleFinishRoutes} from './attack-plan.js?v=0.722.185';
 // Archetype, early play, payoff, partner, and optional distinguishing cards.
 // Match the submitted list, so a renamed copy retains its strategy. Never use
 // the order of the draw pile, shield identities or an opposing deck.
@@ -369,11 +369,19 @@ export function createStrategicAI(api){
  }
  function rank(s,forced=false){
   const rows=baseRank(s,forced);if(forced&&rows.length===1)return rows;
-  const p=rows[0]?.a.player;if(!rows.length)return rows;const combo=comboPlan(s,p).keep;if(!hero(s,p)&&!combo.size&&!s.players[p]?.hand.some(x=>card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
+  const p=rows[0]?.a.player;if(!rows.length)return rows;const combo=comboPlan(s,p).keep;if(!hero(s,p)&&!combo.size&&!s.players[p]?.hand.some(x=>card(x).g695UntapAfterBlock||card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
   const own=s.players[p],legendView=legendProfile(hero(s,p))?legendPosition(s,p):null,keepCache=new Map();
   const keep=x=>{if(!keepCache.has(x.uid))keepCache.set(x.uid,keepValue(s,p,x,legendView,combo));return keepCache.get(x.uid);};return rows.map(r=>{
    const a=r.a,x=own.hand.find(x=>x.uid===a.uid);let value=r.value;
-   if(a.kind==='charge'&&x)value-=keep(x);
+   if(a.kind==='charge'&&x){
+    value-=keep(x);
+    // Retain the only near-playable repeat guard against a wide small board.
+    const c=card(x);
+    if(c.g695UntapAfterBlock&&c.blocker&&own.shields.length<=2&&c.cost<=own.mana.length+1&&
+       !own.hand.some(y=>y!==x&&card(y).g695UntapAfterBlock)&&
+       s.players[1-p].battle.filter(y=>isCreature(s,y)&&!effective(y,s).slayer&&
+        !effective(y,s).unblockable&&effective(y,s).power<c.power).length>=2)value-=24;
+   }
    if(a.kind==='play'&&x)value+=keep(x)*.6;
    if(hero(s,p)==='hakuoh'&&a.baseUid){
     const base=own.battle.find(y=>y.uid===a.baseUid),c=base&&effective(base,s);
@@ -640,11 +648,28 @@ export function createStrategicAI(api){
  function combatView(s,p){const v=observe(s,p),out={...v,players:v.players.map(x=>({...x,shields:Array(x.shields).fill({}),deck:Array.from({length:x.deckCount},(_,i)=>unknown('combat-deck-'+i))}))};for(const k of publicCounters)if(s[k]!==undefined)out[k]=structuredClone(s[k]);return out;}
  // Match actual blocker restrictions, rather than subtracting a blocker count.
  // null means the existing deterministic finish-search bound was reached.
+ function canBlockAgain(view,p,x,b){
+  if(!b)return false;
+  const guard=effective(b,view);
+  if(!guard.g695UntapAfterBlock||guard.g699DestroyAfterBlock||!api.canUntap(b))return false;
+  const attacker=effective(x,view);
+  if(attacker.slayer||attacker.g484NoBlockedBattle||view.extLimits?.some(l=>l.kind==='g1683BlackSlayer'&&l.player===p))return false;
+  if(view.players[p].battle.some(y=>{
+   const race=effective(y,view).g938DestroyBlockerOfRace;
+   return race&&isCreature(view,y)&&String(attacker.race).includes(race);
+  }))return false;
+  return api.matchupPower(b,x,false,view,true,true)>api.matchupPower(x,b,true,view);
+ }
+ function visibleHit(view,p,x){
+  const c=effective(x,view),blockers=api.blockersFor(view,1-p,x);
+  const reusable=blockers.filter(uid=>canBlockAgain(view,p,x,view.players[1-p].battle.find(b=>b.uid===uid)));
+  return {uid:x.uid,damage:c.noShieldBreak?0:damage(c),blockers,reusable};
+ }
  function visibleThreat(s,attacking,shields,guards){
   if(api.directAttackProtected(s,1-attacking))return false;
   const ready=s.players[attacking].battle.filter(x=>canHit(s,attacking,x));
   if(ready.length>12||shields>10)return null;
-  const hits=ready.map(x=>({uid:x.uid,damage:effective(x,s).noShieldBreak?0:damage(effective(x,s)),blockers:api.blockersFor(s,1-attacking,x)}));
+  const hits=ready.map(x=>visibleHit(s,attacking,x));
   const eligible=guards.filter(id=>hits.some(a=>a.blockers.includes(id)));
   if(eligible.length>(shields?5:10))return null;
   const routes=visibleFinishRoutes(hits,eligible,shields);
@@ -657,8 +682,9 @@ export function createStrategicAI(api){
    const view=combatView(s,p),guards=view.players[p].battle.filter(x=>!x.tapped&&isCreature(view,x)&&effective(x,view).blocker).map(x=>x.uid),protectedPlayer=api.directAttackProtected(view,p);
    const choices=rows.filter(r=>['block','noBlock'].includes(r.a.kind)).map(r=>{
     const block=r.a.kind==='block',remaining=own.shields.length-(block||effective(attacker,view).noShieldBreak?0:Math.min(own.shields.length,damage(effective(attacker,view))));
-    const after={...view,players:view.players.map((x,i)=>i===p?{...x,battle:x.battle.map(y=>block&&y.uid===r.a.uid?{...y,tapped:true}:y)}:x)};
-    return {row:r,loses:!block&&!own.shields.length&&!protectedPlayer?true:visibleThreat(after,1-p,remaining,guards.filter(uid=>!block||uid!==r.a.uid))};
+    const spent=block&&!canBlockAgain(view,1-p,attacker,view.players[p].battle.find(b=>b.uid===r.a.uid));
+    const after=spent?{...view,players:view.players.map((x,i)=>i===p?{...x,battle:x.battle.map(y=>y.uid===r.a.uid?{...y,tapped:true}:y)}:x)}:view;
+    return {row:r,loses:!block&&!own.shields.length&&!protectedPlayer?true:visibleThreat(after,1-p,remaining,guards.filter(uid=>!spent||uid!==r.a.uid))};
    });
    const safe=choices.filter(x=>x.loses===false);
    if(safe.length&&choices.some(x=>x.loses===true)&&choices.every(x=>x.loses!==null)){
@@ -791,10 +817,7 @@ export function createStrategicAI(api){
   const unique=[...new Map(playerAttacks.map(r=>[r.a.uid,r.a])).values()];
   const blockers=them.battle.filter(x=>!x.tapped&&effective(x,ctx).blocker&&isCreature(ctx,x));
   const protectedPlayer=api.directAttackProtected(s,1-p);
-  const lanes=new Map(unique.map(a=>{
-   const x=find(p,a.uid),c=effective(x,ctx);
-   return [a.uid,{uid:a.uid,damage:c.noShieldBreak?0:damage(c),blockers:api.blockersFor(ctx,1-p,x)}];
-  }));
+  const lanes=new Map(unique.map(a=>[a.uid,visibleHit(ctx,p,find(p,a.uid))]));
   const routes=visibleFinishRoutes([...lanes.values()],blockers.map(x=>x.uid),them.shields.length,{protectedPlayer});
   const lethal=routes.winning.size>0;
   // A ready New World can cast the known extra-turn spell at this turn's end.
@@ -808,7 +831,7 @@ export function createStrategicAI(api){
    // Estimate only the visible counterattack after untapping. Existing attack
    // locks still apply, so this does not invent threats from a hidden hand.
    const future={...ctx,active:1-p,turn:ctx.turn+1,players:ctx.players.map((own,i)=>({...own,battle:own.battle.map(x=>i===1-p&&api.canUntap(x)?{...x,tapped:false}:x)}))};
-   const attacks=future.players[1-p].battle.filter(x=>canHit(future,1-p,x)).map(x=>({uid:x.uid,damage:effective(x,future).noShieldBreak?0:damage(effective(x,future)),blockers:api.blockersFor(future,p,x)}));
+   const attacks=future.players[1-p].battle.filter(x=>canHit(future,1-p,x)).map(x=>visibleHit(future,1-p,x));
    const guards=me.battle.filter(x=>!x.tapped&&effective(x,ctx).blocker&&isCreature(ctx,x)).map(x=>x.uid);
    if(guards.length&&attacks.length&&attacks.reduce((n,a)=>n+a.damage,0)>=me.shields.length&&
       !api.directAttackProtected(future,p)&&visibleFinishRoutes(attacks,guards,me.shields.length).winning.size===0){
@@ -863,11 +886,12 @@ export function createStrategicAI(api){
     // Trading the only plain attacker for a larger legal blocker opens no lane.
     // Keep the card for a combined attack. Never suppress a forced attack or
     // a last chance to finish, and leave attack triggers and transformations alone.
-    if(!lethal&&unique.length===1&&them.shields.length&&me.deck.length>1&&them.deck.length>1&&
+    const repeat=lanes.get(a.uid).reusable.length>0;
+    if(!lethal&&(repeat||unique.length===1&&them.shields.length)&&me.deck.length>1&&them.deck.length>1&&
        me.shields.length>=2&&legalBlockers.size&&rows.some(t=>t.a.kind==='endTurn')&&
        card(x).text==='能力なし'&&!c.slayer&&!c.effect&&!x.under?.length&&
        !me.hand.some(y=>card(y).invasion||card(y).revolutionChange||/侵略|革命チェンジ/.test(card(y).text||''))&&
-       blockers.some(y=>legalBlockers.has(y.uid)&&api.matchupPower(y,x,false,ctx,true,true)>api.matchupPower(x,y,true,ctx)))score-=45;
+       blockers.some(y=>legalBlockers.has(y.uid)&&api.matchupPower(y,x,false,ctx,true,true)>api.matchupPower(x,y,true,ctx)))score-=repeat?250:45;
     if(c.blocker&&me.shields.length===0&&!lethal&&!defensiveHero)score-=35;
     if(reserve.has(a.uid))score-=90;
     if(hero(s,p)){
@@ -920,10 +944,9 @@ export function createStrategicAI(api){
    const attacks=new Map(),guards=new Set();
    for(const {a,value} of rank(next)){
     if(a.kind!=='attack'||a.target!=='player'||value<=-1000||attacks.has(a.uid))continue;
-    const x=next.players[p].battle.find(x=>x.uid===a.uid),c=effective(x,next);
-    const blockers=api.blockersFor(next,1-p,x);
-    for(const uid of blockers)guards.add(uid);
-    attacks.set(x.uid,{uid:x.uid,damage:c.noShieldBreak?0:damage(c),blockers});
+    const hit=visibleHit(next,p,next.players[p].battle.find(x=>x.uid===a.uid));
+    for(const uid of hit.blockers)guards.add(uid);
+    attacks.set(hit.uid,hit);
    }
    const routes=visibleFinishRoutes([...attacks.values()],[...guards],next.players[1-p].shields.length);
    return routes.winning.size?advanceRow.a:null;
