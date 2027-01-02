@@ -465,7 +465,7 @@ test('日をまたぐ内部表示は当日1訪問、同日の内部移動は閲�
  assert.deepEqual([row.uniques,row.newUsers,row.returningUsers,row.unclassifiedUsers,row.visits,row.views],[3,1,1,1,3,4]);
  assert.deepEqual(trafficWarnings(row),[]);
  const html=reportHTML('overview',{sets:[[{day:row.day}],[row]]});
- assert.match(html,/新規 <b>1人[\s\S]*リピーター <b>1人[\s\S]*未分類 1人/);
+ assert.match(html,/新規 <b>1人[\s\S]*リピーター <b>1人[\s\S]*未分類 <b>1人/);
  assert.match(html,/継続 <b>33[.]3%/);
 });
 
@@ -589,7 +589,7 @@ test('楽天の移動元はページの種類だけを受け付け、前日比�
  assert.equal(report.sets[2][0].shop,1);
  assert.match(reportHTML('shop',report),/カード詳細.*1回 \/ 1回 ・ 100%/);
  db.sql.exec("INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'unique','returning',4)");
- assert.match(reportHTML('overview',await dashboard(db,'overview',0)),/前日比 -3人　前週同曜日比 —/);
+ assert.match(reportHTML('overview',await dashboard(db,'overview',0)),/前日比 <b>-3人<\/b>[\s\S]*前週同曜日比 <b>—<\/b>/);
 });
 
 test('初日登録、同じ初戦の完了と7日後の再訪は一度だけ。非公開の試合キーは送らない',async()=>{
@@ -787,4 +787,29 @@ test('同じ位置の表示とクリックは1回まで、非表示のタブや�
   scan([hit,hit]);click(target);click(target);click({id:'product'});
   assert.deepEqual(events,[['buyView','top'],['buyClick','top'],['buyView','detail'],['buyClick','detail']]);
  }finally{if(previous)globalThis.IntersectionObserver=previous;else delete globalThis.IntersectionObserver}
+});
+
+test('管理画面の日別表示は前日との差を示し、欠測日をゼロ扱いしない',()=>{
+ const day='2027-01-01',prev='2026-12-31';
+ const rows=[{day,uniques:0,visits:0,views:0},{day:prev,uniques:1,visits:2,views:5}];
+ const flow=[{day,grouping:'player',views:4},{day:prev,grouping:'player',views:1}];
+ const html=trafficHTML(rows,day,day,false,flow);
+ assert.match(html,/data-trend="down">前日比 <b>-2回/);
+ assert.match(html,/data-trend="up">前日比 <b>\+3人/);
+ assert.match(html,/新規登録[\s\S]*?data-trend="flat">前日比 <b>—/);
+ const first=trafficHTML(rows,day,prev,false,flow);
+ assert.doesNotMatch(first,/data-trend="(up|down)"/);
+ assert.match(first,/前週同曜日比 <b>—/);
+});
+
+test('直近14日を新しい順に並べ、年またぎでも選択先と0・未計測を区別する',()=>{
+ const day='2027-01-02',rows=[{day,uniques:0,views:0},{day:'2026-12-31',uniques:123,views:221}];
+ const html=reportHTML('overview',{sets:[[{day}],rows]});
+ const dates=[...html.matchAll(/data-day="([\d-]+)"/g)].map(m=>m[1]);
+ assert.equal(dates.length,14);
+ assert.deepEqual(dates.slice(0,3),[day,'2027-01-01','2026-12-31']);
+ assert.equal(dates.at(-1),'2026-12-20');
+ assert.match(html,/2027-01-02　利用者数（推定）0人　ページ閲覧数0回/);
+ assert.match(html,/2027-01-01　利用者数（推定）未計測　ページ閲覧数未計測/);
+ assert.doesNotMatch(html,/--fill:NaN|--fill:Infinity/);
 });
