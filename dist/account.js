@@ -26,7 +26,7 @@ export async function createFirebaseAdapter(config,{onRegistered=()=>{},loadModu
  const packed=v=>encodeAccountSnapshot(v);
  return {watch:(cb,onError)=>authSDK.onAuthStateChanged(auth,u=>cb(googleUser(u)),onError),signIn:async()=>{
    const result=await authSDK.signInWithPopup(auth,provider),user=googleUser(result?.user);
-   try{if(user&&authSDK.getAdditionalUserInfo?.(result)?.isNewUser)onRegistered()}catch{/* Analytics are optional. */}
+   try{if(user&&authSDK.getAdditionalUserInfo?.(result)?.isNewUser)onRegistered(user.uid)}catch{/* Analytics are optional. */}
    return user;
   },currentUser:async()=>{await auth.authStateReady?.();return googleUser(auth.currentUser);},signOut:()=>authSDK.signOut(auth),getIdToken:()=>{if(!googleUser(auth.currentUser))throw Error('ログインしてください');return auth.currentUser.getIdToken();},
   watchRoom(code,onUpdate,onError){

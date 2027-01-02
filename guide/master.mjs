@@ -69,6 +69,9 @@ export async function manage(db,d,env={},topics={}){
   await ensure(db);
   const report=await dashboard(db,d.section,d.page);
   if(d.section==='overview')report.webAnalytics=!!(env.DECKLAB_ANALYTICS_TOKEN&&env.DECKLAB_ANALYTICS_ACCOUNT);
+  if(d.section==='overview')for(const row of report.sets[3]){
+   if(row.grouping==='entry'&&row.area!=='card'&&Object.hasOwn(topics,row.label))row.title=topics[row.label];
+  }
   if(d.section==='popular')for(const row of report.sets[0]){
    if(['recipe','supply'].includes(row.kind)&&Object.hasOwn(topics,row.subject))row.title=topics[row.subject];
   }
@@ -94,13 +97,14 @@ export async function manage(db,d,env={},topics={}){
  return deny(400);
 }
 const fixed={
+ player:['start'],signup:['google'],
  battle:['cpu','legend','streak','strongest','cup','rank','event','friend','random'],
  streak:['0','1-4','5-9','10-19','20-49','50-99','100'],
  guideExit:['shop','app'],
  error:['online','simulation','manual'],
  google:['app','guide'],page:['app','guide','cards','card','decks','products','other']
 };
-async function record(db,d,topics){
+async function record(db,d,topics,request){
  const {kind,subject}=d;
  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
  const cardId=value=>typeof value==='string'&&/^[a-z0-9_-]{1,64}$/i.test(value);
@@ -121,7 +125,8 @@ async function record(db,d,topics){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic','card','followup'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic','card','followup','automated'].includes(k))||
+   ('automated' in d&&typeof d.automated!=='boolean')||
    ('guide' in d&&(subject==='app'||d.guide!==true))||
    ('followup' in d&&!(d.followup==='first'?d.funnel===true:['d1','d7'].includes(d.followup)&&d.visitor==='returning'))||
    ('card' in d&&(!d.guide||subject!=='card'||!cardId(d.card)))||
@@ -135,6 +140,16 @@ async function record(db,d,topics){
   // Count that day's entry without attributing it to an external referrer.
   const source=d.first&&d.source==='internal'?'continued':d.source;
   const writes=[add('page',subject),add('source',source)];
+  // One aggregate per view, including internal views. Never store the UA or URL.
+  // A missing flag identifies a legacy client, distinct from a negative signal.
+  if('automated' in d){
+   const automated=d.automated||/HeadlessChrome|Googlebot|Bingbot|Twitterbot|facebookexternalhit|Applebot|GPTBot|ClaudeBot|Bytespider|DuckDuckBot|YandexBot|Baiduspider|AhrefsBot|SemrushBot|Discordbot|Slackbot/i.test(request.headers.get('user-agent')||'');
+   const channel=source==='direct'?'D':source==='internal'?'I':'O';
+   const detail=channel==='I'?'':d.card||d.topic||'';
+   const suffix=channel+Number(automated)+subject+':'+detail;
+   writes.push(db.prepare(`INSERT INTO master_counts VALUES(${day},'flow',strftime('%H','now','+9 hours')||?,1)
+    ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(suffix));
+  }
   if(d.followup)writes.push(add('followup',d.followup));
   if(d.card||d.topic){
    const id=d.card||d.topic;
@@ -211,7 +226,7 @@ export function withMaster(site,key,topics={},publications={}){
    if(!d||typeof d!=='object'||Array.isArray(d))return deny(400);
    if(path==='/api/master')return await manage(db,d,env,topics);
    await setup(db);
-   return await (path==='/api/inbox'?contact(db,d):record(db,d,topics));
+   return await (path==='/api/inbox'?contact(db,d):record(db,d,topics,request));
   }catch{return deny(503)}
  }};
 }

@@ -3,6 +3,11 @@ import {importReviews,reviews} from './duel-accuracy.js';
 const products={S01:'KMC ブラック',S02:'ケース ANS-TC036',S03:'ストレージ HG400',S07:'mini2x マット',S08:'クリアソフト',S09:'マグネットケース',S10:'ストレージ HG800'};
 const sections={overview:'利用者',battles:'対戦',popular:'人気',reach:'集客',shop:'楽天',support:'お問い合わせ',site:'サイト管理'};
 const menuIcons={
+ eye:'M2 12Q12 -3 22 12Q12 27 2 12Z M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+ play:'M7 4L20 12 7 20Z',
+ signup:'M13 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0 M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2 M19 7v6m-3-3h6',
+ clock:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0 M12 6v6l4 2',
+ chart:'M4 20V9m8 11V4m8 16v-7',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  people:'M14 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7 M15 3.5a3.5 3.5 0 0 1 0 6.8 M17 13a5 5 0 0 1 5 5v2',
  pulse:'M2 12h5l3-8 4 16 3-8h5',
@@ -150,9 +155,11 @@ function trafficShare(row,date){
  const x=row.xVisits??0,continued=row.continued??0,rest=row.visits-row.google-row.bing-row.direct-x-continued;
  if(rest<0)return '';
  const sources=[['Google',row.google],['Bing',row.bing],['直接・不明',row.direct],['その他',rest],['X',x],['継続',continued]];
- const bars=sources.map(([,n],i)=>n?`<i class="ml-source-${i}" style="flex:${n}"></i>`:'').join('');
- const legend=sources.map(([label,n],i)=>n?`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b></span>`:'').join('');
- return `<div class="ml-share"><h4>${esc(date.slice(5).replace('-','/'))} の訪問元</h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
+ // Keep each source's colour when its ranking changes.
+ const ranked=sources.map(([label,n],i)=>({label,n,i})).filter(s=>s.n).sort((a,b)=>b.n-a.n);
+ const bars=ranked.map(({n,i})=>`<i class="ml-source-${i}" style="flex:${n}"></i>`).join('');
+ const legend=ranked.map(({label,n,i})=>`<span><i class="ml-source-${i}"></i>${label} <b>${pct(n,row.visits)}</b><em>${fmt(n,'回')}</em></span>`).join('');
+ return `<div class="ml-share"><h4>訪問元の内訳 <small>${esc(date.slice(5).replace('-','/'))} ・ 計${fmt(row.visits,'回')}</small></h4><div aria-hidden="true">${bars}</div><div>${legend}</div></div>`;
 }
 function comparison(rows,today,selected,metrics,title){
  const previous=offsetDay(selected,-1),live=selected===today;
@@ -206,25 +213,101 @@ export function cloudTrafficHTML(rows,today,selected=today,local=[]){
   (differences.length?note('サイト内集計との差が大きい項目　'+differences.join('、')):'')+
   note('参考値です。サイト内集計とは計測方法や反映時刻が異なります。Xは参照元で判定します。データのない日は — で表示します。');
 }
-export function trafficHTML(rows,today,selected=today,webAnalytics=false){
+function flowMetrics(records){
+ const app=records.find(r=>r.grouping==='area'&&r.area==='app');
+ const total=key=>records.find(r=>r.grouping===key)?.views??(app?0:null);
+ return {players:total('player'),signups:total('signup'),games:total('battle'),app};
+}
+function flowReport(records,row={},name){
+ const group=key=>records.filter(r=>r.grouping===key);
+ const hours=group('hour').sort((a,b)=>a.label.localeCompare(b.label));
+ const pages=group('page').sort((a,b)=>b.views-a.views);
+ const areas=group('area').sort((a,b)=>b.visits-a.visits);
+ const entries=group('entry').sort((a,b)=>b.visits-a.visits);
+ const sum=key=>hours.reduce((n,r)=>n+r[key],0);
+ const measured=sum('visits'),views=sum('views');
+ const {players,signups,games,app}=flowMetrics(records);
+ const lines=(title,items,cols)=>`<table aria-label="${esc(title)}"><thead><tr>${[title,...cols].map(k=>`<th scope="col">${esc(k)}</th>`).join('')}</tr></thead>
+  <tbody>${items.map(([label,...values])=>`<tr><th scope="row">${esc(label)}</th>${values.map(n=>`<td>${fmt(n)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const peak=Math.max(...hours.map(h=>h.visits),1);
+ const chart=hours.length?`<div class="ml-hours" aria-hidden="true">${Array.from({length:24},(_,i)=>{
+  const h=hours.find(r=>Number(r.label)===i);
+  return `<div><i style="height:${(h?.visits||0)*100/peak}%"><b style="height:${h?.visits?100*h.direct/h.visits:0}%"></b></i></div>`;
+ }).join('')}</div><div class="ml-ticks" aria-hidden="true"><span>0時</span><span>6時</span><span>12時</span><span>18時</span></div>`:'';
+ const entryTitle=r=>r.title||(r.area==='card'?name?.('card',r.label):null)||r.label;
+ const coverage=views!==row.views||measured!==row.visits;
+ const legacy=pages[0],internal=row.views-row.visits;
+ const directMin=(legacy?.views||0)-(row.views-row.direct);
+ const bound=legacy&&row.views!=null&&row.visits!=null&&internal>=0&&legacy.views>internal?
+  '全閲覧のうち訪問に含まれない表示は'+fmt(internal,'回')+'です。'+labels[legacy.label]+'から始まった訪問は少なくとも'+fmt(legacy.views-internal,'回')+'と推定できます。'+
+  (row.direct!=null&&row.direct<=row.visits&&directMin>0?'うち直接・参照元不明は少なくとも'+fmt(directMin,'回')+'です。':''):'';
+ return `<details data-flow><summary>${icon('clock')}時間帯・入口ページ</summary>
+  <div class="ml-flow">
+   <h4>時間帯別アクセス</h4>
+   ${hours.length?note('日本時間。計測した訪問 '+fmt(measured,'回')+'（うち直接・不明 '+fmt(sum('direct'),'回')+'）。'+(coverage?'一部の閲覧は旧版などのため対象外です。':''))+
+    chart+note('棒全体が訪問数、緑が直接・参照元不明です。記録のある時間帯だけ表に表示します。')+
+    '<details><summary>時間ごとの件数</summary>'+lines('時間帯',hours.map(h=>[h.label+'時台',h.views,h.visits,h.direct]),['閲覧','訪問','直接・不明'])+'</details>':note('時間帯は未計測です。')}
+   <h4>最初に開いたページ</h4>
+   ${measured?lines('入口',areas.filter(r=>r.visits).map(r=>[labels[r.area],r.visits,r.direct]),['訪問','直接・不明'])+
+    (entries.length?lines('上位5件',entries.map(r=>[entryTitle(r),r.visits,r.direct]),['訪問','直接・不明']):'')+
+    note('各訪問で最初に表示したページです。日付をまたいだ継続も含みます。上位5件はカード・記事が対象です。'):note(hours.length?'計測範囲内に訪問はありません。':'入口は未計測です。'+bound)}
+   ${pages.length?'<details><summary>ページ別の全閲覧（移動を含む）</summary>'+lines('ページ',pages.map(r=>[labels[r.label],r.views]),['閲覧'])+'</details>':''}
+  </div></details>
+  <details data-actions><summary>${icon('play')}対戦と登録の内訳</summary><div class="ml-flow">
+   <h4>対戦を始めた人数（推定）</h4>
+   ${numbers([['対戦開始',fmt(players,'人')],['初日の開始',fmt(row.firstPlays,'人')],['終了試合',fmt(games,'戦')]])}
+   ${note('CPU戦とオンライン戦を合わせ、1ブラウザにつき1日1回。練習・観戦・自動対戦は除きます。初日の開始は新規利用者のみです。')}
+   <h4>アカウント登録</h4>
+   ${numbers([['新規登録',fmt(signups,'件')],['初日の登録',fmt(row.registrations??(app&&row.cohort?0:null),'件')]])}
+   ${note('Googleで新しく登録した件数です。再ログインは除きます。Firebase登録総数は確認日時点の累計です。')}
+   ${!app||pages.find(p=>p.label==='app')?.views!==app.views?note('対戦開始・新規登録は新版アプリで計測します。旧版の利用分は含みません。'):''}
+  </div></details>
+  <details data-automation><summary>${icon('pulse')}自動アクセスの可能性<span>${measured?fmt(sum('flagged'),'回'):'未計測'}</span></summary><div class="ml-flow">
+   ${measured?lines('判定の目安',[['自動操作の特徴あり',sum('flagged'),sum('flaggedDirect')]],['訪問','直接・不明']):note('判定対象の訪問は未計測です。')}
+   ${note('ブラウザの自動操作表示や既知のクローラー名を確認した訪問です。見落としや誤判定があるため、集計からは除いていません。参照元不明やCloudflareとの差だけでは判定できません。')}
+  </div></details>`;
+}
+export function trafficHTML(rows,today,selected=today,webAnalytics=false,flow=[],name){
  const start=offsetDay(today,-59),live=selected===today;
  const breakdown=[['newUsers','新規'],['returningUsers','リピーター']];
  if(rows.some(r=>(r.day===selected||r.day===offsetDay(selected,-1))&&r.unclassifiedUsers>0))breakdown.push(['unclassifiedUsers','未分類']);
  const table=comparison(rows,today,selected,[trafficMetrics[0],...breakdown,...trafficMetrics.slice(1,3),
   ['xUsers','X経由の利用者'],...trafficMetrics.slice(3)],'前日とのアクセス比較');
  const row=rows.find(r=>r.day===selected);
+ const records=flow.filter(r=>r.day===selected);
+ const {players,signups}=flowMetrics(records);
+ const tile=(symbol,label,n,unit)=>`<div><h3>${icon(symbol)}${label}</h3><strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>'+unit+'</small>'}</strong></div>`;
+ const share=trafficShare(row,selected);
  return `<div class="ml-dates">
   <button data-offset="-1" aria-label="前の日へ" ${selected===start?'disabled':''}>‹</button>
   <input type="date" aria-label="比較する日付" min="${start}" max="${today}" value="${selected}">
   <button data-offset="1" aria-label="次の日へ" ${live?'disabled':''}>›</button>
-  </div><div class="ml-traffic-meta"><span>サイト内集計 · 日本時間</span>${live?'':'<button data-today>今日へ</button>'}</div>
-  ${trafficAlerts(rows,selected)}${table}${trafficShare(row,selected)}${note('利用者数はサイト内集計による推定です。日本時間・直近60日。— は未計測。'+(live?'今日は途中経過です。':''))}
-  <details><summary>流入元別の利用者数（推定）</summary>
-   ${comparison(rows,today,selected,channels,'流入元別の利用者数')}
-   ${note('各流入元で1日1回。同じ人が複数の経路で訪れると重複します。Xの投稿別の効果は「集客」で確認できます。')}
-  </details>
-  ${webAnalytics?'<details data-cloud><summary>Cloudflare Web Analytics（参考）</summary><div data-cloud-report></div></details>':''}
-  <details class="ml-definitions"><summary>集計の見方</summary>
+  ${live?'':'<button data-today>今日へ</button>'}</div>
+  ${trafficAlerts(rows,selected)}
+  <div class="ml-day-grid">
+   <div>
+    <section class="ml-summary" data-uniques>${uniqueSummary(rows,today,selected)}</section>
+    <div class="ml-kpis">
+     ${tile('pulse',live?'今日の訪問回数':'訪問回数',row?.visits,'回')}
+     ${tile('eye','ページ閲覧数',row?.views,'回')}
+     ${tile('play','対戦開始（推定）',players,'人')}
+     ${tile('signup','新規登録',signups,'件')}
+    </div>
+    ${note('日本時間'+(live?'・本日は途中経過':'')+'　— は未計測')}
+   </div>
+   <section class="ml-breakdown">
+    ${share||'<h4>訪問元の内訳</h4>'+note(row?.visits===0?'訪問はありません。':'訪問元は未計測です。')}
+    <details data-compare><summary>${icon('chart')}前日との比較</summary>${table}</details>
+    ${flowReport(records,row,name)}
+    <details data-referrers><summary>${icon('people')}訪問元別の利用者数</summary>
+     ${comparison(rows,today,selected,channels,'流入元別の利用者数')}
+     ${note('各流入元で1日1回。同じ人が複数の経路で訪れると重複します。Xの投稿別の効果は「集客」で確認できます。')}
+    </details>
+    ${webAnalytics?'<details data-cloud><summary>Cloudflare Web Analytics（参考）</summary><div data-cloud-report></div></details>':''}
+    </section>
+   </div>
+    <details class="ml-definitions"><summary>集計の見方</summary>
+   ${note('日本時間で直近60日分のサイト内集計を表示します。')}
    <h4>利用者数（推定）</h4>
    ${note('対戦アプリと紹介サイトを合わせ、同じブラウザを日本時間で1日1回数えます。端末やブラウザを変えたり、保存データを消したりすると、同じ人でも別に数えます。')}
    ${note('新規はこのブラウザに過去の利用記録がない人、リピーターは前日以前の記録がある人です。同日中の再訪では人数は増えません。分類開始前や旧版で数えた人は未分類です。')}
@@ -247,17 +330,12 @@ function uniqueSummary(rows,today,date=today){
  const breakdown=row?.newUsers==null?'':`<div class="ml-audience"><span>新規 <b>${fmt(row.newUsers,'人')}</b></span>
   <span>リピーター <b>${fmt(row.returningUsers,'人')}</b></span>${row.unclassifiedUsers?`<span>未分類 ${fmt(row.unclassifiedUsers,'人')}</span>`:''}</div>`;
  const label=date===today?'今日':date.slice(5).replace('-','/');
- return `<h3>利用者数（推定）<small>${label}</small></h3>
-  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>${breakdown}
-  ${n==null?'':`<small>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}（達成率 ${fmt(n,'%')}）</small>
-  <small>前日比 ${difference(1)}　前週同曜日比 ${difference(7)}${date===today?'（今日は途中経過）':''}</small>`}`;
-}
-function visitSummary(rows,today,date=today){
- const visits=rows.find(r=>r.day===date)?.visits;
- const label=date===today?'今日':date.slice(5).replace('-','/');
- return `<h3>${icon('pulse')}${label}の訪問回数</h3>
-  <strong>${visits==null?'—':fmt(visits)+'<small>回</small>'}</strong>
-  <span>のべ・再訪を含む</span>`;
+ const meter=n==null?'':`<div class="ml-ring" style="--progress:${Math.min(100,n)}%"><b>${fmt(n,'%')}</b><small>達成率</small></div>`;
+ return `<div class="ml-primary"><h3>${label}の利用者数（推定）</h3>
+  <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>
+  ${n==null?'<small>この日の利用記録はありません</small>':`<small>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}</small>`}
+  </div>${meter}${breakdown}
+  ${n==null?'':`<small class="ml-delta">前日比 ${difference(1)}　前週同曜日比 ${difference(7)}</small>`}`;
 }
 export function weekReport(rows,today,modes=[]){
  const from=offsetDay(today,-7),until=offsetDay(today,-1);
@@ -310,25 +388,18 @@ function shopPages(rows,name){
  return ranking('楽天へ移動したカード・7日間',r=>!r.title)+ranking('楽天へ移動したデッキ・7日間',r=>r.title&&!r.subject.startsWith('guides-'))+
  box('購入先を要確認・7日間',list(low.slice(0,5).map(r=>[label(r),fmt(r.views,'回')]),'10閲覧以上・移動なし','閲覧数')+note('リンク先・絵柄・在庫表示を確認する候補です。'));
 }
-function overview(one,record,rows,modes){
+function overview(one,record,rows,modes,flow,name){
  // The private setting stores the full Firebase count, including the single master.
  const total=record.total,known=Number.isSafeInteger(total)&&total>=0;
  const members=known?fmt(Math.max(0,total-1)):'—';
  const verified=known&&record.at?`<time datetime="${esc(record.at)}">${esc(record.at.replaceAll('-','/'))}</time> 確認`:'確認日未登録';
- const account=`<div class="ml-summary">
-  <div data-uniques>${uniqueSummary(rows,one.day)}</div>
-  <div class="ml-pair">
-   <div class="ml-members"><h3>${icon('people')}登録アカウント数</h3>
-    <strong>${members}${known?'<small>件</small>':''}</strong>
-    <span>マスターを除く</span>
-   </div>
-   <div class="ml-visits" data-visits>${visitSummary(rows,one.day)}</div>
-  </div>
+ const account=`<section class="ml-members"><div><h3>${icon('people')}登録アカウント数</h3>
+   <strong>${members}${known?'<small>件</small>':''}</strong></div>
   <div class="ml-register">
-   <span>${known?'Firebase 総数 '+fmt(total,'件'):'登録数は未入力'}<small>${verified} · 手入力</small></span>
+   <span>${known?'Firebase 総数 '+fmt(total,'件'):'登録数は未入力'} · マスターを除く<small>${verified} · 手入力</small></span>
    ${form('members',record)}
   </div>
- </div>`;
+ </section>`;
  const sum=days=>{
   const values=rows.filter(r=>r.day>=offsetDay(one.day,1-days)&&r.day<=one.day&&r.views!=null);
   return values.length?fmt(values.reduce((n,r)=>n+r.views,0),'回'):'—';
@@ -348,8 +419,12 @@ function overview(one,record,rows,modes){
   numbers([['今日',sum(1)],['直近7日',sum(7)],['直近30日',sum(30)]])+
   '<h4>ページ閲覧数・直近14日間</h4>'+chart(rows.map(r=>({day:r.day,n:r.views})),one.day)+
   note('サイト内集計・日本時間。記録のある日だけの合計です。Cloudflareとは集計方法が異なります。'));
- return `<div class="ml-overview">${account}<section class="ml-daily"><h3>日別アクセス</h3>
-  <div data-traffic aria-live="polite">${trafficHTML(rows,one.day)}</div></section>${weekReport(rows,one.day,modes)}${returnReport(rows,one.day)}${comparison}${timeline}</div>`;
+ return `<div class="ml-overview">
+  <div data-traffic>${trafficHTML(rows,one.day,one.day,false,flow,name)}</div>
+  ${account}
+  <div class="ml-history">${timeline}<div>${weekReport(rows,one.day,modes)}
+   <details><summary>登録率・再訪率と訪問元の比較</summary>${returnReport(rows,one.day)}${comparison}</details></div>
+  </div></div>`;
 }
 function reviewEvidence(row){
  const parts=[row.turn?'ターン '+row.turn:'',row.version?'v'+row.version:''];
@@ -396,14 +471,17 @@ export function reviewPanel(rows,warnings=[]){
 
 export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,queue=null,page=0){
  const [a,b,c,d]=sets,one=a[0]||{};
- const ranks=(kind,title)=>box(title,list(a.filter(x=>x.kind===kind).map(x=>[x.title||name(kind,x.subject),fmt(x.n)])));
- if(section==='overview')return overview(one,v,b,c);
+ const ranks=(kind,title)=>{
+  const items=a.filter(x=>x.kind===kind).map(x=>[x.title||name(kind,x.subject),fmt(x.n)]);
+  return box(title,list(items.slice(0,5))+(items.length>5?`<details><summary>6位以降を見る</summary>${list(items.slice(5))}</details>`:''));
+ };
+ if(section==='overview')return overview(one,v,b,c,d,name);
  if(section==='battles'){
   const total=a.reduce((t,r)=>t+r.today,0);
   return numbers([['今日の終了対戦',fmt(total,'戦')],['ランダム対戦待ち',queue??'取得できません']])+
-   '<div data-duel-review>'+reviewPanel([])+'</div>'+
    box('終了した対戦モード',list(a.map(r=>[labels[r.mode]||r.mode,fmt(r.today)+' / '+fmt(r.n)]),'モード','今日 / 7日間')+
-   note('オンラインは部屋を作った側からのみ集計します。'));
+   note('オンラインは部屋を作った側からのみ集計します。'))+
+   '<div data-duel-review>'+reviewPanel([])+'</div>';
  }
  if(section==='popular')return note('直近7日間。紹介ページの閲覧数と、公開構築の40枚を使った対戦数は別々に集計します。')+
   ranks('card','よく見られたカード')+ranks('recipe','よく見られたデッキ')+ranks('supply','よく見られたサプライの選び方')+ranks('deck','対戦に使われた公開デッキ')+ranks('search','検索結果から選ばれたカード')+
@@ -503,7 +581,7 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
      <div id="ml-extra">${buttons(items.slice(4))}</div>
     </nav>
    </header>
-   <div class="ml-bar"><strong></strong><span class="ml-msg" role="status"></span></div>
+   <div class="ml-bar"><strong aria-live="polite"></strong><span class="ml-msg" role="status"></span></div>
    <div class="ml-body"></div>`;
   document.body.append(el);
   const body=el.querySelector('.ml-body'),msg=el.querySelector('.ml-msg');
@@ -513,19 +591,23 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
   }
   let current='overview',page=0;
   let selected='';
+  const folds=['data-compare','data-flow','data-actions','data-automation','data-referrers'];
+  const openedIn=panel=>folds.filter(k=>panel.querySelector('['+k+']')?.open);
+  let savedFolds=[];
   function bindTraffic(data,turn){
-   const panel=body.querySelector('[data-traffic]'),visits=body.querySelector('[data-visits]'),today=data.sets[0][0].day;
-   const unique=body.querySelector('[data-uniques]'),local=data.sets[1]||[];
+   const panel=body.querySelector('[data-traffic]'),today=data.sets[0][0].day;
+   const local=data.sets[1]||[];
    const start=offsetDay(today,-59);
    if(!selected||selected<start||selected>today)selected=today;
    function show(date,focus=''){
     if(!date||date<start||date>today){panel.querySelector('input').value=selected;return}
     selected=date;
-    unique.innerHTML=uniqueSummary(local,today,date);
-    visits.innerHTML=visitSummary(local,today,date);
+    el.querySelector('.ml-bar strong').textContent=date===today?'今日の利用状況':Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日の利用状況';
     const panelHadFocus=panel.contains(document.activeElement);
     const expanded=panel.querySelector('[data-cloud]')?.open;
-    panel.innerHTML=trafficHTML(local,today,date,data.webAnalytics);
+    const opened=focus?openedIn(panel):savedFolds;
+    panel.innerHTML=trafficHTML(local,today,date,data.webAnalytics,data.sets[3],resolveName.basic);
+    for(const key of opened)panel.querySelector('['+key+']').open=true;
     const cloud=panel.querySelector('[data-cloud]');
     if(cloud){
      const report=cloud.querySelector('[data-cloud-report]');
@@ -555,7 +637,8 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
   }
   async function load(section=current,index=page,saved=false){
    if(!allowed||dialog!==el)return;
-   current=section;page=index;
+   if(current==='overview'&&body.querySelector('[data-traffic]'))savedFolds=openedIn(body);
+   current=section;page=index;body.dataset.report=section;
    el.scrollTop=0;
    if(more.offsetWidth&&el.querySelector('#ml-extra').contains(document.activeElement))more.focus({preventScroll:true});
    expand(false);
@@ -627,11 +710,7 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
      paint();
     }
     if(section==='reach')bindReach(body,data.sets);
-    if(section==='overview'){
-     const date=data.sets[0][0].day;
-     el.querySelector('.ml-bar strong').textContent='利用状況　'+Number(date.slice(5,7))+'月'+Number(date.slice(8))+'日';
-     bindTraffic(data,turn);
-    }
+    if(section==='overview')bindTraffic(data,turn);
     msg.textContent=(saved?'保存しました。 ':'')+new Date().toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit'})+' 更新';
    }catch(err){if(turn===generation)msg.textContent=err.message}
   }

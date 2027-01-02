@@ -1,2 +1,2 @@
-import {setupGuide} from './insights.js?v=10';
+import {setupGuide} from './insights.js?v=11';
 setupGuide();

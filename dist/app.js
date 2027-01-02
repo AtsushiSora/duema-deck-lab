@@ -6,7 +6,7 @@ import {createMatchEffects} from './duel-presentation.js?v=0.722.145';
 import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.145';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
-import {homeNotice,tracking,streakGroup} from './insights.js?v=8';
+import {homeNotice,tracking,streakGroup,registrationGate} from './insights.js?v=11';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
@@ -216,9 +216,11 @@ function startManagement(metrics){
  };
  let pending,started=false,previous;
  insightCount=tracking(false,metrics.allowed);
+ trackRegistration=registrationGate(()=>insightCount);
  let opening=null;
  trackPlayableStart=game=>{
   if(!started){opening??=game;return}
+  insightCount?.('player','start');
   insightCount?.('debut',game);
   insightCount?.('xStart');
  };
@@ -234,11 +236,13 @@ function startManagement(metrics){
   if(master)opening=false;
   metrics.resolve(master);
   firstView();
+  trackRegistration.access(accountState.user?.uid,master);
  }
  function sync(){
   const {phase,busy,user}=accountState;
   const who=busy==='logout'?null:user?.uid;
   if(busy==='logout'||busy==='login'){
+   trackRegistration.reset();
    previous=undefined;
    metrics.pause();
   }else if(phase==='signed-out'&&previous!==null){
@@ -250,7 +254,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=13').then(({createMaster})=>{
+  pending=import('./master.js?v=15').then(({createMaster})=>{
    masterMenu=createMaster({diagnosticCounts,token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -260,7 +264,7 @@ function startManagement(metrics){
  window.addEventListener('pageshow',sync);
  window.addEventListener('online',sync);
 }
-let syncMaster=null,trackPlayableStart=null;
+let syncMaster=null,trackPlayableStart=null,trackRegistration=null;
 function recordPublicTemplate(){
  if(!insightCount)return;
  try{
@@ -3489,7 +3493,7 @@ async function transferHonors(source){
  }catch{toast('称号を同期できませんでした。ログインと通信を確認して再度お試しください');}
 }
 async function initAccount(){
- if(!accountClient)accountClient=createAccountClient({registry,onRegistered:()=>insightCount?.('milestone','registration'),onChange:state=>{
+ if(!accountClient)accountClient=createAccountClient({registry,onRegistered:id=>trackRegistration?.created(id),onChange:state=>{
   const wasGuest=showGuestDuel(accountState);
   if(view==='home'&&accountState.busy==='login'&&state.user?.uid)toast('ログインしました。デッキは「アカウント」から保存できます。');
   if(state.phase==='signed-in'&&state.user?.uid&&!guestIntroDone){

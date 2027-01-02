@@ -289,7 +289,7 @@ test('流入比率は選択日だけを使い、分類なし・訪問ゼロな�
  const day='2026-12-31';
  const html=row=>trafficHTML([{day,...row}],day);
  assert.match(html({visits:10,google:2,bing:1,direct:6}),/Google <b>20%[\s\S]*その他 <b>10%/);
- assert.match(html({visits:10,google:2,bing:1,direct:3,xVisits:3}),/その他 <b>10%[\s\S]*X <b>30%/);
+ assert.match(html({visits:10,google:2,bing:1,direct:3,xVisits:3}),/X <b>30%[\s\S]*その他 <b>10%/);
  assert.doesNotMatch(html({visits:0,google:0,direct:0,bing:0}),/ml-share/);
  assert.doesNotMatch(html({visits:2,google:1}),/ml-share/);
 });
@@ -633,4 +633,100 @@ test('再訪率の分母に同じ日の新規を使わず、当日途中の数�
   {day:'2027-01-08',views:20,dayOne:1,daySeven:3,cohort:2,entrants:2,firstPlays:1,finishes:1},
   {day:'2027-01-09',views:333,dayOne:333}],'2027-01-09');
  assert.match(out,/25%/);assert.match(out,/37.5%/);assert.doesNotMatch(out,/要確認/);
+});
+
+test('訪問の時間帯・入口・自動操作の目安は内部閲覧を分離し、詳細は管理者のみ',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ const mark=(subject,source,extra={},agent='Browser')=>call(e,{kind:'page',subject,source,automated:false,...extra},'insights',{'user-agent':agent});
+ assert.equal((await mark('app','internal',{first:true,visitor:'returning'})).status,200);
+ assert.equal((await mark('card','direct',{card:'dm01-101',guide:true,automated:true})).status,200);
+ assert.equal((await mark('card','direct',{card:'dm01-101',guide:true})).status,200);
+ assert.equal((await mark('card','internal',{card:'other-card',guide:true,automated:true})).status,200);
+ assert.equal((await mark('cards','google',{},'Googlebot/2.1')).status,200);
+ assert.equal((await mark('app','direct',{automated:1})).status,400);
+ assert.equal((await mark('app','direct',{hour:23})).status,400);
+ assert.equal((await call(e,{kind:'flow',subject:'01D0app:'},'insights')).status,400);
+ assert.equal((await call(e,{action:'read',section:'overview',page:0})).status,403);
+ const report=await dashboard(db,'overview',0),[,[row],,flow]=report.sets;
+ const sum=k=>flow.filter(r=>r.grouping==='hour').reduce((s,r)=>s+r[k],0);
+ assert.deepEqual([sum('views'),sum('visits'),sum('direct'),sum('flagged'),sum('flaggedDirect')],[5,4,2,2,1]);
+ assert.deepEqual([row.views,row.visits,row.direct],[5,4,2]);
+ assert.ok(flow.filter(r=>r.grouping==='hour').every(r=>/^([01]\d|2[0-3])$/.test(r.label)));
+ assert.deepEqual(flow.filter(r=>r.grouping==='entry').map(r=>[r.label,r.visits]),[['dm01-101',2]]);
+ const html=reportHTML('overview',report,()=>'<カード>');
+ assert.match(html,/&lt;カード&gt;/);
+ assert.match(html,/対戦開始<\/dt><dd>0人/);
+ assert.match(html,/新規登録<\/dt><dd>0件/);
+ assert.doesNotMatch(JSON.stringify(report),/Googlebot|Browser|other-card/);
+});
+
+test('対戦開始はリピーターも日本時間で1日1回。登録は認証の前後どちらでも一般アカウントのみ',async()=>{
+ const {registrationGate}=await import('../dist/insights.js');
+ const e=env(),store=new Map(),sent=[];
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ let time=Date.parse('2027-01-01T14:59:59Z'),fail=true;
+ const app=counter(storage,d=>{
+  if(d.kind==='player'&&fail){fail=false;return {ok:false}}
+  sent.push(d);return call(e,d,'insights');
+ },false,()=>'',undefined,()=>time);
+ await app('page','app');await app('player','start');await app('player','start');await app('player','start');
+ time+=1000;await app('page','app');await app('player','start');await app('player','start');
+ assert.equal(sent.filter(d=>d.kind==='player').length,2);
+ const gate=registrationGate(()=>app);
+ gate.created('master');gate.access('master',true);
+ gate.created('other');gate.access('somebody',false);
+ gate.reset();gate.created('discard');gate.reset();gate.access('discard',false);
+ assert.equal(sent.filter(d=>d.kind==='signup').length,0);
+ gate.created('first-user');gate.access('first-user',false);gate.access('first-user',false);
+ gate.reset();gate.access('second-user',false);gate.created('second-user');
+ assert.deepEqual(sent.filter(d=>d.kind==='signup'),Array(2).fill({kind:'signup',subject:'google'}));
+ assert.doesNotMatch(JSON.stringify(sent),/first-user|second-user|discard|somebody|master/);
+ assert.equal((await call(e,{kind:'player',subject:'spectator'},'insights')).status,400);
+ assert.equal((await call(e,{kind:'signup',subject:'google',uid:'private'},'insights')).status,400);
+ assert.equal((await call(e,{kind:'signup',subject:'google'},'insights',{dnt:'1'})).status,403);
+});
+
+test('旧版は入口を推定下限だけに留め、日付を変えても未計測をゼロにしない',async()=>{
+ const db=makeDB();await setup(db);
+ db.sql.exec(`INSERT INTO master_counts VALUES
+  (date('now','+9 hours','-1 day'),'page','card',34),
+  (date('now','+9 hours','-1 day'),'page','app',27),
+  (date('now','+9 hours','-1 day'),'source','direct',55),
+  (date('now','+9 hours','-1 day'),'source','google',3),
+  (date('now','+9 hours','-1 day'),'source','internal',3),
+  (date('now','+9 hours','-1 day'),'battle','cpu',7),
+  (date('now','+9 hours'),'flow','03D0app:',6),
+  (date('now','+9 hours'),'player','start',4),
+  (date('now','+9 hours'),'signup','google',2)`);
+ const [a,rows,,data]=(await dashboard(db,'overview',0)).sets;
+ const date=a[0].day,html=trafficHTML(rows,date,rows[0].day,true,data);
+ assert.match(html,/少なくとも31回/);
+ assert.match(html,/直接・参照元不明は少なくとも28回/);
+ assert.match(html,/終了試合<\/dt><dd>7戦/);
+ assert.match(html,/対戦開始<\/dt><dd>未計測/);
+ assert.match(html,/新規登録<\/dt><dd>未計測/);
+ assert.doesNotMatch(html,/03時台/);
+ const today=trafficHTML(rows,date,date,true,data);
+ assert.match(today,/03時台/);assert.match(today,/対戦開始<\/dt><dd>4人/);
+ assert.match(today,/新規登録<\/dt><dd>2件/);
+ assert.doesNotMatch(today,/少なくとも31回/);
+});
+
+test('日別の概要は選択日の値だけを表示し、100人超でもメーターは一周まで',()=>{
+ const day='2027-01-02',past='2027-01-01',rows=[{day,uniques:123,visits:150,views:210},{day:past,uniques:0,visits:0,views:0}];
+ const flow=[{day,grouping:'player',views:18},{day,grouping:'signup',views:4},{day:past,grouping:'area',area:'app'}];
+ const selected=date=>trafficHTML(rows,day,date,false,flow).split('class="ml-breakdown"')[0];
+ const today=selected(day);
+ assert.match(today,/--progress:100%/);
+ assert.match(today,/123%/);
+ assert.match(today,/18<small>人[\s\S]*4<small>件/);
+ assert.match(selected(past),/--progress:0%/);
+ assert.doesNotMatch(selected(past),/123%|18<small>人|4<small>件/);
+ assert.doesNotMatch(selected('2026-12-31'),/ml-ring|--progress:0%/);
+});
+test('人気の上位5件はそのまま表示し、6位以降も開いて確認できる',()=>{
+ const a=Array.from({length:8},(_,i)=>({kind:'card',subject:'Card'+(i+1),n:20-i}));
+ const html=reportHTML('popular',{sets:[a,[]]});
+ assert.match(html,/Card5[\s\S]*<summary>6位以降を見る<\/summary>[\s\S]*Card6[\s\S]*Card8/);
+ assert.doesNotMatch(reportHTML('popular',{sets:[a.slice(0,5),[]]}),/6位以降/);
 });

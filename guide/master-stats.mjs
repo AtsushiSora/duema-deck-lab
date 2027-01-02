@@ -70,13 +70,37 @@ const dailyTraffic=`WITH totals AS (
     CASE WHEN classified=views THEN bing END AS bing,
     CASE WHEN classified=views THEN direct END AS direct
    FROM totals ORDER BY day`;
+// flow keys: JST hour, direct/internal/other, automation signal, area and optional public ID.
+// Return bounded daily totals. Never expose individual visits or a time-by-card trail.
+const dailyFlow=`WITH flow AS (
+ SELECT day,substr(subject,1,2) AS hour,substr(subject,3,1) AS channel,
+  substr(subject,4,1) AS flag,substr(subject,5,instr(subject,':')-5) AS area,
+  substr(subject,instr(subject,':')+1) AS label,n
+ FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind='flow'
+), ranked AS (
+ SELECT day,area,label,sum(n) AS visits,sum(iif(channel='D',n,0)) AS direct,
+  row_number() OVER(PARTITION BY day ORDER BY sum(n) DESC,area,label) AS pos
+ FROM flow WHERE channel!='I' AND label!='' GROUP BY day,area,label
+)
+SELECT day,'hour' AS grouping,hour AS label,'' AS area,sum(n) AS views,
+ sum(iif(channel!='I',n,0)) AS visits,sum(iif(channel='D',n,0)) AS direct,
+ sum(iif(channel!='I' AND flag='1',n,0)) AS flagged,
+ sum(iif(channel='D' AND flag='1',n,0)) AS flaggedDirect
+ FROM flow GROUP BY day,hour
+UNION ALL SELECT day,'area','',area,sum(n),sum(iif(channel!='I',n,0)),sum(iif(channel='D',n,0)),NULL,NULL
+ FROM flow GROUP BY day,area
+UNION ALL SELECT day,'entry',label,area,NULL,visits,direct,NULL,NULL FROM ranked WHERE pos<=5
+UNION ALL SELECT day,kind,iif(kind='page',subject,''),'',sum(n),NULL,NULL,NULL,NULL
+ FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','battle','player','signup')
+ GROUP BY day,kind,iif(kind='page',subject,'')`;
 export const reports={
  overview:[
   `SELECT ${day} AS day`,
   // Legacy page and Google counts don't establish visits or the other sources.
   dailyTraffic,
   `SELECT subject AS mode,sum(n) AS n FROM master_counts WHERE kind='battle'
-   AND day>=${since(8)} AND day<${day} GROUP BY subject ORDER BY n DESC,subject LIMIT 3`
+   AND day>=${since(8)} AND day<${day} GROUP BY subject ORDER BY n DESC,subject LIMIT 3`,
+  dailyFlow
  ],
  battles:[
   `SELECT subject AS mode,sum(n) AS n,sum(CASE WHEN day=${day} THEN n ELSE 0 END) AS today

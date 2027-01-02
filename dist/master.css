@@ -23,8 +23,6 @@ dialog.ml-dialog::backdrop{background:#020a10ba}
 .ml-dialog .ml-dates button:disabled{opacity:.45;cursor:default}
 .ml-dialog .ml-dates input{text-align:center;min-width:0;padding:6px;color:#f5fffb}
 .ml-dialog .ml-dates input::-webkit-date-and-time-value{text-align:center}
-.ml-dialog .ml-traffic-meta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:#b8cbd1;font-size:.9em;margin:8px 0}
-.ml-dialog .ml-traffic-meta button{flex:none;min-height:34px;padding:4px 10px}
 .ml-dialog [data-traffic] table{font-size:inherit}
 .ml-dialog [data-traffic] :is(th,td){font-size:inherit;padding:10px 8px;width:29%;text-align:right;font-variant-numeric:tabular-nums}
 .ml-dialog [data-traffic] th:first-child{width:42%;text-align:left}
@@ -35,8 +33,7 @@ dialog.ml-dialog::backdrop{background:#020a10ba}
 .ml-dialog [data-traffic] tbody tr:first-child>*{color:#ffe6b5;font-weight:700}
 .ml-dialog [data-traffic] details{border:0;padding:0}
 .ml-dialog [data-traffic] .ml-definitions h4{margin:10px 0 3px;color:#f0fff8}
-.ml-dialog .ml-pair h3,.ml-dialog [data-traffic] th:first-child{text-wrap:balance}
-@media(max-width:390px){.ml-dialog .ml-pair svg{display:none}}
+.ml-dialog [data-traffic] th:first-child{text-wrap:balance}
 @media(max-width:360px){.ml-dialog [data-traffic] table{font-size:13px}.ml-dialog .ml-dates input{padding:2px}}
 
 /* Shared controls and navigation */
@@ -54,7 +51,7 @@ dialog.ml-dialog{
 .ml-dialog .ml-top{padding:10px 0 3px}
 .ml-dialog .ml-top h2{flex:1;color:#fff1cc;font-size:1.2em}
 .ml-dialog .ml-top button{justify-content:center;width:42px;padding:0;background:transparent;border-color:#2d4a55}
-.ml-dialog .ml-top svg,.ml-dialog .ml-pair svg,.ml-entry svg{flex:none}
+.ml-dialog .ml-top svg,.ml-entry svg{flex:none}
 .ml-dialog .ml-top button:hover,.ml-dialog .ml-dates button:enabled:hover{background:#20454b}
 .ml-dialog nav{
  position:static;display:flex;width:100%;height:auto;gap:6px;
@@ -91,37 +88,56 @@ dialog.ml-dialog{
 .ml-dialog :disabled{cursor:default;opacity:.55}
 .ml-dialog summary{min-height:40px}
 .ml-dialog .ml-note{line-height:1.6}
-.ml-dialog .ml-overview{display:grid;grid-template-columns:1fr 1.16fr;gap:12px;align-items:start}
-.ml-overview .ml-daily{grid-row:1/3;grid-column:2}
-.ml-dialog .ml-overview section{margin:0}
+/* Daily overview */
+.ml-dialog .ml-day-grid,.ml-dialog .ml-history{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;align-items:start}
+.ml-dialog .ml-day-grid section{margin:0}
+.ml-dialog .ml-overview h4{color:#c6dce5;font-size:.94em;margin:16px 0 8px}
+.ml-dialog .ml-dates{max-width:440px;margin:0 auto 12px;grid-auto-flow:column;grid-auto-columns:auto}
+.ml-dialog .ml-dates [data-today]{padding:0 7px;font-size:14px}
 .ml-dialog .ml-summary{
- background:linear-gradient(115deg,#11453e 0%,#12303b 62%,#142c40);
- border:1px solid #38726d;border-radius:15px;padding:16px;
+ display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 10px;padding:16px;
+ background:radial-gradient(ellipse at 100% 0%,#22535366,transparent 72%),linear-gradient(120deg,#103d39,#112937);
+ border-color:#35645f
 }
-.ml-dialog [data-uniques]{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-bottom:1px solid #ffffff26;padding-bottom:10px;margin-bottom:12px}
-.ml-dialog [data-uniques] h3{margin:0;color:#f0fff8;display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px}
-.ml-dialog [data-uniques] small{color:#bfe4dd;font-weight:500;margin:0}
-.ml-dialog [data-uniques] strong{display:flex;align-items:baseline;gap:3px;color:#95f6d5;font-size:2.2em;line-height:1.1;font-variant-numeric:tabular-nums}
-.ml-dialog [data-uniques] strong small{font-size:.5em}
-.ml-dialog .ml-audience{flex-basis:100%;display:flex;gap:4px 16px;flex-wrap:wrap;color:#d2e7ea;font-size:.92em}
-.ml-dialog .ml-audience b{color:#f5fffd;font-variant-numeric:tabular-nums}
-.ml-dialog .ml-pair{display:grid;grid-template-columns:1fr 1fr;margin-bottom:14px}
-.ml-dialog .ml-pair h3{font-size:1em;color:#dcfff5;margin-bottom:7px}
-.ml-dialog .ml-pair svg{width:17px;height:17px;color:#8df0ce}
-.ml-dialog .ml-visits{padding-left:16px;border-left:1px solid #ffffff30}
-.ml-dialog .ml-pair strong{display:block;color:#fff6d9;font-size:2.2em;line-height:1.16;margin-bottom:5px}
-.ml-dialog .ml-pair small{display:inline;font-size:.47em;color:#cae2e5;margin:0 0 0 3px}
-.ml-dialog .ml-pair span,.ml-dialog .ml-register{color:#c2dbe0;font-size:.87em}
-.ml-dialog .ml-register{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center;border-top:1px solid #ffffff24;padding-top:10px}
-.ml-dialog .ml-register small{margin:0;color:#bed4dc;font-size:.96em}
+.ml-dialog .ml-primary h3{font-size:1em;color:#e4faf6;margin:0}
+.ml-dialog .ml-primary strong{display:block;color:#92f7d6;font-size:2.7em;line-height:1.25}
+.ml-dialog .ml-primary small,.ml-dialog .ml-delta{color:#c1dcd9;font-weight:500;margin:0}
+.ml-dialog .ml-primary strong small,.ml-dialog .ml-kpis small,.ml-dialog .ml-members strong small{font-size:14px;display:inline;margin-left:4px}
+.ml-dialog .ml-ring{
+ display:grid;align-content:center;position:relative;text-align:center;isolation:isolate;width:6em;aspect-ratio:1;
+ background:conic-gradient(#70efd0 var(--progress),#95d8d72e 0);border-radius:50%;line-height:1.25
+}
+.ml-dialog .ml-ring::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#14333a;z-index:-1}
+.ml-dialog .ml-ring b{color:#eafff9;font-size:1.27em}
+.ml-dialog .ml-ring small{font-size:.8em;color:#c7e4e3;margin:2px 0 0}
+.ml-dialog .ml-audience,.ml-dialog .ml-delta{grid-column:1/-1}
+.ml-dialog .ml-audience{display:flex;align-items:center;flex-wrap:wrap;gap:4px 15px;color:#cbe4e3;border-top:1px solid #defffa26;font-size:.94em;padding-top:9px;margin-top:5px}
+.ml-dialog .ml-audience b{font-weight:700;color:#fff}
+.ml-dialog .ml-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:9px 0}
+.ml-dialog .ml-kpis div{border-radius:12px;padding:11px 13px;background:#102630;border:1px solid #26444e}
+.ml-dialog .ml-kpis h3{color:#cfe0e8;font-size:.92em;font-weight:500;gap:6px;margin:0 0 4px}
+.ml-dialog .ml-kpis svg{color:#87def0;flex:none;width:16px;height:16px}
+.ml-dialog .ml-kpis div:nth-child(3) svg{color:#ffdc93}
+.ml-dialog .ml-kpis div:nth-child(4) svg{color:#93f2d1}
+.ml-dialog .ml-kpis strong,.ml-dialog .ml-members strong{display:block;font-size:1.65em;line-height:1.15;color:#f4fbff}
+.ml-dialog .ml-members{margin:12px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ml-dialog .ml-members>div:first-child{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ml-dialog .ml-members h3{font-size:1em;margin:0}
+.ml-dialog .ml-members strong{color:#ffedc3}
+.ml-dialog .ml-register{display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center;font-size:.88em;color:#c0d9e1}
+.ml-dialog .ml-register small{font-size:1em;margin:0}
 .ml-dialog .ml-register details{padding:0;border:0}
-.ml-dialog .ml-register summary{font-weight:600}
 .ml-dialog .ml-register details[open]{grid-column:1/-1}
 .ml-dialog .ml-register form{font-size:15px}
-.ml-dialog .ml-overview dl{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.ml-dialog .ml-overview dl div{padding:8px 3px;text-align:center}
-.ml-dialog .ml-overview dl dd{margin-top:2px}
-.ml-dialog .ml-overview h4{color:#c6dce5;font-size:.92em;margin:16px 0 8px}
+.ml-dialog .ml-members:has(details[open]) .ml-register{flex-basis:100%}
+.ml-dialog .ml-history dl{gap:6px}
+.ml-dialog .ml-history dl div{padding:9px;text-align:center}
+.ml-dialog .ml-history dd{font-size:1.1em}
+.ml-dialog .ml-history dl:has(>div:nth-child(4)){grid-template-columns:repeat(2,1fr)}
+.ml-dialog .ml-history dl:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,1fr)}
+.ml-dialog .ml-history>section{grid-row:1;grid-column:2}
+.ml-dialog .ml-history>div{grid-row:1;grid-column:1}
+.ml-dialog .ml-history summary{font-weight:600}
 .ml-dialog .ml-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;gap:2px;background:repeating-linear-gradient(0deg,transparent 0 24px,#bdeaff0c 24px 25px)}
 .ml-dialog .ml-chart div{display:grid;justify-items:center}
 .ml-dialog .ml-chart div small{max-width:100%;font-variant-numeric:tabular-nums}
@@ -132,19 +148,15 @@ dialog.ml-dialog{
 .ml-dialog .ml-chart div:last-child small{color:#ffdf94}
 .ml-dialog .ml-dates input,.ml-dialog .ml-dates button{background:#091c26;border-color:#355360}
 .ml-dialog .ml-dates button{color:#95f2d5}
-.ml-dialog .ml-traffic-meta{margin-block:7px}
 .ml-dialog [data-traffic] td:last-child,.ml-dialog [data-traffic] thead th:last-child{background:#72f0bf0b}
 .ml-dialog [data-traffic] [scope=col]:last-child{border-radius:9px 9px 0 0}
 .ml-dialog [data-traffic] time{display:inline-block;margin-left:5px}
-.ml-dialog [data-traffic] [data-cloud]{border-block:1px solid #375564;margin-block:6px}
 .ml-dialog [data-cloud] summary{color:#b7d7fa}
 .ml-dialog .ml-warning{border-left:3px solid #edbb64;background:#ffbc4114;color:#ffdfab;padding:9px 12px;font-size:.92em}
 .ml-dialog .ml-warning p{margin:5px 0 0;color:inherit}
 .ml-dialog [data-cloud-report]{color:#c6dbea;font-size:.94em;padding-bottom:6px}
 @media(max-width:775px){
  dialog.ml-dialog{width:min(96vw,550px);max-width:96vw;padding:0 12px 14px;font-size:14px}
- .ml-dialog .ml-overview{grid-template-columns:1fr;gap:10px}
- .ml-overview .ml-daily{grid-row:auto;grid-column:auto}
  .ml-dialog section,.ml-dialog .ml-summary{padding:12px}
  .ml-dialog nav{gap:0}
  .ml-dialog nav button{flex:1 0 16%;padding:6px 1px;font-size:1em}
@@ -156,11 +168,8 @@ dialog.ml-dialog{
  .ml-dialog dl{grid-template-columns:repeat(2,minmax(0,1fr))}
  .ml-dialog [data-traffic] time{display:block;margin:0}
  .ml-dialog [data-traffic] :is(th,td){padding:8px 5px}
- .ml-dialog .ml-pair strong{font-size:2em}
- .ml-dialog .ml-visits{padding-left:12px}
 }
 @media(max-width:370px){
- .ml-dialog .ml-visits{padding-left:8px}
  .ml-dialog .ml-register{font-size:12px}
  .ml-dialog .ml-top{gap:5px}
  .ml-dialog .ml-top h2{font-size:16px}
@@ -168,26 +177,72 @@ dialog.ml-dialog{
 }
 @media(max-height:420px){.ml-dialog .ml-head{position:static}}
 .ml-dialog [data-traffic] tr>:first-child{padding-left:2px}
-.ml-dialog .ml-share{margin:14px 0}
-.ml-dialog .ml-share h4{margin:0 0 7px;font-size:.9em}
-.ml-dialog .ml-share>div{display:flex;flex-wrap:wrap;gap:4px 14px}
-.ml-dialog .ml-share>div[aria-hidden]{height:8px;border-radius:4px;overflow:hidden;gap:2px;margin-bottom:9px}
-.ml-dialog .ml-share span{display:flex;align-items:center;gap:5px;color:#c6dce5;font-size:.84em}
-.ml-dialog .ml-share span i{width:8px;height:8px;border-radius:50%}
-.ml-dialog .ml-share b{color:#f3f8fa;font-weight:600}
+/* Ranked referrals */
+.ml-dialog .ml-share{margin-bottom:12px}
+.ml-dialog .ml-share h4{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px;margin:0 0 12px;font-size:1em;color:#ffedc3}
+.ml-dialog .ml-share small{color:#b6d1da;margin:0;font-weight:500}
+.ml-dialog .ml-share>div[aria-hidden]{display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;margin-bottom:10px}
+.ml-dialog .ml-share span{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:7px;color:#dce6eb;padding:4px 0;font-size:.96em}
+.ml-dialog .ml-share span i{width:9px;height:9px;border-radius:50%}
+.ml-dialog .ml-share b{text-align:right;color:#f2fbff;font-weight:700}
+.ml-dialog .ml-share em{font-style:normal;min-width:4em;text-align:right;color:#b9cfd7}
 .ml-dialog .ml-source-0{background:#70e9be}
 .ml-dialog .ml-source-1{background:#f6cc7d}
 .ml-dialog .ml-source-2{background:#8bbaff}
 .ml-dialog .ml-source-3{background:#d0acf5}
 .ml-dialog .ml-source-4{background:#fff}
 .ml-dialog .ml-source-5{background:#ff9e94}
+/* Shared disclosure rows */
+.ml-dialog summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:44px;font-weight:600}
+.ml-dialog summary::-webkit-details-marker{display:none}
+.ml-dialog summary::after{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 6px 0 auto}
+.ml-dialog details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.ml-dialog .ml-breakdown>details>summary{color:#e2f1f5}
+.ml-dialog .ml-breakdown summary svg{width:17px;height:17px;color:#82e7cc;flex:none}
+.ml-dialog .ml-breakdown summary span{color:#b1cdd5;font-weight:500;font-size:.87em}
+.ml-dialog [data-traffic] .ml-breakdown>details{border-top:1px solid #30505a}
+.ml-dialog .ml-breakdown>details[open]>summary{color:#97f3d6}
+.ml-dialog .ml-breakdown details[open]{padding-bottom:10px}
+.ml-dialog .ml-definitions{margin-top:4px}
+.ml-dialog .ml-definitions summary{font-size:.91em;color:#b4cdd5}
+.ml-dialog .ml-warning{margin-bottom:12px}
+.ml-dialog .ml-top button svg{width:19px}
+.ml-dialog .ml-body[data-report="support"] summary{display:grid;grid-template-columns:1fr auto}
+.ml-dialog .ml-body[data-report="support"] summary small{grid-column:1;grid-row:2;margin:0}
+.ml-dialog .ml-body[data-report="support"] summary::after{grid-column:2;grid-row:1/3}
 @media(min-width:776px){
- .ml-dialog .ml-overview section{padding:13px}
- .ml-dialog .ml-overview section:last-child{padding-bottom:5px}
- .ml-dialog .ml-overview details{padding:2px 0}
- .ml-dialog .ml-overview .ml-daily{align-self:stretch}
- .ml-dialog .ml-overview .ml-summary{padding-block:13px}
  .ml-dialog .ml-chart small{font-size:12px}
+ .ml-dialog .ml-body:is([data-report="popular"],[data-report="reach"],[data-report="shop"],[data-report="support"],[data-report="site"]){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:12px
+ }
+ .ml-dialog .ml-body[data-report]:not([data-report="battles"]) > section{margin-bottom:0}
+
+ .ml-dialog .ml-body[data-report="battles"]>dl{grid-template-columns:repeat(2,1fr)}
+ .ml-dialog .ml-body[data-report] > .ml-note,.ml-dialog .ml-body[data-report="shop"]>section:first-child{grid-column:1/-1}
+ .ml-dialog .ml-body[data-report="reach"] .ml-x{grid-row:span 3}
+ .ml-dialog .ml-body[data-report="support"]>section:nth-child(2){grid-column:2;grid-row:1/4}
+}
+@media(max-width:775px){
+ .ml-dialog .ml-day-grid,.ml-dialog .ml-history{display:block}
+ .ml-dialog .ml-day-grid>div:first-child{margin-bottom:11px}
+ .ml-dialog .ml-summary{padding:12px 14px}
+ .ml-dialog .ml-members{gap:6px}
+ .ml-dialog .ml-members>div:first-child{width:100%;justify-content:space-between}
+ .ml-dialog .ml-register{width:100%}
+ .ml-dialog .ml-kpis div{padding:10px 11px}
+ .ml-dialog .ml-kpis h3{font-size:.94em}
+ .ml-dialog .ml-history>section{margin-bottom:10px}
+ .ml-dialog .ml-breakdown{padding-block:12px 5px}
+ .ml-dialog .ml-dates{margin-bottom:10px}
+}
+@media(max-width:360px){
+ .ml-dialog .ml-kpis h3{gap:4px;font-size:.88em}
+ .ml-dialog .ml-kpis div{padding:9px}
+ .ml-dialog .ml-ring{width:5em}
+ .ml-dialog .ml-ring b{font-size:1.05em}
+ .ml-dialog .ml-summary{padding:11px}
+ .ml-dialog .ml-primary h3{font-size:.94em}
+ .ml-dialog .ml-history dl div{padding:8px 3px}
 }
 
 /* X attribution stays inside the private reach tab. */
@@ -214,3 +269,17 @@ dialog.ml-dialog{
 .ml-dialog .ml-chart:has(.ml-target){min-height:calc(52px + 3em)}
 .ml-dialog .ml-chart:has(.ml-target) div{grid-template-rows:auto auto 1.5em}
 .ml-dialog .ml-chart>.ml-target{position:absolute;width:100%;border-top:1px dashed #ffdf94;pointer-events:none}
+.ml-dialog [data-flow]>summary{font-weight:700}
+.ml-dialog .ml-flow h4{color:#ffe6b5;margin:16px 0 8px}
+.ml-dialog .ml-flow dl{grid-template-columns:repeat(auto-fit,minmax(min(100%,102px),1fr))}
+.ml-dialog [data-traffic] .ml-flow :is(th,td){padding:7px 3px}
+.ml-dialog [data-traffic] .ml-flow [aria-label="時間帯"] :is(th,td){width:25%}
+.ml-dialog .ml-hours,.ml-dialog .ml-ticks{display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+.ml-dialog .ml-hours{height:72px;border-bottom:1px solid #456366;background:repeating-linear-gradient(to right,#bdeaff0a 0 25%,transparent 25% 50%)}
+.ml-dialog .ml-hours div,.ml-dialog .ml-hours i{display:flex;flex-direction:column;justify-content:flex-end}
+.ml-dialog .ml-hours i{background:#ffdf94;border-radius:3px 3px 0 0;overflow:hidden}
+.ml-dialog .ml-hours b{background:#69dfbf}
+.ml-dialog .ml-ticks span{grid-column:span 6;color:#c6dce5;font-size:.82em;margin:3px 0}
+@media(min-width:776px) and (min-height:680px){
+ .ml-dialog .ml-day-grid>div:first-child{position:sticky;top:120px}
+}
