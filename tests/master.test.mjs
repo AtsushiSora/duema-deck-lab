@@ -515,7 +515,7 @@ test('初日のみ紹介サイトからの対戦開始を1件計上し、7日集
  assert.equal((await call(e,{kind:'debut',subject:'start',uid:'x'},'insights')).status,400);
  assert.equal((await call(e,{kind:'page',subject:'app',source:'direct',first:true,visitor:'returning',funnel:true},'insights')).status,400);
  const {weekReport}=await import('../dist/master.js');
- const sample={day:'2027-01-01',uniques:100,newUsers:60,returningUsers:40,entrants:50,firstPlays:25};
+ const sample={day:'2027-01-01',uniques:100,screenedUsers:100,views:150,screenedViews:150,newUsers:60,returningUsers:40,entrants:50,firstPlays:25};
  const html=weekReport([sample,{day:'2027-01-02',uniques:800},{day:'2026-12-25',uniques:1000}],'2027-01-02',[{mode:'cpu',n:9}]);
  for(const word of ['60%','40%','50%','100人','1 / 7日','CPU戦','9戦'])assert.ok(html.includes(word));
  assert.doesNotMatch(weekReport([],'2027-01-02'),/0%|NaN/);
@@ -588,7 +588,7 @@ test('楽天の移動元はページの種類だけを受け付け、前日比�
  const report=await dashboard(db,'shop',0);
  assert.equal(report.sets[2][0].shop,1);
  assert.match(reportHTML('shop',report),/カード詳細.*1回 \/ 1回 ・ 100%/);
- db.sql.exec("INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'unique','returning',4)");
+ db.sql.exec("INSERT INTO master_counts VALUES(date('now','+9 hours','-1 day'),'unique','returning',4),(date('now','+9 hours','-1 day'),'screened','first',4),(date('now','+9 hours','-1 day'),'page','app',4)");
  assert.match(reportHTML('overview',await dashboard(db,'overview',0)),/前日比 <b>-3人<\/b>[\s\S]*前週同曜日比 <b>—<\/b>/);
 });
 
@@ -649,10 +649,12 @@ test('訪問の時間帯・入口・自動操作の目安は内部閲覧を分�
  assert.equal((await call(e,{action:'read',section:'overview',page:0})).status,403);
  const report=await dashboard(db,'overview',0),[,[row],,flow]=report.sets;
  const sum=k=>flow.filter(r=>r.grouping==='hour').reduce((s,r)=>s+r[k],0);
- assert.deepEqual([sum('views'),sum('visits'),sum('direct'),sum('flagged'),sum('flaggedDirect')],[5,4,2,2,1]);
- assert.deepEqual([row.views,row.visits,row.direct],[5,4,2]);
+ assert.deepEqual([sum('views'),sum('visits'),sum('direct'),sum('flagged'),sum('flaggedDirect')],[2,2,1,0,0]);
+ assert.deepEqual([row.views,row.visits,row.direct],[2,2,1]);
+ assert.deepEqual([row.excludedVisits,row.botViews],[2,3]);
+ assert.deepEqual(flow.filter(r=>r.grouping==='bot').map(r=>[r.label,r.views,r.visits,r.direct]).sort(),[['browser',2,1,1],['search',1,1,0]]);
  assert.ok(flow.filter(r=>r.grouping==='hour').every(r=>/^([01]\d|2[0-3])$/.test(r.label)));
- assert.deepEqual(flow.filter(r=>r.grouping==='entry').map(r=>[r.label,r.visits]),[['dm01-101',2]]);
+ assert.deepEqual(flow.filter(r=>r.grouping==='entry').map(r=>[r.label,r.visits]),[['dm01-101',1]]);
  const html=reportHTML('overview',report,()=>'<カード>');
  assert.match(html,/&lt;カード&gt;/);
  assert.match(html,/対戦開始<\/dt><dd>0人/);
@@ -713,7 +715,7 @@ test('旧版は入口を推定下限だけに留め、日付を変えても未�
 });
 
 test('日別の概要は選択日の値だけを表示し、100人超でもメーターは一周まで',()=>{
- const day='2027-01-02',past='2027-01-01',rows=[{day,uniques:123,visits:150,views:210},{day:past,uniques:0,visits:0,views:0}];
+ const day='2027-01-02',past='2027-01-01',rows=[{day,uniques:123,screenedUsers:123,screenedViews:210,visits:150,views:210},{day:past,uniques:0,screenedUsers:0,visits:0,views:0}];
  const flow=[{day,grouping:'player',views:18},{day,grouping:'signup',views:4},{day:past,grouping:'area',area:'app'}];
  const selected=date=>trafficHTML(rows,day,date,false,flow).split('class="ml-breakdown"')[0];
  const today=selected(day);
@@ -791,7 +793,7 @@ test('同じ位置の表示とクリックは1回まで、非表示のタブや�
 
 test('管理画面の日別表示は前日との差を示し、欠測日をゼロ扱いしない',()=>{
  const day='2027-01-01',prev='2026-12-31';
- const rows=[{day,uniques:0,visits:0,views:0},{day:prev,uniques:1,visits:2,views:5}];
+ const rows=[{day,uniques:0,screenedUsers:0,visits:0,views:0},{day:prev,uniques:1,screenedUsers:1,screenedViews:5,visits:2,views:5}];
  const flow=[{day,grouping:'player',views:4},{day:prev,grouping:'player',views:1}];
  const html=trafficHTML(rows,day,day,false,flow);
  assert.match(html,/data-trend="down">前日比 <b>-2回/);
@@ -812,4 +814,87 @@ test('直近14日を新しい順に並べ、年またぎでも選択先と0・�
  assert.match(html,/2027-01-02　利用者数（推定）0人　ページ閲覧数0回/);
  assert.match(html,/2027-01-01　利用者数（推定）未計測　ページ閲覧数未計測/);
  assert.doesNotMatch(html,/--fill:NaN|--fill:Infinity/);
+});
+
+test('Reflectionbot の閲覧だけを別集計に入れ、人気・購入・目標には含めない',async()=>{
+ const e=env(),db=e.ACTIVITY;
+ const ua='Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; Reflectionbot/1.0; +https://example.org)';
+ const send=data=>call(e,data,'insights',{'user-agent':ua});
+ const entry={kind:'page',subject:'card',card:'dm01-101',guide:true,source:'direct',first:true,firstSource:true,visitor:'new',funnel:true,followup:'first',automated:false,interactive:true};
+ for(const data of [entry,{kind:'page',subject:'app',source:'internal'},
+  {kind:'card',subject:'dm01-101'},{kind:'guideExit',subject:'shop',area:'card',context:'dm01-101'},
+  {kind:'buyView',subject:'top'},{kind:'buyClick',subject:'detail'},{kind:'interaction',subject:'active'},
+  {kind:'player',subject:'start'},{kind:'signup',subject:'google'}])assert.equal((await send(data)).status,200);
+ assert.deepEqual(db.sql.prepare('SELECT DISTINCT kind FROM master_counts').all().map(r=>r.kind),['botPage']);
+ const report=await dashboard(db,'overview',0);
+ const [,[r],,flow]=report.sets;
+ assert.deepEqual([r.uniques,r.screenedUsers,r.views,r.visits,r.excludedVisits,r.botViews],[0,0,0,0,1,2]);
+ const b=flow.find(r=>r.grouping==='bot');
+ assert.deepEqual([b.label,b.direct,b.visits,b.views],['reflection',1,1,2]);
+ assert.match(reportHTML('overview',report),/Reflectionbot<\/th><td>1<\/td><td>1<\/td><td>2/);
+ assert.doesNotMatch(JSON.stringify(report),/example.org|dm01-101|Mozilla/);
+ assert.equal((await site.fetch(new Request(origin+'/cards/',{headers:{'user-agent':ua}}),e)).status,200);
+});
+
+test('検索・AI・リンクプレビューを判別し、参照元なしの一般ブラウザは残す',async()=>{
+ const {automationType}=await import('../guide/master.mjs');
+ const req=ua=>new Request(origin,{headers:{'user-agent':ua}});
+ for(const [ua,group] of [['ReflectionBot/1','reflection'],['GPTBot','ai'],['ClaudeBot','ai'],['OAI-SearchBot','ai'],
+  ['PerplexityBot','ai'],['Googlebot-Mobile/2.1','search'],['bingbot','search'],['Twitterbot','preview'],
+  ['HeadlessChrome/135','browser'],['ExampleCrawler/2','other'],['ExampleBot/1.0','other'],
+  ['Mozilla/5.0 (Linux; Android 10; CUBOT X30 Build/QP1A) AppleWebKit/537.36',null],
+  ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_3) Mobile/15E148 Safari/604.1',null]]){
+  assert.equal(automationType(req(ua)),group,ua);
+ }
+ assert.equal(automationType({headers:new Headers(),cf:{botManagement:{verifiedBot:true}}}),'other');
+ const e=env(),send=(data,agent)=>call(e,data,'insights',{'user-agent':agent});
+ const visit={kind:'page',subject:'cards',first:true,firstSource:true,visitor:'new',source:'direct',interactive:true,automated:false};
+ await send(visit,'Googlebot');await send(visit,'Mozilla/5.0');await send({...visit,automated:true},'Mozilla/5.0');
+ assert.equal((await send({...visit,interactive:'yes'},'Mozilla/5.0')).status,400);
+ for(const data of [{kind:'botPage',subject:'Dreflection'},{kind:'screened',subject:'first'},{kind:'interaction',subject:'active',key:'a'}]){
+  assert.equal((await send(data,'Browser')).status,400);
+ }
+ const [r]=(await dashboard(e.ACTIVITY,'overview',0)).sets[1];
+ assert.deepEqual([r.screenedUsers,r.uniques,r.directUsers,r.visits,r.direct,r.newUsers,r.excludedVisits,r.activeUsers],[1,1,1,1,1,1,2,0]);
+});
+
+test('操作は表示中の信頼できる入力だけ。紹介とアプリで共有し、送信失敗後の再試行・日付変更・除外を扱う',async()=>{
+ const {observeInteraction}=await import('../dist/insights.js');
+ const store=new Map(),sent=[],e=env();
+ const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ let time=Date.parse('2027-01-02T14:59Z'),fail=true,enabled=true;
+ const make=guide=>counter(storage,async data=>{
+  if(data.kind==='interaction'){
+   sent.push(data);if(fail){fail=false;return {ok:false}}
+  }
+  return call(e,data,'insights');
+ },guide,()=>'',()=>enabled,()=>time);
+ const app=make(false),guide=make(true),handlers={};
+ const doc={visibilityState:'visible',addEventListener:(k,fn)=>{handlers[k]=fn}};
+ observeInteraction(doc,guide);
+ const click=()=>handlers.click({type:'click',isTrusted:true});
+ await click();await guide('page','guide');
+ await handlers.click({type:'click',isTrusted:false});
+ await handlers.keydown({type:'keydown',key:'Shift',isTrusted:true});
+ doc.visibilityState='hidden';await click();doc.visibilityState='visible';
+ enabled=false;await click();enabled=true;assert.equal(sent.length,0);
+ await click();await handlers.keydown({type:'keydown',key:'秘',isTrusted:true});await click();
+ await app('page','app');await app('interaction','active');
+ assert.deepEqual(sent,[{kind:'interaction',subject:'active'},{kind:'interaction',subject:'active'}]);
+ const [r]=(await dashboard(e.ACTIVITY,'overview',0)).sets[1];
+ assert.deepEqual([r.activeUsers,r.screenedUsers],[1,1]);
+ time+=60000;await app('page','app');await app('interaction','active');assert.equal(sent.length,3);
+});
+
+test('切替日と旧集計の人数を目標に加算せず、除外後の100人だけで判定する',async()=>{
+ const {weekReport}=await import('../dist/master.js');
+ const day='2027-01-02',legacy={day,uniques:120,views:144,visits:134};
+ const mixed={...legacy,screenedUsers:2,screenedViews:3,excludedVisits:5,activeUsers:1,interactiveViews:3};
+ const clean={...mixed,day:'2027-01-03',screenedUsers:100,screenedViews:144,uniques:100};
+ const html=r=>trafficHTML([r],r.day);
+ assert.doesNotMatch(html(legacy),/目標達成|--progress:/);
+ assert.match(html(legacy),/旧集計/);
+ assert.match(html(mixed),/あと98人/);
+ assert.match(html(clean),/1日100人の目標達成/);
+ assert.match(weekReport([{...legacy,day:'2027-01-01'},mixed,clean],'2027-01-04'),/1 \/ 7日[\s\S]*100人達成<\/dt><dd>1日/);
 });

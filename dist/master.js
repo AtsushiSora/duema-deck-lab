@@ -45,7 +45,7 @@ function form(name,v={},tracking=null,caption=''){
 }
 // Both columns use their own scale. Missing dates stay selectable, never counted as zero.
 function dailyHistory(rows,today){
- const map=new Map(rows.map(r=>[r.day,r]));
+ const map=new Map(rows.map(r=>[r.day,{...r,uniques:r.screenedUsers??r.uniques}]));
  const days=Array.from({length:14},(_,i)=>offsetDay(today,-i));
  const peak=(key,floor)=>Math.max(floor,...days.map(d=>map.get(d)?.[key]??0));
  const users=peak('uniques',100),views=peak('views',1);
@@ -250,6 +250,7 @@ function dailyOutcomes(rows,today,row){
    ['初日登録率',rate('registrations')],['翌日再訪率',rate('dayOne',1)],['7日後再訪率',rate('daySeven',7)]])+
   note('対象は初訪問を計測できたブラウザ '+fmt(row.cohort,'人')+'。初回対戦完了率は初日に対戦を始めた人が分母です。再訪は指定日ちょうどの利用を数えます。');
 }
+const botLabels={reflection:'Reflectionbot',ai:'その他のAI',search:'検索・調査',preview:'リンクプレビュー',browser:'自動操作',other:'その他の巡回'};
 function flowReport(records,row={},name,outcomes=''){
  const group=key=>records.filter(r=>r.grouping===key);
  const hours=group('hour').sort((a,b)=>a.label.localeCompare(b.label));
@@ -259,9 +260,13 @@ function flowReport(records,row={},name,outcomes=''){
  const directEntries=group('directEntry').sort((a,b)=>b.direct-a.direct||b.visits-a.visits);
  const sum=key=>hours.reduce((n,r)=>n+r[key],0);
  const measured=sum('visits'),views=sum('views');
+ const bots=group('bot').sort((a,b)=>b.visits-a.visits||b.views-a.views);
+ const legacyFlags=sum('flagged');
  const {players,signups,games,app}=flowMetrics(records);
  const lines=(title,items,cols)=>`<table aria-label="${esc(title)}"><thead><tr>${[title,...cols].map(k=>`<th scope="col">${esc(k)}</th>`).join('')}</tr></thead>
   <tbody>${items.map(([label,...values])=>`<tr><th scope="row">${esc(label)}</th>${values.map(n=>`<td>${fmt(n)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+ const botReport=row.excludedVisits==null?'':note('除外した訪問 '+fmt(row.excludedVisits,'回')+' ／ ページ閲覧 '+fmt(row.botViews??0,'回')+'。サイト内の移動は閲覧にのみ含めます。')+
+  (bots.length?lines('種類',bots.map(b=>[botLabels[b.label]||'その他',b.visits,b.direct,b.views]),['訪問','直接・不明','閲覧']):'');
  const peak=Math.max(...hours.map(h=>h.visits),1);
  const chart=hours.length?`<div class="ml-hours" aria-hidden="true">${Array.from({length:24},(_,i)=>{
   const h=hours.find(r=>Number(r.label)===i);
@@ -284,7 +289,7 @@ function flowReport(records,row={},name,outcomes=''){
    ${measured?lines('入口',areas.filter(r=>r.visits).map(r=>[labels[r.area],r.visits,r.direct]),['訪問','直接・不明'])+
     (entries.length?lines('上位5件',entries.map(r=>[entryTitle(r),r.visits,r.direct]),['訪問','直接・不明']):'')+
     note('各訪問で最初に表示したページです。日付をまたいだ継続も含みます。上位5件はカード・記事が対象です。'):note(hours.length?'計測範囲内に訪問はありません。':'入口は未計測です。'+bound)}
-   ${directEntries.length?'<h4>直接・参照元不明の入口</h4>'+lines('上位5件',directEntries.map(r=>[entryTitle(r),r.direct,r.flaggedDirect]),['訪問','自動の可能性'])+
+   ${directEntries.length?'<h4>直接・参照元不明の入口</h4>'+(legacyFlags?lines('上位5件',directEntries.map(r=>[entryTitle(r),r.direct,r.flaggedDirect]),['訪問','旧・自動の可能性']):lines('上位5件',directEntries.map(r=>[entryTitle(r),r.direct]),['訪問']))+
     note('カード・記事への直接・参照元不明の訪問だけを集計。共有リンクやアプリからの訪問も含まれるため、URLの直接入力とは限りません。'):''}
    ${pages.length?'<details><summary>ページ別の全閲覧（移動を含む）</summary>'+lines('ページ',pages.map(r=>[labels[r.label],r.views]),['閲覧'])+'</details>':''}
   </div></details>
@@ -298,16 +303,18 @@ function flowReport(records,row={},name,outcomes=''){
    ${note('Googleで新しく登録した件数です。再ログインは除きます。Firebase登録総数は確認日時点の累計です。')}
    ${!app||pages.find(p=>p.label==='app')?.views!==app.views?note('対戦開始・新規登録は新版アプリで計測します。旧版の利用分は含みません。'):''}
   </div></details>
-  <details data-automation><summary>${icon('pulse')}自動アクセスの可能性<span>${measured?fmt(sum('flagged'),'回'):'未計測'}</span></summary><div class="ml-flow">
-   ${measured?lines('判定の目安',[['自動操作の特徴あり',sum('flagged'),sum('flaggedDirect')]],['訪問','直接・不明']):note('判定対象の訪問は未計測です。')}
-   ${note('ブラウザの自動操作表示や既知のクローラー名を確認した訪問です。見落としや誤判定があるため、集計からは除いていません。参照元不明やCloudflareとの差だけでは判定できません。')}
+  <details data-automation><summary>${icon('pulse')}自動アクセスの内訳<span>${fmt(row.excludedVisits,'回')}</span></summary><div class="ml-flow">
+   ${botReport}
+   ${legacyFlags?lines('旧集計（除外前）',[['自動の可能性',legacyFlags,sum('flaggedDirect')]],['訪問','直接・不明']):''}
+   ${row.excludedVisits==null?note('除外開始前の記録です。当時の自動アクセス数は確定できません。'):''}
+   ${note('既知のクローラー名やブラウザの自動操作の信号で判定します。参照元不明だけでは除外しません。検出漏れや誤判定の可能性があります。')}
   </div></details>`;
 }
 export function trafficHTML(rows,today,selected=today,webAnalytics=false,flow=[],name){
  const start=offsetDay(today,-59),live=selected===today;
  const breakdown=[['newUsers','新規'],['returningUsers','リピーター']];
  if(rows.some(r=>(r.day===selected||r.day===offsetDay(selected,-1))&&r.unclassifiedUsers>0))breakdown.push(['unclassifiedUsers','未分類']);
- const table=comparison(rows,today,selected,[trafficMetrics[0],...breakdown,...trafficMetrics.slice(1,3),
+ const table=comparison(rows,today,selected,[trafficMetrics[0],['screenedUsers','目標の対象'],['activeUsers','操作した人'],['excludedVisits','自動訪問（除外）'],...breakdown,...trafficMetrics.slice(1,3),
   ['xUsers','X経由の利用者'],...trafficMetrics.slice(3)],'前日とのアクセス比較');
  const row=rows.find(r=>r.day===selected);
  const records=flow.filter(r=>r.day===selected);
@@ -328,11 +335,14 @@ export function trafficHTML(rows,today,selected=today,webAnalytics=false,flow=[]
    <div class="ml-main">
     <section class="ml-summary" data-uniques>${uniqueSummary(rows,today,selected)}</section>
     <div class="ml-kpis">
+     ${tile('people','操作した人',row?.activeUsers,'人',prior?.activeUsers)}
+     ${tile('pulse','自動訪問（除外）',row?.excludedVisits,'回',prior?.excludedVisits)}
      ${tile('pulse',live?'今日の訪問回数':'訪問回数',row?.visits,'回',prior?.visits)}
      ${tile('eye','ページ閲覧数',row?.views,'回',prior?.views)}
      ${tile('play','対戦開始（推定）',players,'人',last.players)}
      ${tile('signup','新規登録',signups,'件',last.signups)}
     </div>
+    ${(row?.activeUsers!=null&&row.interactiveViews!==row.views?note('操作人数は対応版で計測した分のみです。'):'')}
     ${note('日本時間'+(live?'・本日は途中経過':'')+'　— は未計測')}
    </div>
    <section class="ml-breakdown">
@@ -351,6 +361,9 @@ export function trafficHTML(rows,today,selected=today,webAnalytics=false,flow=[]
    <h4>利用者数（推定）</h4>
    ${note('対戦アプリと紹介サイトを合わせ、同じブラウザを日本時間で1日1回数えます。端末やブラウザを変えたり、保存データを消したりすると、同じ人でも別に数えます。')}
    ${note('新規はこのブラウザに過去の利用記録がない人、リピーターは前日以前の記録がある人です。同日中の再訪では人数は増えません。分類開始前や旧版で数えた人は未分類です。')}
+   ${note('目標の対象は自動アクセスの除外開始後に初回表示を記録したブラウザです。旧集計の人数や自動アクセスの件数からは逆算しません。')}
+   <h4>操作した人</h4>
+   ${note('画面上でクリック・タップ、またはキー操作があったブラウザを1日1回数えます。入力内容は送信しません。読むだけの人は含まれず、人間であることの証明ではありません。')}
    <h4>訪問回数</h4>
    ${note('X経由の訪問には専用リンクからの訪問も含みます。')}
    ${note('検索や外部リンク、ブックマークなどからサイトに来た回数です。同じ人の再訪も含みます。その日最初の表示がサイト内の移動や再読み込みなら「継続」として1回数えます。同日中のサイト内移動は閲覧だけに含みます。')}
@@ -367,34 +380,39 @@ function changeTag(label,n,prior,unit){
  return `<span class="ml-change" data-trend="${trend}">${label} <b>${text}</b></span>`;
 }
 function uniqueSummary(rows,today,date=today){
- const row=rows.find(r=>r.day===date),n=row?.uniques;
- const prior=days=>rows.find(r=>r.day===offsetDay(date,-days))?.uniques;
+ const row=rows.find(r=>r.day===date),goal=row?.screenedUsers,n=goal??row?.uniques;
+ const mixed=goal!=null&&row.views>(row.screenedViews||0);
+ const prior=days=>rows.find(r=>r.day===offsetDay(date,-days))?.screenedUsers;
  const label=date===today?'今日の':'';
  const audience=[['新規',row?.newUsers],['リピーター',row?.returningUsers]];
  if(row?.unclassifiedUsers)audience.push(['未分類',row.unclassifiedUsers]);
  return `<div class="ml-primary"><h3>${label}利用者数（推定）</h3>
    <strong>${n==null?'<span aria-label="未計測">—</span>':fmt(n)+'<small>人</small>'}</strong>
   </div>${n==null?'<small>この日の利用記録はありません</small>':`
+  ${goal==null?'<small>旧集計 · 自動アクセスを含むため目標判定の対象外</small>':`
+  <small>判定した自動アクセスを除外${mixed?' · 切り替え後の初回訪問のみ':''}</small>
   <div class="ml-delta">${changeTag('前日比',n,prior(1),'人')}${changeTag('前週同曜日比',n,prior(7),'人')}</div>
   <div class="ml-goal" style="--progress:${Math.min(100,n)}%">
    <span>${n>=100?'1日100人の目標達成':'目標の100人まであと'+fmt(100-n,'人')}</span><b>${fmt(n,'%')}</b>
   </div>
+  `}
+  ${mixed?'<small>以下の内訳と訪問数は旧集計を含む参考値です</small>':''}
   <div class="ml-audience">${audience.map(([k,v])=>`<span>${k} <b>${v==null?'—':fmt(v,'人')}</b></span>`).join('')}</div>`}`;
 }
 export function weekReport(rows,today,modes=[]){
  const from=offsetDay(today,-7),until=offsetDay(today,-1);
  const days=rows.filter(r=>r.day>=from&&r.day<=until);
- const known=days.filter(r=>r.uniques!=null);
+ const known=days.filter(r=>r.screenedUsers!=null&&r.views===(r.screenedViews??0));
  const total=(set,k)=>set.reduce((sum,r)=>sum+(r[k]??0),0);
- const avg=known.length?fmt(Math.round(10*total(known,'uniques')/known.length)/10,'人'):'—';
+ const avg=known.length?fmt(Math.round(10*total(known,'screenedUsers')/known.length)/10,'人'):'—';
  const classified=total(days,'newUsers')+total(days,'returningUsers');
  const entrants=total(days,'entrants'),starts=total(days,'firstPlays');
  const issues=days.filter(r=>trafficWarnings(r).length);
  const date=d=>d.slice(5).replace('-','/');
  const trend=days.filter(r=>r.entrants>0).reverse().map(r=>[date(r.day),fmt(r.firstPlays,'人')+' / '+fmt(r.entrants,'人')]);
  const valid=days.every(r=>(r.firstPlays??0)<=(r.entrants??0));
- return box('昨日までの7日間',note(date(from)+' 〜 '+date(until)+'　人数の記録 '+known.length+' / 7日')+
-  numbers([['1日平均 / 目標100人',avg],['100人達成',known.length?fmt(known.filter(r=>r.uniques>=100).length,'日'):'—'],
+ return box('昨日までの7日間',note(date(from)+' 〜 '+date(until)+'　自動除外後の記録 '+known.length+' / 7日（旧集計を含む日は目標判定から除外）')+
+  numbers([['1日平均 / 目標100人',avg],['100人達成',known.length?fmt(known.filter(r=>r.screenedUsers>=100).length,'日'):'—'],
    ['リピーター率',pct(total(days,'returningUsers'),classified)],['初日の対戦開始率',valid?pct(starts,entrants):'要確認']])+
   (issues.length?note('集計を確認してください　'+issues.map(r=>date(r.day)).join('、')):'')+
   `<details><summary>対戦開始と人気モードの内訳</summary>
@@ -458,7 +476,7 @@ function overview(one,record,rows,modes,flow,name){
   return [channels[i],count(true)+' / '+count(false)];
  }),'訪問元','昨日までの7日 / その前の7日')+note('記録のある日だけを合計します。未計測の日は0回に含めません。'));
  const timeline=box('日別の推移',note('直近14日間。日付を選ぶと詳細を表示します。')+
-  dailyHistory(rows,one.day)+note('利用者数は推定です。棒の長さは項目ごとの比較で、— は未計測です。'));
+  dailyHistory(rows,one.day)+note('利用者数は推定です。除外開始前は旧集計、切り替え日は除外開始後の人数です。— は未計測です。'));
  return `<div class="ml-overview">
   <div data-traffic>${trafficHTML(rows,one.day,one.day,false,flow,name)}</div>
   ${account}

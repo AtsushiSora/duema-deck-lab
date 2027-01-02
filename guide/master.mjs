@@ -105,9 +105,35 @@ const fixed={
  error:['online','simulation','manual'],
  google:['app','guide'],page:['app','guide','cards','card','decks','products','other']
 };
+// Only on the analytics endpoint. Do not block crawling or store the user agent.
+// The first match wins so a named crawler with WebDriver is counted just once.
+const automatedAgents=[
+ ['reflection',/Reflectionbot/i],
+ ['ai',/GPTBot|ChatGPT-User|OAI-SearchBot|Claude(?:Bot|-User|-SearchBot|-Web)|Anthropic-AI|Bytespider|Perplexity(?:Bot|-User)|Amazonbot|Applebot|CCBot|Google-Extended|Google-CloudVertexBot|GoogleOther|MistralAI-User|meta-external(?:agent|fetcher)|YouBot|cohere-ai|PetalBot/i],
+ ['search',/Googlebot|Google-InspectionTool|AdsBot-Google|Mediapartners-Google|bingbot|BingPreview|msnbot|DuckDuckBot|YandexBot|Baiduspider|Yahoo! Slurp|AhrefsBot|SemrushBot|MJ12bot/i],
+ ['preview',/Twitterbot|facebookexternalhit|Discordbot|Slackbot|LinkedInBot|TelegramBot|Line-poker|SkypeUriPreview/i],
+ ['browser',/HeadlessChrome|PhantomJS|Lighthouse|Playwright|Puppeteer/i],
+ // Require a product version or standalone name for generic *bot matches.
+ // Android device names such as CUBOT X30 are not crawler identifiers.
+ ['other',/^[\w.-]*bot$|\b[\w.-]*bot\/\d|\b[\w.-]*(?:crawler|spider)(?=[\s\/;),]|$)/i]
+];
+export function automationType(request,automated){
+ const ua=request.headers.get('user-agent')||'';
+ for(const [type,pattern] of automatedAgents)if(pattern.test(ua))return type;
+ if(request.cf?.botManagement?.verifiedBot===true)return 'other';
+ return automated===true?'browser':null;
+}
 async function record(db,d,topics,request){
  const {kind,subject}=d;
  const add=(k,s)=>db.prepare(`INSERT INTO master_counts VALUES(${day},?,?,1) ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(k,s);
+ const bot=automationType(request,d.automated);
+ // Legacy clients also POST card, search and shop events independently of the page.
+ if(bot&&kind!=='page')return reply({ok:true});
+ if(kind==='interaction'){
+  if(!shape(d,'kind subject')||subject!=='active')return deny(400);
+  await add('interaction','active').run();
+  return reply({ok:true});
+ }
  const cardId=value=>typeof value==='string'&&/^[a-z0-9_-]{1,64}$/i.test(value);
  if(kind==='milestone'){
   if(!shape(d,'kind subject')||!['registration','finish'].includes(subject))return deny(400);
@@ -126,7 +152,8 @@ async function record(db,d,topics,request){
  }
  if(kind==='page'){
   if(!fixed.page.includes(subject)||!['google','bing','direct','internal','other','x'].includes(d.source)||
-   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic','card','followup','automated'].includes(k))||
+   Object.keys(d).some(k=>!['kind','subject','source','first','firstSource','post','visitor','funnel','guide','topic','card','followup','automated','interactive'].includes(k))||
+   ('interactive' in d&&d.interactive!==true)||
    ('automated' in d&&typeof d.automated!=='boolean')||
    ('guide' in d&&(subject==='app'||d.guide!==true))||
    ('followup' in d&&!(d.followup==='first'?d.funnel===true:['d1','d7'].includes(d.followup)&&d.visitor==='returning'))||
@@ -140,14 +167,19 @@ async function record(db,d,topics,request){
   // A first view can be a restored tab or an internal navigation across midnight.
   // Count that day's entry without attributing it to an external referrer.
   const source=d.first&&d.source==='internal'?'continued':d.source;
-  const writes=[add('page',subject),add('source',source)];
-  // One aggregate per view, including internal views. Never store the UA or URL.
-  // A missing flag identifies a legacy client, distinct from a negative signal.
+  const channel=source==='direct'?'D':source==='internal'?'I':'O';
+  if(bot){
+   // One page signal only. Internal page views never inflate the visit total.
+   await add('botPage',channel+bot).run();
+   return reply({ok:true});
+  }
+  // Keep a separate baseline across the switch, even for older open tabs.
+  const writes=[add('page',subject),add('source',source),
+   add('screened',(d.first?'first':'seen')+(d.interactive?'New':''))];
+  // Retain the legacy flow layout for historical reports. Never store the UA or URL.
   if('automated' in d){
-   const automated=d.automated||/HeadlessChrome|Googlebot|Bingbot|Twitterbot|facebookexternalhit|Applebot|GPTBot|ClaudeBot|Bytespider|DuckDuckBot|YandexBot|Baiduspider|AhrefsBot|SemrushBot|Discordbot|Slackbot/i.test(request.headers.get('user-agent')||'');
-   const channel=source==='direct'?'D':source==='internal'?'I':'O';
    const detail=channel==='I'?'':d.card||d.topic||'';
-   const suffix=channel+Number(automated)+subject+':'+detail;
+   const suffix=channel+'0'+subject+':'+detail;
    writes.push(db.prepare(`INSERT INTO master_counts VALUES(${day},'flow',strftime('%H','now','+9 hours')||?,1)
     ON CONFLICT(day,kind,subject) DO UPDATE SET n=n+1`).bind(suffix));
   }

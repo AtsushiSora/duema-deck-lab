@@ -25,7 +25,13 @@ export async function expire(db){
 }
 const dailyTraffic=`WITH totals AS (
     SELECT day,
-     sum(n) FILTER(WHERE kind='unique') AS uniques,
+     sum(n) FILTER(WHERE kind='unique') AS uniqueTotal,
+     sum(n) FILTER(WHERE kind='screened') AS screenedViews,
+     sum(n) FILTER(WHERE kind='screened' AND subject IN ('first','firstNew')) AS screenedFirst,
+     sum(n) FILTER(WHERE kind='screened' AND subject IN ('firstNew','seenNew')) AS interactiveViews,
+     sum(n) FILTER(WHERE kind='interaction') AS interactions,
+     sum(n) FILTER(WHERE kind='botPage') AS botViews,
+     sum(n) FILTER(WHERE kind='botPage' AND substr(subject,1,1)!='I') AS botVisits,
      sum(n) FILTER(WHERE kind='unique' AND subject IN ('new','entrant')) AS firstCount,
      sum(n) FILTER(WHERE kind='unique' AND subject='entrant') AS entrants,
      sum(n) FILTER(WHERE kind='debut') AS firstPlays,
@@ -51,8 +57,16 @@ const dailyTraffic=`WITH totals AS (
      sum(CASE WHEN kind='source' AND subject!='internal' THEN n ELSE 0 END) AS visits,
      sum(CASE WHEN kind='source' AND subject='bing' THEN n ELSE 0 END) AS bing,
      sum(CASE WHEN kind='source' AND subject='direct' THEN n ELSE 0 END) AS direct
-    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart','debut','followup','milestone') GROUP BY day
-   ) SELECT day,uniques,views,classified,entrants,cohort,dayOne,daySeven,finishes,registrations,
+    FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','source','google','unique','audience','xStart','debut','followup','milestone','screened','botPage','interaction') GROUP BY day
+   ), daily AS (
+    SELECT *,
+     CASE WHEN screenedViews IS NOT NULL OR botViews IS NOT NULL THEN coalesce(screenedFirst,0) END AS screenedUsers,
+     CASE WHEN screenedViews IS NOT NULL OR botViews IS NOT NULL THEN coalesce(botVisits,0) END AS excludedVisits,
+     CASE WHEN interactiveViews IS NOT NULL OR interactions IS NOT NULL THEN coalesce(interactions,0) END AS activeUsers,
+     CASE WHEN botViews>0 AND views IS NULL THEN 0 ELSE uniqueTotal END AS uniques
+    FROM totals WHERE views IS NOT NULL OR botViews IS NOT NULL OR uniqueTotal IS NOT NULL OR interactions IS NOT NULL
+   ) SELECT day,uniques,screenedUsers,screenedViews,activeUsers,interactiveViews,excludedVisits,botViews,
+    CASE WHEN botViews>0 THEN coalesce(views,0) ELSE views END AS views,classified,entrants,cohort,dayOne,daySeven,finishes,registrations,
     CASE WHEN entrants IS NOT NULL THEN coalesce(firstPlays,0) ELSE firstPlays END AS firstPlays,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(firstCount,0) END AS newUsers,
     CASE WHEN firstCount IS NOT NULL OR repeatCount IS NOT NULL THEN coalesce(repeatCount,0) END AS returningUsers,
@@ -66,10 +80,10 @@ const dailyTraffic=`WITH totals AS (
     CASE WHEN known>0 THEN coalesce(xVisits,0) ELSE xVisits END AS xVisits,
     CASE WHEN known>0 THEN coalesce(starts,0) END AS starts,
     CASE WHEN classified=views THEN coalesce(google,0) ELSE google END AS google,
-    CASE WHEN classified=views THEN visits END AS visits,
+    CASE WHEN classified=views OR (views IS NULL AND botViews>0) THEN visits END AS visits,
     CASE WHEN classified=views THEN bing END AS bing,
     CASE WHEN classified=views THEN direct END AS direct
-   FROM totals ORDER BY day`;
+   FROM daily ORDER BY day`;
 // flow keys: JST hour, direct/internal/other, automation signal, area and optional public ID.
 // Return bounded daily totals. Never expose individual visits or a time-by-card trail.
 const dailyFlow=`WITH flow AS (
@@ -89,6 +103,10 @@ SELECT day,'hour' AS grouping,hour AS label,'' AS area,sum(n) AS views,
  sum(iif(channel!='I' AND flag='1',n,0)) AS flagged,
  sum(iif(channel='D' AND flag='1',n,0)) AS flaggedDirect
  FROM flow GROUP BY day,hour
+UNION ALL SELECT day,'bot',substr(subject,2),'',sum(n),
+ sum(iif(substr(subject,1,1)!='I',n,0)),sum(iif(substr(subject,1,1)='D',n,0)),NULL,NULL
+ FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind='botPage'
+ GROUP BY day,substr(subject,2)
 UNION ALL SELECT day,'area','',area,sum(n),sum(iif(channel!='I',n,0)),sum(iif(channel='D',n,0)),NULL,NULL
  FROM flow GROUP BY day,area
 UNION ALL SELECT day,'entry',label,area,NULL,visits,direct,NULL,NULL FROM ranked WHERE pos<=5

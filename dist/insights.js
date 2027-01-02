@@ -38,7 +38,11 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   if(!enabled())return;
   const day=today(),state=read(day),start=data.kind!=='page';
   const previous=storage.getItem(countedDay);
-  if(data.kind==='player'){
+  if(data.kind==='interaction'){
+   if(previous!==day||data.subject!=='active')return;
+   if(state.interacted)return true;
+   state.interacted=true;
+  }else if(data.kind==='player'){
    if(guide||state.player||data.subject!=='start')return;
    state.player=true;
   }else if(data.kind==='milestone'){
@@ -81,7 +85,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   catch{if(start)return;delete data.firstSource;delete data.funnel;delete data.followup}
   try{
    const result=await send(data);
-   if(result?.ok!==false)return;
+   if(result?.ok!==false)return data.kind==='interaction'?true:undefined;
   }catch{/* A later visit can retry failed marks. */}
   if(data.first&&storage.getItem(countedDay)===day){
    if(previous==null)storage.removeItem(countedDay);else storage.setItem(countedDay,previous);
@@ -93,7 +97,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
  return (kind,subject,topic,area)=>{
   try{
    if(!enabled())return;
-   if(kind==='player'||kind==='page'||kind==='xStart'||kind==='debut'||kind==='milestone'){
+   if(kind==='interaction'||kind==='player'||kind==='page'||kind==='xStart'||kind==='debut'||kind==='milestone'){
     const game=kind==='debut'?subject:kind==='milestone'?topic:null;
     const data={kind,subject:kind==='debut'?'start':subject};
     if(kind==='page'){
@@ -119,6 +123,21 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
   }catch{/* Counters must never interrupt navigation or play. */}
  };
 }
+// Only the first trusted action per browser/day is sent. Never transmit the
+// target, typed text, pointer position or a browser identifier.
+export function observeInteraction(doc,count){
+ let busy=false,done='';
+ async function onAction(event){
+  if(!event.isTrusted||doc.visibilityState!=='visible'||busy||
+    (event.type==='keydown'&&(event.repeat||event.ctrlKey||event.metaKey||event.altKey||
+     ['Shift','Control','Alt','Meta','CapsLock','Tab'].includes(event.key))))return;
+  const day=new Date(Date.now()+32400000).toISOString().slice(0,10);
+  if(done===day)return;
+  busy=true;
+  try{if(await count('interaction','active'))done=day}finally{busy=false}
+ }
+ for(const type of ['click','keydown'])doc.addEventListener(type,onAction,{capture:true,passive:true});
+}
 export function tracking(guide=false,allowed){
  try{
   if(!document.querySelector('meta[name="decklab-activity"]')||location.origin!=='https://duema-deck-lab.com')return;
@@ -133,11 +152,16 @@ export function tracking(guide=false,allowed){
   const nav=performance.getEntriesByType('navigation')[0]?.type;
   const repeat=nav==='reload'||nav==='back_forward';
   const query=repeat?'':location.search;
-  return counter(window.localStorage,data=>{
-   if(data.kind==='page')data.automated=navigator.webdriver===true;
+  const count=counter(window.localStorage,data=>{
+   if(data.kind==='page'){
+    data.automated=navigator.webdriver===true;
+    data.interactive=true;
+   }else if(navigator.webdriver===true)return {ok:true};
    return post('/api/insights',data);
   },guide,
    ()=>repeat?location.origin:document.referrer,allowed,Date.now,()=>query);
+  if(navigator.webdriver!==true)observeInteraction(document,count);
+  return count;
  }catch{}
 }
 function post(url,data){

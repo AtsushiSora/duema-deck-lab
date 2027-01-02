@@ -7,7 +7,7 @@ import {createMatchEffects} from './duel-presentation.js?v=0.722.145';
 import {resultFields,resultImage,resultPostText,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach4';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.145';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
-import {homeNotice,tracking,streakGroup,registrationGate} from './insights.js?v=11';
+import {homeNotice,tracking,streakGroup,registrationGate} from './insights.js?v=13';
 import {nicknameCache,normalizeNickname,cleanProfile,playerCard,playerProfileHTML,profileOptions,setAvatarCards,availableProfile,frameProgress,avatarChoices,smallAvatar,roomAvatars} from './player-profile.js';
 import {applyHonors,mergeHonors,legendHonorFacts} from './honor-book.js';
 import {honorBadge,honorSyncHTML} from './honor-ui.js';
