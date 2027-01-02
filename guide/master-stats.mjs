@@ -86,7 +86,8 @@ const dailyTraffic=`WITH totals AS (
    FROM daily ORDER BY day`;
 // flow keys: JST hour, direct/internal/other, automation signal, area and optional public ID.
 // Return bounded daily totals. Never expose individual visits or a time-by-card trail.
-const dailyFlow=`WITH flow AS (
+// D1 allows five compound SELECT terms. Emit both rankings from a single term.
+const dailyFlow=`WITH rankings(grouping) AS (VALUES ('entry'),('directEntry')), flow AS (
  SELECT day,substr(subject,1,2) AS hour,substr(subject,3,1) AS channel,
   substr(subject,4,1) AS flag,substr(subject,5,instr(subject,':')-5) AS area,
   substr(subject,instr(subject,':')+1) AS label,n
@@ -109,8 +110,9 @@ UNION ALL SELECT day,'bot',substr(subject,2),'',sum(n),
  GROUP BY day,substr(subject,2)
 UNION ALL SELECT day,'area','',area,sum(n),sum(iif(channel!='I',n,0)),sum(iif(channel='D',n,0)),NULL,NULL
  FROM flow GROUP BY day,area
-UNION ALL SELECT day,'entry',label,area,NULL,visits,direct,NULL,NULL FROM ranked WHERE pos<=5
-UNION ALL SELECT day,'directEntry',label,area,NULL,visits,direct,NULL,flaggedDirect FROM ranked WHERE directPos<=5 AND direct>0
+UNION ALL SELECT day,grouping,label,area,NULL,visits,direct,NULL,iif(grouping='directEntry',flaggedDirect,NULL)
+ FROM ranked CROSS JOIN rankings
+ WHERE (grouping='entry' AND pos<=5) OR (grouping='directEntry' AND directPos<=5 AND direct>0)
 UNION ALL SELECT day,kind,iif(kind='page',subject,''),'',sum(n),NULL,NULL,NULL,NULL
  FROM master_counts WHERE day BETWEEN ${since(60)} AND ${day} AND kind IN ('page','battle','player','signup')
  GROUP BY day,kind,iif(kind='page',subject,'')`;

@@ -71,6 +71,30 @@ test('Firebaseの本人確認、初回UIDの固定、再認証・失効・権限
  assert.equal((await call(e,body,'master',jwt(uid))).status,403);
  assert.equal(check.mock.callCount(),5);
 });
+test('管理者レポートはD1の複合SELECTの上限（5項）を超えない',()=>{
+ // Node's SQLite accepts larger compound queries than Workers D1.
+ for(const [section,queries] of Object.entries(reports)){
+  for(const [index,sql] of queries.entries()){
+   const joins=sql.match(/\b(?:UNION|INTERSECT|EXCEPT)\b/gi)??[];
+   assert.ok(joins.length<5,section+' query '+index+' exceeds the D1 compound SELECT limit');
+  }
+ }
+});
+test('利用者タブで同じ入口の全体順位と直接訪問順位を保ち、自動アクセスは別に返す',async()=>{
+ const db=makeDB();await setup(db);
+ db.sql.exec(`INSERT INTO master_counts VALUES
+  (date('now','+9 hours'),'flow','09D1card:dm01-101',2),
+  (date('now','+9 hours'),'flow','10O0card:dm01-101',3),
+  (date('now','+9 hours'),'flow','11O0card:dm01-102',1),
+  (date('now','+9 hours'),'botPage','Dreflection',4)`);
+ const res=await manage(db,{action:'read',section:'overview',page:0});
+ assert.equal(res.status,200);
+ const {sets}=await res.json(),flow=sets[3];
+ const entries=type=>flow.filter(r=>r.grouping===type).map(r=>[r.label,r.visits,r.direct,r.flaggedDirect]).sort();
+ assert.deepEqual(entries('entry'),[['dm01-101',5,2,null],['dm01-102',1,0,null]]);
+ assert.deepEqual(entries('directEntry'),[['dm01-101',5,2,2]]);
+ assert.deepEqual(entries('bot'),[['reflection',4,4,null]]);
+});
 test('管理者の7項目は旧ブラウザ履歴と非公開の識別子を使わない',async()=>{
  const db=makeDB();await setup(db);await ensure(db);
  db.sql.exec(`INSERT INTO activity VALUES(date('now','+9 hours'),'secret-one','guest','visit','guest'),
