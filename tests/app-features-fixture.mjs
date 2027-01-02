@@ -71,3 +71,5 @@ export * from '../dist/battle-enhancements.js';
 export {attackOverlayHTML} from '../dist/manual-ui.js';
 export {selectionProgressModel} from '../dist/selection-progress.js';
 export * from '../dist/duel-review.js';
+import {createHomeInstall} from '../dist/home-install.js';
+export const homeInstall = createHomeInstall({navigator:{},matchMedia:()=>({matches:false}),addEventListener(){},document:{querySelector:()=>null}});

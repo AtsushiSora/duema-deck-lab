@@ -1,0 +1,54 @@
+.home-install[hidden], .install-guide [hidden] { display:none!important }
+.home-install {
+  display:flex; align-items:center; margin:16px auto 0; max-width:46rem;
+  background:linear-gradient(110deg,#0a3835,#071d29 85%);
+  border:1px solid #518177; border-radius:14px; overflow:hidden;
+}
+.home-install button {
+  background:transparent; color:#9ccbc2; border:0; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; min-height:46px;
+}
+.home-install button:first-child {
+  flex:1; min-width:0; text-align:left; padding:12px 8px 12px 14px; gap:12px;
+}
+.home-install button:last-child { width:46px; flex:none; border-left:1px solid #ffffff28 }
+.home-install button:last-child svg { width:18px }
+.home-install button:focus-visible { outline:2px solid #8deedd; outline-offset:-4px; border-radius:12px }
+.home-install button:is(:hover,:active) { background:#7aeac010 }
+.home-install img,.install-identity img { border-radius:23%; flex:none; box-shadow:0 2px 6px #0004 }
+.home-install span { flex:1; min-width:0; overflow-wrap:anywhere; line-height:1.5 }
+.home-install strong { font-size:16px; color:#ffedbc }
+.home-install small,.install-identity small { display:block; font-size:12px; font-weight:500 }
+.home-install small { color:#cee0df }
+.home-install svg { flex:none }
+.install-guide { overflow-wrap:anywhere; line-height:1.55; text-align:left }
+.install-identity { display:flex; align-items:center; gap:12px; margin-bottom:14px }
+.install-identity strong { font-size:18px }
+.install-guide ol { list-style:none; padding:0; margin:0; counter-reset:step }
+.install-guide li {
+  display:flex; align-items:flex-start; gap:12px; padding:14px 0;
+  border-top:1px solid #809c9c4d; counter-increment:step;
+}
+.install-guide li>span {
+  display:grid; place-items:center; width:40px; height:40px; flex:none;
+  border-radius:11px; color:#096258; background:#d6f4eb;
+}
+.install-guide li strong { font-size:15px }
+.install-guide li strong::before { content:counter(step) ". "; font-variant-numeric:tabular-nums }
+.install-guide li p,.install-guide .install-note { margin:4px 0 0; font-size:13px; line-height:1.6; color:inherit }
+.install-guide .install-note { background:#7e9f9d20; padding:12px; border-radius:10px; font-size:12px }
+.install-guide .details-link { display:block; margin:10px auto 0; min-height:44px; white-space:normal; color:inherit }
+@media (max-width:360px) {
+  .home-install button:first-child { padding-left:10px; gap:8px }
+  .home-install button:first-child svg { display:none }
+  .home-install img { width:38px; height:38px }
+}
+
+.install-guide .install-tip { margin:0 0 12px; font-size:12px; line-height:1.55; color:inherit }
+@media (max-width:360px), (max-height:680px) {
+  .install-guide li { padding:9px 0; gap:8px }
+  .install-guide li>span { width:32px; height:32px }
+  .install-guide li strong { font-size:14px }
+  .install-guide li p { font-size:12px }
+  .install-identity { margin-bottom:10px }
+}

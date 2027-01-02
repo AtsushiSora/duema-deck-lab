@@ -1,3 +1,4 @@
+import {homeInstall} from './home-install.js?v=1';
 import {localReview} from './duel-review.js?v=0.722.143';
 import {bindDuelBoard,bindDuelOnline,duelPrefs,duelSettings,storeDuelPref,practicePicker,rememberPractice,rewindPractice,modeHeadline,unlockDuelSound,observeDuelFeedback} from './battle-enhancements.js?v=0.722.143';
 import {attackOverlayHTML} from './manual-ui.js';
@@ -772,7 +773,7 @@ function homeContinuations(resume,draft,cup){
  const primary=entries.shift();
  return `<section class="home-continue" aria-label="続きから遊ぶ">${primary}${entries.length?`<details data-fold="more-resume"><summary>ほかの続き・前回の設定（${entries.length}）</summary>${entries.join('')}</details>`:''}</section>`;
 }
-function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${showGuestDuel(accountState)?homeAccountInvite(accountState):''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${playShelf()}${firstDeckSave(accountState)?'<button class="btn full mt8" data-action="account-save">初めての保存　この端末のデッキをアカウントへ ›</button>':''}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
+function renderHome(){const cup=activeTournament(),resume=battle&&(!gameFinished(battle.state)||battle.state.phase==='rematch'),draft=readEditorDraft(appLocalStorage(),registry);shell(`<h1 class="dashboard-title">デュエマデッキラボ</h1>${homeContinuations(resume,draft,cup)}${releaseBannerHTML()}${!resume&&!draft&&!saved.lastMatch&&!career.games.length&&!cup?quickEntry():''}${showGuestDuel(accountState)?homeAccountInvite(accountState):''}${homeGuideLink()}<section class="dashboard-grid" aria-label="ホームのメニュー">${homeCard({title:'対戦する',note:'CPU・大会・オンライン',iconName:'battle',target:'duel',art:'battle',window:'40 303 400 380'})}${homeCard({title:'デッキ管理',note:'自分だけの40枚を作る',iconName:'decks',target:'decks',art:'decks',window:'501 303 400 380'})}${homeCard({title:'戦績・分析',note:'対戦の結果を振り返る',iconName:'analysis',target:'records',art:'records',window:'40 931 400 345'})}${homeCard({title:'アカウント',note:'ログイン・保存・プレイ時間',iconName:'account',target:'account',art:'account',window:'501 931 400 345'})}</section>${homeInstall.banner()}${playShelf()}${firstDeckSave(accountState)?'<button class="btn full mt8" data-action="account-save">初めての保存　この端末のデッキをアカウントへ ›</button>':''}<div class="dashboard-foot"><span>${icon('decks',17)}保存 <b>${saved.decks.length}</b>デッキ</span><span>${icon('battle',17)}対戦対応 <b>${fmt(battleCards.length)}</b>種類</span></div>${homeHelp()}${!accountState.user?homeIntro:''}`);showAnnouncement?.();masterMenu?.mount();}
 let offlineCategory='environment',offlineEvent='',book={},bookError='',enduranceBusy=false;
 try{book=readBook(appLocalStorage());}catch{bookError='連勝チャレンジの記録が読み込めません。端末の保存設定を確認してください。';}
 function chooseOfflineDeck(d){
@@ -3708,7 +3709,17 @@ document.addEventListener('click',async event=>{
  else if(action.startsWith('offline-')||action.startsWith('endurance-'))await offlineAction(action,id);
  else if(action.startsWith('arena-'))await arenaAction(action.slice(6),el.dataset.arg||'',el.dataset.id||'');
  else if(action==='close-dialog')closeDialog();
- else if(action==='install-help')showDialog('ホーム画面に追加','<p>iPhoneではSafariの共有メニューから「ホーム画面に追加」を選びます。AndroidではChromeのメニューから「ホーム画面に追加」または「アプリをインストール」を選びます。</p><p class="small">追加前に「デッキ管理」でバックアップを保存してください。アプリを開いたときに保存内容が別になる場合があります。対戦には通信環境を用意してください。</p><p><a href="https://support.apple.com/ja-jp/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">iPhoneの手順</a>　<a href="https://support.google.com/chrome/answer/6204307?co=GENIE.Platform%3DAndroid&amp;hl=ja" target="_blank" rel="noopener">Androidの手順</a></p>');
+ else if(action==='install-help')showDialog('ホーム画面に追加',homeInstall.guide());
+ else if(action==='install-start'){
+  const result=await homeInstall.start();
+  if(result==='guide'&&el.isConnected)showDialog('ホーム画面に追加',homeInstall.guide());
+  if(result==='accepted'&&dialog.open&&dialog.contains(el))closeDialog();
+ }
+ else if(action==='install-hide'||action==='install-show'){
+  const hide=action==='install-hide',persisted=homeInstall.setHidden(hide);
+  if(dialog.open)closeDialog();
+  toast((hide?'案内を非表示にしました。メニューから確認できます。':'トップの案内を再表示しました。')+(persisted?'':'この画面でのみ有効です。'));
+ }
  else if(action==='deck-backup')backupDecks();
  else if(action==='deck-restore')$('#deck-restore-file').click();
  else if(action==='lab-target'&&!edit){
