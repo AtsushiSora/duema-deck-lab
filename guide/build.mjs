@@ -197,6 +197,7 @@ const score=c=>evidence.get(c.id)?.length||0;
 const copies=c=>evidence.get(c.id)?.reduce((n,x)=>n+x.count,0)||0;
 cards.sort((a,b)=>score(b)-score(a)||copies(b)-copies(a));
 const featured=cards.filter(score);
+const frequent=new Set(featured.slice(0,50).map(c=>c.id));
 import {combos,swaps} from './pairs.mjs';
 const matchups=buildMatchups(cards,strategyDetails,tagsFor,new Set(eligible.map(c=>c.id)));
 const pairBlocks=new Map();
@@ -231,7 +232,7 @@ const coverageList='<h2>公式の大会リストに掲載されたほかのカ�
   }).join('');
 render('/cards/events/','大会デッキの採用カード一覧',
   `大会デッキ${records.length}件に入った${featured.length}種類を採用件数順に紹介。各カードから採用枚数や組み合わせを確認できます。`,
-  `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。記録の確認日　<time datetime="${recordDate}">${recordDate}</time>。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}${coverageList}`);
+  `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a>　<a href="/decks/practice/">大会・新弾の40枚でCPU対戦 →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。記録の確認日　<time datetime="${recordDate}">${recordDate}</time>。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}${coverageList}`);
 // Keep ad markup out of the search index and the shopping list.
 const catalogRows=defaultCatalog(cards);
 const catalogPositions=new Map(catalogRows.map((card,i)=>[card.id,i]));
@@ -413,9 +414,13 @@ const trialFor=trialBuilder(registry);
 function trialLink(id){
   const row=trialFor(id),adopted=practiceDecks.get(id);
   const recipe=adopted?'<a href="'+adopted.path+'">《'+e(adopted.name)+'》で'+adopted.count+'枚採用 ・ 40枚を見る →</a>':'';
-  if(!row)return recipe;
   const matchup=adopted?matchLibrary.find(d=>adopted.path==='/decks/practice/'+d.id+'/'):null;
-  const opponent=matchup?transfer(matchup.name,matchup.cards).match(/href="([^"]+\/#versus=[^"]+)"/)?.[1]:'';
+  const actions=matchup?transfer(matchup.name,matchup.cards):'';
+  if(!row){
+    const play=actions.match(/href="([^"]+\/#play=[^"]+)"/)?.[1];
+    return play?'<aside class="trial-cta"><a class="btn" href="'+play+'">採用デッキでCPU対戦 →</a><small>'+recipe+'</small></aside>':recipe;
+  }
+  const opponent=actions.match(/href="([^"]+\/#versus=[^"]+)"/)?.[1];
   const note=row.base?'体験用に「'+row.base+'」の一部を入れ替えています。':'「'+row.deck.name+'」を使います。';
   return '<aside class="trial-cta"><a class="btn" href="'+origin+'/#trial='+encodeURIComponent(id)+'">このカードでCPU対戦 →</a><small>'+row.copies+'枚入り・ログイン不要<br>'+e(note)+'</small>'+recipe+
     (opponent?'<a class="more" href="'+opponent+'">《'+e(adopted.name)+'》を相手に練習 →</a>':'')+'</aside>';
@@ -534,8 +539,10 @@ function detail(c){
   const focus=lessons[id]?lessons[id][0].replace(/([^？])$/,'$1。')+lessons[id][1].split('。')[0]+'。':
     example?example+'採用。':practice?practice.name+'で'+practice.count+'枚採用。':together||adoption||keywordNote;
   const intent=versions.length>1?'収録番号'+versions.length+'種類の'+(illustrated>1?'絵柄と':'')+'購入先を比較。':'収録番号は'+ident+'。';
-  const description=name+'（'+stats+'）。'+focus+(partner&&!focus.includes(byID.get(partner).name)?'《'+byID.get(partner).name+'》との組み合わせも紹介。':'')+intent+'使い方と購入先を確認できます。';
-  render(cardPath(id),name+(prints.length?'':'（'+ident+'）')+'｜'+topics,
+  const ranked=frequent.has(id);
+  const spotlight=ranked?'大会デッキ'+examples.length+'件で計'+copies(c)+'枚採用。':'';
+  const description=name+'（'+stats+'）。'+spotlight+focus+(partner&&!focus.includes(byID.get(partner).name)?'《'+byID.get(partner).name+'》との組み合わせも紹介。':'')+intent+'使い方と購入先を確認できます。';
+  render(cardPath(id),name+(prints.length?'':'（'+ident+'）')+'｜'+topics+(ranked&&!topics.includes('大会')?'・大会採用枚数':''),
     description,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <div class="edition-actions">
@@ -556,7 +563,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${trialLink(id)}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${situation(id)}${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${ranked?'<a class="browse" href="#adoptions">'+e(spotlight)+' 採用例を見る ↓</a>':''}${trialLink(id)}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${situation(id)}${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -604,7 +611,7 @@ render(listPath,'不足カード・購入リスト','必要な枚数と手持ち
   <script type="application/json" id="swap-data">${JSON.stringify(swaps).replaceAll('<','\\u003c')}</script>
   ${cardImages.size?'<small>PR　楽天市場の商品画像やボタンを通じて購入すると、当サイトに報酬が入る場合があります。</small>':''}
   <div id="shopping"  data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
-  <section class="box deck-kit"><h2>デッキを持ち歩くなら</h2><p>40枚に予備を足してスリーブの枚数を確認。二重スリーブなら、ケースの収納枚数にも余裕を持たせましょう。</p>
+  <section class="box deck-kit"><h2>デッキを持ち歩くなら</h2><p data-kit-note>40枚に予備を足してスリーブの枚数を確認。二重スリーブなら、ケースの収納枚数にも余裕を持たせましょう。</p>
   <a href="${paths[2]}">スリーブのサイズを確認 →</a>　<a href="${paths[3]}">ケースの容量を確認 →</a></section>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>

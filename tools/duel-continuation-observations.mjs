@@ -62,6 +62,13 @@ export function continuationExpectation(s,a,e){
     if(n.op!=='g34_NightmareOrder1651')return false;
     assert.equal(n.owner,q);assert.deepEqual(n.selected,selected);
     assert.ok(n.refs.length&&n.refs.every(r=>r.p===q&&keys.includes(r.uid)));
+    assert.equal(new Set(ids(n.refs)).size,n.refs.length);
+    for(const r of n.refs){
+     const before=selected.flatMap(x=>x.refs).find(x=>x.uid===r.uid);
+     assert.equal(r.serial,before.serial+1);
+     assert.equal(at('g34Holding',r.uid,q)?.zoneSerial,r.serial);
+    }
+    assert.deepEqual(n.remaining,n.refs);
     keys.forEach((k,i)=>{
      assert.ok(!at('shields',k,q));
      const zoneName=n.refs.some(r=>r.uid===k)?'g34Holding':'grave';

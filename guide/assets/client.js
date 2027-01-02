@@ -573,6 +573,14 @@ if(picker){
   }
   change();
   if(Object.keys(products).length)watchQuotes(refreshPrice);
+  // Raise the existing trial in search landings without adding a second CTA.
+  try{
+    const host=new URL(document.referrer).hostname;
+    if(/^(?:www\.)?google\.(?:co\.jp|com)$|(?:^|\.)bing\.com$/i.test(host)){
+      const trial=document.querySelector('.stats .trial-cta');
+      if(trial)trial.parentElement.prepend(trial);
+    }
+  }catch{/* A direct visit has no referrer. */}
   initReading(picker);
   import('./collection.js').then(m=>m.initCounter(picker),()=>{
     const note=document.createElement('small');
@@ -775,6 +783,8 @@ if(budget){
   calculate();
 }
 
+const recipeLinks=document.querySelectorAll('a[href^="/decks/list/"][href*="#"]');
+if(recipeLinks.length)import('./shopping.js').then(m=>m.initDeckNeeds([...recipeLinks].filter(a=>!a.childElementCount&&a.hash&&a.textContent.includes('不足')))).catch(()=>{});
 if(get('shopping')){
   try{
     const {startList}=await import('./shopping.js');

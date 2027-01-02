@@ -14,19 +14,41 @@ export function alternativesFor({id,card,missing},manual,lookup=quoteFor){
    .map(p=>({...p,saving:selected&&!selected.out&&selected.price&&p.price?(selected.price-p.price)*missing:null}));
 }
 
-export function compareOptions(row,manual,swaps,index,offers=alternativesFor(row,manual)){
+// Build a single index per inventory snapshot, not a full catalog scan per missing card.
+const ownedSuggestions=new WeakMap();
+function suggestion(card,index,spare,owned){
+  if(!card.type||!card.civ||!/^\d+$/.test(card.cost))return;
+  const key=c=>[c.civ,c.cost,c.type].join('|');
+  if(!ownedSuggestions.has(spare)){
+    const candidates=new Map();
+    if(Object.keys(spare).length)for(const x of index.values()){
+      const k=key(x);
+      if(!candidates.has(k)&&owned(x)>0)candidates.set(k,x);
+    }
+    ownedSuggestions.set(spare,candidates);
+  }
+  return ownedSuggestions.get(spare).get(key(card));
+}
+export function compareOptions(row,manual,swaps,index,offers=alternativesFor(row,manual),spare={}){
   if(!row.missing)return '';
   const id=row.card.id;
   const choices=offers.slice(0,5).map(({print,price,saving,shop})=>
     `<p><a href="${cardPath(id)}?print=${encodeURIComponent(print)}">${e(print.toUpperCase())}</a>　${e(shop)}　${price?yen(price)+'/枚':'単価未確認'}${saving>0?'（'+row.missing+'枚で'+yen(saving)+'安い）':''}</p>`);
+  const owned=card=>[card.id,...card.prints].reduce((n,id)=>n+(spare[id]||0),0);
   const others=swaps.filter(([a,b])=>a===id||b===id).map(([a,b,label,why])=>{
     const other=index.get(a===id?b:a);
+    if(!other)return "";
     const [offer]=alternativesFor({card:other,id:null,missing:1},manual);
     const href=printingPath(other.id,offer?.print);
-    return `<p>${e(label)}　<a href="${href}">${e(other.name)}</a>　${offer?.price?yen(offer.price)+'/枚から':'価格未確認'}<small>${e(why)}</small></p>`;
+    const have=owned(other);
+    return `<p>${have?'<b>所持 '+have+'枚</b>　':''}${e(label)}　<a href="${href}">${e(other.name)}</a>　${offer?.price?yen(offer.price)+'/枚から':'価格未確認'}<small>${e(why)}</small></p>`;
   });
+  if(!others.length){
+    const match=suggestion(row.card,index,spare,owned);
+    if(match&&match.id!==id)others.push(`<p>手持ちから比較　<a href="${printingPath(match.id)}">${e(match.name)}</a>（所持 ${owned(match)}枚）<small>文明・コスト・種類が同じ候補です。能力やデッキの使用制限は個別にご確認ください。</small></p>`);
+  }
   if(!choices.length&&!others.length)return '';
-  return `<details><summary>別の絵柄・代替候補を見る</summary>${choices.join('')}${others.join('')}<small>価格は確認分のみ、送料別です。役割の近いカードは効果や使用条件が異なります。</small></details>`;
+  return `<details><summary>別の絵柄・代替候補を見る</summary>${choices.join('')}${others.join('')}<small>価格は確認分のみ、送料別です。候補ごとに効果や使用条件を確認してください。</small></details>`;
 }
 
 export function shopCode({id,card},lookup=quoteFor){

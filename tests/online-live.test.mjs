@@ -268,3 +268,18 @@ test('a second tap during an ambiguous move performs only a reconciliation read 
  await h.start();await h.client.move(0);await h.client.move(0);assert.equal(h.posts,1);assert.equal(h.reads,2);
  h.room={...h.room,revision:1};await h.client.refresh();assert.equal(h.client.getState().room.revision,1);h.client.dispose();
 });
+
+test('empty create acknowledgement and a second tap recover the session without creating twice',async()=>{
+ const h=harness({fetcher:(h,_,opt)=>opt.method==='POST'?reply(null):reply(h.room)});
+ await h.start();await h.client.create([]);await h.client.create([]);
+ assert.equal(h.posts,1);assert.equal(h.reads,2);assert.equal(h.client.getState().room.code,h.room.code);h.client.dispose();
+});
+test('reject a partial charge snapshot with the same card still in hand',async()=>{
+ const h=harness(),own={handCount:1,hand:[{uid:'x'}],mana:[],grave:[],battle:[],deckCount:27,shieldCount:5};
+ const rival={...own,hand:[]};
+ h.room={...h.room,game:{players:[own,rival]}};await h.start();
+ h.room={...h.room,revision:1,game:{players:[{...own,mana:own.hand},rival]}};
+ await h.client.refresh();assert.equal(h.client.getState().room.revision,0);
+ h.room={...h.room,game:{players:[{...own,hand:[],handCount:0,mana:own.hand},rival]}};
+ await h.client.refresh();assert.equal(h.client.getState().room.revision,1);h.client.dispose();
+});

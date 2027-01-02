@@ -112,7 +112,7 @@ export function counter(storage,send,guide=false,referrer=()=>document.referrer,
     return (locks?.request?locks.request(countedDay,()=>record(data,game)):record(data,game)).catch(()=>{});
    }
    if(kind==='signup'&&!guide&&subject==='google')return Promise.resolve(send({kind,subject})).catch(()=>{});
-   if(!['battle','card','search','item','deck','victory','loss','streak','error','guideExit'].includes(kind)||
+   if(!['battle','card','search','item','deck','victory','loss','streak','error','guideExit','buyView','buyClick'].includes(kind)||
      typeof subject!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(subject))return;
    const extra=guide&&kind==='guideExit'&&area?{area,...(topic?{context:topic}:{})}:{};
    return Promise.resolve(send({kind,subject,...extra})).catch(()=>{});
@@ -155,6 +155,37 @@ export function visitSource(referrer){
   return 'other';
  }catch{return 'direct'}
 }
+// A placement contributes at most one impression and one click per page.
+export function observeBuyButtons(doc,count){
+ const seen=new Set(),clicked=new Set();
+ const slot=a=>a.id==='quick-product'?'top':a.id==='product'?'detail':a.matches?.('.buy-row .store-link')?'list':null;
+ const show=key=>{if(key&&!seen.has(key)){seen.add(key);count('buyView',key)}};
+ const click=a=>{
+  const key=slot(a);
+  if(!key||clicked.has(key)||!observer)return;
+  show(key);clicked.add(key);count('buyClick',key);
+ };
+ let observer;
+ if(typeof IntersectionObserver==='function'){
+  observer=new IntersectionObserver(rows=>{
+   if(doc.visibilityState!=='visible')return;
+   for(const r of rows)if(r.isIntersecting&&r.intersectionRatio>=.5&&r.target.href){
+    show(slot(r.target));observer.unobserve(r.target);
+   }
+  },{threshold:.5});
+  const scan=()=>{
+   observer.disconnect();
+   if(doc.visibilityState==='visible')for(const a of doc.querySelectorAll('#quick-product,#product,.buy-row .store-link')){
+    if(!seen.has(slot(a)))observer.observe(a);
+   }
+  };
+  scan();
+  doc.addEventListener('visibilitychange',scan);
+  const basket=doc.getElementById('shopping');
+  if(basket&&typeof MutationObserver==='function')new MutationObserver(scan).observe(basket,{childList:true});
+ }
+ return click;
+}
 export function setupGuide(){
  directContact();
  const count=tracking(true);
@@ -170,6 +201,7 @@ export function setupGuide(){
   if(card)count('card',card);
  }
  document.addEventListener('visibilitychange',visible);visible();
+ const buyClick=observeBuyButtons(document,count);
  const exits=new Set();
  function exit(kind){
   if(exits.has(kind))return;
@@ -185,7 +217,7 @@ export function setupGuide(){
   const row=link.closest('.result-row'),id=row?.querySelector('.bookmark')?.dataset.card;
   if(id&&link.matches('#results a.tile')&&document.querySelector('#filters [name=q]')?.value.trim())count('search',id);
   if(/^(?:hb|hbb|afl|item|search)\.(?:afl\.)?rakuten\.co\.jp$/.test(link.hostname)){
-   exit('shop');
+   buyClick(link);exit('shop');
    const product=link.closest('[data-sku]')?.dataset.sku||link.closest('[data-photo]')?.dataset.photo||
     link.closest('.spot')?.querySelector('[data-card]')?.dataset.card||
     (card&&document.getElementById('edition')?.value)||id||card||link.closest('[data-id]')?.dataset.id;

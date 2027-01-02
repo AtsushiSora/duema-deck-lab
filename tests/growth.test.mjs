@@ -169,3 +169,10 @@ test('guide consent is separate, removable and limited to one source-free aggreg
  assert.equal(db.prepare(read('activity-report.sql').split(';')[0]).get().matches,0);
  db.close();
 });
+
+test('result text invites the same mode and excludes names, cards and room data',async()=>{
+ const {resultPostText}=await import('../dist/result-share.js');
+ const text=resultPostText({label:'オンライン対戦',score:'勝利',caption:'6ターンで決着',name:'secret',code:'hidden',hand:['private']},'#start=online');
+ assert.match(text,/オンライン対戦.*勝利.*6ターン.*\n友達.*#デュエマ/);
+ assert.doesNotMatch(text,/secret|hidden|private/);
+});

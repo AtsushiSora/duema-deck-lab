@@ -76,7 +76,9 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    if(account!==identity||(!lobby&&generation!==epoch))throw new DOMException('Aborted','AbortError');
    // The live listener may advance while authentication is in flight.
    // No POST has left yet. Reconcile by reading instead of sending an old tap.
-   if(!lobby&&Number.isSafeInteger(body?.revision)&&live?.code===body.code&&live.revision>body.revision)
+   const command=body?.op==='arena'?body.command:body;
+   if(!lobby&&Number.isSafeInteger(command?.revision)&&
+      (suspended||live?.code===command.code&&live.revision>command.revision))
     throw Object.assign(Error('相手の操作を受信しました。盤面を更新します。'),{status:409});
    const entering=['create','join'].includes(body?.op)||(body?.op==='arena'&&['host','join','random','ranked','invite','rematch'].includes(body.task));
    const nickname=normalizeNickname(getNickname());
@@ -123,6 +125,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    // Treat ambiguous replies like a lost response; never retry the mutation.
    if(body&&Number.isSafeInteger(body.revision)&&(!room||room.code!==body.code||!Number.isSafeInteger(room.revision)||room.revision<=body.revision))
     throw Object.assign(Error('操作後の盤面を確認できません。'),{missingReply:true});
+   if(body?.op==='create'&&(!room||!room.code||room.seat!==0||!['waiting','playing'].includes(room.phase)))
+    throw Object.assign(Error('作成したルームを再確認しています。'),{missingReply:true});
    if(body?.op==='join'&&(!room||room.code!==body.code))
     throw Object.assign(Error('参加したルームを再確認しています。'),{missingReply:true});
    const previous=state.room,same=!!room&&previous?.code===room.code;
@@ -138,11 +142,17 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
         (!Array.isArray(p.hand)||p.hand.length!==(room.seat===i?p.handCount:0)))return false;
      if((p.shieldGroups!==undefined||same&&previous.game?.players?.[i]?.shieldGroups)&&
         (!Array.isArray(p.shieldGroups)||p.shieldGroups.length!==p.shieldCount))return false;
-     for(const x of p.battle){
-      if(!x)return false;
-      if(x.uid==null||x.hidden||x.faceDown||x.sealed)continue;
-      if(visible.has(x.uid))return false;
-      visible.add(x.uid);
+     // A card cannot be in two visible zones or controlled by two seats at once.
+     for(const zone of ['hand','mana','grave','battle']){
+      const cards=p[zone];
+      if(cards===undefined&&(!same||previous.game?.players?.[i]?.[zone]===undefined))continue;
+      if(!Array.isArray(cards))return false;
+      for(const x of cards){
+       if(!x)return false;
+       if(x.uid==null||x.hidden||x.faceDown||x.sealed)continue;
+       if(visible.has(x.uid))return false;
+       visible.add(x.uid);
+      }
      }
      return true;
     };
@@ -170,7 +180,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
    if(body&&room?.phase==='playing'&&notifiedRevision(room.code)>room.revision){
     needsResume=true;if(live)live.pending=false;
    }
-   if(body&&needsResume&&room?.phase==='playing'){
+   if(body&&needsResume&&['waiting','playing'].includes(room?.phase)){
     state.feedback=updateOnlineFeedback(previous,room,state.feedback);state.room=room;
     needsFull=true;verifiedRules=false;state.connected=false;state.retry=null;
     state.transport={phase:active?'connecting':'paused'};
@@ -214,7 +224,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;
   suspended=!value;
-  if(!active&&state.room?.phase==='playing'){
+  if(!active&&['waiting','playing'].includes(state.room?.phase)){
    needsFull=needsResume=true;verifiedRules=false;
    state.connected=false;state.transport={phase:'paused'};
   }
@@ -229,8 +239,8 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
  let submitting=null;
  const mutation=async(op,body={})=>{
   const generation=epoch,who=identity;
-  if(!who||suspended&&state.room?.phase==='playing'||state.busy||submitting?.epoch===generation)return null;
-  if(unconfirmedOp&&Number.isSafeInteger(body.revision)){
+  if(!who||suspended&&['waiting','playing'].includes(state.room?.phase)||state.busy||submitting?.epoch===generation)return null;
+  if(unconfirmedOp){
    // A tap on an unconfirmed board can request reconciliation only.
    if(!reading&&state.retry?.automatic!==false)await refresh();
    return null;
@@ -242,7 +252,7 @@ export function createOnlineClient({getToken,getHonor=()=>null,getAvatar=()=>nul
     await refresh();
     if(generation!==epoch||who!==identity||!state.connected||!verifiedRules)return null;
    }
-   if(suspended&&state.room?.phase==='playing'||'revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
+   if(suspended&&['waiting','playing'].includes(state.room?.phase)||'revision' in body&&(body.code!==state.room?.code||body.revision!==state.room?.revision))return null;
    // A notification can precede its queued GET or arrive during the GET.
    // Do not let a tap cancel that read and POST an already stale action.
    if(Number.isSafeInteger(body.revision)&&live&&live.code===body.code&&live.revision>body.revision)return null;

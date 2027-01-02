@@ -103,3 +103,22 @@ test('only a contiguous online revision can flash a new public effect, once',()=
  run(7,{signal:'trigger'});sync(root,'room',null);
  assert.deepEqual(seen,['ブロック','S・トリガー発動']);
 });
+
+test('public departures, destruction and effects have distinct cues, once, with no hidden movement',()=>{
+ const g=start(),o=observer();g.turn=3;
+ const x={uid:1,cardId:'a'},y={uid:2},z={uid:3,hidden:true};
+ const p=g.players[0];p.battle=[x,y,z];o.run(g);
+ p.grave=[p.battle.shift()];g.log.push({type:'leave',player:0,cardId:'a',destroyed:true});
+ g.actions++;o.run(g);o.run(g);
+ p.mana=[p.battle.shift()];g.actions++;o.run(g);
+ p.hand=[p.battle.shift()];g.actions++;o.run(g);
+ g.log.push({type:'ability'});g.actions++;o.run(g);o.run(null);
+ assert.deepEqual(o.seen,['destroy','move','ability']);
+});
+test('single targetless optional passes avoid a second panel during attacks only',()=>{
+ for(const kind of ['skipDragonTap','skipFight','skipDeploy']){
+  const a={kind,id:4},model=(actions,extra)=>nextActionPromptModel({human:true,decision:true,phase:'attack',actions,...extra});
+  assert.equal(model([a]).passIndex,4);
+  for(const m of [model([a],{tutorial:true}),model([a],{phase:'main'}),model([a,{kind:'play'}]),model([{...a,uid:'x'}])])assert.equal(m.passIndex,undefined);
+ }
+});

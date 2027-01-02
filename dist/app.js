@@ -3,7 +3,7 @@ import {bindDuelBoard,bindDuelOnline,duelPrefs,duelSettings,storeDuelPref,practi
 import {attackOverlayHTML} from './manual-ui.js';
 import {selectionProgressModel} from './selection-progress.js';
 import {createMatchEffects} from './duel-presentation.js?v=0.722.145';
-import {resultFields,resultImage,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach3';
+import {resultFields,resultImage,resultPostText,xIntent,lineIntent,simulationFields,recipeImage,publicPost} from './result-share.js?v=reach4';
 import {onlineRecordsHTML,onlineReceipt,publicReportDraft,arenaUsage} from './online-insights.js?v=0.722.145';
 import {matchMode,measurementGate,onlineOpening} from './growth.js?v=reach6';
 import {homeNotice,tracking,streakGroup,registrationGate} from './insights.js?v=11';
@@ -254,7 +254,7 @@ function startManagement(metrics){
   }
   if(masterMenu){void masterMenu.identity(who);return}
   if(!who||pending)return;
-  pending=import('./master.js?v=16').then(({createMaster})=>{
+  pending=import('./master.js?v=17').then(({createMaster})=>{
    masterMenu=createMaster({diagnosticCounts,token:()=>accountClient.getIdToken(),waiting,resolveName,onAccess});
    sync();
   }).catch(()=>{pending=null});
@@ -569,7 +569,7 @@ function shell(html){
   observeDuelFeedback(remote?onlineState.room?.code:battle,currentGame,remote?onlineState.room:null,appLocalStorage());
   matchEffects(root,remote?onlineState.room?.code:battle,currentGame,{
    avatars:()=>remote?roomAvatars(onlineState.room,activeProfile()):battle?.spectator?null:[activeProfile(),{icon:'king'}],
-   online:remote,revision:remote?onlineState.room?.revision:0,seat:mySeat,lookup:battleCard,
+   online:remote,spectator:!remote&&!!battle?.spectator,revision:remote?onlineState.room?.revision:0,seat:mySeat,lookup:battleCard,
    event:remote&&onlineState.feedback?.revision===onlineState.room?.revision?
     onlineState.feedback?.items?.findLast(x=>x.action):null,
    streak:!remote&&!!battle?.enduranceResult?.record,skip:restoringPage||!!(!remote&&battle?.practiceScenario)
@@ -2865,7 +2865,7 @@ function shareScore(streak=false){
  if(era&&s.winner===0&&characterEraCleared(era,saved.heroProgress,saved.manualResults)){
   fields.label='レジェンドデュエル';fields.score='制覇';fields.caption=allLegendsCleared()?'全シリーズ・全員撃破':era.label+'・全員撃破';
  }
- shareGraphic(fields,streak||battle?.endurance&&!room?'#start=endurance':era?'#start=legend':'#quick-cpu');
+ shareGraphic(fields,streak||battle?.endurance&&!room?'#start=endurance':era?'#start=legend':room?'#start=online':'#quick-cpu');
 }
 async function imageCode(link){
  try{return await (await import('./deck-qr.js')).qrMatrix(link);}
@@ -2883,8 +2883,8 @@ async function shareGraphic(fields,route,portrait=null){
   data=resultImage(fields,{...portrait,image:null},code);
   portrait.image=null;
  }
- const text='デュエマデッキラボ｜'+fields.label+'　'+fields.score+'！ '+fields.caption+(route==='#start=endurance'?' 同じデッキで何連勝できる？ #デュエマ':'');
- const kind=portrait?'profile':route==='#start=endurance'?'streak':route==='#start=legend'?'legend':route==='#start=auto'?'auto':'result';
+ const text=resultPostText(fields,route,!!portrait);
+ const kind=portrait?'profile':route==='#start=endurance'?'streak':route==='#start=legend'?'legend':route==='#start=auto'?'auto':route==='#start=online'?'online':'result';
  const intent=xIntent(text,publicPost(url,kind));
  const withDeck=route==='#start=auto'?activeRun?.deck:view==='manual'&&!battle?.spectator?battle?.decks?.[0]:null;
  showDialog(portrait?'プレイヤーカード':'結果をシェア',`<img style="width:100%;border-radius:12px" id="result-preview" alt="${esc(text)}" src="${data}">
@@ -2898,7 +2898,20 @@ async function shareGraphic(fields,route,portrait=null){
   try{await navigator.clipboard.writeText(text+'\n'+url);toast(portrait?'紹介文をコピーしました':'結果をコピーしました');}
   catch{copy.textContent=text;}
  };
- offerImageShare(document.getElementById('result-preview'),data,'decklab-result.png',text,url);
+ const preview=document.getElementById('result-preview');
+ if(!portrait&&preview&&typeof ClipboardItem==='function'&&navigator.clipboard?.write){
+  const copyImage=document.createElement('button');
+  copyImage.type='button';copyImage.className='btn';copyImage.textContent='画像をコピー';
+  copyImage.onclick=async()=>{
+   try{
+    const bytes=Uint8Array.from(atob(data.split(',')[1]),c=>c.charCodeAt(0));
+    await navigator.clipboard.write([new ClipboardItem({'image/png':new Blob([bytes],{type:'image/png'})})]);
+    toast('Xの投稿欄に貼り付けられます');
+   }catch{toast('画像を保存して添付してください')}
+  };
+  copy?.after(copyImage);
+ }
+ offerImageShare(preview,data,'decklab-result.png',text,url);
 }
 function offerImageShare(preview,data,filename,text,url){
  if(!preview||!navigator.share||!navigator.canShare)return;
@@ -3841,7 +3854,7 @@ document.addEventListener('click',async event=>{
   try{await navigator.clipboard.writeText(url);toast('招待リンクをコピーしました')}
   catch{showDialog('招待リンク',`<div class="link-box">${esc(url)}</div>`)}
  }
- else if(action==='online-copy-code'||action==='online-copy-link'){const code=onlineState.room?.code;if(code){const text=action==='online-copy-code'?code:location.origin+location.pathname+'?view=online&room='+code;try{await navigator.clipboard.writeText(text);toast('コピーしました');}catch{showDialog('招待コード',`<div class="link-box">${esc(text)}</div><p class="small">長押ししてコピーしてください。</p>`);}}}
+ else if(action==='online-copy-code'||action==='online-copy-link'){if(!onlineActionContextMatches(el)||onlineState.room?.phase!=='waiting'||onlineState.room.seat!==0)return;const code=onlineState.room.code;if(code){const text=action==='online-copy-code'?code:location.origin+location.pathname+'?view=online&room='+code;try{await navigator.clipboard.writeText(text);toast('コピーしました');}catch{showDialog('招待コード',`<div class="link-box">${esc(text)}</div><p class="small">長押ししてコピーしてください。</p>`);}}}
  else if(action==='manual-next-step'||action==='manual-next-attacker'){
   if(!manualNextPromptMatches(el)||!manualUI.nextActionMenu||battle.state.decision)return;
   const s=battle.state,actions=getLegalActions(s);

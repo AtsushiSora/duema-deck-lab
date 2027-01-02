@@ -7,6 +7,12 @@ export function resultFields({streak,winner,turn,mode}){
   caption:run?'自己ベストを更新しよう':turn+'ターンで決着'
  };
 }
+export function resultPostText({label,score,caption},route,portrait=false){
+ const text='デュエマデッキラボ｜'+label+'　'+score+'！ '+caption;
+ if(portrait)return text;
+ const invite=({'#start=endurance':'同じデッキで何連勝できる？','#start=legend':'次はどのシリーズに挑む？','#start=online':'友達を誘ってオンライン対戦。','#start=auto':'デッキの相性を試してみよう。'})[route]||'登録なしでCPU対戦に挑戦！';
+ return text+'\n'+invite+' #デュエマ';
+}
 function drawPortrait(c,{symbol,profile,image}){
  const rim=c.createLinearGradient(760,180,1050,445);
  const palette=({rainbow:['#ff6882','#ffc74c','#43ffae','#53ccff','#c477ff'],platinum:['#83c6ff','#fff','#87fcee','#fff'],gold:['#fff0b3','#bf8229'],flame:['#ff4233','#ffda55'],bronze:['#ebae85','#a46240']})[profile.frame]||['#fff','#92a9c2'];
@@ -62,7 +68,11 @@ export function resultImage(fields,portrait=null,code=null){
  line('デュエマデッキラボ',80,110,40,'#ffdc92',600);
  line(fields.label,80,222,48,'#b8e6de',590);
  line(fields.score,73,400,portrait?90:156,'#ffdf99',600);
- line(fields.caption,82,538,38,'#ffffff',600);
+ line(fields.caption,82,portrait?538:500,38,'#ffffff',600);
+ if(!portrait){
+  line('#デュエマデッキラボ',82,564,27,'#a2e8d4',575);
+  if(code)line('スマホで遊ぶ ↑',820,509,21,'#ffdc92',250);
+ }
  line('duema-deck-lab.com',742,538,32,'#b8e6de',370);
  return canvas.toDataURL('image/png');
 }

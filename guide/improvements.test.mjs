@@ -632,3 +632,17 @@ test('月間目標は紹介サイト全体のPVと同期間の楽天集計だけ
  assert.throws(()=>summary({...config,views:{...range,total:76,file:'top.csv'}}));
  assert.throws(()=>summary({...config,views:{...range,total:-2}}));
 });
+
+test('デッキ別の購入リンクは同名絵柄を重複して消費せず、完全一致とリストの調整も尊重する',async()=>{
+ const {deckNeed}=await import('./assets/shopping.js');
+ const cards=[{id:'a',prints:['b','c']}],hash='#a:2,b:1';
+ assert.deepEqual(deckNeed(cards,hash,{b:1,c:1},false),{count:1,types:1});
+ assert.deepEqual(deckNeed(cards,hash,{b:1,c:1},true),{count:2,types:1});
+ assert.equal(deckNeed(cards,hash,{},true,{a:2,b:1}).count,0);
+ const {compareOptions}=await import('./assets/options.js');
+ const one={id:'fire',name:'A',cost:'2',civ:'火',type:'呪文',prints:[]};
+ const two={...one,id:'water',name:'B',civ:'水'},three={...one,id:'other',name:'C'};
+ const index=new Map([one,two,three].map(x=>[x.id,x]));
+ const html=compareOptions({card:one,id:'fire',missing:1},{},[],index,[],{water:1,other:2});
+ assert.match(html,/所持 2枚/);assert.doesNotMatch(html,/water/);
+});

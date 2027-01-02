@@ -48,7 +48,8 @@ for(const p of [0,1]){
   const check=select(s,task,ref(b));
   other.g34Holding=other.shields.splice(0,2);
   for(const x of other.g34Holding)x.zoneSerial=1;
-  s.decision.task={op:'g34_NightmareOrder1651',source:task.source,p,owner:q,remaining:[a,b].map(x=>({p:q,uid:x.uid,serial:1}))};
+  const refs=[a,b].map(x=>({p:q,uid:x.uid,serial:1}));
+  s.decision.task={...task,op:'g34_NightmareOrder1651',owner:q,selected:[ref(a),ref(b)],refs,remaining:refs,order:[q],index:0};
   check();
   b.zoneSerial=2;
   assert.throws(check,assert.AssertionError);

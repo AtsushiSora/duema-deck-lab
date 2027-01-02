@@ -223,6 +223,38 @@ export function storeLink(card,id){
   return `<a class="btn store-link" href="${e(product)}" target="_blank" rel="noopener noreferrer" aria-label="${e(card.name)}（${e(numberFor(card,id))}）を${url?'楽天市場で見る':'楽天市場で検索'} ↗">${productLabel(url)}</a>`;
 }
 
+// Use the same edition preference and per-list overrides as the shopping page.
+export function deckNeed(cards,hash,items,exact,manual=null){
+  const rows=listRows(cards,hash);
+  const owned=manual??allocate(rows,items,!exact);
+  const todo=shortages(rows,owned).filter(r=>r.missing);
+  return {count:todo.reduce((n,r)=>n+r.missing,0),types:new Set(todo.map(r=>r.card.id)).size};
+}
+export function initDeckNeeds(links){
+  if(!links.length)return;
+  const original=new Map([...links].map(a=>[a,a.textContent]));
+  let version=0;
+  async function paint(){
+    const current=++version;
+    for(const [a,text] of original)a.textContent=text;
+    try{
+      const items=inventory(),exact=readEstimate().exact;
+      const requests=[...links].map(a=>[a,sessionStorage.getItem('shopping:collection:'+a.hash)??sessionStorage.getItem('shopping:'+a.hash)]);
+      if(!Object.keys(items).length&&!requests.some(([,saved])=>saved))return;
+      const cards=await catalogData();
+      if(current!==version)return;
+      for(const [a,saved] of requests){
+        try{
+          const need=deckNeed(cards,a.hash,items,exact,JSON.parse(saved));
+          a.textContent=need.count?'不足 '+need.types+'種類・'+need.count+'枚の購入先を見る →':'全枚数所持 · 内訳を確認 →';
+        }catch{/* Leave the original link available. */}
+      }
+    }catch{/* Storage and catalog access are optional. */}
+  }
+  window.addEventListener('pageshow',event=>{if(event.persisted)paint()});
+  window.addEventListener('storage',event=>{if(!event.key||event.key===storageKey)paint()});
+  paint();
+}
 export async function startList(root){
   let cards,byShop=false,refreshPrices=()=>{},refreshStock=()=>{};
   const manual=readPrices(),fees=new Map();
@@ -310,7 +342,9 @@ export async function startList(root){
     group.onchange=()=>{byShop=group.checked;refreshPrices();if(!byShop)update(false)};
     find('.freight').after(offers);
     const supplies=document.createElement('details');
-    supplies.innerHTML='<summary>カードと一緒に用意するもの</summary><p>予備を含めた枚数で<a href="/guides/sleeves/">スリーブ</a>を選び、重ねた厚みに合う<a href="/guides/deck-cases/">ケース</a>を確認できます。</p>';
+    supplies.innerHTML='<summary>カードと一緒に用意するもの</summary>'+
+      (personal||total>60?'<p>複数のデッキに分けるときは<a href="/guides/storage/">仕切り付きストレージ</a>、持ち歩く分は<a href="/guides/deck-cases/">デッキケース</a>で整理できます。</p>':
+      '<p>'+total+'枚と交換用の予備をまとめて<a href="/guides/sleeves/">同じ柄のスリーブ</a>に。二重にするなら<a href="/guides/measure/">束の厚みを測って</a>からケースを選びましょう。</p>');
     offers.after(supplies);
     const exact=find('[data-exact]'),unit=find('[data-unit]'),budget=find('[data-budget]');
     exact.checked=settings.exact;unit.value=settings.unit??'';budget.value=settings.budget??'';
@@ -354,12 +388,18 @@ export async function startList(root){
       jump.querySelector('small').textContent=known?'価格確認済み '+known+' / '+pending.length+'件（送料別）':'販売価格・在庫は各店舗でご確認ください。';
       const sold=amounts.reduce((n,row,i)=>n+(row.quote?.soldOut?needed[i].missing:0),0);
       if(sold)find('[data-estimate]').textContent+=' ／ 売り切れ '+sold+'枚（別の絵柄・代替候補を確認）';
+      // Do not offer copies already reserved for another slot as spares.
+      let spare={};
+      try{
+        spare=inventory();
+        for(const {card} of rows)for(const id of [card.id,...card.prints])delete spare[id];
+      }catch{}
       amounts.forEach(({quote,amount},i)=>{
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);
         const options=box.querySelector('.options');
         const optionsForCard=alternativesFor(needed[i],manual);
-        const html=compareOptions(needed[i],manual,swaps,index,optionsForCard);
+        const html=compareOptions(needed[i],manual,swaps,index,optionsForCard,spare);
         if(needed[i].missing)summary.push(shortageItem(needed[i],optionsForCard,settings.exact));
         if(html!==previousOptions[i]){
           previousOptions[i]=html;
@@ -402,6 +442,8 @@ export async function startList(root){
       const current=shortages(rows,owned);
       if(follow&&!stockError&&!current.some(r=>r.have))find('[data-stock-note]').textContent='所持一覧に該当するカードがありません。手持ちの枚数を下で入力できます。';
       const todo=current.filter(r=>r.missing);
+      const kit=document.querySelector('[data-kit-note]');
+      if(kit)kit.textContent=personal?'購入リストは複数のデッキを含む場合があります。デッキごとの枚数でサイズを確認しましょう。':total+'枚'+(todo.length?'のデッキです':'がそろいました')+'。予備も含めてスリーブを選び、重ねる場合はケースの厚みも確認しましょう。';
       // Preserve the indexed input bindings. Move completed rows only after editing.
       if(!byShop&&!Array.from(boxes).some(box=>box.contains(document.activeElement))){
         const missingIds=new Set(todo.map(r=>r.id));

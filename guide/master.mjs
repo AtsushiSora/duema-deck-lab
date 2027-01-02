@@ -59,7 +59,7 @@ async function read(request){
 function validSetting(k,v){
  if(k==='notice')return shape(v,'type title body')&&['非掲載','お知らせ','メンテナンス','アップデート'].includes(v.type)&&safe(v.title,60,v.type==='非掲載')&&safe(v.body,400,v.type==='非掲載');
  if(k==='members')return shape(v,'at total')&&date(v.at)&&integer(v.total);
- if(k==='sales')return shape(v,'since until clicks sales orders rewards')&&date(v.since)&&date(v.until)&&v.since<=v.until&&['clicks','sales','orders','rewards'].every(f=>integer(v[f]));
+ if(k==='sales'||typeof k==='string'&&/^sales:(?!decklab$)[a-zA-Z0-9_-]{1,32}$/.test(k))return shape(v,'since until clicks sales orders rewards')&&date(v.since)&&date(v.until)&&v.since<=v.until&&['clicks','sales','orders','rewards'].every(f=>integer(v[f]));
  if(k==='quota')return shape(v,'at requests reads writes')&&date(v.at)&&['requests','reads','writes'].every(f=>integer(v[f]));
  return false;
 }
@@ -101,6 +101,7 @@ const fixed={
  battle:['cpu','legend','streak','strongest','cup','rank','event','friend','random'],
  streak:['0','1-4','5-9','10-19','20-49','50-99','100'],
  guideExit:['shop','app'],
+ buyView:['top','detail','list'],buyClick:['top','detail','list'],
  error:['online','simulation','manual'],
  google:['app','guide'],page:['app','guide','cards','card','decks','products','other']
 };

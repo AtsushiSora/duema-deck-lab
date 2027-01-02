@@ -43,11 +43,24 @@ export function finishHTML(game,{art,lookup,avatars,nickname,online=false,seat=0
 
 // One observer per screen, not part of the saved match. Repaints, history
 // navigation, and reopening a menu cannot advance the simulation or replay FX.
+function publicCard(x){return x?.uid!=null&&!x.hidden&&!x.faceDown&&!x.sealed;}
+// Only follow a previously public battlefield card. Never infer a card from a change in counts.
+function departure(game,previous,entries,seat,online,spectator){
+ for(const [i,p] of game.players.entries()){
+  for(const [zone,name] of [['grave','墓地'],['mana','マナ'],['hand','手札']]){
+   if(online&&zone==='hand'&&i!==seat)continue;
+   const moved=p[zone]?.filter(x=>publicCard(x)&&previous[i].field.includes(x.uid));
+   if(!moved?.length)continue;
+   const destroyed=zone==='grave'&&moved.every(x=>x.cardId&&entries.some(e=>e.type==='leave'&&e.destroyed&&e.cardId===x.cardId&&e.player===i));
+   return {i,zone,kind:destroyed?'destroy':'move',label:(destroyed?'破壊 · ':'')+(spectator?'CPU '+(i+1):i===seat?'自分':'相手')+'の場 → '+name+(moved.length>1?' ×'+moved.length:'')};
+  }
+ }
+}
 export function createMatchEffects(){
  let owner=null,last=null,layer=null,timer,remoteCode=null;
  const started=new WeakSet();
  function clear(){clearTimeout(timer);layer?.remove();layer=null;}
- return function sync(root,key,game,{online=false,revision=0,event=null,seat=0,lookup,avatars,streak=false,skip=false}={}){
+ return function sync(root,key,game,{online=false,spectator=false,revision=0,event=null,seat=0,lookup,avatars,streak=false,skip=false}={}){
   if(!game||!key){clear();owner=last=null;return;}
   const fresh=owner!==key,step=online?revision:game.actions;
   if(!fresh&&last.step===step){if(skip)clear();return;}
@@ -55,7 +68,7 @@ export function createMatchEffects(){
   const seen=online?remoteCode===key:started.has(key);
   if(online)remoteCode=key;
   else if(typeof key==='object')started.add(key);
-  const players=game.players.map(p=>({shields:p.shieldCount??p.shields?.length??0,field:(p.battle||[]).map(x=>x.uid)}));
+  const players=game.players.map(p=>({shields:p.shieldCount??p.shields?.length??0,field:(p.battle||[]).filter(publicCard).map(x=>x.uid)}));
   const log=online?[]:game.log||[];
   const attacker=game.attack&&game.players[game.active]?.battle?.find(x=>
    x.uid===game.attack.attacker&&!x.hidden&&!x.faceDown&&!x.sealed);
@@ -64,7 +77,7 @@ export function createMatchEffects(){
   const ended=[0,1].includes(game.winner)||!!game.outcome;
   owner=key;last={step,players,logs:log.length,attacker:attacker?.uid,blocker:blocker?.uid,ended};clear();
   const doc=root.ownerDocument;
-  if(skip||!doc||!doc.createElement||doc.hidden||!doc.body?.append||prev&&step<prev.step)return;
+  if(skip||!doc||!doc.createElement||doc.hidden||!doc.body?.append||prev&&(step<prev.step||online&&step!==prev.step+1))return;
   const motion=doc.documentElement?.dataset?.motion;
   const reduce=doc.defaultView?.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
   if(motion==='light'||motion==='system'&&reduce)return;
@@ -80,6 +93,8 @@ export function createMatchEffects(){
   }else if(prev){
    // Never replay a stale public event on reconnect or after a skipped revision.
    const changed=online&&step===prev.step+1?event:null;
+   const entries=log.slice(prev.logs);
+   const move=departure(game,prev.players,entries,seat,online,spectator);
    const broken=online?changed?.signal==='break':log.slice(prev.logs).some(x=>x.type==='break');
    const lost=players.findIndex((p,i)=>p.shields<prev.players[i].shields);
    if(lost>=0){
@@ -96,6 +111,9 @@ export function createMatchEffects(){
    }else if(attacker&&prev.attacker!==attacker.uid){
     kind='attack';target=cardNode(attacker.uid);
     label=game.attack.target==='player'?(players[1-game.active].shields?'シールドへ攻撃':'ダイレクトアタック'):'クリーチャーへ攻撃';
+   }else if(move){
+    kind=move.kind;label=move.label;
+    if(move.zone!=='hand')target=root.querySelector((move.i===seat?'.own-field':'.opponent-field')+' [data-zone="'+move.zone+'"]');
    }else{
     let entrant;
     for(const [i,p] of game.players.entries()){
@@ -111,13 +129,18 @@ export function createMatchEffects(){
      target=cardNode(boss.uid);
      break;
     }
+    if(!kind&&!entrant&&entries.some(e=>e.type==='ability'||e.type==='effect')){
+     kind='ability';label='能力発動';
+    }else if(!kind&&!entrant&&changed?.action==='effect'){
+     kind='ability';label='効果処理';
+    }
     // A quiet highlight keeps routine entries clear of the decision controls.
     if(!kind&&entrant&&!short)cardNode(entrant.uid)?.animate?.(
      [{filter:'brightness(1.45)'},{filter:'brightness(1)'}],{duration:300});
    }
   }
   if(!kind)return;
-  if(target&&!short)target.animate?.([{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:420});
+  if(target&&!short)target.animate?.(kind==='attack'?[{filter:'brightness(1)'},{filter:'brightness(1.6) drop-shadow(0 0 8px #ffa553)'},{filter:'brightness(1)'}]:[{filter:'brightness(1)'},{filter:'brightness(1.5)'},{filter:'brightness(1)'}],{duration:420});
   layer=doc.createElement('div');layer.className='duel-flash';layer.dataset.event=kind;
   layer.setAttribute('aria-hidden','true');
   const pair=kind==='opening'&&avatars?.();

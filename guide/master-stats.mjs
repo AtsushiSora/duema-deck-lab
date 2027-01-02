@@ -147,7 +147,11 @@ export const reports={
     GROUP BY subject HAVING views>0),
    ranked AS (SELECT *,row_number() OVER(PARTITION BY subject LIKE 'decks-%' OR subject LIKE 'meta-%' OR subject LIKE 'winners-%' OR subject LIKE 'practice-%' ORDER BY clicks DESC,views DESC,subject) AS pos,
     row_number() OVER(ORDER BY clicks,views DESC,subject) AS low FROM summary)
-   SELECT * FROM ranked WHERE pos<=20 OR low<=10 ORDER BY clicks DESC,views DESC,subject`
+   SELECT * FROM ranked WHERE pos<=20 OR low<=10 ORDER BY clicks DESC,views DESC,subject`,
+  `SELECT subject,sum(CASE WHEN kind='buyView' THEN n ELSE 0 END) views,
+    sum(CASE WHEN kind='buyClick' THEN n ELSE 0 END) clicks FROM master_counts
+    WHERE day BETWEEN ${since(7)} AND ${day} AND kind IN ('buyView','buyClick') GROUP BY subject ORDER BY views DESC`,
+  "SELECT substr(name,7) AS id,value,revision FROM master_settings WHERE name GLOB 'sales:*' ORDER BY name"
  ],
  support:[
   `SELECT id,datetime(created,'+9 hours') AS created,category,card,detail,status FROM master_inbox WHERE created>=datetime('now','-90 days') ORDER BY created DESC,id DESC LIMIT 51 OFFSET ?`,

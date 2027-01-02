@@ -72,6 +72,30 @@ export function winnerPages(records,byID,byPrinting,transfer,render){
 // The same forty cards go through the editor's legality checks in deckActions.
 export function practiceLibrary(decks,byID,byPrinting,transfer,render){
  const home='/decks/practice/',links=new Map(),adoptions=new Map();
+ const edition='dm26rp4';
+ const recent=decks.filter(d=>d.category==='大会入賞').sort((a,b)=>eventDate(b).localeCompare(eventDate(a)));
+ function eventDate(d){
+  const date=d.event?.match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  return date?date.slice(1).map(n=>n.padStart(2,'0')).join('-'):'';
+ }
+ const trials=decks.filter(d=>d.category==='新弾研究');
+ const canonical=id=>byPrinting.get(id)||id;
+ const adoption=new Map();
+ for(const d of decks){
+  for(const {id,count} of d.cards){
+   const key=canonical(id);
+   if(!adoption.has(key))adoption.set(key,new Map());
+   const used=adoption.get(key);
+   used.set(d,(used.get(d)||0)+count);
+  }
+ }
+ function featured(group,title){
+  if(!group.length)return '';
+  const byUse=[...adoption].map(([id,used])=>({id,lists:group.filter(d=>used.has(d))}))
+   .filter(x=>x.lists.length).sort((a,b)=>b.lists.length-a.lists.length).slice(0,5);
+  return '<details class="archive"><summary>'+title+' ・ '+group.length+'件の採用例</summary><ol>'+byUse.map(({id,lists})=>
+   '<li><a href="'+cardPath(id)+'">'+e(byID.get(id).name)+'</a>　'+lists.length+'件<br><small><a href="'+home+lists[0].id+'/">'+e(lists[0].name)+'で練習 →</a></small></li>').join('')+'</ol></details>';
+ }
  for(const d of decks){
   if(!/^[a-z0-9-]+$/.test(d.id)||d.cards.reduce((n,r)=>n+r.count,0)!==40)throw Error('練習デッキ '+d.id);
   const path=home+d.id+'/';
@@ -79,17 +103,30 @@ export function practiceLibrary(decks,byID,byPrinting,transfer,render){
   const context=d.source||d.event||'DM26-RP4 新弾研究';
   const key=rows.filter(r=>r.card.costs[0]!=null).slice().sort((a,b)=>b.count-a.count).slice(0,3).map(r=>'《'+r.card.name+'》'+r.count+'枚').join('、');
   const actions=transfer(d.name,d.cards);
+  const low=rows.filter(r=>r.card.costs[0]!=null&&r.card.costs[0]<=2).reduce((n,r)=>n+r.count,0);
+  const pack=d.cards.filter(r=>r.id.toLowerCase().startsWith(edition));
+  const packNote=pack.length?'<p>DM26-RP4の収録番号で採用　'+pack.reduce((n,r)=>n+r.count,0)+'枚</p><ul class="meta-list">'+pack.map(r=>'<li><a href="'+cardPath(canonical(r.id))+'">'+e(byID.get(canonical(r.id)).name)+'</a><b>'+r.count+'枚</b></li>').join('')+'</ul>':'';
+  const rivals=new Map();
+  for(const id of new Set(d.cards.map(r=>canonical(r.id)))){
+   const use=adoption.get(id);
+   for(const [other,n] of use)if(other!==d&&other.name!==d.name)rivals.set(other,(rivals.get(other)||0)+Math.min(n,use.get(d)));
+  }
+  const close=[...rivals].sort((a,b)=>b[1]-a[1]).slice(0,2);
+  const compare='<details class="archive"><summary>構築の内訳と練習候補</summary><p>表面のコストが2以下のカードは40枚中'+low+'枚。初手から使いたいカードと、マナに置く文明を確認しましょう。</p>'+packNote+
+   close.map(([other,n])=>'<p><a href="'+home+other.id+'/">'+e(other.name)+'</a> と共通 '+n+'枚（絵柄違いを含む）</p>').join('')+'</details>';
   if(!actions.includes('#play='))throw Error('対戦できない構築 '+d.id);
   links.set(d,'<li><a href="'+path+'"><strong>'+e(d.name)+'</strong><small>'+e(context)+'</small></a></li>');
   for(const {card,count} of rows)if(!adoptions.has(card.id))adoptions.set(card.id,{path,name:d.name,count});
   const source=d.url?'<p><a href="'+e(d.url)+'">大会の出典 ↗</a></p>':'';
   render(path,d.name+'のデッキレシピ・40枚とCPU対戦｜'+context,context+'の'+d.name+'。'+(d.plan||'')+key+'を採用。使う側と対策する側の両方を練習できます。',
-   '<article class="article"><a href="'+home+'">大会・新弾デッキ一覧</a><p>'+e(context)+'</p><h1>'+e(d.name)+'</h1><p>'+e(d.plan||key)+'</p>'+actions+recipePanel(rows,d.plan)+
+   '<article class="article"><a href="'+home+'">大会・新弾デッキ一覧</a><p>'+e(context)+'</p><h1>'+e(d.name)+'</h1><p>'+e(d.plan||key)+'</p>'+actions+compare+recipePanel(rows,d.plan)+
    '<h2>採用カード40枚</h2><ul class="meta-list">'+rows.map(({card,count})=>'<li><a href="'+cardPath(card.id)+'">'+e(card.name)+'</a><b>'+count+'枚</b></li>').join('')+
    '</ul>'+source+'<a href="/decks/solo/">初手からの動きを練習する →</a></article>');
  }
  const groups=[...new Set([...links.keys()].map(d=>d.category))];
  render(home,'デュエマの大会・新弾デッキ｜40枚のレシピでCPU対戦','大会入賞デッキと新弾カードの研究デッキを掲載。採用カードの解説を読み、登録不要で対策を練習できます。',
- '<article class="article"><h1>大会・新弾デッキ</h1><p>40枚を選んで自分で使うか、CPUの相手にして対策を試せます。</p>'+groups.map(g=>'<h2'+(g==='新弾研究'?' id="new-set"':'')+'>'+e(g)+'</h2><ul class="practice-directory">'+[...links].filter(([d])=>d.category===g).map(([,li])=>li).join('')+'</ul>').join('')+'</article>');
+ '<article class="article"><h1>大会・新弾デッキ</h1><p>40枚を選んで自分で使うか、CPUの相手にして対策を試せます。</p>'+
+ (recent.length&&eventDate(recent[0])?'<p>掲載大会の直近日　'+eventDate(recent[0])+'　<a href="'+home+recent[0].id+'/">'+e(recent[0].name)+' →</a></p>':'')+
+ featured(recent,'大会入賞でよく使われるカード')+featured(trials,'新弾研究でよく使われるカード')+groups.map(g=>'<h2'+(g==='新弾研究'?' id="new-set"':'')+'>'+e(g)+'</h2><ul class="practice-directory">'+[...links].filter(([d])=>d.category===g).map(([,li])=>li).join('')+'</ul>').join('')+'</article>');
  return adoptions;
 }

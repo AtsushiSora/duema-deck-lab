@@ -247,3 +247,8 @@ body:is(.manual-playing,.online-playing) :is(.manual-console,.online-controls):h
  .finish-panel[data-legend-win] .duel-medal { animation:legend-clear .56s ease-out }
  @keyframes legend-clear { from { transform:translateY(.4rem); opacity:.55 } 65% { text-shadow:0 0 10px #ffbf46 } }
 }
+.duel-flash[data-event=attack]{background:linear-gradient(110deg,#421e16ee,#281813fa 60%,#813a1bee)}
+.duel-flash[data-event=move]{color:#c4f7ff;border-color:#7dd9df}
+.duel-flash[data-event=destroy]{color:#ffd1bc;background:linear-gradient(105deg,#401728ed,#261425fa,#502020ef)}
+.duel-flash[data-event=ability]{color:#f8e4ff;background:linear-gradient(105deg,#231648ef,#432961fa,#22184def)}
+.duel-flash:is([data-event=destroy],[data-event=move]){letter-spacing:.02em;font-size:clamp(14px,4vw,21px)}

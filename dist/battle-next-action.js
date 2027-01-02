@@ -45,7 +45,7 @@ export function handTile({classes,inspect,body,badge,name,uid,quick,prompt,onlin
 // A redirect, a real blocker or a simultaneous ability still opens the chooser.
 export function soleDefensePass(actions){
  const a=actions?.length===1?actions[0]:null;
- return (a?.kind==='noBlock'||a?.kind==='skipDDDSummon')&&Number.isSafeInteger(a.id)&&a.id>=0&&
+ return ['noBlock','skipDDDSummon','skipDragonTap','skipFight','skipDeploy'].includes(a?.kind)&&Number.isSafeInteger(a.id)&&a.id>=0&&
   !a.uid&&!a.target&&!a.baseUid&&!a.targetUids?.length?a:null;
 }
 export function soleTurnEnd(actions){
@@ -56,8 +56,10 @@ export function nextActionPromptModel({human=false,finished=false,spectator=fals
  if(!human||finished||spectator||payment||complete)return null;
  if(decision){
   const pass=phase==='attack'&&soleDefensePass(actions);
+  if(pass&&['skipDragonTap','skipFight','skipDeploy'].includes(pass.kind)&&!tutorial)
+   return {phase,required:true,passIndex:pass.id,label:({skipDragonTap:'タップせず進む',skipFight:'バトルせず進む',skipDeploy:'出さずに進む'})[pass.kind],description:pass.label||'対象がいないため、次の処理に進みます。'};
   if(pass?.kind==='skipDDDSummon')return {phase,required:true,passIndex:pass.id,label:'召喚せずに進む',description:'D・D・Dで召喚できないため、カードを元のゾーンに残します。'};
-  if(pass)return {phase,required:true,passIndex:pass.id,label:pass.label||'ブロックしない',description:'このまま攻撃の処理を進めます。'};
+  if(pass?.kind==='noBlock')return {phase,required:true,passIndex:pass.id,label:pass.label||'ブロックしない',description:'このまま攻撃の処理を進めます。'};
   const order=actions?.length>1&&actions.every(a=>['orderEffect','orderEntry','orderTrigger','orderGS','battleWinOrder'].includes(a.kind));
   return {phase,required:true,effect:!!order||!!actions?.some(a=>['extended','effect','useTrigger','draw'].includes(a.kind)),
    label:order?'効果の順番を選ぶ':actions?.some(a=>a.kind==='useTrigger')?'S・トリガーを選ぶ':actions?.some(a=>a.kind==='summonDDD')?'D・D・Dの召喚を選ぶ':'次の処理を選ぶ',description:decisionTitle||'効果の選択が必要です。盤面を確認してから再開できます。'};

@@ -755,3 +755,36 @@ test('初訪問日を選ぶと、その日の新規を分母に再訪率を出�
  assert.match(report([first,{day:'2026-12-31',views:1}]),/翌日再訪率<\/dt><dd>0%/);
  assert.match(report([first,{day:'2026-12-31',views:12,dayOne:11}]),/翌日再訪率<\/dt><dd>要確認/);
 });
+
+test('楽天の計測ID別レポートはマスター限定で、更新が競合したら上書きしない',async()=>{
+ const e=env(),db=e.ACTIVITY;await setup(db);
+ const value={since:'2026-12-01',until:'2026-12-20',clicks:40,orders:3,sales:1500,rewards:50};
+ const save=(name,revision=0)=>manage(db,{action:'save',name,value,revision});
+ for(const key of ['sales:','sales:decklab','sales:<bad>','sales:settings:x'])assert.equal((await save(key)).status,400);
+ assert.equal((await save('sales:deck-1')).status,200);
+ assert.equal((await save('sales:deck-1')).status,409);
+ assert.equal((await save('sales:deck-1',1)).status,200);
+ const send=(kind,subject)=>call(e,{kind,subject},'insights');
+ assert.equal((await send('buyClick','user-id')).status,400);
+ for(const k of ['buyView','buyClick','buyView'])assert.equal((await send(k,'list')).status,200);
+ const rows=await dashboard(db,'shop',0);
+ assert.equal(rows.setting.revision,0);assert.equal(rows.sets[6][0].revision,2);
+ const html=reportHTML('shop',rows);
+ assert.match(html,/購入ボタン別クリック率.*50%/s);assert.match(html,/楽天レポート · deck-1/);
+});
+
+test('同じ位置の表示とクリックは1回まで、非表示のタブや画像リンクは集計しない',async()=>{
+ const {observeBuyButtons}=await import('../dist/insights.js');
+ const events=[],doc={visibilityState:'visible',querySelectorAll:()=>[],getElementById:()=>null,addEventListener(){}};
+ const previous=globalThis.IntersectionObserver;
+ let scan;
+ try{
+  globalThis.IntersectionObserver=class{constructor(f){scan=f}disconnect(){}unobserve(){}};
+  const click=observeBuyButtons(doc,(...args)=>events.push(args));
+  const target={id:'quick-product',href:'product'},hit={target,isIntersecting:true,intersectionRatio:1};
+  doc.visibilityState='hidden';scan([hit]);doc.visibilityState='visible';scan([{...hit,intersectionRatio:.1}]);click({});
+  assert.equal(events.length,0);
+  scan([hit,hit]);click(target);click(target);click({id:'product'});
+  assert.deepEqual(events,[['buyView','top'],['buyClick','top'],['buyView','detail'],['buyClick','detail']]);
+ }finally{if(previous)globalThis.IntersectionObserver=previous;else delete globalThis.IntersectionObserver}
+});

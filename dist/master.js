@@ -32,7 +32,7 @@ const settings={
  sales:[['since','集計開始日'],['until','終了日'],['clicks','クリック数'],['orders','注文数'],['sales','売上（円）'],['rewards','報酬（円）']],
  quota:[['at','確認日（UTC）'],['requests','Workers リクエスト'],['reads','D1 読み取り行数'],['writes','D1 書き込み行数']]
 };
-function form(name,v={}){
+function form(name,v={},tracking=null){
  const notice=name==='notice';
  const html=notice?`<label>掲載の種類<select name="type">${opts(['非掲載','お知らせ','メンテナンス','アップデート'],v.type)}</select></label>
  <label>タイトル<input name="title" maxlength="60" value="${esc(v.title)}"></label><label>本文<textarea name="body" rows="4" maxlength="400">${esc(v.body)}</textarea></label>
@@ -41,7 +41,7 @@ function form(name,v={}){
   const date=['at','since','until'].includes(k);
   return `<label>${label}<input name="${k}" required ${date?'type="date"':'type="number" inputmode="numeric" min="0" max="1000000000"'} value="${esc(v[k]??(date?day(k==='since'?6:0):''))}"></label>`;
  }).join('');
- return `<details><summary>${notice?'掲載内容を編集':name==='members'?'登録数を編集':'集計値を入力・更新'}</summary><form data-save="${name}" data-rev="${v.revision||0}">${name==='members'?'<a href="https://console.firebase.google.com/project/duema-deck-lab/authentication/users" target="_blank" rel="noopener noreferrer">Firebaseで総数を確認 ↗</a>':''}${html}<button type="submit">${notice?'掲載設定を保存':'集計値を保存'}</button></form></details>`;
+ return `<details><summary>${notice?'掲載内容を編集':name==='members'?'登録数を編集':tracking===''?'別の計測IDを追加':'集計値を入力・更新'}</summary><form data-save="${name}" data-rev="${v.revision||0}">${name==='members'?'<a href="https://console.firebase.google.com/project/duema-deck-lab/authentication/users" target="_blank" rel="noopener noreferrer">Firebaseで総数を確認 ↗</a>':''}${tracking===null?'':`<label>計測ID<input name="tracking" required maxlength="32" pattern="[A-Za-z0-9_\\-]{1,32}" value="${esc(tracking)}" ${tracking?'readonly':''}></label>`}${html}<button type="submit">${notice?'掲載設定を保存':'集計値を保存'}</button></form></details>`;
 }
 function chart(rows,end,goal=0){
  const map=new Map(rows.map(r=>[r.day,r.n]));
@@ -522,14 +522,20 @@ export function reportHTML(section,{sets,setting:v={},quota:q={}},name=(k,x)=>x,
   const {views,shop,app}=c?.[0]||{};
   const groups={guide:'紹介トップ',card:'カード詳細',cards:'カード一覧・特集',decks:'デッキ',products:'サプライ',other:'その他'};
   const paths=(d||[]).map(row=>[groups[row.subject]||'その他',fmt(row.clicks,'回')+' / '+fmt(row.views,'回')+' ・ '+(row.clicks>row.views?'要確認':pct(row.clicks,row.views))]);
+  const placements={top:'カード上部',detail:'購入先タブ',list:'不足・購入リスト'};
+  const buttonRows=(sets[5]||[]).map(r=>[placements[r.subject],fmt(r.clicks)+' / '+fmt(r.views)+' ・ '+(r.clicks>r.views?'要確認':pct(r.clicks,r.views))]);
+  const report=(id,row)=>box('楽天レポート · '+id,note(row.since?row.since+' 〜 '+row.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+
+   numbers([['クリック',fmt(row.clicks)],['注文',fmt(row.orders)],['購入率',pct(row.orders,row.clicks)],['売上',fmt(row.sales,'円')],['報酬',fmt(row.rewards,'円')]])+form('sales',row,id==='decklab'?null:id));
   const rate=n=>n>views?'要確認':pct(n??0,views);
   return box('紹介サイトからの移動・7日間',numbers([['閲覧数',fmt(views,'回')],['楽天クリック率',rate(shop)],['対戦アプリへの移動率',rate(app)]])+
    note('新しい計測を開始した後の閲覧が対象です。1ページ表示につき各移動先を1回まで数えます。リンクの操作を集計し、購入や対戦開始は含みません。'))+
+   box('購入ボタン別クリック率・7日間',list(buttonRows,'位置','クリック / 表示 ・ 割合')+
+    note('ボタンが半分以上見えたページとクリックしたページを、位置ごとに各1回集計します。商品画像は含みません。'))+
    box('楽天に移動したページ・7日間',list(paths,'ページの種類','クリックあり / 閲覧 ・ 割合')+
     note('クリックがあったページ表示を数えます。売上や購入者の特定はできません。'))+
    shopPages(sets[4]||[],name)+box('楽天へのクリック・7日間',numbers([['サイト内の計測',fmt(b[0]?.n)]])+list(a.map(x=>[Object.hasOwn(products,x.subject)?products[x.subject]:name('item',x.subject),fmt(x.n)]),'商品・カード','クリック'))+
-  box('楽天レポート · decklab',note(v.since?v.since+' 〜 '+v.until+' の手入力値':'楽天の計測ID「decklab」の期間合計を入力してください。')+
-  numbers([['クリック',fmt(v.clicks)],['注文',fmt(v.orders)],['購入率',pct(v.orders,v.clicks)],['売上',fmt(v.sales,'円')],['報酬',fmt(v.rewards,'円')]])+form('sales',v));
+  report('decklab',v)+(sets[6]||[]).map(r=>report(r.id,{...JSON.parse(r.value),revision:r.revision})).join('')+
+  box('計測ID別の成果',note('楽天レポートの期間合計をIDごとに保存できます。同じIDの更新は前の集計を置き換えます。リンクの計測IDは変更されません。')+form('sales',{},''));
  }
  if(section==='support')return box('対応状況・90日間',list(d.map(x=>[x.status,fmt(x.n)])))+
   box('受信一覧',note('サイト内で直接送信された報告のみ。メールは含みません。')+
@@ -753,11 +759,19 @@ export function createMaster({diagnosticCounts=()=>[],token,waiting,resolveName,
    const value=Object.fromEntries(new FormData(f));
    for(const input of f.querySelectorAll('input[type=number]'))value[input.name]=input.valueAsNumber;
    if(f.dataset.save==='notice'&&!confirm(value.type==='非掲載'?'現在のお知らせを非掲載にしますか？':'次の内容を全員のトップに掲載しますか？\n\n'+value.title+'\n'+value.body))return;
+   let key=f.dataset.save;
+   if(key==='sales'&&Object.hasOwn(value,'tracking')){
+    if(!/^[a-zA-Z0-9_-]{1,32}$/.test(value.tracking)||value.tracking==='decklab'){
+     msg.textContent='decklab 以外の計測IDを半角英数字・ハイフン・下線で指定してください。';return;
+    }
+    key+=':'+value.tracking;
+    delete value.tracking;
+   }
    const turn=generation;
    submit.disabled=true;msg.textContent='保存中…';
    try{
     await call(f.dataset.ticket?{action:'resolve',id:f.dataset.ticket,status:value.status,previous:f.dataset.prev}:
-     {action:'save',name:f.dataset.save,value,revision:Number(f.dataset.rev)});
+     {action:'save',name:key,value,revision:Number(f.dataset.rev)});
     if(f.dataset.save==='notice')window.dispatchEvent(new Event('lab-notice'));
     if(turn===generation)await load(current,page,true);
    }catch(e){if(turn===generation){msg.textContent=e.message;submit.disabled=false;msg.scrollIntoView({block:'nearest'})}}

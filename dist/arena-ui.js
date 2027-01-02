@@ -55,7 +55,7 @@ export function arenaPanel(state,format,hasDeck,link=path=>path){
    (wait.mode==='random'&&!error?text('CPU戦を遊びながら待てます。相手が決まると「対戦を開く」が表示されます。'):'')+
    '<div class="ar-actions">'+btn('cpu','CPU戦で待つ',{tone:'ar-main',disabled:!hasDeck||!!error})+
     (wait.mode==='random'&&!error?btn('recruit','Xで相手を募集',{arg:wait.key}):'')+btn('cancel','待機をやめる',{arg:wait.key})+'</div>'+text('対戦には待機開始時のデッキを使います。通信が約90秒途切れると待機が解除されます。')+
-   '<div class="ar-actions ar-secondary">'+(state.entryDeck?.key===wait.key&&state.entryDeck?.deck?btn('wait-list','使用デッキ',{arg:wait.key}):'')+btn('wait-decks','デッキ編集')+btn('wait-records','戦績・分析')+btn('sound','成立音 '+(state.sound?'オン':'オフ'))+'</div></div>':'';
+   '<details class="ar-wait-tools" data-fold="arena-wait-tools"><summary>待機中のデッキ・戦績・通知音</summary><div class="ar-actions ar-secondary">'+(state.entryDeck?.key===wait.key&&state.entryDeck?.deck?btn('wait-list','使用デッキ',{arg:wait.key}):'')+btn('wait-decks','デッキ編集')+btn('wait-records','戦績・分析')+btn('sound','成立音 '+(state.sound?'オン':'オフ'))+'</div></details></div>':'';
  if(active)return render(active);
  const last=d.finished?btn('result','前回の対戦結果を見る'):'';
  if(!settings)return render(text('現在、待機中の対戦はありません。')+last);
